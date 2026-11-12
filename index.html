@@ -334,6 +334,69 @@ canvas.burst{position:fixed;inset:0;pointer-events:none;z-index:30;width:100%;he
 @keyframes fok{0%{box-shadow:0 0 0 0 var(--ok)}100%{box-shadow:0 0 0 18px transparent}}
 @keyframes fbad{25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
 .mult{font-family:var(--display);font-weight:800;color:#FF8A1F}
+/* ігрова кімната: нові міні-ігри */
+.gkey.mini{position:relative}
+.gkey .gtag{position:absolute;top:12px;right:12px;font-size:10.5px;font-weight:900;letter-spacing:.05em;text-transform:uppercase;color:#fff;background:var(--gc);padding:3px 8px;border-radius:99px;line-height:1.3}
+.gkey .gtag i{font-style:normal}
+.gkey .gtag.day{background:var(--gold);color:#3A2A00}
+.gkey.mini.day{border-color:var(--gold);box-shadow:0 4px 0 var(--gold-edge)}
+@media (max-width:560px){.gkey .gtag i{display:none}.gkey .gtag{font-size:9.5px;top:10px;right:10px}}
+.arc-note{margin:-6px 0 14px}
+.arc-note a{font-weight:800}
+.sugg{margin-top:28px;text-align:left}
+.sugg h3{font-family:var(--display);font-size:16px;margin:0 0 12px}
+@media (min-width:761px){.games.arcade{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.w3card .games.arcade{grid-template-columns:repeat(auto-fill,minmax(168px,1fr));gap:10px;max-height:54vh;overflow:auto;padding:2px 2px 6px}
+.w3card .gkey{padding:12px}
+/* склади слово */
+.wdslots,.wtiles{display:flex;flex-wrap:wrap;gap:8px;justify-content:center}
+.wdslots{margin:4px 0 24px}
+.wslot,.wtile{width:clamp(30px,7.4vw,52px);height:clamp(40px,9vw,60px);border-radius:12px;font-family:var(--display);font-weight:800;font-size:clamp(16px,3.6vw,26px);display:grid;place-items:center;cursor:pointer;padding:0;color:var(--ink);line-height:1}
+.wslot{background:var(--sunk);border:2px dashed var(--muted)}
+.wslot.full{background:var(--surface);border:2px solid var(--k);box-shadow:0 4px 0 var(--k-edge)}
+.wslot.fix{border:0;background:none;box-shadow:none;cursor:default;width:auto;min-width:12px}
+.wslot.hint{border:2px solid var(--gold);background:var(--gold-soft);box-shadow:0 4px 0 var(--gold-edge);cursor:default}
+.wdslots.ok .wslot:not(.fix){background:var(--ok-soft);border:2px solid var(--ok);box-shadow:0 4px 0 var(--ok-edge)}
+.wdslots.rev .wslot:not(.fix){background:var(--bad-soft);border:2px solid var(--bad);box-shadow:0 4px 0 var(--bad-edge)}
+.wtile{background:var(--surface);border:2px solid var(--line);box-shadow:0 4px 0 var(--edge)}
+.wtile:active{transform:translateY(2px);box-shadow:0 2px 0 var(--edge)}
+.wtile.used{visibility:hidden}
+.wacts{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:24px}
+.wkbd{text-align:center;margin:14px 0 0}
+@media (pointer:coarse){.wkbd{display:none}}
+/* змійка */
+.sq{font-family:var(--display);font-weight:800;font-size:clamp(15px,2.2vw,20px);margin:4px 0 10px;line-height:1.3}
+.slegend{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 4px}
+.slg{display:inline-flex;align-items:center;gap:8px;padding:5px 12px 5px 5px;border-radius:12px;background:var(--surface);border:2px solid var(--line);font-weight:800;font-size:14.5px;line-height:1.25}
+.slg i{font-style:normal;flex:none;width:28px;height:28px;border-radius:50%;display:grid;place-items:center;color:#fff;font-family:var(--display);font-size:13px;background:var(--c)}
+.slg.ok{border-color:var(--ok);background:var(--ok-soft)}
+.slg.no{opacity:.45}
+.sarea{position:relative;margin:12px auto 0;border-radius:18px;overflow:hidden;border:2px solid var(--line);background:var(--surface);touch-action:none;width:max-content;max-width:100%;line-height:0;user-select:none;-webkit-user-select:none}
+.sarea canvas{display:block}
+.stip{text-align:center;line-height:1.3;padding:0 6px;margin-top:10px;min-height:38px}
+.stip[hidden]{display:block;visibility:hidden}
+.stip span{display:inline-block;background:var(--ink);color:var(--bg);font-weight:800;font-size:14px;padding:8px 14px;border-radius:99px;opacity:.94}
+.spad{display:none;grid-template-columns:repeat(3,60px);grid-template-rows:repeat(2,54px);gap:8px;justify-content:center;margin-top:14px}
+.spad button{border:2px solid var(--line);background:var(--surface);border-radius:14px;box-shadow:0 4px 0 var(--edge);font-size:22px;font-weight:900;color:var(--ink);cursor:pointer;touch-action:manipulation;padding:0}
+.spad button:active{transform:translateY(2px);box-shadow:0 2px 0 var(--edge)}
+.spad [data-d=u]{grid-column:2;grid-row:1}.spad [data-d=l]{grid-column:1;grid-row:2}.spad [data-d=d]{grid-column:2;grid-row:2}.spad [data-d=r]{grid-column:3;grid-row:2}
+@media (pointer:coarse){.spad{display:grid}}
+/* хрестики-нулики */
+.ttt-wrap{display:grid;grid-template-columns:minmax(0,340px) minmax(0,1fr);gap:24px;align-items:start;margin-top:8px}
+.tboard{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;width:100%}
+.tcell{aspect-ratio:1;border-radius:18px;border:2px solid var(--line);background:var(--surface);box-shadow:0 4px 0 var(--line);cursor:pointer;display:grid;place-items:center;padding:0;color:var(--ink)}
+.tcell svg{width:58%;height:58%}
+.tcell.x{color:#E64980}.tcell.o{color:#1C7ED6}
+.tcell.pick{border-color:var(--gold);box-shadow:0 4px 0 var(--gold-edge);background:var(--gold-soft)}
+.tcell.win{background:var(--ok-soft);border-color:var(--ok);box-shadow:0 4px 0 var(--ok-edge)}
+.tcell:disabled{cursor:default}
+.tside{display:grid;gap:14px;min-width:0}
+.tside .talk > .bot{width:72px}
+.tq{padding:16px}
+.tq .qtext{font-size:clamp(16px,2.2vw,20px);margin-bottom:14px}
+.tq .opts{grid-template-columns:1fr}
+.tscore b{color:var(--k-text)}
+@media (max-width:760px){.ttt-wrap{grid-template-columns:1fr;gap:14px}.tboard{max-width:250px;margin:0 auto}.tside .talk > .bot{width:56px}}
 
 /* modal */
 .modal-bg{position:fixed;inset:0;background:rgba(10,12,22,.55);z-index:50;display:grid;place-items:center;padding:16px}
@@ -1092,6 +1155,9 @@ body.w3d-on{overflow:hidden}
 .w3d{position:fixed;inset:0;z-index:15;background:linear-gradient(#3D8DE3,#CFE9FF 70%);overflow:hidden;user-select:none;-webkit-user-select:none}
 .w3d canvas{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:none;outline:none}
 .w3vig{position:absolute;inset:0;pointer-events:none;background:radial-gradient(ellipse at 50% 46%,transparent 58%,rgba(8,22,52,.3) 100%)}
+.w3lite .w3vig{display:none}
+.w3lite *{-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
+.w3lite .w3mis{background:rgba(20,26,44,.92)}
 .w3flash{position:absolute;inset:0;pointer-events:none;opacity:0;transition:opacity .6s ease-out}
 .w3flash.on{opacity:1;transition:none}
 .w3flash.bad{background:radial-gradient(ellipse at center,rgba(255,60,40,0) 35%,rgba(255,40,30,.55))}
@@ -1285,7 +1351,11 @@ const IC = {
   keys: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="5.5" width="20" height="13" rx="3"/><path d="M6 9.5h.5M9.5 9.5h.5M13 9.5h.5M16.5 9.5h1M6 13h.5M9.5 13h.5M13 13h.5M16.5 13h1M8 16h8"/></svg>',
   term: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="4" width="19" height="16" rx="3"/><path d="M7 9.5l3 2.5-3 2.5M12.5 15h4.5"/></svg>',
   cube: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linejoin="round"><path d="M12 2.5l8.5 4.8v9.4L12 21.5l-8.5-4.8V7.3z"/><path d="M3.5 7.3L12 12l8.5-4.7M12 12v9.5"/></svg>',
-  chest: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round"><path d="M3 10a5 5 0 0 1 5-5h8a5 5 0 0 1 5 5v9H3z"/><path d="M3 11h18M10 11v3h4v-3"/></svg>'
+  chest: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round"><path d="M3 10a5 5 0 0 1 5-5h8a5 5 0 0 1 5 5v9H3z"/><path d="M3 11h18M10 11v3h4v-3"/></svg>',
+  word: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"><rect x="2.5" y="6" width="9" height="12" rx="2.5"/><rect x="12.5" y="6" width="9" height="12" rx="2.5"/><path d="M5.3 15l1.7-5.5 1.7 5.5M5.9 13.4h2.2" stroke-width="1.6"/><path d="M15.5 9.5v5.5h1.9a1.5 1.5 0 0 0 0-3h-1.9M15.5 9.5h2.6" stroke-width="1.6"/></svg>',
+  snake: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"><path d="M4 18h5a3 3 0 0 0 3-3v-1a3 3 0 0 1 3-3h1a3 3 0 0 0 3-3V6"/><circle cx="19" cy="4.5" r="1.6" fill="currentColor"/></svg>',
+  ttt: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"><path d="M9 3v18M15 3v18M3 9h18M3 15h18"/></svg>',
+  pad: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"><rect x="2" y="7" width="20" height="11" rx="5.5"/><path d="M7 11v3M5.5 12.5h3"/><circle cx="15.5" cy="11.5" r="1" fill="currentColor"/><circle cx="18" cy="13.5" r="1" fill="currentColor"/></svg>'
 };
 const GNAME = { q: "Вікторина", tf: "Правда чи міф", p: "Знайди пару", s: "Розклади по групах", o: "Встанови порядок" };
 const STAR = "0001000|0011100|1111111|0111110|0011100|0110110|1100011";
@@ -1333,7 +1403,7 @@ function addXP(n, el) {
   const before = levelOf(store.get("xp", 0)), xp = store.get("xp", 0) + n;
   store.set("xp", xp); bumpStreak(); S.gain += n;
   floatXP(n, el); renderStats();
-  const xpc = document.getElementById("xpc"); if (xpc && S.run) xpc.textContent = `+${S.gain} XP`;
+  const xpc = document.getElementById("xpc"); if (xpc && (S.run || S.mini)) xpc.textContent = `+${S.gain} XP`;
   if (levelOf(xp) > before) setTimeout(() => levelUp(levelOf(xp)), 500); else achCheck();
 }
 function floatXP(n, el) {
@@ -1418,7 +1488,7 @@ setTimeout(() => goalFetch(), 5000);
 const S = { view: "home", k: null, u: null, run: null, board: null, mini: null, q: "", gain: 0 };
 function route() {
   const h = (location.hash || "").replace(/^#/, ""); let m;
-  stop3D(); stopMini(); kodStop(); klStop(); tuStop(); labStop(); liveStop(); closeSheet(); S.run = null; S.board = null; app.className = "";
+  stop3D(); stopMini(); kodStop(); klStop(); tuStop(); labStop(); liveStop(); closeSheet(); S.run = null; S.board = null; S.arcRet = !!S.miniBack && S.miniBack === "#" + h; S.miniBack = null; app.className = "";
   document.querySelectorAll("canvas.burst").forEach(c => c.remove());
   if ((m = h.match(/^k([2-9])-u(\d+)-pr$/)) && lessonOf(+m[1], +m[2]) && prOf(+m[1], +m[2])) { S.view = "practical"; S.k = +m[1]; S.u = +m[2]; renderPractical(); }
   else if ((m = h.match(/^k([2-9])-u(\d+)-slova$/)) && lessonOf(+m[1], +m[2])) { S.view = "glossary"; S.k = +m[1]; S.u = +m[2]; renderGloss(); }
@@ -1452,7 +1522,7 @@ function route() {
   else if (h === "live-play") { S.view = "liveplay"; S.k = null; S.u = null; livePlayOpen(); }
   else if ((m = h.match(/^live(?:-(\d{5}))?$/))) { S.view = "live"; S.k = null; S.u = null; liveJoinRender(m[1]); }
   else if (h === "profil") { S.view = "profile"; S.k = null; S.u = null; renderProfile(); }
-  else if ((m = h.match(/^k([2-9])-u(\d+)$/)) && lessonOf(+m[1], +m[2])) { S.view = "lesson"; S.k = +m[1]; S.u = +m[2]; renderLesson(); }
+  else if ((m = h.match(/^k([2-9])-u(\d+)$/)) && lessonOf(+m[1], +m[2])) { S.view = "lesson"; S.k = +m[1]; S.u = +m[2]; renderLesson(); if (S.autoMini) { const am = S.autoMini; S.autoMini = null; if (am.k === S.k && am.u === S.u) { S.miniBack = am.back || null; startMini(am.kind); } } }
   else if ((m = h.match(/^k([2-9])$/)) && DATA[+m[1]]) { S.view = "class"; S.k = +m[1]; S.u = null; renderClass(); }
   else if (h === "zhurnal") { S.view = "journal"; S.k = null; renderJournal(); }
   else { S.view = "home"; S.k = null; S.u = null; renderHome(); }
@@ -1528,6 +1598,7 @@ function renderHome() {
     </div>
     <div class="homeduo">${questHtml()}${SHEET_URL ? `<a class="bigg" href="#live" style="--gc:#E5383B;--gce:#B02A2D;margin-top:14px"><span class="bgi">${IC.users}</span><span><b>Живий квіз</b><small>Учитель показує код на дошці — введи його й змагайся з усім класом</small></span></a>` : ""}</div>
     ${rvHome(cls)}
+    ${(lk => lk && DATA[lk] ? arcadeHtml(+lk, true) : "")(store.get("lastK"))}
     <h2 class="sec">Твій клас</h2>
     <div class="classes">${cls.map(k => {
       const n = lessons(k).length, d = completedCount(k), nl = nextLesson(k), c = COLORS[k];
@@ -1546,7 +1617,7 @@ function renderHome() {
     <h2 class="sec">Як грати</h2>
     <div class="how">
       <div class="tile"><b>30 завдань до уроку</b><p>Вікторина, «правда чи міф», пари, сортування й порядок дій за темою уроку.</p></div>
-      <div class="tile"><b>Ігри й словничок</b><p>Мемо, Ловець, Бліц, Мільйонер, Бос уроку і 3D-обби у Світі Біта. А Словничок Біта допоможе вивчити слова уроку.</p></div>
+      <div class="tile"><b>Ігри й словничок</b><p>Мемо, Ловець, Бліц, Склади слово, Змійка, Хрестики-нулики з Бітом, Мільйонер, Бос уроку і 3D-обби у Світі Біта. А Словничок Біта допоможе вивчити слова уроку.</p></div>
       <div class="tile"><b>Досвід і досягнення</b><p>За правильні відповіді — XP і нові рівні, за успіхи — значки й наряди для Біта. Помилки Біт збереже й повторить із тобою пізніше.</p></div>
     </div>
     <div class="foot">Сікорський М. І. · за календарно-тематичним плануванням 2026/2027 н. р.</div>
@@ -1581,6 +1652,7 @@ function renderClass() {
         ${rvN ? `<a class="btn ghost" href="#k${k}-povtor">${IC.repeat}Помилки${rvD ? ` · ${rvD}` : ""}</a>` : ""}
       </div>
       <div class="homeduo">${questHtml()}${goalHtml(k)}</div>
+      ${arcadeHtml(k)}
       ${labHtml(k)}
       ${groups.length ? groups.map(g => `<p class="month">${g.key}</p><div class="path">${g.items.map(l => stepHtml(k, l, best, now)).join("")}</div>`).join("") : `<div class="empty">Нічого не знайдено</div>`}
       <div class="foot">Теми й дати — з КТП у «Мрії» станом на 18.10.2026.</div>
@@ -1616,6 +1688,75 @@ function canMemo(P) { return uniqPairs(P.p).length >= 3; }
 function catchQs(P) { return P.q.filter(q => q.slice(1).every(o => o.length <= 44)); }
 function canCatch(P) { return catchQs(P).length >= 2 || P.s.length > 0; }
 function canBlitz(P) { return P.q.length + P.tf.length >= 4; }
+/* ---------- ігрова кімната: реєстр міні-ігор ---------- */
+const WORD_RE = /^[A-Za-zА-ЩЬЮЯҐЄІЇа-щьюяґєії][A-Za-zА-ЩЬЮЯҐЄІЇа-щьюяґєії’'ʼ-]{2,11}$/;
+const WORD_SKIP = /зайв|з цього|з цих|із цих|перелічен|наведен|серед |яке з |який з |яка з |які з |котр|не є |не належ/i;
+function wordList(P) {
+  const seen = new Set(), a = [], b = [];
+  const add = (list, w, hint) => {
+    w = String(w || "").trim().replace(/['ʼ`]/g, "’"); hint = String(hint || "").trim();
+    if (!WORD_RE.test(w) || /[’-]$/.test(w) || hint.length < 6 || hint.length > 120) return false;
+    const up = w.toUpperCase();
+    if (seen.has(up) || hint.toUpperCase().includes(up.slice(0, Math.max(4, up.length - 2)))) return false;
+    seen.add(up); list.push({ w: up, o: w, hint: hint.charAt(0).toUpperCase() + hint.slice(1) }); return true;
+  };
+  uniqPairs(P.p).forEach(p => { add(a, p[0], p[1]) || add(a, p[1], p[0]); });
+  P.q.forEach(q => { if (!WORD_SKIP.test(q[0])) add(b, q[1], q[0]); });
+  return { a, b };
+}
+function canWord(P) { const L = wordList(P); return L.a.length + L.b.length >= 3; }
+function snakeQs(P) { return P.q.filter(q => q.length >= 3 && q.slice(1).every(o => o.length <= 64)); }
+function canSnake(P) { return snakeQs(P).length + P.tf.length >= 4; }
+function canTtt(P) { return P.q.length + P.tf.length >= 6; }
+const MINIS = [
+  { id: "memo", ic: "memo", t: "Мемо", d: "Знайди пари карток якнайшвидше", c: "#8B5CF6", ce: "#6A3FD4", can: canMemo, rec: v => `${v} ${plural(v, ["хід", "ходи", "ходів"])}` },
+  { id: "catch", ic: "catch", t: "Ловець", d: "Лови правильні відповіді, поки падають", c: "#1FA7E0", ce: "#147CA8", can: canCatch, rec: v => `${v} ${plural(v, ["влучання", "влучання", "влучань"])}` },
+  { id: "blitz", ic: "blitz", t: "Бліц 60 с", d: "Скільки встигнеш за хвилину?", c: "#FF8A1F", ce: "#C9620A", can: canBlitz, rec: v => `${v} ${plural(v, ["очко", "очки", "очок"])}` },
+  { id: "word", ic: "word", t: "Склади слово", d: "Збери слово уроку з переплутаних літер", c: "#12B886", ce: "#0B8A63", can: canWord, rec: v => `${v} ${plural(v, ["очко", "очки", "очок"])}`, nw: 1 },
+  { id: "snake", ic: "snake", t: "Змійка", d: "Веди змійку до правильної відповіді", c: "#2F9E44", ce: "#237032", can: canSnake, rec: v => `${v} ${plural(v, ["відповідь", "відповіді", "відповідей"])}`, nw: 1 },
+  { id: "ttt", ic: "ttt", t: "Хрестики-нулики", d: "Обіграй Біта: хід — за правильну відповідь", c: "#E64980", ce: "#B5335F", can: canTtt, rec: v => `${v} з 3 раундів`, nw: 1 }
+];
+const miniOf = id => MINIS.find(m => m.id === id);
+const minisFor = P => MINIS.filter(m => m.can(P));
+const miniSeen = id => !!(store.get("st", {}) || {})["m_" + id];
+function dayMini(k, l) { const av = minisFor(pool(k, l)); return av.length ? av[(dayNum(todayKey()) + k * 3 + l.n) % av.length].id : ""; }
+function dayBonusLeft() { return store.get("dgame", "") !== dayStr(todayKey()); }
+function miniTile(m, rec, go, day) {
+  const at = !go ? `data-act="mini" data-kind="${m.id}"` : go.w3 ? `data-w3="arcgo" data-kind="${m.id}" data-u="${go.u}"` : `data-act="gomini" data-kind="${m.id}" data-k="${go.k}" data-u="${go.u}"`;
+  const tag = day ? `<span class="gtag day">Гра дня<i> · +15 XP</i></span>` : m.nw && !miniSeen(m.id) ? `<span class="gtag">Нове</span>` : "";
+  return `<button class="gkey tile mini${day ? " day" : ""}" style="--gc:${m.c};--gce:${m.ce}" ${at}><span class="gi">${IC[m.ic]}</span>${tag}<b>${m.t}</b><span>${m.d}</span>${rec != null ? `<span class="rec">Рекорд: ${m.rec(rec)}</span>` : ""}</button>`;
+}
+function miniTiles(k, l, go, skip, max) {
+  const rec = store.get("rec", {})[`${k}-${l.n}`] || {}, dm = dayBonusLeft() ? dayMini(k, l) : "";
+  let av = minisFor(pool(k, l)).filter(m => m.id !== skip);
+  if (max) { const w = m => m.id === dm ? 0 : m.nw && !miniSeen(m.id) ? 1 : rec[m.id] == null ? 2 : 3; av = av.map((m, i) => [w(m), i, m]).sort((x, y) => x[0] - y[0] || x[1] - y[1]).slice(0, max).map(x => x[2]); }
+  return av.map(m => miniTile(m, rec[m.id], go, m.id === dm)).join("");
+}
+function arcadeLesson(k) {
+  const now = todayKey().getTime(); let first = null, best = null;
+  for (const l of lessons(k)) {
+    if (!hasGames(k, l) || minisFor(pool(k, l)).length < 3) continue;
+    if (!first) first = l;
+    const x = dateOf(l.d); if (x && x.getTime() <= now && (!best || x >= dateOf(best.d))) best = l;
+  }
+  return best || first;
+}
+function arcadeHtml(k, home) {
+  const l = arcadeLesson(k); if (!l) return "";
+  return `<h2 class="sec">${home ? `Швидка гра · ${k} клас` : "Ігрова кімната"}</h2>
+    <p class="note arc-note">Міні-ігри за темою <a href="#k${k}-u${l.n}">уроку ${l.n} «${esc(cleanTopic(l.t))}»</a>. ${dayBonusLeft() ? "За гру дня — бонус +15 XP." : "Бонус за гру дня сьогодні вже твій!"}</p>
+    <div class="games arcade">${miniTiles(k, l, { k, u: l.n })}</div>`;
+}
+function miniSuggest(k, u, skip, title) {
+  const l = lessonOf(k, u); if (!l) return "";
+  const html = miniTiles(k, l, null, skip, 3);
+  return html ? `<div class="sugg"><h3>${title}</h3><div class="games">${html}</div></div>` : "";
+}
+function goMini(k, u, kind, back) {
+  if (!lessonOf(k, u)) return;
+  if (location.hash === `#k${k}-u${u}`) { S.view = "lesson"; S.k = k; S.u = u; S.miniBack = back || null; startMini(kind); return; }
+  S.autoMini = { kind, k, u, back: back || null }; location.hash = `#k${k}-u${u}`;
+}
 function renderLesson() {
   const k = S.k, l = lessonOf(k, S.u); setClassColor(k); store.set("lastK", k);
   const P = pool(k, l), best = store.get("best", {})[lkey()];
@@ -1624,11 +1765,7 @@ function renderLesson() {
   const unit = (t, n) => t === "q" ? plural(n, ["питання","питання","питань"]) : t === "tf" ? plural(n, ["твердження","твердження","тверджень"]) : t === "p" ? plural(n, ["пара","пари","пар"]) : plural(n, ["завдання","завдання","завдань"]);
   const tiles = ["q","tf","p","s","o"].filter(t => P[t].length).map(t => `<button class="gkey tile" data-act="start" data-kind="${t}"><span class="gi">${IC[t]}</span><b>${GNAME[t]}</b><span>${P[t].length} ${unit(t, P[t].length)}</span></button>`).join("");
   const rec = store.get("rec", {})[lkey()] || {};
-  const minis = [
-    canMemo(P) && `<button class="gkey tile mini" style="--gc:#8B5CF6;--gce:#6A3FD4" data-act="mini" data-kind="memo"><span class="gi">${IC.memo}</span><b>Мемо</b><span>Знайди пари карток якнайшвидше</span>${rec.memo ? `<span class="rec">Рекорд: ${rec.memo} ходів</span>` : ""}</button>`,
-    canCatch(P) && `<button class="gkey tile mini" style="--gc:#1FA7E0;--gce:#147CA8" data-act="mini" data-kind="catch"><span class="gi">${IC.catch}</span><b>Ловець</b><span>Лови правильні відповіді, поки падають</span>${rec.catch ? `<span class="rec">Рекорд: ${rec.catch} влучань</span>` : ""}</button>`,
-    canBlitz(P) && `<button class="gkey tile mini" style="--gc:#FF8A1F;--gce:#C9620A" data-act="mini" data-kind="blitz"><span class="gi">${IC.blitz}</span><b>Бліц 60 с</b><span>Скільки встигнеш за хвилину?</span>${rec.blitz ? `<span class="rec">Рекорд: ${rec.blitz} очок</span>` : ""}</button>`
-  ].filter(Boolean).join("");
+  const minis = miniTiles(k, l);
   const bigs = [
     kodLink(k, l) && `<a class="bigg" href="#k${k}-kod-${kodNext(k).id}" style="--gc:#2F7DE1;--gce:#1F5DB0"><span class="bgi">${IC.code}</span><span><b>Запрограмуй Біта</b><small>Склади програму з блоків — Біт її виконає</small></span><span class="rec">${Object.keys(store.get("kod", {})).length}/${KOD.length}</span></a>`,
     pyLink(k, l) && `<a class="bigg" href="#k${k}-python" style="--gc:#3776AB;--gce:#23507A"><span class="bgi">${IC.term}</span><span><b>Python-задачі</b><small>Задачі з автоперевіркою за темою уроку</small></span></a>`,
@@ -1926,6 +2063,7 @@ function renderResult() {
     ${!R.board && prOf(k, u) ? `<div class="res-actions"><a class="btn" href="#k${k}-u${u}-pr">${IC.tool} Перейти до практичної роботи</a></div>` : ""}
     ${missesHtml(R.misses)}
     <div class="res-actions"><button class="btn g" data-act="again">Ще раз</button><a class="btn ghost" href="#k${k}-u${u}">До уроку</a><a class="btn ghost" href="#k${k}">Усі уроки</a></div>
+    ${!R.board && S.view === "lesson" ? miniSuggest(k, u, "", "Закріпи тему в міні-грі") : ""}
   </div></div>`;
   if (st === 3) { beep("win"); burst(); }
   window.scrollTo(0, 0);
@@ -1949,7 +2087,7 @@ function startMini(kind) {
   if (kind === "mil") return startMil(!!S.milBoard);
   stopMini(); closeSheet(); S.run = null; S.gain = 0; app.className = young(S.k) ? "young" : "";
   const P = pool(S.k, lessonOf(S.k, S.u));
-  if (kind === "memo") startMemo(P); else if (kind === "catch") startCatch(P); else if (kind === "blitz") startBlitz(P);
+  if (kind === "memo") startMemo(P); else if (kind === "catch") startCatch(P); else if (kind === "blitz") startBlitz(P); else if (kind === "word") startWord(P); else if (kind === "snake") startSnake(P); else if (kind === "ttt") startTtt(P);
   window.scrollTo(0, 0);
 }
 function saveRec(kind, val, better) {
@@ -1960,6 +2098,10 @@ function saveRec(kind, val, better) {
 }
 function miniResult(o) {
   questEvent("mini", 1);
+  const mm = miniOf(o.kind), lz = S.view === "lesson" ? lessonOf(S.k, S.u) : null; let dayB = 0;
+  if (mm && mm.nw) questEvent("mini2", 1);
+  stat("m_" + o.kind, 1); stat("arcade", MINIS.filter(x => miniSeen(x.id)).length, true);
+  if (lz && o.stars > 0 && dayBonusLeft() && dayMini(S.k, lz) === o.kind) { store.set("dgame", dayStr(todayKey())); dayB = 15; addXP(15); }
   stopMini(); closeSheet();
   if (o.stars === 3) { beep("win"); burst(); }
   app.innerHTML = `<div class="wrap stage" style="padding-bottom:40px"><div class="result">
@@ -1969,8 +2111,10 @@ function miniResult(o) {
     <div class="rtiles">${o.tiles.map(([n, v, c]) => `<div class="rtile" style="--c:${c}"><span>${n}</span><b>${v}</b></div>`).join("")}
       <div class="rtile" style="--c:var(--gold-edge)"><span>Досвід</span><b>+${S.gain}</b></div></div>
     ${o.record ? `<p class="grade"><b>Новий рекорд!</b></p>` : ""}
+    ${dayB ? `<p class="grade"><b>Гра дня: +${dayB} XP бонусом!</b></p>` : ""}
     ${missesHtml(o.misses)}
-    <div class="res-actions"><button class="btn g" data-act="mini" data-kind="${o.kind}">Ще раз</button><a class="btn ghost" href="#k${S.k}-u${S.u}">До уроку</a></div>
+    <div class="res-actions"><button class="btn g" data-act="mini" data-kind="${o.kind}">Ще раз</button><a class="btn ghost" href="#k${S.k}-u${S.u}">До уроку</a>${S.miniBack ? `<a class="btn ghost" href="${S.miniBack}">Назад до школи</a>` : ""}</div>
+    ${lz ? miniSuggest(S.k, S.u, o.kind, "Спробуй ще одну гру") : ""}
   </div></div>`;
   window.scrollTo(0, 0);
 }
@@ -2124,6 +2268,361 @@ function blitzEnd() {
     tiles: [["Очки", M.points, "#FF8A1F"], ["Правильно", `${M.correct}/${total}`, "var(--ok)"], ["Найкраща серія", M.best, "#8B5CF6"]] });
 }
 
+/* Склади слово */
+function startWord(P) {
+  const L = wordList(P), rich = x => /\s/.test(x.hint) ? 0 : 1; let words = shuffle(L.a).sort((x, y) => rich(x) - rich(y)).slice(0, 6);
+  if (words.length < 6) words = words.concat(shuffle(L.b).slice(0, 6 - words.length));
+  words = shuffle(words);
+  S.mini = { type: "word", words, i: 0, pts: 0, solved: 0, hints: 0, misses: [], lock: false, slots: [], tiles: [], wpts: 10 };
+  app.innerHTML = `${miniHead("Склади слово", `<span class="mstat" title="Очки">${IC.bolt}<b id="wpts">0</b></span><span class="mstat" title="Слова">${IC.target}<b id="wnum">0/${words.length}</b></span>`)}
+    <div class="wrap stage" style="padding-bottom:30px"><div class="card" id="wcard"></div><p class="note wkbd">Можна друкувати з клавіатури · Backspace прибирає літеру</p></div>`;
+  wordNext();
+}
+function wordNext() {
+  const M = S.mini; if (!M || M.type !== "word") return;
+  if (M.i >= M.words.length) return wordEnd();
+  const ch = [...M.words[M.i].w], letters = ch.filter(c => !/[’-]/.test(c));
+  M.slots = ch.map(c => /[’-]/.test(c) ? { c, fix: 1 } : { c: "", t: -1 });
+  let sc = letters;
+  for (let n = 0; n < 12; n++) { sc = shuffle(letters); if (sc.join("") !== letters.join("")) break; }
+  M.tiles = sc.map(c => ({ c, used: false })); M.wpts = 10; M.lock = false;
+  wordDraw();
+}
+function wordDraw(state) {
+  const M = S.mini, card = document.getElementById("wcard"); if (!M || !card) return;
+  const it = M.words[M.i];
+  card.innerHTML = `<div class="kicker">Слово ${M.i + 1} з ${M.words.length} · ${(n => `${n} ${plural(n, ["літера", "літери", "літер"])}`)([...it.w].filter(c => !/[’-]/.test(c)).length)}</div><h2 class="qtext">${esc(it.hint)}</h2>
+    <div class="wdslots${state ? " " + state : ""}" id="wdslots">${M.slots.map((s, i) => s.fix ? `<span class="wslot fix">${s.c}</span>` : `<button class="wslot${s.c ? " full" : ""}${s.lock ? " hint" : ""}" data-act="wslot" data-i="${i}" aria-label="Клітинка ${i + 1}${s.c ? ": " + s.c : ""}">${s.c}</button>`).join("")}</div>
+    <div class="wtiles">${M.tiles.map((t, i) => `<button class="wtile${t.used ? " used" : ""}" data-act="wtile" data-i="${i}"${t.used ? " disabled" : ""}>${t.c}</button>`).join("")}</div>
+    <div class="wacts"><button class="btn ghost" data-act="whint">Підказка · −3 очки</button><button class="btn ghost" data-act="wskip">Пропустити</button></div>`;
+  const p = document.getElementById("wpts"), n = document.getElementById("wnum");
+  if (p) p.textContent = M.pts; if (n) n.textContent = `${M.solved}/${M.words.length}`;
+}
+function wordFull(M) { return M.slots.every(s => s.fix || s.c); }
+function wordTile(i) {
+  const M = S.mini; if (!M || M.type !== "word" || M.lock) return;
+  const t = M.tiles[i], si = M.slots.findIndex(s => !s.fix && !s.c); if (!t || t.used || si < 0) return;
+  t.used = true; M.slots[si].c = t.c; M.slots[si].t = i; beep("tick"); wordDraw();
+  if (wordFull(M)) wordCheck();
+}
+function wordSlot(i) {
+  const M = S.mini; if (!M || M.type !== "word" || M.lock) return;
+  const s = M.slots[i]; if (!s || s.fix || s.lock || !s.c) return;
+  if (s.t >= 0) M.tiles[s.t].used = false; s.c = ""; s.t = -1; beep("pop"); wordDraw();
+}
+function wordAfter(M, ms) { setTimeout(() => { if (S.mini !== M) return; M.i++; wordNext(); }, ms); }
+function wordCheck() {
+  const M = S.mini, it = M.words[M.i], ch = [...it.w];
+  M.lock = true;
+  if (M.slots.map(s => s.c).join("") === it.w) {
+    const got = Math.max(2, M.wpts); M.pts += got; M.solved++; beep("ok"); wordDraw("ok");
+    addXP(got >= 8 ? 6 : 4, document.getElementById("wdslots")); wordAfter(M, 800);
+  } else {
+    M.wpts -= 2; beep("bad");
+    const el = document.getElementById("wdslots"); if (el) el.classList.add("flash-bad");
+    setTimeout(() => {
+      if (S.mini !== M) return;
+      M.slots.forEach((s, j) => { if (!s.fix && !s.lock && s.c !== ch[j]) { if (s.t >= 0) M.tiles[s.t].used = false; s.c = ""; s.t = -1; } });
+      M.lock = false; wordDraw();
+    }, 480);
+  }
+}
+function wordHint() {
+  const M = S.mini; if (!M || M.type !== "word" || M.lock) return;
+  const ch = [...M.words[M.i].w], si = M.slots.findIndex((s, j) => !s.fix && !s.lock && s.c !== ch[j]); if (si < 0) return;
+  const s = M.slots[si];
+  if (s.c) { M.tiles[s.t].used = false; s.c = ""; s.t = -1; }
+  let ti = M.tiles.findIndex(t => !t.used && t.c === ch[si]);
+  if (ti < 0) {
+    let sj = M.slots.findIndex((x, j) => !x.fix && !x.lock && j !== si && x.c === ch[si] && ch[j] !== x.c);
+    if (sj < 0) sj = M.slots.findIndex((x, j) => !x.fix && !x.lock && j !== si && x.c === ch[si]);
+    if (sj < 0) return;
+    ti = M.slots[sj].t; M.slots[sj].c = ""; M.slots[sj].t = -1;
+  }
+  M.tiles[ti].used = true; s.c = ch[si]; s.t = ti; s.lock = 1; M.wpts -= 3; M.hints++; beep("pop"); wordDraw();
+  if (wordFull(M)) wordCheck();
+}
+function wordSkip() {
+  const M = S.mini; if (!M || M.type !== "word" || M.lock) return;
+  const it = M.words[M.i]; M.lock = true; M.misses.push({ q: it.hint, a: it.o });
+  M.slots = [...it.w].map(c => /[’-]/.test(c) ? { c, fix: 1 } : { c, t: -1 }); M.tiles.forEach(t => { t.used = true; });
+  beep("bad"); wordDraw("rev"); wordAfter(M, 1400);
+}
+function wordKey(e) {
+  const M = S.mini; if (!M || M.lock || e.ctrlKey || e.metaKey || e.altKey) return false;
+  if (e.key === "Backspace") { let i = M.slots.length - 1; while (i >= 0 && (M.slots[i].fix || M.slots[i].lock || !M.slots[i].c)) i--; if (i >= 0) wordSlot(i); return true; }
+  if (e.key.length !== 1) return false;
+  const c = e.key.toUpperCase().replace(/['ʼ`]/, "’"), ti = M.tiles.findIndex(t => !t.used && t.c === c);
+  if (ti < 0) return false;
+  wordTile(ti); return true;
+}
+function wordEnd() {
+  const M = S.mini, n = M.words.length, pct = Math.round(M.pts / (n * 10) * 100);
+  const st = !M.solved ? 0 : pct >= 90 ? 3 : pct >= 60 ? 2 : 1;
+  const rec = M.solved > 0 && saveRec("word", M.pts, (v, c) => v > c); stat("games", 1); if (st === 3) stat("word3", 1);
+  miniResult({ kind: "word", game: "Склади слово", title: st === 3 ? "Усі слова зібрано!" : st ? "Слова зібрано" : "Спробуй ще раз", stars: st, record: rec, misses: M.misses,
+    tiles: [["Очки", M.pts, "#12B886"], ["Слова", `${M.solved}/${n}`, "var(--ok-edge)"], ["Підказки", M.hints, "var(--gold-edge)"]] });
+}
+
+/* Змійка */
+const SN_COL = ["#1C7ED6", "#E8590C", "#D6336C", "#7048E8"];
+function startSnake(P) {
+  const no = young(S.k) ? "Неправда" : "Міф";
+  const qs = shuffle(snakeQs(P)).map(x => { const opts = shuffle([x[1], ...shuffle(x.slice(2)).slice(0, 3)]); return { t: "q", x, q: x[0], opts, ok: opts.indexOf(x[1]) }; });
+  const tfs = shuffle(P.tf).map(x => ({ t: "tf", x, q: x[0], opts: ["Правда", no], ok: +x[1] ? 0 : 1 }));
+  const rounds = shuffle(qs.slice(0, 6).concat(tfs).slice(0, 8));
+  const narrow = innerWidth < 560;
+  S.mini = { type: "snake", rounds, ri: 0, cols: narrow ? 11 : 17, rows: narrow ? 12 : 11, lives: 3, correct: 0, maxLen: 3, snake: [], prev: null, dir: [1, 0], queue: [], foods: [], wait: true, lock: false, acc: 0, last: 0, step: young(S.k) ? 220 : 175, grow: 0, misses: [], dirty: true };
+  app.innerHTML = `${miniHead("Змійка", `<span class="mstat" title="Питання">${IC.target}<b id="snum">1/${rounds.length}</b></span><span class="hearts" id="hearts"></span>`)}
+    <div class="wrap stage" style="padding-bottom:30px"><div class="sq" id="sq"></div><div class="slegend" id="slg"></div>
+    <div class="sarea" id="sarea"><canvas id="scv" aria-label="Поле гри «Змійка»"></canvas></div><div class="stip" id="stip" aria-live="polite"><span></span></div>
+    <div class="spad" aria-label="Керування змійкою"><button data-act="sdir" data-d="u" aria-label="Вгору">▲</button><button data-act="sdir" data-d="l" aria-label="Ліворуч">◀</button><button data-act="sdir" data-d="d" aria-label="Вниз">▼</button><button data-act="sdir" data-d="r" aria-label="Праворуч">▶</button></div></div>`;
+  drawHearts(); snakeFit(); snakeReset(); snakeQ();
+  const area = document.getElementById("sarea"); let tp = null;
+  area.addEventListener("touchstart", e => { const t = e.touches[0]; tp = [t.clientX, t.clientY]; }, { passive: true });
+  area.addEventListener("touchmove", e => {
+    if (!tp) return; const t = e.touches[0], dx = t.clientX - tp[0], dy = t.clientY - tp[1];
+    if (Math.max(Math.abs(dx), Math.abs(dy)) < 22) return;
+    tp = [t.clientX, t.clientY];
+    if (Math.abs(dx) > Math.abs(dy)) snakeDir(dx > 0 ? 1 : -1, 0); else snakeDir(0, dy > 0 ? 1 : -1);
+  }, { passive: true });
+  const loop = ts => {
+    const M = S.mini; if (!M || M.dead || M.type !== "snake") return;
+    const dt = M.last ? Math.min(100, ts - M.last) : 0; M.last = ts;
+    if (!M.wait && !M.lock) {
+      M.acc += dt; let n = 0;
+      while (M.acc >= M.step && n++ < 3) { M.acc -= M.step; snakeStep(); if (S.mini !== M || M.wait || M.lock) break; }
+      M.dirty = true;
+    }
+    if (S.mini !== M) return;
+    if (M.dirty) { M.dirty = false; snakeDraw(M.wait || M.lock ? 1 : Math.min(1, M.acc / M.step)); }
+    M.raf = requestAnimationFrame(loop);
+  };
+  S.mini.raf = requestAnimationFrame(loop);
+}
+function snakeFit() {
+  const M = S.mini, cv = document.getElementById("scv"), ref = document.getElementById("sq"); if (!M || !cv) return;
+  const w = (ref.clientWidth || 320) - 4, hmax = Math.max(220, Math.min(470, innerHeight * .5));
+  const cell = Math.max(14, Math.floor(Math.min(w / M.cols, hmax / M.rows))), dpr = Math.min(2, window.devicePixelRatio || 1);
+  M.cell = cell; M.dpr = dpr; cv.width = M.cols * cell * dpr; cv.height = M.rows * cell * dpr;
+  cv.style.width = M.cols * cell + "px"; cv.style.height = M.rows * cell + "px"; M.ctx = cv.getContext("2d");
+  const cs = getComputedStyle(cv), v = (n, d) => cs.getPropertyValue(n).trim() || d;
+  M.pal = { bg: v("--surface", "#fff"), alt: v("--sunk", "#E9EDF5"), a: "#2F9E44", b: "#37B24D", h: "#237032" };
+}
+function snakeTip(text) { const t = document.getElementById("stip"); if (!t) return; t.hidden = !text; if (text) t.firstElementChild.textContent = text; }
+function snakeReset() {
+  const M = S.mini, cx = Math.floor(M.cols / 2), cy = Math.floor(M.rows / 2);
+  M.snake = [[cx, cy], [cx - 1, cy], [cx - 2, cy]]; M.prev = null; M.dir = [1, 0]; M.queue = []; M.grow = 0; M.wait = true; M.acc = 0; M.dirty = true;
+}
+function snakeFoods() {
+  const M = S.mini, R = M.rounds[M.ri], h = M.snake[0], occ = new Set(M.snake.map(c => c[0] + "," + c[1]));
+  M.foods = [];
+  R.opts.forEach((_, i) => {
+    for (let t = 0; t < 400; t++) {
+      const x = Math.floor(Math.random() * M.cols), y = Math.floor(Math.random() * M.rows), far = t < 300 ? 4 : 2, gap = t < 300 ? 3 : 2;
+      if (occ.has(x + "," + y) || Math.abs(x - h[0]) + Math.abs(y - h[1]) < far) continue;
+      if (M.foods.some(f => Math.abs(f.x - x) + Math.abs(f.y - y) < gap)) continue;
+      M.foods.push({ x, y, i }); occ.add(x + "," + y); break;
+    }
+  });
+  M.dirty = true;
+}
+function snakeQ() {
+  const M = S.mini; if (!M || M.type !== "snake") return;
+  if (M.ri >= M.rounds.length || M.lives <= 0) return snakeEnd();
+  const R = M.rounds[M.ri], q = document.getElementById("sq"), lg = document.getElementById("slg"), n = document.getElementById("snum");
+  if (q) q.textContent = R.q;
+  if (lg) lg.innerHTML = R.opts.map((o, i) => `<span class="slg" style="--c:${SN_COL[i]}"><i>${LETTERS[i]}</i>${esc(o)}</span>`).join("");
+  if (n) n.textContent = `${M.ri + 1}/${M.rounds.length}`;
+  M.wait = true; M.lock = false; M.queue = []; snakeFoods();
+  snakeTip(M.ri ? "Прочитай питання й натисни стрілку" : "Натисни стрілку або проведи пальцем, щоб почати");
+}
+function snakeHit(M, x, y, all) { const b = all ? M.snake : M.snake.slice(0, -1); return b.some(c => c[0] === x && c[1] === y); }
+function snakeDir(dx, dy) {
+  const M = S.mini; if (!M || M.type !== "snake" || M.lock) return;
+  if (M.wait) {
+    const rev = dx === -M.dir[0] && dy === -M.dir[1];
+    if (rev) M.snake.reverse();
+    const h = M.snake[0], nx = (h[0] + dx + M.cols) % M.cols, ny = (h[1] + dy + M.rows) % M.rows;
+    if (snakeHit(M, nx, ny, M.grow > 0)) { if (rev) M.snake.reverse(); return; }
+    M.prev = null; M.dir = [dx, dy]; M.queue = []; M.wait = false; M.acc = M.step; M.dirty = true; snakeTip(""); return;
+  }
+  const last = M.queue.length ? M.queue[M.queue.length - 1] : M.dir;
+  if ((dx === last[0] && dy === last[1]) || (dx === -last[0] && dy === -last[1])) return;
+  if (M.queue.length < 2) M.queue.push([dx, dy]);
+}
+function snakeKey(e) {
+  if (e.ctrlKey || e.metaKey || e.altKey) return false;
+  const map = { ArrowUp: [0, -1], ArrowDown: [0, 1], ArrowLeft: [-1, 0], ArrowRight: [1, 0], KeyW: [0, -1], KeyS: [0, 1], KeyA: [-1, 0], KeyD: [1, 0] };
+  const d = map[e.key] || map[e.code]; if (!d) return e.key === " ";
+  snakeDir(d[0], d[1]); return true;
+}
+function snakeStep() {
+  const M = S.mini, h = M.snake[0], fi = M.foods.findIndex(f => f.x === h[0] && f.y === h[1]);
+  if (fi >= 0) return snakeEat(M.foods[fi]);
+  if (M.queue.length) { const d = M.queue.shift(); if (d[0] !== -M.dir[0] || d[1] !== -M.dir[1]) M.dir = d; }
+  const nx = (h[0] + M.dir[0] + M.cols) % M.cols, ny = (h[1] + M.dir[1] + M.rows) % M.rows;
+  if (snakeHit(M, nx, ny, M.grow > 0)) return snakeHurt();
+  M.prev = M.snake.map(c => c.slice()); M.snake.unshift([nx, ny]);
+  if (M.grow > 0) M.grow--; else M.snake.pop();
+  M.maxLen = Math.max(M.maxLen, M.snake.length);
+}
+function snakeEat(f) {
+  const M = S.mini, R = M.rounds[M.ri], area = document.getElementById("sarea");
+  if (f.i === R.ok) {
+    M.correct++; M.grow += 2; M.step = Math.max(115, M.step * .96); beep("ok"); addXP(5, area);
+    if (area) { area.classList.remove("flash-ok"); void area.offsetWidth; area.classList.add("flash-ok"); }
+    M.ri++; snakeQ(); return;
+  }
+  M.lives--; drawHearts(); beep("bad"); M.lock = true; M.foods = []; M.dirty = true;
+  M.misses.push({ q: R.q, a: R.opts[R.ok], why: whyOf(R.t, R.x) }); rvAdd(S.k, S.u, R.t, R.x);
+  if (area) { area.classList.remove("flash-bad"); void area.offsetWidth; area.classList.add("flash-bad"); }
+  document.querySelectorAll("#slg .slg").forEach((el, i) => el.classList.add(i === R.ok ? "ok" : "no"));
+  snakeTip(`Правильно: ${LETTERS[R.ok]} — ${R.opts[R.ok]}`);
+  setTimeout(() => { if (S.mini !== M) return; M.ri++; snakeQ(); }, 1700);
+}
+function snakeHurt() {
+  const M = S.mini, area = document.getElementById("sarea");
+  M.lives--; drawHearts(); beep("bad");
+  if (area) { area.classList.remove("flash-bad"); void area.offsetWidth; area.classList.add("flash-bad"); }
+  if (M.lives <= 0) return snakeEnd();
+  snakeReset(); snakeFoods(); snakeTip("Ой, змійка вкусила себе! Натисни стрілку");
+}
+function snakeRR(g, x, y, w, h, r) { g.beginPath(); g.moveTo(x + r, y); g.arcTo(x + w, y, x + w, y + h, r); g.arcTo(x + w, y + h, x, y + h, r); g.arcTo(x, y + h, x, y, r); g.arcTo(x, y, x + w, y, r); g.closePath(); }
+function snakeDraw(t) {
+  const M = S.mini, g = M && M.ctx; if (!g) return;
+  const c = M.cell, p = M.pal;
+  g.setTransform(M.dpr, 0, 0, M.dpr, 0, 0);
+  g.fillStyle = p.bg; g.fillRect(0, 0, M.cols * c, M.rows * c);
+  g.fillStyle = p.alt; g.globalAlpha = .55;
+  for (let y = 0; y < M.rows; y++) for (let x = (y & 1); x < M.cols; x += 2) g.fillRect(x * c, y * c, c, c);
+  g.globalAlpha = 1; g.textAlign = "center"; g.textBaseline = "middle"; g.font = `800 ${Math.round(c * .5)}px Unbounded, "Arial Black", sans-serif`;
+  M.foods.forEach(f => {
+    const fx = (f.x + .5) * c, fy = (f.y + .5) * c;
+    g.fillStyle = SN_COL[f.i]; g.beginPath(); g.arc(fx, fy, c * .45, 0, 6.2832); g.fill();
+    g.fillStyle = "#fff"; g.fillText(LETTERS[f.i], fx, fy + c * .04);
+  });
+  for (let i = M.snake.length - 1; i >= 0; i--) {
+    const cur = M.snake[i], pr = M.prev && M.prev[i]; let x = cur[0], y = cur[1];
+    if (pr && t < 1 && Math.abs(pr[0] - x) <= 1 && Math.abs(pr[1] - y) <= 1) { x = pr[0] + (x - pr[0]) * t; y = pr[1] + (y - pr[1]) * t; }
+    const pad = i ? c * .07 : c * .02;
+    g.fillStyle = i ? (i & 1 ? p.b : p.a) : p.h; snakeRR(g, x * c + pad, y * c + pad, c - pad * 2, c - pad * 2, c * .3); g.fill();
+    if (!i) {
+      const hx = (x + .5) * c, hy = (y + .5) * c, dx = M.dir[0], dy = M.dir[1];
+      [-1, 1].forEach(s => {
+        const ex = hx + dx * c * .16 - dy * s * c * .2, ey = hy + dy * c * .16 + dx * s * c * .2;
+        g.fillStyle = "#fff"; g.beginPath(); g.arc(ex, ey, c * .14, 0, 6.2832); g.fill();
+        g.fillStyle = "#18203A"; g.beginPath(); g.arc(ex + dx * c * .05, ey + dy * c * .05, c * .07, 0, 6.2832); g.fill();
+      });
+    }
+  }
+}
+function snakeEnd() {
+  const M = S.mini; if (!M || M.ended) return; M.ended = true;
+  const n = M.rounds.length, pct = n ? Math.round(M.correct / n * 100) : 0, st = M.lives > 0 ? starsFor(pct) : Math.min(1, starsFor(pct));
+  const rec = M.correct > 0 && saveRec("snake", M.correct, (v, c) => v > c); stat("games", 1); stat("snake", M.maxLen, true);
+  miniResult({ kind: "snake", game: "Змійка", title: M.lives <= 0 ? "Життя закінчились" : st === 3 ? "Змійка сита й розумна!" : "Змійка сита!", stars: st, record: rec, misses: M.misses,
+    tiles: [["Правильно", `${M.correct}/${n}`, "var(--ok-edge)"], ["Довжина", M.maxLen, "#2F9E44"], ["Життя", M.lives, "var(--bad)"]] });
+}
+
+/* Хрестики-нулики з Бітом */
+const TTT_L = [[0, 1, 2], [3, 4, 5], [6, 7, 8], [0, 3, 6], [1, 4, 7], [2, 5, 8], [0, 4, 8], [2, 4, 6]];
+const TTT_X = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.6" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>';
+const TTT_O = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.6" aria-hidden="true"><circle cx="12" cy="12" r="7"/></svg>';
+function startTtt(P) {
+  const items = shuffle([...P.q.map(x => ({ t: "q", x })), ...P.tf.map(x => ({ t: "tf", x }))]);
+  S.mini = { type: "ttt", items, qi: 0, board: Array(9).fill(0), round: 1, me: 0, bit: 0, turn: 1, cell: -1, cur: null, order: [], correct: 0, asked: 0, misses: [], lock: false };
+  app.innerHTML = `${miniHead("Хрестики-нулики", `<span class="mstat tscore">Ти <b id="tme">0</b> : <b id="tbit">0</b> Біт</span><span class="mstat">Раунд <b><span id="trnd">1</span>/3</b></span>`)}
+    <div class="wrap stage" style="padding-bottom:30px"><div class="ttt-wrap"><div class="tboard" id="tboard"></div>
+    <div class="tside"><div class="talk" id="ttalk"></div><div class="tq tile" id="tq" hidden></div></div></div></div>`;
+  tttBoard(); tttSay("Ти граєш хрестиками. Обери клітинку й дай правильну відповідь — тоді хрестик твій!", "happy");
+}
+function tttSay(text, mood) { const el = document.getElementById("ttalk"); if (el) el.innerHTML = `${bot(mood || "idle")}<div class="bubble">${text}</div>`; }
+function tttBoard(win) {
+  const M = S.mini, el = document.getElementById("tboard"); if (!M || !el) return;
+  el.innerHTML = M.board.map((v, i) => `<button class="tcell${v === 1 ? " x" : v === 2 ? " o" : ""}${i === M.cell ? " pick" : ""}${win && win.includes(i) ? " win" : ""}" data-act="tcell" data-i="${i}" aria-label="Клітинка ${i + 1}${v === 1 ? ": хрестик" : v === 2 ? ": нулик" : ""}"${v ? " disabled" : ""}>${v === 1 ? TTT_X : v === 2 ? TTT_O : ""}</button>`).join("");
+  const a = document.getElementById("tme"), b = document.getElementById("tbit"), r = document.getElementById("trnd");
+  if (a) a.textContent = M.me; if (b) b.textContent = M.bit; if (r) r.textContent = M.round;
+}
+function tttCell(i) {
+  const M = S.mini; if (!M || M.type !== "ttt" || M.lock || M.turn !== 1 || M.board[i]) return;
+  const had = M.cell >= 0; M.cell = i; beep("tick"); tttBoard();
+  if (!had) tttAsk();
+}
+function tttAsk() {
+  const M = S.mini, it = M.items[M.qi % M.items.length], el = document.getElementById("tq"); if (!el) return;
+  M.qi++; M.cur = it; el.hidden = false;
+  if (it.t === "q") {
+    M.order = shuffle(it.x.slice(1).map((_, i) => i + 1));
+    el.innerHTML = `<div class="kicker">Відповідай, щоб поставити хрестик</div><h2 class="qtext">${esc(it.x[0])}</h2><div class="opts">${M.order.map((oi, j) => `<button class="opt" data-act="tq" data-o="${oi}"><span class="cap">${LETTERS[j]}</span><span>${esc(it.x[oi])}</span></button>`).join("")}</div>`;
+  } else el.innerHTML = `<div class="kicker">Правда чи ${young(S.k) ? "ні" : "міф"}?</div><h2 class="qtext">${esc(it.x[0])}</h2><div class="tf"><button class="opt" data-act="ttf" data-v="1">Правда</button><button class="opt" data-act="ttf" data-v="0">${young(S.k) ? "Неправда" : "Міф"}</button></div>`;
+  if (innerWidth <= 760 && el.scrollIntoView) el.scrollIntoView({ block: "nearest", behavior: "smooth" });
+}
+function tttAnswer(btn, ok) {
+  const M = S.mini; if (!M || M.type !== "ttt" || M.lock || !M.cur || M.cell < 0) return;
+  const it = M.cur, q = document.getElementById("tq"); M.lock = true; M.asked++; M.cur = null;
+  document.querySelectorAll("#tq .opt").forEach(b => { b.disabled = true; });
+  btn.classList.add(ok ? "ok" : "bad");
+  if (ok) {
+    M.correct++; beep("ok"); addXP(5, btn); M.board[M.cell] = 1; M.cell = -1; tttBoard();
+    setTimeout(() => { if (S.mini !== M) return; if (q) q.hidden = true; if (!tttRound()) { M.turn = 2; tttSay("Гарний хід! Тепер моя черга…", "think"); tttBit(); } }, 600);
+  } else {
+    beep("bad"); const right = document.querySelector(it.t === "q" ? '#tq [data-o="1"]' : `#tq [data-v="${+it.x[1] ? 1 : 0}"]`); if (right) right.classList.add("ok");
+    M.misses.push({ q: it.x[0], a: it.t === "q" ? it.x[1] : (+it.x[1] ? "Правда" : young(S.k) ? "Неправда" : "Міф"), why: whyOf(it.t, it.x) }); rvAdd(S.k, S.u, it.t, it.x);
+    M.cell = -1; tttBoard(); tttSay("Не цього разу — хід переходить до мене!", "happy");
+    setTimeout(() => { if (S.mini !== M) return; if (q) q.hidden = true; M.turn = 2; tttBit(); }, 1700);
+  }
+}
+function tttBit() {
+  const M = S.mini; M.lock = true;
+  setTimeout(() => {
+    if (S.mini !== M) return;
+    const b = M.board, free = b.map((v, i) => v ? -1 : i).filter(i => i >= 0); if (!free.length) return;
+    const find = p => { for (const l of TTT_L) { const vs = l.map(i => b[i]); if (vs.filter(v => v === p).length === 2 && vs.includes(0)) return l[vs.indexOf(0)]; } return -1; };
+    let mv = -1;
+    if (Math.random() >= (young(S.k) ? .45 : .2)) {
+      mv = find(2); if (mv < 0) mv = find(1); if (mv < 0 && !b[4]) mv = 4;
+      if (mv < 0) { const cs = [0, 2, 6, 8].filter(i => !b[i]); if (cs.length) mv = cs[Math.floor(Math.random() * cs.length)]; }
+    }
+    if (mv < 0) mv = free[Math.floor(Math.random() * free.length)];
+    b[mv] = 2; beep("pop"); tttBoard();
+    if (!tttRound()) { M.turn = 1; M.lock = false; tttSay("Твій хід! Обирай клітинку.", "idle"); }
+  }, 850);
+}
+function tttRound() {
+  const M = S.mini, b = M.board, line = TTT_L.find(l => b[l[0]] && b[l[0]] === b[l[1]] && b[l[1]] === b[l[2]]);
+  if (!line && !b.every(v => v)) return false;
+  M.lock = true; const w = line ? b[line[0]] : 0;
+  if (w === 1) { M.me++; beep("combo"); addXP(10); tttSay("Раунд твій! Чудова гра.", "wow"); }
+  else if (w === 2) { M.bit++; tttSay(M.round < 3 ? "Цей раунд мій! Але ще можна відігратися." : "Цей раунд мій!", "happy"); }
+  else tttSay("Нічия в цьому раунді!", "idle");
+  tttBoard(line);
+  setTimeout(() => {
+    if (S.mini !== M) return;
+    if (M.round >= 3) return tttEnd();
+    M.round++; M.board = Array(9).fill(0); M.cell = -1; tttBoard();
+    if (M.round === 2) { M.turn = 2; tttSay("Раунд 2 — цього разу починаю я!", "think"); tttBit(); }
+    else { M.turn = 1; M.lock = false; tttSay("Вирішальний раунд — твій хід!", "happy"); }
+  }, 1800);
+  return true;
+}
+function tttEnd() {
+  const M = S.mini, acc = M.asked ? Math.round(M.correct / M.asked * 100) : 0, won = M.me > M.bit, draw = M.me === M.bit;
+  if (won) addXP(20);
+  const st = won ? (acc >= 80 ? 3 : 2) : draw ? 1 : acc >= 70 ? 1 : 0;
+  const rec = M.me > 0 && saveRec("ttt", M.me, (v, c) => v > c); stat("games", 1); if (won) stat("ttt", 1);
+  miniResult({ kind: "ttt", game: "Хрестики-нулики", title: won ? "Перемога над Бітом!" : draw ? "Нічия з Бітом" : "Цього разу виграв Біт", stars: st, record: rec, misses: M.misses,
+    tiles: [["Рахунок", `${M.me} : ${M.bit}`, "#E64980"], ["Правильно", `${M.correct}/${M.asked}`, "var(--ok-edge)"]] });
+}
+
+/* Ігровий автомат у шкільному холі (3D) */
+function arcadeDlg() {
+  const k = W.k, l = arcadeLesson(k); W.paused = true; W.keys = {}; W.joy.x = W.joy.y = 0; W.dlg = { done: true };
+  const d = document.getElementById("w3dlg");
+  d.innerHTML = `<div class="w3card"><div class="talk">${bot("wow")}<div class="bubble"><small>Ігровий автомат · ${k} клас</small><b>${l ? `Міні-ігри за темою уроку ${l.n}: «${esc(cleanTopic(l.t))}». Обирай!` : "Ігри для цього класу ще готуються."}</b></div></div>
+    ${l ? `<div class="games arcade">${miniTiles(k, l, { w3: 1, u: l.n })}</div>` : ""}<div class="row-actions"><button class="btn ghost" data-w3="dlgok">Закрити</button></div></div>`;
+  d.hidden = false;
+}
 /* ---------- практична робота ---------- */
 function prOf(k, n) { const d = DATA[k]; return d && d.pr ? d.pr[String(n)] || null : null; }
 function prTile(k, l) {
@@ -2377,7 +2876,11 @@ const ACH = [
   { id: "live1", t: "Гравець наживо", d: "Зіграй у живий квіз", i: "users", c: "#E5383B", v: s => s.live || 0, n: 1 },
   { id: "livetop", t: "Чемпіон квізу", d: "Посядь 1 місце в живому квізі", i: "trophy", c: "#E0A800", v: s => s.liveWin || 0, n: 1 },
   { id: "quest7", t: "Надійний помічник", d: "Виконай усі завдання дня 7 разів", i: "target", c: "#2B8A3E", v: s => s.quests || 0, n: 7 },
-  { id: "lvl5", t: "Кодер", d: "Досягни 5 рівня", i: "user", c: "#6A4C93", v: s => s.lvl, n: 5 }
+  { id: "lvl5", t: "Кодер", d: "Досягни 5 рівня", i: "user", c: "#6A4C93", v: s => s.lvl, n: 5 },
+  { id: "word", t: "Майстер слова", d: "Склади всі слова на 3 зірки", i: "word", c: "#12B886", v: s => s.word3 || 0, n: 1 },
+  { id: "snake", t: "Довга змійка", d: "Вирости змійку до 13 клітинок", i: "snake", c: "#2F9E44", v: s => s.snake || 0, n: 13 },
+  { id: "ttt", t: "Розумніший за Біта", d: "Виграй у Біта 3 матчі в хрестики-нулики", i: "ttt", c: "#E64980", v: s => s.ttt || 0, n: 3 },
+  { id: "arcade", t: "Гравець на всі руки", d: "Зіграй в усі 6 міні-ігор", i: "pad", c: "#5F3DC4", v: s => s.arcade || 0, n: 6 }
 ];
 function achStats() {
   const st = store.get("st", {}) || {}, best = store.get("best", {}), gl = store.get("gl", {});
@@ -3673,11 +4176,11 @@ function loadThree() {
   })), Promise.reject(new Error("start"))).catch(e => { threeP = null; throw e; });
   return threeP;
 }
-let GPU_SOFT = false;
+let GPU_SOFT = false, GPU_NAME = "";
 function webglOk() {
   try {
     const c = document.createElement("canvas"), gl = window.WebGLRenderingContext && (c.getContext("webgl") || c.getContext("experimental-webgl")); if (!gl) return false;
-    try { const ext = gl.getExtension("WEBGL_debug_renderer_info"); GPU_SOFT = /swiftshader|llvmpipe|softpipe|software|basic render/i.test(ext ? String(gl.getParameter(ext.UNMASKED_RENDERER_WEBGL)) : ""); const lc = gl.getExtension("WEBGL_lose_context"); if (lc) lc.loseContext(); } catch (e) {}
+    try { const ext = gl.getExtension("WEBGL_debug_renderer_info"); GPU_NAME = ext ? String(gl.getParameter(ext.UNMASKED_RENDERER_WEBGL)) : ""; GPU_SOFT = /swiftshader|llvmpipe|softpipe|software|basic render/i.test(GPU_NAME); const lc = gl.getExtension("WEBGL_lose_context"); if (lc) lc.loseContext(); } catch (e) {}
     return true;
   } catch (e) { return false; }
 }
@@ -3911,7 +4414,8 @@ function start3D(mode) {
     <div class="w3help" id="w3help">${coarse ? "Джойстик — рух · кнопка — стрибок · проведи пальцем по екрану — камера" : "WASD або стрілки — рух · пробіл — стрибок · тягни мишею — камера · E — дія"}</div>
     ${coarse ? `<div class="joy" id="joy"><i></i></div><button class="jumpb" id="jumpb" aria-label="Стрибок">${IC.up}</button>` : ""}`;
   const canvas = host.querySelector("canvas");
-  const renderer = new THREE.WebGLRenderer({ canvas, antialias: (devicePixelRatio || 1) < 2 && !GPU_SOFT && String(store.get("gfx", "a")) !== "-1", powerPreference: "high-performance" });
+  const pref0 = store.get("gfx", "a"), mem0 = pref0 === "a" ? gfxMem() : null, guess0 = pref0 === "a" ? Math.min(gpuGuess(GPU_NAME, coarse), mem0 ? mem0.t : 2) : clamp(+pref0 || 0, -1, 2);
+  const renderer = new THREE.WebGLRenderer({ canvas, antialias: (devicePixelRatio || 1) < 2 && !GPU_SOFT && guess0 >= (pref0 === "a" ? 2 : 1), powerPreference: "high-performance", stencil: false });
   renderer.outputEncoding = THREE.sRGBEncoding;
   const pref = store.get("gfx", "a"), tier = pref === "a" ? gfxAuto(renderer, coarse) : clamp(+pref || 0, -1, 2);
   const HZ = "#CFE9FF", scene = new THREE.Scene(); scene.background = new THREE.Color(HZ); scene.fog = new THREE.Fog(HZ, 55, 190);
@@ -3940,20 +4444,37 @@ function start3D(mode) {
   if (W.look.a === "pet") W.pet = makePet(); else if (W.look.a === "cat") W.pet = makeCat();
   if (W.seas.fall) fall3(W.seas.fall);
   gfxApply(tier);
+  if (mem0 && mem0.t === tier && mem0.pr && mem0.pr < renderer.getPixelRatio()) { renderer.setPixelRatio(Math.max(.4, mem0.pr)); resize3D(); }
   W.cam = true; bind3D(); resize3D(); cam3D(1, true);
   W.raf = requestAnimationFrame(loop3D);
   setTimeout(() => { const h = document.getElementById("w3help"); if (h) h.classList.add("fade"); }, 7000);
 }
 /* якість: 2 — тіні м’які 2048, 1 — тіні 1024, 0 — без тіней і простіше світло */
-function gfxAuto(renderer, coarse) {
-  let t = coarse ? 1 : 2;
-  try {
-    const gl = renderer.getContext(), ext = gl.getExtension("WEBGL_debug_renderer_info"), r = ext ? String(gl.getParameter(ext.UNMASKED_RENDERER_WEBGL)) : "";
-    if (/swiftshader|llvmpipe|softpipe|software|basic render/i.test(r)) t = -1;
-    else if ((navigator.hardwareConcurrency || 4) <= 2) t = Math.min(t, 0);
-    else if (/intel.*hd graphics(?!\s*[6-9]\d\d)|gma|mali-[4t]|powervr|videocore|adreno[^\d]*[2-5]\d\d\b/i.test(r)) t = Math.min(t, 1);
-  } catch (e) {}
+/* старі відеокарти (до ~2012 року) й офісні ПК: одразу без тіней, щоб не чекати, поки гра «розгойдається» */
+const GPU_OLD = /direct3d ?9|\bgma\b|4 series|express chipset|\b(g3[135]|g4[135]|q3[35]|q4[35]|gm45|gl40|945g|965)\b|ironlake|pineview|sandybridge|sandy bridge|intel.*[^u]hd graphics(?!\s*p?[4-9]\d{2,3})|geforce (fx|go |[6-9]\d{3}(?!\d)|(gt? ?)?[1-3]\d0(?!\d))|radeon (x1?\d{3}\b|hd [2-4]\d{3}|xpress)|mobility radeon (x|hd [2-4])|mali-[34]\d\d\b|adreno[^\d]*[23]\d\d\b|powervr sgx|videocore/i;
+function gpuGuess(r, coarse) {
+  let t = coarse ? 1 : 2; r = String(r || "");
+  const cores = navigator.hardwareConcurrency || 4, mem = navigator.deviceMemory || 8;
+  if (/swiftshader|llvmpipe|softpipe|software|basic render/i.test(r)) return -1;
+  if (GPU_OLD.test(r)) t = cores <= 2 || mem <= 2 ? -1 : 0;
+  else if (cores <= 2 || mem <= 2) t = Math.min(t, 0);
+  else if (/intel.*hd graphics(?!\s*[6-9]\d\d)|intel.*uhd graphics 60\d|mali-[4t]|powervr|adreno[^\d]*[2-5]\d\d\b/i.test(r) || mem <= 4) t = Math.min(t, 1);
   return t;
+}
+/* гра пам’ятає, на якій якості цей пристрій тягнув 3D плавно (2 тижні, потім перевіряє знову) */
+function gfxMem() { const m = store.get("gfxA", null); return m && typeof m.t === "number" && Date.now() - (m.at || 0) < 14 * 864e5 ? m : null; }
+function gfxLearn() { if (W && W.gfx === "a") store.set("gfxA", { t: W.tier, pr: +W.renderer.getPixelRatio().toFixed(2), at: Date.now() }); }
+function gfxAuto(renderer, coarse) {
+  let r = GPU_NAME;
+  try { const gl = renderer.getContext(), ext = gl.getExtension("WEBGL_debug_renderer_info"); if (ext) r = String(gl.getParameter(ext.UNMASKED_RENDERER_WEBGL)); } catch (e) {}
+  const m = gfxMem(), t = gpuGuess(r, coarse);
+  return m ? Math.min(t, m.t) : t;
+}
+/* скільки пікселів малюємо: на слабких рівнях великий монітор не має «вбивати» стару відеокарту */
+function gfxPR(t) {
+  const dpr = devicePixelRatio || 1, cap = t < 0 ? 42e4 : t === 0 ? 1e6 : t === 1 ? 17e5 : 4e6;
+  let pr = t < 0 ? Math.min(dpr, .6) : Math.min(dpr, t === 2 ? 1.5 : t === 1 ? 1.25 : 1);
+  return Math.max(.4, Math.min(pr, Math.sqrt(cap / Math.max(1, innerWidth * innerHeight))));
 }
 function gfxApply(t) {
   W.tier = t; const R = W.renderer, sh = t >= 1, sun = W.sun, size = t === 2 ? 2048 : 1024, ext = t === 2 ? 30 : 22;
@@ -3970,13 +4491,15 @@ function gfxApply(t) {
     W.deco.forEach(o => { if (o) o.visible = !lite; }); gfxDeco(); if (W.water) W.water.material = lite ? W.water.userData.lite : W.water.userData.full;
   }
   W.shExt = ext; W.shadow.material.opacity = sh ? .26 : .45;
-  R.setPixelRatio(t < 0 ? .6 : Math.min(devicePixelRatio || 1, t === 2 ? 1.5 : t === 1 ? 1.25 : 1));
+  R.setPixelRatio(gfxPR(t)); R.shadowMap.autoUpdate = t !== 1; R.shadowMap.needsUpdate = true; W.shF = 0;
+  const host = document.getElementById("w3d"); if (host) host.classList.toggle("w3lite", t <= 0);
   if (W.sky) W.sky.visible = t >= 0; W.camera.far = t < 0 ? 150 : 260; W.camera.updateProjectionMatrix(); W.scene.fog.far = t < 0 ? Math.min(W.fogFar || 190, 120) : (W.fogFar || 190);
   resize3D();
 }
 function gfxCycle() {
   const order = ["a", 2, 1, 0, -1], nx = order[(order.indexOf(W.gfx) + 1) % 5];
-  W.gfx = nx; store.set("gfx", nx); W.fN = W.fT = 0;
+  W.gfx = nx; store.set("gfx", nx); W.fN = 0; W.fWarm = 0; W.fBad = 0;
+  if (nx === "a") store.set("gfxA", null);
   gfxApply(nx === "a" ? gfxAuto(W.renderer, W.coarse) : nx);
   msg3D("Графіка: " + GFX_NAMES[nx]);
 }
@@ -4124,6 +4647,7 @@ function bind3D() {
     else if (a === "talk") act3D();
     else if (a === "ans") dlgAnswer(b);
     else if (a === "dlgok") dlgClose();
+    else if (a === "arcgo") goMini(W.k, +b.dataset.u, b.dataset.kind, location.hash);
   });
 }
 
@@ -4188,35 +4712,48 @@ function sunFollow() {
   const cx = Math.round((p.x + Math.sin(W.yaw) * f) / T) * T, cz = Math.round((p.z + Math.cos(W.yaw) * f) / T) * T, cy = Math.round(p.y / T) * T;
   W.sun.target.position.set(cx, cy, cz); W.sun.position.set(cx + W.sunDir.x * 70, cy + W.sunDir.y * 70, cz + W.sunDir.z * 70); W.sun.target.updateMatrixWorld();
 }
-/* якщо кадрів мало — спершу спрощуємо тіні, потім роздільність */
-function perf3D(dt) {
-  if (W.paused || dt <= 0) return;
-  W.fN = (W.fN || 0) + 1; W.fT = (W.fT || 0) + dt;
-  if (W.fN < 90) return; const fps = W.fN / W.fT; W.fN = W.fT = 0; W.fWarm = (W.fWarm || 0) + 1;
-  if (W.fWarm < 2 || fps >= (W.tier < 0 ? 24 : 40)) return;
-  if (W.gfx === "a" && W.tier > -1) { gfxApply(W.tier - 1); return; }
-  const pr = W.renderer.getPixelRatio(); if (pr > .5) { W.renderer.setPixelRatio(Math.max(.5, pr * .8)); resize3D(); }
+/* регулятор якості: щосекунди міряє справжні кадри. Мало кадрів — знімає тіні й ефекти (на дуже повільному ПК — одразу кілька щаблів),
+   далі зменшує роздільність. Результат запам’ятовується, тож наступного разу 3D одразу стартує плавно */
+function perf3D(ts) {
+  if (W.paused || document.hidden) { W.fN = 0; return; }
+  if (!W.fN || ts - W.fL > 1000) { W.fN = 1; W.fS = W.fL = ts; return; }
+  W.fN++; W.fL = ts;
+  const span = ts - W.fS; if (span < 1000) return;
+  const fps = (W.fN - 1) * 1000 / span; W.fN = 0; W.fps = fps; W.fWarm = (W.fWarm || 0) + 1;
+  if (W.fWarm < 2) return;
+  if (fps >= (W.tier < 0 ? 22 : 40)) { W.fBad = 0; return; }
+  W.fBad = (W.fBad || 0) + 1;
+  if (fps >= 30 && W.fBad < 2) return;
+  W.fBad = 0; W.fWarm = 0; /* після перемикання один замір пропускаємо: у ньому перекомпіляція шейдерів, а не справжня швидкість */
+  if (W.gfx === "a" && W.tier > -1) {
+    gfxApply(fps < 14 ? -1 : fps < 24 ? Math.max(-1, W.tier - 2) : W.tier - 1); gfxLearn();
+    if (!W.fTold) { W.fTold = 1; msg3D("Спростив графіку, щоб гра йшла плавно"); }
+    return;
+  }
+  const pr = W.renderer.getPixelRatio(), min = W.tier < 0 ? .4 : .5;
+  if (pr > min) { W.renderer.setPixelRatio(Math.max(min, pr * (fps < 20 ? .7 : .82))); resize3D(); gfxLearn(); }
 }
 function loop3D(ts) {
   if (!W || W.dead) return;
   W.raf = requestAnimationFrame(loop3D);
   if (W.tier < 0) { if (ts - (W.lastF || 0) < 31) return; W.lastF = ts; }
   const now = ts / 1000, dt = Math.min(.05, now - (W.last || now)); W.last = now; W.uTime.value = now;
-  perf3D(dt);
+  perf3D(ts);
   if (!W.paused) { W.acc += dt; let n = 0; while (W.acc >= 1 / 60 && n < 5 && W) { step3D(1 / 60); W.acc -= 1 / 60; n++; } if (!W) return; if (W.started && !W.done && W.mode === "obby") W.time += dt; }
   const P = W.p, sp = Math.hypot(P.vx, P.vz);
   W.av.g.position.copy(P.pos); W.av.g.rotation.y = P.face;
   animAvatar(W.av, P, dt, now);
   let top = -999; for (const b of W.solids) if (!b.off && b.kind !== "lava" && b.y1 <= P.pos.y + .05 && P.pos.x > b.x0 && P.pos.x < b.x1 && P.pos.z > b.z0 && P.pos.z < b.z1 && b.y1 > top) top = b.y1;
   W.shadow.visible = top > -999; if (top > -999) { W.shadow.position.set(P.pos.x, top + .03, P.pos.z); const s = clamp(1 - (P.pos.y - top) / 8, .4, 1); W.shadow.scale.set(s, s, s); }
-  if (P.ground && sp > 4.5 && !W.paused) { W.dustT = (W.dustT || 0) - dt; if (W.dustT <= 0) { W.dustT = .17; dust3(P.pos.x - Math.sin(P.face) * .3, P.pos.y, P.pos.z - Math.cos(P.face) * .3, 1, .55); } }
-  if (W.look.t && !W.paused && (sp > 1.5 || !P.ground)) { W.trT = (W.trT || 0) - dt; if (W.trT <= 0) { W.trT = .05; trail3(W.look.t, now); } }
+  if (P.ground && sp > 4.5 && !W.paused) { W.dustT = (W.dustT || 0) - dt; if (W.dustT <= 0 && W.tier >= 0) { W.dustT = W.tier ? .17 : .34; dust3(P.pos.x - Math.sin(P.face) * .3, P.pos.y, P.pos.z - Math.cos(P.face) * .3, 1, .55); } }
+  if (W.look.t && !W.paused && (sp > 1.5 || !P.ground)) { W.trT = (W.trT || 0) - dt; if (W.trT <= 0) { W.trT = W.tier > 0 ? .05 : W.tier ? .2 : .1; trail3(W.look.t, now); } }
   if (W.pet && W.pet.cat) catTick(dt, now); else if (W.pet) { const pt = W.pet.t.set(P.pos.x + Math.cos(P.face) * .9 - Math.sin(P.face) * .7, P.pos.y + 2.3 + Math.sin(now * 2) * .15, P.pos.z - Math.sin(P.face) * .9 - Math.cos(P.face) * .7); W.pet.g.position.lerp(pt, Math.min(1, dt * 4)); W.pet.g.rotation.y += angDiff(P.face, W.pet.g.rotation.y) * Math.min(1, dt * 3); W.pet.prop.rotation.y += dt * 25; }
   coinsAnim(dt, now); partsTick(dt); flagWave(now); fallTick(dt, now); hazardsAnim(dt, now);
   if (W.mode === "hub") hubAnim(dt, now); else if (W.mode === "room") roomAnim(dt, now); else { obbyAnim(dt, now); if (W.th) mapAnim(dt, now); if (W.manim) W.manim(dt, now); }
   if (W.clouds) W.clouds.position.x = Math.sin(now * .015) * 14;
   if (W.waterTex) W.waterTex.offset.set(now * .011, now * .007);
-  cam3D(dt); W.sky.position.copy(W.camera.position); sunFollow();
+  cam3D(dt); W.sky.position.copy(W.camera.position);
+  if (W.tier !== 1) sunFollow(); else if ((W.shF = (W.shF || 0) + 1) % 2) { sunFollow(); W.renderer.shadowMap.needsUpdate = true; }
   W.renderer.render(W.scene, W.camera);
   if (W.mode === "obby" && !W.done) { const t = document.querySelector("#w3time b"); const s = fmtMs(W.time * 1000); if (t && t.textContent !== s) t.textContent = s; }
 }
@@ -4224,7 +4761,8 @@ function hud3D() { misHud(); const c = document.querySelector("#w3coins b"); if 
 function msg3D(t, cls = "") { const m = document.getElementById("w3msg"); if (!m) return; m.textContent = t; m.className = "w3msg show " + cls; clearTimeout(W.msgT); W.msgT = setTimeout(() => { if (m) m.className = "w3msg"; }, 1500); }
 function burst3D(x, y, z, colors) { confetti3(x, y, z, colors, 34); sparkle3(x, y, z, "#FFF6C8", 10); }
 /* частинки: пил, іскри, конфеті, бризки */
-function part3(o, life, v, kind, ex) { if (W.parts.length > (W.tier < 0 ? 30 : 260)) { if (o.isSprite) o.material.dispose(); return; } W.scene.add(o); W.parts.push(Object.assign({ o, life, max: life, v, kind }, ex)); }
+const PART_CAP = [30, 80, 160, 260];
+function part3(o, life, v, kind, ex) { if (W.parts.length > PART_CAP[W.tier + 1]) { if (o.isSprite) o.material.dispose(); return; } W.scene.add(o); W.parts.push(Object.assign({ o, life, max: life, v, kind }, ex)); }
 function fxSprite(tex, col, add, op) { return new THREE.Sprite(new THREE.SpriteMaterial({ map: tex, color: lin(col), transparent: true, opacity: op, depthWrite: false, blending: add ? THREE.AdditiveBlending : THREE.NormalBlending })); }
 function dust3(x, y, z, n, sc = 1) {
   for (let i = 0; i < n; i++) { const s = fxSprite(W.dotTex, "#F4F1EA", false, .7), a = Math.random() * 6.28, r = Math.random() * .3; s.position.set(x + Math.cos(a) * r, y + .18, z + Math.sin(a) * r); s.scale.setScalar(.35 * sc);
@@ -4235,6 +4773,7 @@ function sparkle3(x, y, z, col, n) {
     part3(s, .5 + Math.random() * .3, new THREE.Vector3((Math.random() - .5) * 4, Math.random() * 3.5 + .5, (Math.random() - .5) * 4), "spark", { s0: sc }); }
 }
 function confetti3(x, y, z, cols, n) {
+  if (W.tier < 1) n = Math.ceil(n * (W.tier < 0 ? .35 : .6));
   for (let i = 0; i < n; i++) { const m = new THREE.Mesh(W.gbox, M3(cols[i % cols.length])); m.scale.set(.2, .03, .13); m.position.set(x, y, z); m.rotation.set(Math.random() * 6, Math.random() * 6, 0);
     part3(m, 1.6 + Math.random() * .8, new THREE.Vector3((Math.random() - .5) * 10, 5 + Math.random() * 7, (Math.random() - .5) * 10), "conf", { rx: (Math.random() - .5) * 14, rz: (Math.random() - .5) * 14 }); }
 }
@@ -4965,7 +5504,9 @@ function act3D() {
 function hubAnim(dt, now) {
   const p = W.p.pos;
   W.npcs.forEach(o => {
-    const dx = p.x - o.x, dz = p.z - o.z, d2 = dx * dx + dz * dz;
+    const dx = p.x - o.x, dz = p.z - o.z, d2 = dx * dx + dz * dz, far = d2 > (W.tier < 0 ? 900 : 3600);
+    if (o.av.g.visible === (far && W.tier < 0)) { o.av.g.visible = !(far && W.tier < 0); }
+    if (far && !o.pat) return;
     if (o.pat && d2 > 16 && !W.dlg) { const q = o.pat; o.x += q.v * dt; if (o.x > q.x1 || o.x < q.x0) { q.v = -q.v; o.x = clamp(o.x, q.x0, q.x1); }
       o.P.vx = q.v; o.av.g.rotation.y += angDiff(Math.atan2(q.v, 0), o.av.g.rotation.y) * Math.min(1, dt * 6); o.av.g.position.set(o.x, 0, o.z); o.sg.position.set(o.x, 3.4 + Math.sin(now * 2 + o.ph) * .15, o.z); animAvatar(o.av, o.P, dt, now); return; }
     if (o.P) o.P.vx = 0;
@@ -5951,7 +6492,8 @@ const QUESTS = [
   { id: "lesson", t: "Пройди урок на 70% або більше", ev: "lesson70", n: 1, core: 1 },
   { id: "games3", t: "Зіграй 3 будь-які гри", ev: "game", n: 3, core: 1 },
   { id: "combo", t: "Дай 5 правильних відповідей поспіль", ev: "combo5", n: 1, core: 1 },
-  { id: "mini", t: "Зіграй 2 міні-гри: Мемо, Ловець чи Бліц", ev: "mini", n: 2, core: 1 },
+  { id: "mini", t: "Зіграй 2 будь-які міні-гри", ev: "mini", n: 2, core: 1 },
+  { id: "newmini", t: "Зіграй у Слово, Змійку чи Хрестики-нулики", ev: "mini2", n: 1 },
   { id: "obby", t: "Пройди обби уроку в 3D", ev: "obby", n: 1, go: k => `#k${k}-dvir` },
   { id: "coins", t: "Збери 15 монет", ev: "coins", n: 15, go: k => `#k${k}-dvir` },
   { id: "errand", t: "Виконай 2 доручення учнів у школі", ev: "errand", n: 2, go: k => `#k${k}-svit` },
@@ -6814,7 +7356,8 @@ function buildRoom() {
   sprite3(signTex("ШАФА", "магазин Біта", "#B07419"), R.x1 - .7, 3.4, -2, 1.8, .9); W.wardrobe = { x: R.x1 - 1.6, z: -2 };
   // плакати
   [["АЛГОРИТМ", "крок за кроком", "#E64980", -6.5], ["БІТ · БАЙТ", "8 біт = 1 байт", "#1C7ED6", 6]].forEach(([t, s2, c, x]) => { const sp = new THREE.Mesh(new THREE.PlaneGeometry(2.4, 1.2), new THREE.MeshBasicMaterial({ map: signTex(t, s2, c) })); sp.position.set(x, 2.7, R.z0 + .17); W.scene.add(sp); });
-  if (S.spawn === "hall") { W.cp = new THREE.Vector3(HALL.x0 + 6, 0, (HALL.z0 + HALL.z1) / 2); W.yaw = Math.PI / 2; } else { W.cp = new THREE.Vector3(-2.75, 0, 2.6); W.yaw = 0; }
+  if (S.spawn === "hall" && S.arcRet && W.arcade) { W.cp = new THREE.Vector3(W.arcade.x, 0, W.arcade.z - 1.5); W.yaw = 0; }
+  else if (S.spawn === "hall") { W.cp = new THREE.Vector3(HALL.x0 + 6, 0, (HALL.z0 + HALL.z1) / 2); W.yaw = Math.PI / 2; } else { W.cp = new THREE.Vector3(-2.75, 0, 2.6); W.yaw = 0; }
   W.p.pos.copy(W.cp); W.killY = -12; W.zone = schZone(W.cp.x, W.cp.z);
   W.qpool = mapBank(k).all; W.bq = null;
   const h = e => { const b = e.target.closest("[data-w3]"); if (!b || !W) return; const a = b.dataset.w3;
@@ -6946,7 +7489,7 @@ function roomTick() {
   const P = { teach: [`Учитель${st === "new" ? " · нова місія!" : st === "done" ? " · здати місію" : ""}`, st === "done" ? "Отримати нагороду" : st === "new" ? "Взяти місію" : "Поговорити", "Говорити"],
     board: ["Дошка", C.m.g.type === "board" && st === "act" ? `Місія: «${C.m.t}»` : "Розминка: 5 питань біля дошки", "Почати"],
     out: ["Вихід надвір", "Світ класу: портали уроків, скриня, вартові", "Вийти"], maps: ["Двері до мап", "5 мап і 4 види завдань", "Відкрити"], maps2: ["Спортзал", "Мапи: паркур, скляний міст, кольорові зони, слова", "Відкрити"],
-    shop: ["Шафа", "Магазин Біта: шапки, кольори, сліди", "Відкрити"], vend: ["Шкільна крамниця", "Магазин Біта: шапки, кольори, сліди", "Відкрити"], notice: ["Дошка оголошень", "Усі завдання на сьогодні", "Подивитися"], trophy: ["Вітрина нагород", "Твоє звання, досягнення й рекорди", "Подивитися"] };
+    shop: ["Шафа", "Магазин Біта: шапки, кольори, сліди", "Відкрити"], vend: ["Шкільна крамниця", "Магазин Біта: шапки, кольори, сліди", "Відкрити"], arcade: ["Ігровий автомат", "Міні-ігри за темою уроку", "Грати"], notice: ["Дошка оголошень", "Усі завдання на сьогодні", "Подивитися"], trophy: ["Вітрина нагород", "Твоє звання, досягнення й рекорди", "Подивитися"] };
   if (near.kind === "walker") { const [s1, s2, btn] = npcPrompt(near.o), ss = near.o.q ? sqState(W.k, near.o.q.id).st : ""; el.innerHTML = `<div class="w3pt"><small>${esc(s1)}</small><b>${esc(s2)}</b></div><div class="w3pa"><button class="btn small ${ss === "new" || ss === "done" ? "y" : ""}" data-w3="talk">${btn}${kb}</button></div>`; }
   else if (near.kind === "tile") { const B = W.bq; el.innerHTML = `<div class="w3pt"><small>Відповідь ${LETTERS[near.i]}</small><b>${esc(B.cur.labels[near.i])}</b></div><div class="w3pa"><button class="btn small" data-w3="talk" style="--c:${LANE_C[near.i]};--ce:${mix(LANE_C[near.i], "#000000", .3)}">Відповісти${kb}</button></div>`; }
   else { const [s1, s2, btn] = P[near.kind]; el.innerHTML = `<div class="w3pt"><small>${esc(s1)}</small><b>${esc(s2)}</b></div><div class="w3pa"><button class="btn small ${near.kind === "teach" && st !== "act" ? "y" : ""}" data-w3="talk">${btn}${kb}</button></div>`; }
@@ -6961,6 +7504,7 @@ function roomAct() {
   else if (n.kind === "maps" || n.kind === "maps2") mapsDlg();
   else if (n.kind === "shop" || n.kind === "vend") { shopOpen3D(); W.nearKey = ""; }
   else if (n.kind === "notice") noticeDlg();
+  else if (n.kind === "arcade") arcadeDlg();
   else if (n.kind === "trophy") trophyDlg();
   else if (n.kind === "walker") npcTalk(n.o);
 }
@@ -7071,6 +7615,16 @@ function hallBuild(k, rng) {
   wallPlane(texText(256, 384, (g, w, h) => { g.fillStyle = "#1E2433"; g.fillRect(0, 0, w, h); g.fillStyle = "#FFD43B"; g.font = '900 34px Nunito, Arial'; g.textAlign = "center"; g.fillText("КРАМНИЦЯ", w / 2, 44);
     const C2 = ["#FF6B6B", "#4DABF7", "#FFD43B", "#69DB7C", "#B197FC", "#FFA94D"]; for (let r = 0; r < 4; r++) for (let c = 0; c < 3; c++) { g.fillStyle = "#343A40"; g.fillRect(20 + c * 76, 70 + r * 72, 64, 60); g.fillStyle = C2[(r * 3 + c) % 6]; g.fillRect(34 + c * 76, 84 + r * 72, 36, 36); } }), -12, 1.45, -5.08, 1.45, 2.1, Math.PI);
   W.vend = { x: -12, z: -5.7 };
+  // ігровий автомат
+  box3(13.4, 1.15, -4.62, 1.4, 2.3, .9, "#5F3DC4", "solid");
+  wallPlane(texText(256, 384, (g, w, h) => { g.fillStyle = "#12172B"; g.fillRect(0, 0, w, h); g.fillStyle = "#FFD43B"; g.font = '900 40px Nunito, Arial'; g.textAlign = "center"; g.fillText("ІГРИ", w / 2, 50);
+    g.fillStyle = "#1E2A4A"; g.fillRect(18, 72, w - 36, 196);
+    g.fillStyle = "#69DB7C"; [[1, 4], [2, 4], [3, 4], [3, 3], [3, 2], [4, 2], [5, 2]].forEach(([c, r]) => g.fillRect(28 + c * 26, 82 + r * 26, 22, 22));
+    g.fillStyle = "#FF6B6B"; g.beginPath(); g.arc(28 + 7 * 26 + 11, 82 + 2 * 26 + 11, 11, 0, 6.2832); g.fill();
+    g.fillStyle = "#4DABF7"; g.beginPath(); g.arc(28 + 1 * 26 + 11, 82 + 1 * 26 + 11, 11, 0, 6.2832); g.fill();
+    ["#FF6B6B", "#FFD43B", "#4DABF7"].forEach((c, i) => { g.fillStyle = c; g.beginPath(); g.arc(70 + i * 58, 322, 22, 0, 6.2832); g.fill(); }); }), 13.4, 1.3, -5.08, 1.2, 1.9, Math.PI);
+  wallPlane(signTex("ІГРОТЕКА", "міні-ігри уроку", "#5F3DC4"), 13.4, 3.05, -4.17, 1.8, .9, Math.PI);
+  W.arcade = { x: 13.4, z: -5.7 };
   // плакати
   [["ПАРОЛЬ", "8+ символів, літери й цифри", "#E64980", -6.5, -4.17, Math.PI], ["АЛГОРИТМ", "крок за кроком до мети", "#1C7ED6", 5.5, -4.17, Math.PI], ["ЧИТАЙ!", "бібліотека відкрита", "#7048E8", -23, -4.17, Math.PI], ["ВІДПОЧИВАЙ", "20 хв екрану — 20 с погляду вдалину", "#2F9E44", 11, -4.17, Math.PI]]
     .forEach(([t, s2, c, x, z, ry]) => wallPlane(signTex(t, s2, c), x, z === -4.17 ? 2.5 : 3.35, z, 2.4, 1.2, ry));
@@ -7078,7 +7632,7 @@ function hallBuild(k, rng) {
   W.doorOut = hallDoor(H.x0 + .02, cz, Math.PI / 2, "#2FB457", "ВИХІД", "у Світ класу", true); W.doorOut.ix = H.x0 + 1.3; W.doorOut.iz = cz;
   W.doorGym = hallDoor(17, -4.17, Math.PI, "#7048E8", "СПОРТЗАЛ", "мапи пригод", true); W.doorGym.ix = 17; W.doorGym.iz = -5.4;
   hallDoor(-19, -4.17, Math.PI, "#8D6E63", "БІБЛІОТЕКА", "", false); hallDoor(H.x1 - .02, cz, -Math.PI / 2, "#F08C00", "ЇДАЛЬНЯ", "після уроків", true);
-  W.hallSpots = [["out", W.doorOut.ix, W.doorOut.iz, 2.2], ["maps2", W.doorGym.ix, W.doorGym.iz, 2.2], ["notice", W.notice.x, W.notice.z, 1.9], ["trophy", W.trophy3.x, W.trophy3.z, 1.9], ["vend", W.vend.x, W.vend.z, 1.8]];
+  W.hallSpots = [["out", W.doorOut.ix, W.doorOut.iz, 2.2], ["maps2", W.doorGym.ix, W.doorGym.iz, 2.2], ["notice", W.notice.x, W.notice.z, 1.9], ["trophy", W.trophy3.x, W.trophy3.z, 1.9], ["vend", W.vend.x, W.vend.z, 1.8], ["arcade", W.arcade.x, W.arcade.z, 1.6]];
   schoolPeople(k, rng);
 }
 /* дошка оголошень: що зробити сьогодні */
@@ -7694,11 +8248,20 @@ document.addEventListener("click", async e => {
   else if (a === "przip") prZip();
   else if (a === "prdoc") prDoc();
   else if (a === "mflip") memoFlip(el);
+  else if (a === "wtile") wordTile(+el.dataset.i);
+  else if (a === "wslot") wordSlot(+el.dataset.i);
+  else if (a === "whint") wordHint();
+  else if (a === "wskip") wordSkip();
+  else if (a === "sdir") { const d = { u: [0, -1], d: [0, 1], l: [-1, 0], r: [1, 0] }[el.dataset.d]; if (d) snakeDir(d[0], d[1]); }
+  else if (a === "tcell") tttCell(+el.dataset.i);
+  else if (a === "tq") tttAnswer(el, +el.dataset.o === 1);
+  else if (a === "ttf") tttAnswer(el, !!S.mini && !!S.mini.cur && +el.dataset.v === +S.mini.cur.x[1]);
+  else if (a === "gomini") goMini(+el.dataset.k, +el.dataset.u, el.dataset.kind);
   else if (a === "catch") tapCatch(el);
   else if (a === "bq") blitzAnswer(el, +el.dataset.o === 1);
   else if (a === "btf") blitzAnswer(el, S.mini && +el.dataset.v === S.mini.cur.x[1]);
   else if (a === "again") { const kind = S.run && S.run.kind; if (kind === "boss") startBoss(S.bossCfg); else if (kind === "rv") startReview(S.k); else { const B = S.board; if (B) { B.teams.forEach(t => t.score = 0); B.turn = 0; } startRun(S.run.kind, !!B); } }
-  else if (a === "quit") { stopMini(); closeSheet(); hush(); S.run = null; S.board = null; app.className = ""; if (S.view === "review") renderReview(); else if (S.view === "glossary") renderGloss(); else renderLesson(); renderTop(); window.scrollTo(0, 0); }
+  else if (a === "quit") { if (S.mini && S.miniBack) { stopMini(); location.hash = S.miniBack; return; } stopMini(); closeSheet(); hush(); S.run = null; S.board = null; app.className = ""; if (S.view === "review") renderReview(); else if (S.view === "glossary") renderGloss(); else renderLesson(); renderTop(); window.scrollTo(0, 0); }
   else if (a === "gflip") glFlip();
   else if (a === "gyes") glMark(true);
   else if (a === "gno") glMark(false);
@@ -7753,8 +8316,11 @@ document.addEventListener("keydown", e => {
     if (e.key === "ArrowRight") { glMark(true); return; }
     if (e.key === "ArrowLeft") { glMark(false); return; }
   }
+  if (S.mini && S.mini.type === "word") { if (wordKey(e)) e.preventDefault(); return; }
+  if (S.mini && S.mini.type === "snake") { if (snakeKey(e)) e.preventDefault(); return; }
   const n = parseInt(e.key, 10); if (!n) return;
   if (S.mini && S.mini.type === "blitz") { const b = document.querySelectorAll("[data-act=bq],[data-act=btf]")[n - 1]; if (b) b.click(); return; }
+  if (S.mini && S.mini.type === "ttt") { const b = document.querySelectorAll("[data-act=tq],[data-act=ttf]")[n - 1]; if (b && !b.disabled) b.click(); return; }
   if (S.mini && S.mini.type === "mil") { const b = document.querySelectorAll("[data-act=mila]")[n - 1]; if (b && !b.disabled) b.click(); return; }
   if (!S.run) return; const r = S.run.rounds[S.run.i]; if (!r) return;
   const sel = r.t === "q" ? "[data-act=q]" : r.t === "tf" ? "[data-act=tf]" : r.t === "s" ? "[data-act=sg]" : null;
