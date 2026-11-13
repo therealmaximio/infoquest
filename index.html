@@ -1772,7 +1772,7 @@ function renderLesson() {
     /клавіатур|введення тексту|введення символ|уведення символ|введення та редагування символ/i.test(l.t) && `<a class="bigg" href="#k${k}-klava" style="--gc:#7048E8;--gce:#5030B8"><span class="bgi">${IC.keys}</span><span><b>Клавіатурний тренажер</b><small>Вчимося друкувати наосліп</small></span></a>`,
     tuLink(k, l) && `<a class="bigg" href="#k${k}-malyuy" style="--gc:#E64980;--gce:#B02A5E"><span class="bgi">${IC.gfx}</span><span><b>Малюй з Бітом</b><small>Малюнки командами: цикли, кути, процедури</small></span></a>`,
     ...labLinks(k, l).map(L => `<a class="bigg" href="#k${k}-lab-${L.id}" style="--gc:${L.c};--gce:${L.ce}"><span class="bgi">${labIcon(L.id, 32)}</span><span><b>${esc(L.t)}</b><small>${esc(L.d)}</small></span></a>`),
-    canObby(P) && `<button class="bigg" data-act="obby" style="--gc:#0B7A55;--gce:#055238"><span class="bgi">${IC.cube}</span><span><b>Обби уроку · 3D</b><small>Біжи, стрибай і пробігай крізь двері з правильною відповіддю</small></span>${rec.obby ? `<span class="rec">Рекорд: ${fmtMs(rec.obby)}</span>` : ""}</button>`,
+    canObby(P) && `<button class="bigg" data-act="obby" style="--gc:#0B7A55;--gce:#055238"><span class="bgi">${IC.cube}</span><span><b>Обби уроку · 3D</b><small>Паркур, двері з питаннями і міні-ігри: скляний міст, дропер, кольорові блоки, «збери байт»</small></span>${rec.obby ? `<span class="rec">Рекорд: ${fmtMs(rec.obby)}</span>` : ""}</button>`,
     canMil(P) && `<button class="bigg" data-act="mil-setup" style="--gc:#1E3A8A;--gce:#0F1F5C"><span class="bgi">${IC.diamond}</span><span><b>Мільйонер</b><small>12 питань від легких до складних і три підказки</small></span>${rec.mil ? `<span class="rec">Рекорд: ${rec.mil}/12</span>` : ""}</button>`,
     canBoss(P) && `<button class="bigg" data-act="boss-setup" style="--gc:#B3261E;--gce:#7F1A15"><span class="bgi">${IC.bug}</span><span><b>Бос уроку</b><small>Правильні відповіді б’ють боса. Сам або командами на дошці</small></span>${rec.boss ? `<span class="rec">Перемог: ${rec.boss}</span>` : ""}</button>`
   ].filter(Boolean).join("");
@@ -4863,10 +4863,12 @@ function buildObby() {
   sprite3(signTex("СТАРТ", `${k} клас · урок ${W.u}`, COLORS[k]), -3.4, 2.4, 2.4, 3, 1.5);
   flag3(3.2, 0, 3.6, .95, .6, COLORS[k], 2.7);
   C.z = 4; const path = [{ x: 0, y: 0, z: 0 }];
-  const types = easy ? ["hops", "bridge", "stairs", "lavafloor"] : yg ? ["hops", "bridge", "stairs", "lavafloor", "movers", "tramp"] : ["hops", "bridge", "stairs", "lavafloor", "movers", "strips", "zig", "tramp", "spin", "vanish"];
+  const types = easy ? ["hops", "bridge", "stairs", "lavafloor"] : yg ? ["hops", "bridge", "stairs", "lavafloor", "movers", "tramp", "conv"] : ["hops", "bridge", "stairs", "lavafloor", "movers", "strips", "zig", "tramp", "spin", "vanish", "conv"];
   let last = "";
+  W.sts = []; const stK = ["glass", "drop", "blocks", "bits"]; for (let i = stK.length - 1; i > 0; i--) { const j = Math.floor(rng() * (i + 1)), q = stK[i]; stK[i] = stK[j]; stK[j] = q; }
   for (let g = 0; g < nG; g++) {
-    const segs = yg ? 2 : g < 2 ? 2 : 3;
+    const stn = g > 0 ? stK[(g - 1) % stK.length] : null; if (stn) { ST[stn](C, rng, yg, easy); path.push({ x: C.x, y: C.y, z: C.z }); }
+    const segs = stn ? (yg ? 1 : 2) : yg ? 2 : g < 2 ? 2 : 3;
     for (let s = 0; s < segs; s++) { let t; do t = types[Math.floor(rng() * types.length)]; while (t === last && types.length > 1); last = t; SEG[t](C, rng, g, pal[(g * 3 + s) % pal.length], yg); path.push({ x: C.x, y: C.y, z: C.z }); if (s < segs - 1) cpPad(C); }
     buildGate(C, g, nG, rng, yg); path.push({ x: C.x, y: C.y, z: C.z });
   }
@@ -4891,6 +4893,7 @@ function buildObby() {
   hud3D();
 }
 function obbyAnim(dt, now) {
+  animRun(dt, now);
   const ph = Math.floor(now * 7);
   W.gates.forEach(g => {
     if (g.drop) g.drop.position.y -= dt * 9;
@@ -4949,6 +4952,172 @@ const SEG = {
     C.z += len;
   },
   zig(C, r, g, col) { for (let i = 0; i < 4; i++) { C.z += 1.6; C.x += (i % 2 ? -1 : 1) * 2.6; box3(C.x, C.y - .4, C.z + 1, 2.2, .8, 2, col); if (i % 2 === 0) coin3(C.x, C.y + 1.3, C.z + 1); C.z += 2; } }
+};
+/* ================= станції обби: міні-ігри в жанрах Roblox ================= */
+function stEntry(C, title, sub, col) {
+  C.z += 1.3; const cp = new THREE.Vector3(C.x, C.y, C.z + 1.7);
+  const fl = flag3(C.x + 2.1, C.y, C.z + 3, .9, .56, "#ADB5BD", 2.5), ring = ring3(C.x, C.y + .02, C.z + 1.7, "#9BE7FF");
+  box3(C.x, C.y - .4, C.z + 1.7, 5, .8, 3.4, "#E9ECEF", "solid", { cp, flag: fl, ring });
+  sprite3(signTex(title, sub, col), C.x - 4.5, C.y + 2.7, C.z + 1.7, 3.6, 1.8);
+  C.z += 3.4; return cp;
+}
+function stExit(C, y) { box3(C.x, y - .4, C.z + 1.7, 5, .8, 3.4, "#E9ECEF"); for (let i = 0; i < 3; i++) coin3(C.x + (i - 1) * 1.4, y + 1.2, C.z + 1.7); C.z += 3.4; }
+function stAsk(Q, head, extra) { if (W.stQ === Q) return; W.stQ = Q; W.qShown = null; W.qItem = Q; qPanel(head, Q, extra); }
+function stInfo(key, small, big) { if (W.stQ === key) return; W.stQ = key; W.qShown = null; W.qItem = null; const qp = document.getElementById("w3q"); qp.dataset.say = big; qp.innerHTML = `<small>${small}</small><b>${big}</b>`; qp.hidden = false; }
+function stTick(prevZ) { let on = false; for (const s of W.sts) if (s.tick(prevZ)) on = true; if (!on) W.stQ = null; return on; }
+/* хибна відповідь на станції: Біт повертається до чекпоінта, Біт-помічник пояснює, питання змінюється */
+function stWrong(cp, Q, title, after, wait) {
+  const it = Q.it, x = it.x; W.wrong++; W.misses.push({ q: x[0], a: Q.labels[Q.cor], why: whyOf(it.t, x, W.k) }); if (W.u) rvAdd(W.k, W.u, it.t, x);
+  beep("bad"); flash3D("bad"); W.shake = .3; W.stQ = null;
+  W.wrongGate = { cp: cp.clone(), onWrong() { dlgExplain(it, title); W.dlg.onClose = () => { after(); msg3D("Нове питання", ""); }; } }; W.wrongT = wait || .6;
+}
+function stOk(text, xp) { addXP(xp || 6); beep("combo"); burst3D(W.p.pos.x, W.p.pos.y + 2, W.p.pos.z, ["#FFD43B", "#2FB457", "#4DABF7", "#FF6B6B"]); flash3D("ok"); W.av.cheer = 1; msg3D(text, "ok"); W.stQ = null; hud3D(); }
+/* ---- Скляний міст: на кожному ряду одне скло міцне — те, що з правильною відповіддю ---- */
+function stGlass(C, rng, yg) {
+  const y = C.y, cp = stEntry(C, "СКЛЯНИЙ МІСТ", "стрибай на міцне скло", "#1C7ED6"), PW = 2.3, GAP = .8, PD = 2.3, STEP = 4, nR = 2, st = { kind: "glass", z0: cp.z - 1.7, rows: [], ri: 0 };
+  let z = C.z + 1.6 + PD / 2, maxW = 0;
+  for (let r = 0; r < nR; r++) {
+    const Q = itemSet(takeItem(null, r % 2 === 1)), n = Q.labels.length, WW = n * PW + (n - 1) * GAP; maxW = Math.max(maxW, WW);
+    const row = Object.assign(Q, { r, z, n, panels: [], cleared: false });
+    for (let i = 0; i < n; i++) {
+      const x = C.x + WW / 2 - PW / 2 - i * (PW + GAP), b = box3(x, y - .15, z, PW, .3, PD, null, "solid", { dyn: true });
+      const m = new THREE.Mesh(W.gbox, glassMat(mix(LANE_C[i], "#FFFFFF", .45))); m.scale.set(PW, .3, PD); m.position.set(x, y - .15, z); m.renderOrder = 1; W.scene.add(m); b.m = m;
+      const pn = { b, i, row, st, broken: false, lab: sprite3(letterTex(LETTERS[i], LANE_C[i]), x, y + 1.5, z, .8, .8) }; b.sg = pn; row.panels.push(pn);
+    }
+    st.rows.push(row); z += STEP;
+  }
+  const ze = z - STEP + PD / 2, xr = maxW / 2 + .7;
+  [-1, 1].forEach(s => { box3(C.x + s * xr, y - .2, (C.z + ze) / 2 + .6, .2, .2, ze - C.z + 1.2, "#ADB5BD", "deco", { fx: "" }); for (let zz = C.z + .2; zz <= ze + 1; zz += 2) box3(C.x + s * xr, y + .35, zz, .14, 1.1, .14, "#868E96", "deco", { fx: "" }); });
+  const reroll = row => { Object.assign(row, itemSet(takeItem(row.n, null))); row.panels.forEach(pn => { pn.broken = false; pn.b.off = false; pn.b.m.visible = true; pn.lab.visible = true; }); };
+  st.tick = () => {
+    const P = W.p, pos = P.pos;
+    if (P.ground && P.on && P.on.sg && P.on.sg.st === st && !W.wrongGate) {
+      const pn = P.on.sg, row = pn.row;
+      if (!row.cleared && pn.i === row.cor) {
+        row.cleared = true; st.ri = Math.max(st.ri, row.r + 1); W.right++; W.cp = new THREE.Vector3(pn.b.x, y, pn.b.z);
+        pn.b.m.material = glassMat("#40C057", true); row.panels.forEach(q => { q.lab.visible = false; if (q !== pn) { q.b.off = true; q.b.m.visible = false; } });
+        sparkle3(pn.b.x, y + 1, pn.b.z, "#B2F2BB", 14); stOk(st.ri >= nR ? "Міст пройдено!" : `Міцне скло! Ряд ${st.ri} з ${nR}`, 5);
+      } else if (!row.cleared && !pn.broken) {
+        pn.broken = true; pn.b.off = true; pn.b.m.visible = false; pn.lab.visible = false;
+        confetti3(pn.b.x, y + .2, pn.b.z, ["#E7F5FF", "#A5D8FF", "#FFFFFF", LANE_C[pn.i]], 30);
+        stWrong(W.cp, row, "Скло розбилося!", () => reroll(row), .7);
+      }
+    }
+    const row = st.rows[st.ri]; if (!row || W.done || W.wrongGate) return false;
+    if (pos.z > st.z0 && pos.z < row.z + PD) { stAsk(row, `Скляний міст · ряд ${row.r + 1} з ${nR} · стрибай на скло з правильною відповіддю`); return true; }
+    return false;
+  };
+  W.sts.push(st); C.z = ze + 1.5; stExit(C, y);
+}
+/* ---- Дропер: піднімись на вежу і стрибни в басейн з правильною відповіддю ---- */
+function stDrop(C, rng, yg) {
+  const y = C.y, cp0 = stEntry(C, "ДРОПЕР", "лізь нагору і стрибай у басейн", "#7048E8"), N = yg ? 7 : 9, H = N * .9, st = { kind: "drop", z0: cp0.z - 1.7, cleared: false };
+  for (let i = 0; i < N; i++) box3(C.x + (i % 2 ? 1.25 : -1.25), y + (i + 1) * .9 - .25, C.z + 1 + i * 1.15, 2.3, .5, 1.6, i % 2 ? "#B197FC" : "#9775FA");
+  const zt = C.z + 1 + (N - 1) * 1.15 + 2.6, cpTop = new THREE.Vector3(C.x, y + H, zt);
+  const fl = flag3(C.x + 2.1, y + H, zt - 1, .9, .56, "#ADB5BD", 2.5), ring = ring3(C.x, y + H + .02, zt, "#9BE7FF");
+  box3(C.x, y + H - .3, zt, 5, .6, 3, "#E9ECEF", "solid", { cp: cpTop, flag: fl, ring });
+  box3(C.x, y + H / 2 - 2.3, zt - .5, 1.3, H + 4, 1.3, "#ADB5BD", "deco"); box3(C.x, y + H - .15, zt + 2.5, 1.4, .3, 2, "#FFD43B");
+  st.Q = itemSet(takeItem(null, false)); const n = st.Q.labels.length, PW = 3, GAP = .5, PD = 6, WW = n * PW + (n - 1) * GAP, zp0 = zt + 2.5, zc = zp0 + PD / 2, pools = [];
+  for (let i = 0; i < n; i++) {
+    const x = C.x + WW / 2 - PW / 2 - i * (PW + GAP), b = box3(x, y - .3, zc, PW, .6, PD, null, "solid", { dyn: true });
+    const m = new THREE.Mesh(W.gbox, glassMat(LANE_C[i], true)); m.scale.set(PW, .6, PD); m.position.set(x, y - .3, zc); m.receiveShadow = true; W.scene.add(m); b.m = m; b.sp = { st, i };
+    const lab = new THREE.Mesh(new THREE.PlaneGeometry(2.4, 2.4), new THREE.MeshBasicMaterial({ map: bigLetterTex(i), transparent: true, depthWrite: false })); lab.rotation.set(-Math.PI / 2, 0, Math.PI); lab.position.set(x, y + .02, zc); W.scene.add(lab);
+    pools.push({ b, lab, x });
+  }
+  const wz = zp0 + PD + .25, wall = box3(C.x, y + (H + 1.5) / 2 - .4, wz, WW + 3, H + 1.5, .5, "#5C6B8A", "solid", { dyn: true });
+  [-1, 1].forEach(s => box3(C.x + s * (WW / 2 + .2), y - .1, zc, .2, .5, PD, "#FFFFFF", "deco", { fx: "" }));
+  st.tick = () => {
+    const P = W.p, pos = P.pos; if (st.cleared || W.done) return false;
+    if (P.ground && P.on && P.on.sp && P.on.sp.st === st && !W.wrongGate) {
+      const i = P.on.sp.i, pl = pools[i]; splash3(pos.x, y, pos.z);
+      if (i === st.Q.cor) {
+        st.cleared = true; W.right++; W.cp = new THREE.Vector3(pl.x, y, zc); pl.b.m.material = glassMat("#40C057", true);
+        wall.off = true; wall.m.visible = false; confetti3(C.x, y + 3, wz, ["#FFD43B", "#4DABF7", "#FFFFFF"], 30); stOk("Точно в ціль! Стіна відчинилась", 8); return false;
+      }
+      stWrong(cpTop, st.Q, "Не той басейн!", () => { st.Q = itemSet(takeItem(n, null)); }, .5); return false;
+    }
+    if (pos.z > st.z0 && pos.z < wz && !W.wrongGate) { stAsk(st.Q, "Дропер · піднімись на вежу і стрибни в басейн з правильною відповіддю"); return true; }
+    return false;
+  };
+  W.sts.push(st); C.z = wz + 1.1; stExit(C, y);
+}
+/* ---- Кольорові блоки: встигни стати на колір правильної відповіді, поки решта не впала ---- */
+function stBlocks(C, rng, yg) {
+  const y = C.y, cp = stEntry(C, "КОЛЬОРОВІ БЛОКИ", "стань на колір відповіді", "#E64980"), S2 = 4.6, G = .25, off = S2 / 2 + G / 2, T = yg ? 11 : 8;
+  const Q0 = itemSet(takeItem(null, false)), n = Q0.labels.length, zc = C.z + 1 + S2 + G / 2, zE = zc + S2 + G / 2;
+  const st = { kind: "blocks", z0: cp.z - 1.7, ph: "idle", t: 0, Q: Q0, pads: [], cleared: false, sec: -1 };
+  const lay = n === 2 ? [[off, 0, S2, S2 * 2 + G], [-off, 0, S2, S2 * 2 + G]] : [[off, -off, S2, S2], [-off, -off, S2, S2], [off, off, S2, S2], [-off, off, S2, S2]];
+  lay.forEach(([dx, dz, w, d], i) => {
+    const live = i < n, b = box3(C.x + dx, y - .4, zc + dz, w, .8, d, live ? LANE_C[i] : "#868E96", "solid", { dyn: true, fx: "b" }); b.sb = st;
+    let lab = null; if (live) { lab = new THREE.Mesh(new THREE.PlaneGeometry(2.6, 2.6), new THREE.MeshBasicMaterial({ map: bigLetterTex(i), transparent: true, depthWrite: false })); lab.rotation.set(-Math.PI / 2, 0, Math.PI); lab.position.set(C.x + dx, y + .02, zc + dz); W.scene.add(lab); }
+    st.pads.push({ b, lab, i, live, y0: y - .4, drop: false });
+  });
+  const br = box3(C.x, y - .4, zE + 3, 2.6, .8, 6, "#B2F2BB", "solid", { dyn: true, off: true }); br.m.visible = false;
+  const reset = () => { st.pads.forEach(p => { p.b.off = false; p.drop = false; if (p.lab) p.lab.visible = true; }); st.Q = itemSet(takeItem(n, null)); st.ph = "idle"; };
+  W.anim.push(dt => st.pads.forEach(p => { const m = p.b.m, ty = p.drop ? p.y0 - 9 : p.y0; if (p.drop) m.position.y = Math.max(ty, m.position.y - dt * 10); else m.position.y += (ty - m.position.y) * Math.min(1, dt * 7); if (p.lab) p.lab.position.y = m.position.y + .42; }));
+  st.tick = () => {
+    const P = W.p, pos = P.pos, dt = 1 / 60; if (st.cleared || W.done || W.wrongGate) return false;
+    if (st.ph === "idle") {
+      if (P.ground && P.on && P.on.sb === st) { st.ph = "ask"; st.t = T; st.sec = -1; W.stQ = null; }
+      else if (pos.z > st.z0 && pos.z < zE + .5) { stInfo(st, "Кольорові блоки", "Зайди на блоки — з’явиться питання. Встигни стати на колір правильної відповіді, поки решта не впала!"); return true; }
+      else return false;
+    }
+    if (st.ph === "ask") {
+      st.t -= dt; stAsk(st.Q, "Кольорові блоки · стань на колір правильної відповіді", `<div class="ztime"><i style="width:100%"></i><b>${Math.ceil(T)}</b></div>`);
+      const s = Math.ceil(st.t * 4);
+      if (s !== st.sec) { st.sec = s; const qp = document.getElementById("w3q"), bar = qp.querySelector(".ztime i"), num = qp.querySelector(".ztime b"); if (bar) bar.style.width = Math.max(0, st.t / T * 100) + "%"; if (num) num.textContent = Math.max(0, Math.ceil(st.t)); if (s % 4 === 0 && st.t < 3.2 && st.t > 0) beep("tick"); }
+      if (st.t <= 0) {
+        const cor = st.pads[st.Q.cor].b, safe = pos.x > cor.x0 && pos.x < cor.x1 && pos.z > cor.z0 && pos.z < cor.z1 && pos.y > y - .6;
+        st.pads.forEach(p => { if (p.i !== st.Q.cor) { p.b.off = true; p.drop = true; if (p.lab) p.lab.visible = false; } }); beep("pop"); W.shake = .25;
+        if (safe) { st.ph = "drop"; st.t = 1.3; } else { st.ph = "fail"; stWrong(cp, st.Q, "Не той колір!", reset, .8); return false; }
+      }
+      return true;
+    }
+    if (st.ph === "drop") {
+      st.t -= dt; if (st.t > 0) return true;
+      st.cleared = true; W.right++; const cor = st.pads[st.Q.cor].b; W.cp = new THREE.Vector3(cor.x, y, cor.z);
+      st.pads.forEach(p => { p.b.off = false; p.drop = false; p.b.m.material = M3(p.i === st.Q.cor ? "#40C057" : "#ADB5BD", null, "b"); if (p.lab) p.lab.visible = false; });
+      br.off = false; br.m.visible = true; stOk("Встиг! Міст до виходу відкрито", 8);
+    }
+    return false;
+  };
+  W.sts.push(st); C.z = zE + 6; stExit(C, y);
+}
+/* ---- Симулятор: збери 8 біт (один байт), не торкаючись вірусів ---- */
+function stBits(C, rng, yg, easy) {
+  const y = C.y, cp = stEntry(C, "ЗБЕРИ БАЙТ", "8 біт · бережись вірусів", "#0B7A55"), PW = 13, PD = 11, z0 = C.z + .9, zc = z0 + PD / 2, zl = z0 + PD - .3;
+  const st = { kind: "bits", id: W.sts.length, z0: cp.z - 1.7, cleared: false, got: 0, bits: [] };
+  box3(C.x, y - .4, zc, PW, .8, PD, "#22304A", "solid", { fx: "b" });
+  for (let i = 0; i < 5; i++) dbox(C.x - 5 + i * 2.5, y + .012, zc, .08, .02, PD - 1, "#2FB457", { basic: true, fx: "", lod: 1 });
+  for (let i = 0; i < 4; i++) dbox(C.x, y + .012, z0 + 1.6 + i * 2.6, PW - 1, .02, .08, "#2FB457", { basic: true, fx: "", lod: 1 });
+  const spots = []; for (let t = 0; t < 300 && spots.length < 8; t++) { const x = C.x - 5.4 + rng() * 10.8, z = z0 + 1.4 + rng() * (PD - 3.2); if (spots.some(s => Math.hypot(s[0] - x, s[1] - z) < 2.3)) continue; spots.push([x, z]); }
+  spots.forEach(([x, z], i) => st.bits.push({ x, z, got: false, ph: rng() * 6, s: sprite3(letterTex(i % 2 ? "1" : "0", "#0B7A55"), x, y + 1.1, z, .85, .85) }));
+  const nV = easy ? 1 : yg ? 2 : 3;
+  for (let j = 0; j < nV; j++) {
+    const z = z0 + PD * (j + 1) / (nV + 1) + .4, b = box3(C.x, y + .5, z, 1, 1, 1, "#FF3B1F", "lava", { ox: C.x, oz: z, amp: 5, sp: (yg ? .7 : 1) + rng() * .5, ph: rng() * 6.28, t: 0, axis: "x", dx: 0, dz: 0, dyn: true });
+    W.movers.push(b); [-.22, .22].forEach(dx => { dmesh(b.m, null, "#FFFFFF", dx, .14, -.51, .24, .24, .04, { basic: true }, ""); dmesh(b.m, null, "#1E2433", dx, .12, -.535, .1, .1, .02, { basic: true }, ""); });
+  }
+  const gate = box3(C.x, y + 1.6, zl, PW + 4, 3.2, .3, null, "solid", {}), lg = new THREE.Group(); lg.position.set(C.x, y, zl); W.scene.add(lg);
+  for (let i = 0; i < 5; i++) dmesh(lg, null, "#FF3B1F", 0, .4 + i * .6, 0, PW + 4, .1, .1, { basic: true }, ""); [-1, 1].forEach(s => dmesh(lg, null, "#343A40", s * (PW / 2 + 2), 1.6, 0, .3, 3.3, .4));
+  W.anim.push((dt, now) => st.bits.forEach(b => { if (!b.got) b.s.position.y = y + 1.1 + Math.sin(now * 3 + b.ph) * .15; }));
+  st.tick = () => {
+    const pos = W.p.pos; if (st.cleared || W.done || pos.z < st.z0 || pos.z > zl + 1) return false;
+    st.bits.forEach(b => { if (!b.got && Math.hypot(b.x - pos.x, b.z - pos.z) < 1 && Math.abs(pos.y - y) < 2.2) { b.got = true; b.s.visible = false; st.got++; beep("coin"); sparkle3(b.x, y + 1.1, b.z, "#B2F2BB", 8); addXP(1); } });
+    if (st.got >= st.bits.length) { st.cleared = true; gate.off = true; lg.visible = false; stOk("Байт зібрано! 8 біт = 1 байт. Лазер вимкнено", 8); return false; }
+    stInfo("bits" + st.id + ":" + st.got, "Симулятор · збери байт", `Зібрано біт: ${st.got} з ${st.bits.length}. Не торкайся вірусів!`); return true;
+  };
+  W.sts.push(st); C.z = zl + 1.05; stExit(C, y);
+}
+const ST = { glass: stGlass, drop: stDrop, blocks: stBlocks, bits: stBits };
+/* конвеєр: стрічки зносять убік */
+SEG.conv = function (C, r, g, col, yg) {
+  for (let i = 0; i < 3; i++) {
+    C.z += 1.5; const dir = i % 2 ? -1 : 1, len = 4.4, v = (yg ? 1.3 : 1.9 + g * .12) * dir, zc = C.z + len / 2;
+    box3(C.x, C.y - .4, zc, 3.8, .8, len, "#3D4A66", "solid", { dx: v / 60, dz: 0, fx: "b" });
+    for (let j = 0; j < 3; j++) [-1, 1].forEach(s => box3(C.x + dir * (j - 1) * 1.1, C.y + .012, zc + s * .45, .12, .02, 1.1, "#FFD43B", "deco", { basic: true, fx: "", r: [0, s * dir * -.7, 0] }));
+    if (i !== 1) coin3(C.x, C.y + 1.3, zc); C.z += len;
+  }
+  C.z += 1.4; box3(C.x, C.y - .4, C.z + 1.6, 3.4, .8, 3.2, col); C.z += 3.2;
 };
 /* ---------- гаманець і магазин Біта (3D) ---------- */
 const SHOP3 = [
@@ -5288,14 +5457,15 @@ function gateSet(g, it) {
 }
 function obbyTick(prevZ) {
   if (W.mtick) return W.mtick(prevZ);
-  const P = W.p, pos = P.pos, g = W.gates[W.gi];
+  const P = W.p, pos = P.pos, g = W.gates[W.gi], sOn = W.sts && W.sts.length ? stTick(prevZ) : false;
   if (g && !g.cleared && !W.wrongGate && prevZ <= g.wz && pos.z > g.wz) {
     const i = g.lanes.findIndex(L => pos.x >= L.x0 && pos.x <= L.x1);
     if (i === g.cor) gateOk(g);
     else if (i >= 0) { W.wrongGate = g; W.wrongT = .55; const mm = g.mem[i]; mm.material.color.copy(lin("#FF5252")); g.drop = g.br[i].m; beep("bad"); flash3D("bad"); W.shake = .35; msg3D("Пастка!", "bad"); }
   }
   const qp = document.getElementById("w3q");
-  if (g && !g.cleared && !W.wrongGate && pos.z > g.wz - 17 && pos.z < g.wz + .5) {
+  if (sOn) { /* панель зайнята станцією */ }
+  else if (g && !g.cleared && !W.wrongGate && pos.z > g.wz - 17 && pos.z < g.wz + .5) {
     if (W.qShown !== g.item) { W.qShown = g.item; const x = g.item.x;
       qp.dataset.say = x[0] + ". " + g.labels.map((t, i) => `${LETTERS[i]}: ${t}`).join(". ");
       qp.innerHTML = `<small>Ворота ${g.gi + 1} з ${W.gates.length} · пройди крізь двері з правильною відповіддю</small><b>${esc(x[0])}</b><ol>${g.labels.map((t, i) => `<li><span style="background:${LANE_C[i % 4]}">${LETTERS[i]}</span>${esc(t)}</li>`).join("")}</ol>`;
@@ -5314,6 +5484,7 @@ function gateOk(g) {
   hud3D(); const q = document.getElementById("w3q"); q.hidden = true;
 }
 function gateWrong(g) {
+  if (g.onWrong) return g.onWrong();
   const it = g.item; W.wrong++; const x = it.x, isQ = it.t === "q", right = isQ ? x[1] : x[1] ? "Правда" : young(W.k) ? "Неправда" : "Міф";
   W.misses.push({ q: x[0], a: right, why: whyOf(it.t, x, W.k) }); if (!it.own && (W.u || it.u)) rvAdd(W.k, W.u || it.u, it.t, x);
   dlgExplain(it, "Ці двері вели в прірву!");
@@ -5331,7 +5502,7 @@ function obbyFinish() {
   all[key] = list; store.set("obby", all);
   const recNew = saveRec("obby", ms, (v, c) => v < c);
   addXP(30 + W.coinsN); stat("games", 1); stat("obby", 1); misEvent("obby", 1); walletAdd(W.coinsN + 10);
-  sheetSend({ k: W.k, u: W.u, game: "Обби 3D", res: fmtMs(ms) + (W.wrong ? ` · хибних дверей ${W.wrong}` : ""), code: obbyCode(W.k, W.u, ms), stars: firstOb ? 2 : 0 });
+  sheetSend({ k: W.k, u: W.u, game: "Обби 3D", res: fmtMs(ms) + (W.wrong ? ` · помилок ${W.wrong}` : ""), code: obbyCode(W.k, W.u, ms), stars: firstOb ? 2 : 0 });
   const o = { k: W.k, u: W.u, ms, coins: W.coinsN, wrong: W.wrong, falls: W.falls, right: W.right, gates: W.gates.length, misses: W.misses, at, list, recNew };
   setTimeout(() => { if (S.view === "obby") obbyResult(o); }, 1300);
 }
@@ -5341,7 +5512,7 @@ function obbyResult(o) {
   app.innerHTML = `<div class="wrap stage" style="padding-bottom:40px"><div class="result">
     ${bot("happy")}<h2>${o.wrong ? "Фініш!" : "Фініш без жодної помилки!"}</h2><div class="note">${o.k} клас · урок ${o.u} · Обби уроку</div>${starsHtml(st)}
     <div class="rtiles"><div class="rtile" style="--c:#0B7A55"><span>Час</span><b>${fmtMs(o.ms)}</b></div><div class="rtile" style="--c:var(--gold-edge)"><span>Монети</span><b>${o.coins}</b></div>
-      <div class="rtile" style="--c:var(--bad)"><span>Хибні двері</span><b>${o.wrong}</b></div><div class="rtile" style="--c:#1FA7E0"><span>Падіння</span><b>${Math.max(0, o.falls - o.wrong)}</b></div><div class="rtile" style="--c:#8B5CF6"><span>Досвід</span><b>+${S.gain || 0}</b></div></div>
+      <div class="rtile" style="--c:var(--bad)"><span>Помилки</span><b>${o.wrong}</b></div><div class="rtile" style="--c:#1FA7E0"><span>Падіння</span><b>${Math.max(0, o.falls - o.wrong)}</b></div><div class="rtile" style="--c:#8B5CF6"><span>Досвід</span><b>+${S.gain || 0}</b></div></div>
     ${o.recNew ? `<p class="grade"><b>Новий рекорд!</b></p>` : ""}
     <div class="code"><span>${store.get("name", "") ? esc(store.get("name", "")) + " · " : ""}код рекорду для вчителя</span><strong>${obbyCode(o.k, o.u, o.ms)}</strong></div>
     <p class="note walletn">${IC.coin}<span>+${o.coins + 10} ${plural(o.coins + 10, ["монета", "монети", "монет"])} у гаманець (разом ${wallet()}). Витрачай їх у магазині Біта — у Світі класу або в профілі.</span></p>
