@@ -7471,6 +7471,11 @@ function blockBuild(bk, ctx) {
   else if (bk.id === "E") { flat((bk.ox - pad + P.x1) / 2, rz0, (bk.ox - pad) - P.x1, 2.8); bridge3(P.x1, bk.x0, rz0 - 1.8, rz0 + 1.8); }
   else if (bk.id === "S") { flat(0, (rz0 + P.z1) / 2, 2.8, rz0 - P.z1); bridge3(-1.8, 1.8, P.z1, bk.z0i); }
   else { flat(0, (rz0 + P.z0) / 2, 2.8, P.z0 - rz0); bridge3(-1.8, 1.8, bk.z1i, P.z0); }
+  { const nm = "ОСТРІВ: " + D.n.toUpperCase();
+    if (bk.id === "W") { archway3(bk.x1 - 1.6, rz0, true, D.col, nm); archway3(P.x0 + 1.6, rz0, true, D.col, ""); }
+    else if (bk.id === "E") { archway3(bk.x0 + 1.6, rz0, true, D.col, nm); archway3(P.x1 - 1.6, rz0, true, D.col, ""); }
+    else if (bk.id === "S") { archway3(0, bk.z0i + 1.6, false, D.col, nm); archway3(0, P.z1 - 1.6, false, D.col, ""); }
+    else { archway3(0, bk.z1i - 1.6, false, D.col, nm); archway3(0, P.z0 + 1.6, false, D.col, ""); } }
   /* ворота боса: за кінцем дороги останнього ряду */
   const rl = bk.rows - 1, rsl = bk.sr ? rl % 2 === 0 : rl % 2 === 1, gx = bk.ox + (rsl ? -1 : 1) * (pad + 4), gz = bk.last - 3.4;
   flat(bk.ox + (rsl ? -1 : 1) * (pad + 2.5), gz, 5, 2.8); bossGate3(bk.ch === undefined ? 1 : bk.ch, gx, gz);
@@ -7482,13 +7487,45 @@ function blockBuild(bk, ctx) {
   else { beach3(bk.x0 - 1.8, mz); }
   landmark3(bk, ctx);
 }
+/* світловий стовп-орієнтир: видно з будь-якої точки архіпелагу */
+function skyBeam3(x, z, col, h) {
+  const m = new THREE.Mesh(new THREE.CylinderGeometry(1.9, 2.6, h, 20, 1, true), new THREE.ShaderMaterial({ uniforms: { uTime: W.uTime, c: { value: new THREE.Color(col) } }, transparent: true, depthWrite: false, blending: THREE.AdditiveBlending, side: THREE.DoubleSide,
+    vertexShader: `varying vec2 vUv; void main() { vUv = uv; gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.); }`,
+    fragmentShader: `uniform float uTime; uniform vec3 c; varying vec2 vUv; void main() { float a = pow(1. - vUv.y, 1.5) * (.34 + .07 * sin(uTime * 2.1)) * (.7 + .3 * sin(vUv.x * 40. + uTime * 1.6 + vUv.y * 9.)); gl_FragColor = vec4(c, a); }` }));
+  m.position.set(x, h / 2, z); m.renderOrder = 3; m.frustumCulled = false; W.scene.add(m); W.deco.push(m); return m;
+}
+/* оглядова вежа зі спіральними сходами і монетою нагорі (вертикаль і нагорода) */
+function lookout3(x, z, col, id, H = 7.15) {
+  const n = 11, rise = H / n, L1 = { lod: 1 };
+  W.noTree.push([x, z, 5.2]); box3(x, H / 2, z, 1.1, H, 1.1, "#EFE9DA", "solid", { fx: "b" });
+  for (let i = 0; i < n; i++) { const a = i * .7 + .4, sx = x + Math.cos(a) * 2.5, sz = z + Math.sin(a) * 2.5; box3(sx, (i + 1) * rise - .17, sz, 1.7, .34, 1.7, i % 2 ? "#D9C89C" : "#E9DDB8", "solid", { fx: "nb" }); }
+  const a = n * .7 + .4, tx = x + Math.cos(a) * 2.5, tz = z + Math.sin(a) * 2.5; box3(x, H - .2, z, 4.2, .4, 4.2, col, "solid", { fx: "b" }); void tx; void tz;
+  [[-1, -1], [1, -1], [-1, 1], [1, 1]].forEach(([p, q]) => dbox(x + p * 1.95, H + .5, z + q * 1.95, .14, 1, .14, "#E8ECF2", L1)); dbox(x, H + 1.1, z, 4.2, .12, .12, "#E8ECF2", L1);
+  dbox(x, H + 2.4, z, .1, 2.6, .1, "#E8ECF2"); dbox(x + .7, H + 3.2, z, 1.3, .8, .06, col, { fx: "" });
+  const c = coin3(x, H + 1.3, z); c.id = "lk" + id;
+}
+/* арка-вхід на міст: колір розділу, назва острова */
+function archway3(x, z, alongX, col, label) {
+  const o = 2.6, L1 = { lod: 1 };
+  [-1, 1].forEach(s => { const px = alongX ? x : x + s * o, pz = alongX ? z + s * o : z; dbox(px, 2.3, pz, .8, 4.6, .8, "#F1F3F5", { fx: "b" }); box3(px, 2.3, pz, .8, 4.6, .8, null); shp("sph", px, 4.9, pz, .5, .5, .5, col, L1); });
+  dbox(x, 4.9, z, alongX ? .9 : 2 * o + 1.3, 1, alongX ? 2 * o + 1.3 : .9, col, { fx: "b" }); dbox(x, 5.55, z, alongX ? .5 : 2 * o + .8, .22, alongX ? 2 * o + .8 : .5, "#FFFFFF", L1);
+  if (label) sprite3(signTex(label, "", col), x, 6.9, z, 3.6, 1.8);
+}
+/* оглядовий пагорб із трьох ярусів: прапор, монета, дерево */
+function hill3(x, z, col, id, rng) {
+  W.noTree.push([x, z, 8.6]); [[12, 1], [8.4, 2], [4.8, 3]].forEach(([w, h]) => box3(x, h / 2, z, w, h, w, W.seas.grass, "solid", { fx: "gb" }));
+  dbox(x + 1.2, 4.6, z, .1, 3.2, .1, "#E8ECF2"); dbox(x + 1.9, 5.7, z, 1.4, .9, .06, col, { fx: "" }); trees3([[x - 1.1, 3, z + .9, .9, 0]], false, rng, true);
+  const c = coin3(x, 4.1, z - 1); c.id = "hl" + id;
+}
 /* візитівка острова: велика споруда на вільному місці далі від центру */
 function landmark3(bk, ctx) {
   const I = { x0: bk.x0, x1: bk.x1, z0: bk.z0i, z1: bk.z1i }, R = 5; let best = null, bd = -1;
   for (let x = I.x0 + 6; x <= I.x1 - 6; x += 2) for (let z = I.z0 + 6; z <= I.z1 - 6; z += 2) {
     if (ctx.nearRoad(x, z, R) || W.houses.some(h => Math.abs(h.x - x) < 7.5 && Math.abs(h.z - z) < 8) || W.noTree.some(q => Math.hypot(q[0] - x, q[1] - z) < q[2] + R - 1) || (W.bgates || []).some(g => Math.hypot(g.x - x, g.z - z) < 10)) continue;
     const dd = Math.hypot(x - 0, z - 18); if (dd > bd) { bd = dd; best = [x, z]; } }
-  if (!best) return; const [x, z] = best, D = CH_DEF[bk.ch - 1], L1 = { lod: 1 }, rng = ctx.rng; W.noTree.push([x, z, R + 1.5]);
+  if (!best) return; const [x, z] = best, D = CH_DEF[bk.ch - 1], L1 = { lod: 1 }, rng = ctx.rng; W.noTree.push([x, z, R + 1.5]); skyBeam3(x, z, D.col, 70);
+  { const cx0 = (I.x0 + I.x1) / 2, cz0 = (I.z0 + I.z1) / 2, cand = []; for (let k = 0; k < 8; k++) { const a = k / 8 * 6.283; cand.push([x + Math.cos(a) * 11, z + Math.sin(a) * 11]); } cand.sort((p, q) => Math.hypot(p[0] - cx0, p[1] - cz0) - Math.hypot(q[0] - cx0, q[1] - cz0));
+    const ok = cand.find(([px, pz]) => px > I.x0 + 6 && px < I.x1 - 6 && pz > I.z0 + 6 && pz < I.z1 - 6 && !ctx.nearRoad(px, pz, 4.5) && !W.houses.some(h => Math.abs(h.x - px) < 9 && Math.abs(h.z - pz) < 9.5) && !W.noTree.some(q => Math.hypot(q[0] - px, q[1] - pz) < q[2] + 3.5) && !(W.bgates || []).some(g => Math.hypot(g.x - px, g.z - pz) < 9)); if (ok) lookout3(ok[0], ok[1], D.col, bk.id); }
   if (bk.id === "W") { /* піксельна вежа-глюк */
     const bl = ["#4DABF7", "#339AF0", "#74C0FC", "#1C7ED6"], fl = [];
     for (let i = 0; i < 8; i++) { const w = 4.2 - i * .38, o = (i % 3 - 1) * .45; dbox(x + o, .8 + i * 1.5, z - o * .6, w, 1.5, w, bl[i % 4], { fx: "b" }); }
@@ -7568,6 +7605,7 @@ function plazaScene(k, ctx) {
   /* прапори розділів між ліхтарями */
   for (let a = 0; a < 8; a++) { const ang = a / 8 * 6.283 + .39 + .39, x = Math.cos(ang) * 14.6, z = cz + Math.sin(ang) * 14.6; if (ctx.nearRoad(x, z, 1.4) || Math.hypot(x, z - (cz - 12.5)) < 3.5 || (Math.abs(x) < 3 && z > cz + 11)) continue;
     const col = CH_DEF[a % 4].col, rot = -ang + Math.PI / 2; dbox(x, 2, z, .12, 4, .12, "#E8ECF2"); dbox(x, 4.1, z, .3, .3, .3, "#FFD43B"); dbox(x + Math.cos(rot) * .02, 3.15, z - Math.sin(rot) * .02, .06, 1.7, .9, col, { fx: "" }); dbox(x, 2.35, z, .08, .12, .96, "#FFFFFF", { fx: "" }); }
+  hill3(-32, 32, CH_DEF[0].col, 0, ctx.rng); hill3(32, 32, CH_DEF[2].col, 1, ctx.rng);
   /* пам'ятник Біту: золотий робот на п'єдесталі */
   { const bx = 7.4, bz = cz + 7.6; W.noTree.push([bx, bz, 2.6]); shp("cyl", bx, .3, bz, 3.4, .6, 3.4, "#B8C0CC"); shp("cyl", bx, .9, bz, 2.4, .6, 2.4, "#CED4DA"); box3(bx, .6, bz, 3, 1.2, 3, null);
     const G = "#FFD34D", G2 = "#F0A81C";
