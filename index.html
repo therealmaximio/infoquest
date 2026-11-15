@@ -1288,6 +1288,14 @@ body.w3d-on{overflow:hidden}
 .cmod .ce svg{width:20px;height:20px;flex:none;color:#E0A100}
 .cmod-q{font-size:64px;font-weight:900;opacity:.35}
 .cmod.lock p{margin:6px 0}
+.ghrow{display:flex;align-items:center;gap:10px;padding:8px 10px;border:2px solid var(--line);border-radius:12px;margin-bottom:6px;cursor:pointer}
+.ghrow span{flex:1;min-width:0;display:grid;gap:1px}
+.ghrow small{font-size:12px;color:var(--muted);font-weight:700}
+.ghrow input{width:18px;height:18px;accent-color:var(--k,#5F3DC4)}
+.ghlist{max-height:240px;overflow:auto}
+.w3chip.ahead{color:#69DB7C}.w3chip.behind{color:#FFA8A8}
+.ghcmp{font-weight:800}.ghcmp.win{color:var(--ok)}
+@media(max-width:560px){#w3gh{display:none}}
 </style>
 
 <div id="app"></div>
@@ -1841,6 +1849,7 @@ function renderLesson() {
     tuLink(k, l) && `<a class="bigg" href="#k${k}-malyuy" style="--gc:#E64980;--gce:#B02A5E"><span class="bgi">${IC.gfx}</span><span><b>Малюй з Бітом</b><small>Малюнки командами: цикли, кути, процедури</small></span></a>`,
     ...labLinks(k, l).map(L => `<a class="bigg" href="#k${k}-lab-${L.id}" style="--gc:${L.c};--gce:${L.ce}"><span class="bgi">${labIcon(L.id, 32)}</span><span><b>${esc(L.t)}</b><small>${esc(L.d)}</small></span></a>`),
     canObby(P) && `<button class="bigg" data-act="obby" style="--gc:#0B7A55;--gce:#055238"><span class="bgi">${IC.cube}</span><span><b>Обби уроку · 3D</b><small>Паркур, двері з питаннями і міні-ігри: скляний міст, дропер, кольорові блоки, «збери байт»</small></span>${rec.obby ? `<span class="rec">Рекорд: ${fmtMs(rec.obby)}</span>` : ""}</button>`,
+    canObby(P) && ghTile(k, S.u),
     canMil(P) && `<button class="bigg" data-act="mil-setup" style="--gc:#1E3A8A;--gce:#0F1F5C"><span class="bgi">${IC.diamond}</span><span><b>Мільйонер</b><small>12 питань від легких до складних і три підказки</small></span>${rec.mil ? `<span class="rec">Рекорд: ${rec.mil}/12</span>` : ""}</button>`,
     canBoss(P) && `<button class="bigg" data-act="boss-setup" style="--gc:#B3261E;--gce:#7F1A15"><span class="bgi">${IC.bug}</span><span><b>Бос уроку</b><small>Правильні відповіді б’ють боса. Сам або командами на дошці</small></span>${rec.boss ? `<span class="rec">Перемог: ${rec.boss}</span>` : ""}</button>`
   ].filter(Boolean).join("");
@@ -2952,6 +2961,7 @@ const ACH = [
   { id: "cards10", t: "Колекціонер", d: "Збери 10 карток термінів", i: "cards", c: "#1C7ED6", v: s => s.cards || 0, n: 10 },
   { id: "cards50", t: "Хранитель знань", d: "Збери 50 карток термінів", i: "cards", c: "#8E44D6", v: s => s.cards || 0, n: 50 },
   { id: "cardsL", t: "Легендарна знахідка", d: "Відкрий легендарну картку", i: "diamond", c: "#E0A100", v: s => s.cardsL || 0, n: 1 },
+  { id: "ghost", t: "Обігнав призрака", d: "Обжени в обби призрака друга", i: "flame", c: "#5F3DC4", v: s => s.ghostwin || 0, n: 1 },
   { id: "arcade", t: "Гравець на всі руки", d: "Зіграй в усі 6 міні-ігор", i: "pad", c: "#5F3DC4", v: s => s.arcade || 0, n: 6 }
 ];
 function achStats() {
@@ -5200,6 +5210,106 @@ function dlgClose() {
   W.paused = false; W.last = 0; if (D.onClose) D.onClose(!!D.ok);
 }
 
+/* ---------- Гонка з «призраком»: запис забігу в обби й чужі призраки за кодом ---------- */
+const GH_DT = .25;
+function ghAll() { return store.get("ghosts", {}) || {}; }
+function ghEnc(pts) {
+  const out = [], i16 = v => { v = clamp(Math.round(v), -32768, 32767) & 65535; out.push(v >> 8, v & 255); }; let px = 0, py = 0, pz = 0;
+  pts.forEach(([x, y, z], i) => { const dx = x - px, dy = y - py, dz = z - pz;
+    if (i && Math.abs(dx) < 127 && Math.abs(dy) < 127 && Math.abs(dz) < 127) out.push(dx & 255, dy & 255, dz & 255); else { out.push(128); i16(x); i16(y); i16(z); } px = x; py = y; pz = z; });
+  let s = ""; out.forEach(b => s += String.fromCharCode(b)); return btoa(s).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, "");
+}
+function ghDec(str) {
+  try { let t = String(str).replace(/-/g, "+").replace(/_/g, "/"); while (t.length % 4) t += "="; const s = atob(t), b = []; for (let i = 0; i < s.length; i++) b.push(s.charCodeAt(i));
+    const pts = []; let i = 0, x = 0, y = 0, z = 0; const s16 = () => { const v = (b[i] << 8) | b[i + 1]; i += 2; return v > 32767 ? v - 65536 : v; };
+    while (i < b.length && pts.length < 6000) { if (b[i] === 128) { i++; if (i + 6 > b.length) break; x = s16(); y = s16(); z = s16(); } else { if (i + 3 > b.length) break; const d = v => v > 127 ? v - 256 : v; x += d(b[i]); y += d(b[i + 1]); z += d(b[i + 2]); i += 3; } pts.push([x / 10, y / 10, z / 10]); }
+    return pts; } catch (e) { return []; }
+}
+function ghKey(k, u) { return k + "-" + u; }
+function ghList(k, u) { const g = ghAll()[ghKey(k, u)] || {}, out = []; if (g.mine) out.push({ id: "mine", mine: 1, ...g.mine }); (g.others || []).forEach(o => out.push({ id: o.id, ...o })); return out; }
+function ghSelected(k, u) {
+  const g = ghAll()[ghKey(k, u)] || {}, list = ghList(k, u); if (g.sel === "off" || !list.length) return null;
+  return list.find(x => x.id === g.sel) || list.find(x => x.mine) || list[0];
+}
+function ghSetSel(k, u, sel) { const a = ghAll(), key = ghKey(k, u), g = a[key] || (a[key] = {}); g.sel = sel; store.set("ghosts", a); }
+function ghSaveMine(k, u, ms, pts, force) {
+  const a = ghAll(), key = ghKey(k, u), g = a[key] || (a[key] = {});
+  if (g.mine && !force && g.mine.ms <= ms) return false;
+  g.mine = { ms, tr: ghEnc(pts), n: store.get("name", "") || "Я", at: Date.now() }; store.set("ghosts", a); return true;
+}
+function ghCode(k, u, o) { const body = JSON.stringify({ k, u, ms: o.ms, n: o.n, t: o.tr }); return "IQG1-" + hid(body).toUpperCase() + "-" + bkB64(body); }
+function ghParse(code) {
+  const m = String(code || "").replace(/\s+/g, "").match(/^IQG1-([0-9A-Z]+)-([A-Za-z0-9_-]+)$/); if (!m) return { err: "Це не схоже на код призрака. Він починається з IQG1-" };
+  let body, j; try { body = bkFromB64(m[2]); j = JSON.parse(body); } catch (e) { return { err: "Код пошкоджений — схоже, його скопіювали не повністю." }; }
+  if (hid(body).toUpperCase() !== m[1] || !j || !DATA[j.k] || !lessonOf(j.k, j.u) || !(j.ms > 0) || typeof j.t !== "string" || ghDec(j.t).length < 4) return { err: "Код пошкоджений або не належить цій версії гри." };
+  return { k: +j.k, u: +j.u, ms: +j.ms, n: String(j.n || "Друг").slice(0, 24), tr: j.t };
+}
+function ghAddOther(p) {
+  const a = ghAll(), key = ghKey(p.k, p.u), g = a[key] || (a[key] = {}); g.others = g.others || [];
+  const id = "g" + hid(p.n + p.ms + p.tr.slice(0, 40)); g.others = g.others.filter(o => o.id !== id); g.others.unshift({ id, ms: p.ms, tr: p.tr, n: p.n, at: Date.now() }); g.others = g.others.slice(0, 6); g.sel = id; store.set("ghosts", a); return id;
+}
+/* ---- у 3D ---- */
+function ghInit() {
+  W.rec = { s: [], n: 0 }; const sel = ghSelected(W.k, W.u); if (!sel) return;
+  const pts = ghDec(sel.tr); if (pts.length < 3) return;
+  const g = new THREE.Group(), mat = new THREE.MeshBasicMaterial({ color: lin("#9ED6FF"), transparent: true, opacity: .4, depthWrite: false });
+  [[.72, .9, .42, 0, 1.05, 0], [.62, .55, .55, 0, 1.78, 0], [.22, .7, .22, -.2, .35, 0], [.22, .7, .22, .2, .35, 0], [.2, .7, .2, -.5, 1.1, 0], [.2, .7, .2, .5, 1.1, 0]].forEach(([w, h, d, x, y, z]) => { const m = new THREE.Mesh(W.gbox, mat); m.scale.set(w, h, d); m.position.set(x, y, z); g.add(m); });
+  const label = (sel.mine ? "Мій рекорд" : sel.n) + " · " + fmtMs(sel.ms), lab = sprite3(texText(256, 84, (c, w, h) => { rrect(c, 4, 4, w - 8, h - 8, 20); c.fillStyle = "rgba(24,32,58,.88)"; c.fill(); fitDraw(c, label, w / 2, h / 2 + 1, w - 26, h - 18, 36, 16, "#CFEAFF"); }), 0, 2.85, 0, 2.2, .72); g.add(lab);
+  g.position.set(pts[0][0], pts[0][1], pts[0][2]); W.scene.add(g);
+  W.ghost = { g, pts, n: sel.mine ? "Мій рекорд" : sel.n, ms: sel.ms, mine: !!sel.mine, face: 0, told: 0, hudT: 0 };
+  const hud = document.createElement("span"); hud.className = "w3chip"; hud.id = "w3gh"; hud.innerHTML = `${IC.users}<b>${esc(W.ghost.n)}</b>`;
+  const tm = document.getElementById("w3time"); if (tm && tm.parentNode) tm.parentNode.insertBefore(hud, tm);
+}
+function ghTick(dt) {
+  const R = W.rec; if (R && W.started && !W.done) { const idx = Math.floor(W.time / GH_DT); while (R.n <= idx && R.n < 6000) { const p = W.p.pos; R.s.push([Math.round(p.x * 10), Math.round(p.y * 10), Math.round(p.z * 10)]); R.n++; } }
+  const G = W.ghost; if (!G) return; if (!W.started || W.done) return;
+  const t = W.time / GH_DT, i = Math.floor(t), f = t - i, P = G.pts, a = P[Math.min(i, P.length - 1)], b = P[Math.min(i + 1, P.length - 1)], jump = Math.hypot(b[0] - a[0], b[2] - a[2]) > 6 || Math.abs(b[1] - a[1]) > 8, k = jump ? 0 : f;
+  const x = a[0] + (b[0] - a[0]) * k, y = a[1] + (b[1] - a[1]) * k, z = a[2] + (b[2] - a[2]) * k, dx = b[0] - a[0], dz = b[2] - a[2];
+  G.g.position.set(x, y, z); if (!jump && (Math.abs(dx) + Math.abs(dz)) > .05) G.face = Math.atan2(dx, dz); G.g.rotation.y += angDiff(G.face, G.g.rotation.y) * Math.min(1, dt * 8);
+  const end = i >= P.length - 1; if (end && !G.told) { G.told = 1; msg3D(`${G.mine ? "Твій рекорд" : "Призрак"} уже на фініші!`, ""); }
+  G.hudT -= dt; if (G.hudT <= 0) { G.hudT = .3; const el = document.getElementById("w3gh"); if (el) { const d = W.p.pos.z - z, s = Math.abs(d) < 2 ? "поруч" : d > 0 ? `+${Math.round(d)} м` : `−${Math.round(-d)} м`; el.className = "w3chip " + (d >= 2 ? "ahead" : d <= -2 ? "behind" : ""); el.innerHTML = `${IC.users}<b>${esc(G.n)}</b> ${s}`; } }
+}
+function ghFinish(ms) {
+  const R = W.rec; let gh = null; if (!R) return { gh, saved: false };
+  const p = W.p.pos; R.s.push([Math.round(p.x * 10), Math.round(p.y * 10), Math.round(p.z * 10)]);
+  if (W.ghost) gh = { n: W.ghost.n, ms: W.ghost.ms, d: ms - W.ghost.ms, mine: W.ghost.mine };
+  const saved = ghSaveMine(W.k, W.u, ms, R.s);
+  if (gh && !gh.mine && gh.d < 0) stat("ghostwin", 1);
+  return { gh, saved };
+}
+/* ---- вікно «Призраки» ---- */
+function ghDlg(k, u) {
+  const g = ghAll()[ghKey(k, u)] || {}, list = ghList(k, u), sel = ghSelected(k, u), L = lessonOf(k, u);
+  modal(`<h3 style="margin:0 0 4px">Гонка з призраком</h3><p class="note" style="margin:0 0 10px">${k} клас · урок ${u}${L ? " · " + esc(cleanTopic(L.t)) : ""}. Призрак бігтиме поруч із тобою в обби й покаже, де ти попереду, а де позаду.</p>
+    <div class="ghlist" id="ghlist">
+      <label class="ghrow"><input type="radio" name="ghsel" value="off" ${!sel ? "checked" : ""}><span><b>Без призрака</b></span></label>
+      ${list.map(o => `<label class="ghrow"><input type="radio" name="ghsel" value="${o.id}" ${sel && sel.id === o.id ? "checked" : ""}><span><b>${o.mine ? "Мій рекорд" : esc(o.n)}</b><small>${fmtMs(o.ms)}${o.mine ? "" : " · код друга"}</small></span>
+        ${o.mine ? `<button class="btn small ghost" data-act="ghcopy" data-id="mine">Код</button>` : `<button class="icon-btn" data-act="ghdel" data-id="${o.id}" aria-label="Видалити">${IC.x}</button>`}</label>`).join("")}
+      ${list.length ? "" : `<p class="note">Призраків поки немає. Пройди обби цього уроку — і твій забіг стане першим призраком.</p>`}
+    </div>
+    <h4 style="margin:14px 0 6px">Додати призрака друга</h4>
+    <textarea id="ghin" rows="3" placeholder="Встав код IQG1-…" spellcheck="false"></textarea><div id="ghres" class="bkres" aria-live="polite"></div>
+    <div class="row-actions"><button class="btn ghost" data-act="close">Закрити</button><button class="btn ghost" data-act="ghadd">Додати</button><button class="btn" data-act="ghsave">Готово</button></div>`);
+  S.ghCtx = { k, u };
+}
+function ghClick(a, el) {
+  if (a === "ghostdlg") ghDlg(S.k, S.u);
+  else if (a === "ghsave") { const c = S.ghCtx, r = document.querySelector("input[name=ghsel]:checked"); if (c && r) ghSetSel(c.k, c.u, r.value); closeModal(); if (S.view === "lesson") renderLesson(); }
+  else if (a === "ghadd") {
+    const t = document.getElementById("ghin"), box = document.getElementById("ghres"), c = S.ghCtx; if (!t || !box || !c) return true;
+    const p = ghParse(t.value); if (p.err) { box.className = "bkres bad"; box.textContent = p.err; return true; }
+    ghAddOther(p); const same = p.k === c.k && p.u === c.u; toast(same ? `Призрак «${p.n}» додано` : `Призрак «${p.n}» додано до уроку ${p.u} (${p.k} клас)`); if (same) ghDlg(c.k, c.u); else { box.className = "bkres ok"; box.innerHTML = `Призрак «${esc(p.n)}» додано до уроку ${p.u} (${p.k} клас). <a href="#k${p.k}-u${p.u}">Перейти до уроку</a>`; }
+  } else if (a === "ghdel") { const c = S.ghCtx, all = ghAll(), g = all[ghKey(c.k, c.u)]; if (g) { g.others = (g.others || []).filter(o => o.id !== el.dataset.id); if (g.sel === el.dataset.id) g.sel = "mine"; store.set("ghosts", all); ghDlg(c.k, c.u); } }
+  else if (a === "ghcopy") { const c = S.ghCtx, g = (ghAll()[ghKey(c.k, c.u)] || {}).mine; if (!g) return true; const code = ghCode(c.k, c.u, g);
+    (async () => { try { await navigator.clipboard.writeText(code); el.textContent = "Скопійовано"; } catch (e) { const t = document.getElementById("ghin"); if (t) { t.value = code; t.select(); } el.textContent = "Код нижче"; } })(); }
+  else return false;
+  return true;
+}
+function ghTile(k, u) {
+  const list = ghList(k, u), mine = list.find(x => x.mine);
+  return `<button class="bigg" data-act="ghostdlg" style="--gc:#5F3DC4;--gce:#3B1E8E"><span class="bgi">${IC.users}</span><span><b>Гонка з призраком</b><small>Побий свій рекорд обби або обжени друга за його кодом</small></span>${mine ? `<span class="rec">${fmtMs(mine.ms)}</span>` : list.length ? `<span class="rec">${list.length}</span>` : ""}</button>`;
+}
+
 /* ---------- обби уроку ---------- */
 function buildObby() {
   const k = W.k, l = lessonOf(k, W.u), P = pool(k, l), rng = seeded(`obby-${k}-${W.u}`), yg = k <= 4, easy = k <= 3;
@@ -5237,10 +5347,10 @@ function buildObby() {
   W.deco.push(water3(mx, minY - 34, zc, 1200, .22, false));
   mountains3(mx, zc, Math.max(125, len / 2 + 70), minY - 34, 28, er);
   clouds3(mx, zc, len / 2 + 70, [24, 30, minY - 22], er);
-  hud3D();
+  hud3D(); ghInit();
 }
 function obbyAnim(dt, now) {
-  animRun(dt, now);
+  animRun(dt, now); ghTick(dt);
   const ph = Math.floor(now * 7);
   W.gates.forEach(g => {
     if (g.drop) g.drop.position.y -= dt * 9;
@@ -5847,10 +5957,10 @@ function obbyFinish() {
   const firstOb = !((store.get("obby", {}) || {})[key] || []).length;
   const all = store.get("obby", {}), list = (all[key] || []).concat([{ n: name, t: ms, c: W.coinsN, w: W.wrong, at }]).sort((a, b) => a.t - b.t).slice(0, 10);
   all[key] = list; store.set("obby", all);
-  const recNew = saveRec("obby", ms, (v, c) => v < c);
+  const recNew = saveRec("obby", ms, (v, c) => v < c), gf = ghFinish(ms);
   addXP(30 + W.coinsN); stat("games", 1); stat("obby", 1); misEvent("obby", 1); walletAdd(W.coinsN + 10);
   sheetSend({ k: W.k, u: W.u, game: "Обби 3D", res: fmtMs(ms) + (W.wrong ? ` · помилок ${W.wrong}` : ""), code: obbyCode(W.k, W.u, ms), stars: firstOb ? 2 : 0 });
-  const o = { k: W.k, u: W.u, ms, coins: W.coinsN, wrong: W.wrong, falls: W.falls, right: W.right, gates: W.gates.length, misses: W.misses, at, list, recNew };
+  const o = { k: W.k, u: W.u, ms, coins: W.coinsN, wrong: W.wrong, falls: W.falls, right: W.right, gates: W.gates.length, misses: W.misses, at, list, recNew, gh: gf.gh };
   setTimeout(() => { if (S.view === "obby") obbyResult(o); }, 1300);
 }
 function obbyResult(o) {
@@ -5861,6 +5971,8 @@ function obbyResult(o) {
     <div class="rtiles"><div class="rtile" style="--c:#0B7A55"><span>Час</span><b>${fmtMs(o.ms)}</b></div><div class="rtile" style="--c:var(--gold-edge)"><span>Монети</span><b>${o.coins}</b></div>
       <div class="rtile" style="--c:var(--bad)"><span>Помилки</span><b>${o.wrong}</b></div><div class="rtile" style="--c:#1FA7E0"><span>Падіння</span><b>${Math.max(0, o.falls - o.wrong)}</b></div><div class="rtile" style="--c:#8B5CF6"><span>Досвід</span><b>+${S.gain || 0}</b></div></div>
     ${o.recNew ? `<p class="grade"><b>Новий рекорд!</b></p>` : ""}
+    ${o.gh ? `<p class="grade ghcmp ${o.gh.d < 0 ? "win" : ""}">${o.gh.d < 0 ? `Ти швидший за «${esc(o.gh.n)}» на ${(-o.gh.d / 1000).toFixed(1)} с!` : `«${esc(o.gh.n)}» швидший на ${(o.gh.d / 1000).toFixed(1)} с — спробуй ще раз`}</p>` : ""}
+    <div class="res-actions" style="margin:6px 0"><button class="btn ghost small" data-act="ghostdlg">${IC.users} Призраки й код для друга</button></div>
     <div class="code"><span>${store.get("name", "") ? esc(store.get("name", "")) + " · " : ""}код рекорду для вчителя</span><strong>${obbyCode(o.k, o.u, o.ms)}</strong></div>
     <p class="note walletn">${IC.coin}<span>+${o.coins + 10} ${plural(o.coins + 10, ["монета", "монети", "монет"])} у гаманець (разом ${wallet()}). Витрачай їх у магазині Біта — у Світі класу або в профілі.</span></p>
     <div class="lb"><p class="lbh">${IC.trophy} Рекорди на цьому пристрої</p><ol>${o.list.slice(0, 5).map((x, i) => `<li class="${i === me ? "me" : ""}"><span class="pl p${i + 1}">${i + 1}</span><b>${esc(x.n)}</b><span class="t">${fmtMs(x.t)}</span><small>${x.c} ${plural(x.c, ["монета","монети","монет"])}${x.w ? ` · ${x.w} ${plural(x.w, ["помилка","помилки","помилок"])}` : ""}</small></li>`).join("")}</ol>
@@ -9249,7 +9361,7 @@ document.addEventListener("click", async e => {
   if (kodClick(a, el)) return;
   if (pyClick(a, el)) return;
   if (shopClick(a, el)) return;
-  if (tuClick(a, el) || labClick(a, el) || mkClick(a, el) || liveClick(a, el) || bkClick(a, el)) return;
+  if (tuClick(a, el) || labClick(a, el) || mkClick(a, el) || liveClick(a, el) || bkClick(a, el) || ghClick(a, el)) return;
   if (a === "mapagain") { S.view = "map"; open3D("obby"); return; }
   if (a === "klagain") { renderKlava(KLS.i); return; }
   if (a === "metagain") { renderMeteor(); return; }
