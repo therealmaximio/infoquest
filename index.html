@@ -1260,6 +1260,34 @@ body.w3d-on{overflow:hidden}
 .kmres a:last-child{border-bottom:0}
 .kmres .t{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-weight:700}
 @media(max-width:560px){.kmadv{flex-wrap:wrap}.kmadv-b{width:100%;justify-content:flex-start}}
+.cgrp{margin-top:6px}
+.cgn{margin-left:auto;font-size:13px;color:var(--muted)}
+.cgn.full{color:var(--ok)}
+.cgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(104px,1fr));gap:10px;margin:6px 0 14px}
+.tcard{position:relative;display:flex;flex-direction:column;align-items:center;gap:4px;padding:6px 6px 8px;border-radius:16px;border:2px solid var(--rc,var(--line));background:var(--surface);color:var(--ink);cursor:pointer;font:inherit;box-shadow:0 4px 0 var(--line);transition:transform .12s}
+.tcard:hover{transform:translateY(-3px)}
+.tcard svg{width:100%;height:auto;max-width:96px;display:block}
+.tcard b{font-size:12px;line-height:1.15;text-align:center;font-weight:800;max-width:100%;overflow:hidden;text-overflow:ellipsis;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;min-height:28px}
+.tcard em{position:absolute;right:6px;top:4px;font-style:normal;color:#FFC21A;font-size:16px;text-shadow:0 1px 0 rgba(0,0,0,.4)}
+.tcard.r3{box-shadow:0 0 0 2px #FFC21A55,0 4px 0 var(--line)}
+.tcard.lock{border-style:dashed;border-color:var(--line);background:transparent;box-shadow:none;color:var(--muted);justify-content:center;min-height:128px}
+.tcard.lock .q{font-size:40px;font-weight:900;opacity:.45}
+.cfseg{margin:14px 0 4px;max-width:340px}
+.cardpop{position:fixed;right:14px;top:74px;z-index:70;max-width:calc(100vw - 28px);display:flex;align-items:center;gap:12px;padding:8px 18px 8px 8px;background:var(--surface);color:var(--ink);border:3px solid var(--rc,var(--line));border-radius:18px;box-shadow:0 8px 28px rgba(0,0,0,.35);transform:translateX(40px) scale(.92);opacity:0;pointer-events:none;transition:.35s cubic-bezier(.2,1.4,.4,1)}
+.cardpop.show{transform:none;opacity:1}
+.cardpop .cp-art svg{display:block;border-radius:14px}
+.cardpop small{display:block;font-size:12px;font-weight:800;color:var(--rc);text-transform:uppercase;letter-spacing:.04em}
+.cardpop b{font-size:17px;font-weight:900}
+.cmod{text-align:center}
+.cmod-art{display:inline-block;border-radius:24px;padding:4px;border:4px solid var(--rc);background:var(--sunk);margin-bottom:8px}
+.cmod-art svg{display:block}
+.cmod .rbadge{display:block;margin:0 auto 6px;width:max-content;padding:2px 12px;border-radius:999px;background:var(--rc);color:#fff;font-size:12px;font-weight:900;text-transform:uppercase;letter-spacing:.05em}
+.cmod h3{margin:4px 0;font-size:24px}
+.cmod .cm{margin:6px 0;font-size:16px;font-weight:600}
+.cmod .ce{display:flex;gap:8px;text-align:left;background:var(--sunk);border-radius:12px;padding:10px 12px;font-size:14px;margin:8px 0}
+.cmod .ce svg{width:20px;height:20px;flex:none;color:#E0A100}
+.cmod-q{font-size:64px;font-weight:900;opacity:.35}
+.cmod.lock p{margin:6px 0}
 </style>
 
 <div id="app"></div>
@@ -1530,6 +1558,7 @@ function route() {
   else if ((m = h.match(/^k([2-9])-svit$/)) && DATA[+m[1]]) { S.view = "room"; S.k = +m[1]; S.u = null; S.spawn = "hall"; open3D("room"); }
   else if ((m = h.match(/^k([2-9])-dvir$/)) && DATA[+m[1]]) { S.view = "world"; S.k = +m[1]; S.u = null; open3D("hub"); }
   else if ((m = h.match(/^k([2-9])-povtor$/)) && DATA[+m[1]]) { S.view = "review"; S.k = +m[1]; S.u = null; renderReview(); }
+  else if ((m = h.match(/^k([2-9])-kartky$/)) && DATA[+m[1]]) { S.view = "kartky"; S.k = +m[1]; S.u = null; renderKartky(); }
   else if ((m = h.match(/^k([2-9])-karta$/)) && DATA[+m[1]]) { S.view = "karta"; S.k = +m[1]; S.u = null; renderKarta(); }
   else if ((m = h.match(/^k([2-9])-kod$/)) && DATA[+m[1]]) { S.view = "kodmap"; S.k = +m[1]; S.u = null; renderKodMap(); }
   else if ((m = h.match(/^k([2-9])-kod-([A-D]\d)$/)) && DATA[+m[1]] && KOD.some(l => l.id === m[2])) {
@@ -1687,6 +1716,7 @@ function renderClass() {
         ${SHEET_URL ? `<a class="btn" href="#live" style="--c:#E5383B;--ce:#B02A2D">${IC.users}Живий квіз</a>` : ""}
         ${rvN ? `<a class="btn ghost" href="#k${k}-povtor">${IC.repeat}Помилки${rvD ? ` · ${rvD}` : ""}</a>` : ""}
         <a class="btn ghost" href="#k${k}-karta">${IC.target}Карта знань</a>
+        <a class="btn ghost" href="#k${k}-kartky">${IC.cards}Картки${(n => n ? ` · ${n}` : "")(Object.keys(cardsOf(k)).length)}</a>
       </div>
       <div class="homeduo">${questHtml()}${goalHtml(k)}</div>
       ${kmAdvice(k)}
@@ -2353,7 +2383,7 @@ function wordCheck() {
   const M = S.mini, it = M.words[M.i], ch = [...it.w];
   M.lock = true;
   if (M.slots.map(s => s.c).join("") === it.w) {
-    const got = Math.max(2, M.wpts); M.pts += got; M.solved++; beep("ok"); wordDraw("ok");
+    const got = Math.max(2, M.wpts); M.pts += got; M.solved++; beep("ok"); wordDraw("ok"); cardWord(S.k, it.w);
     addXP(got >= 8 ? 6 : 4, document.getElementById("wdslots")); wordAfter(M, 800);
   } else {
     M.wpts -= 2; beep("bad");
@@ -2919,13 +2949,16 @@ const ACH = [
   { id: "snake", t: "Довга змійка", d: "Вирости змійку до 13 клітинок", i: "snake", c: "#2F9E44", v: s => s.snake || 0, n: 13 },
   { id: "ttt", t: "Розумніший за Біта", d: "Виграй у Біта 3 матчі в хрестики-нулики", i: "ttt", c: "#E64980", v: s => s.ttt || 0, n: 3 },
   { id: "sm", t: "Наставник Біта", d: "Пройди 5 тренувань слабких тем", i: "target", c: "#E8590C", v: s => s.sm || 0, n: 5 },
+  { id: "cards10", t: "Колекціонер", d: "Збери 10 карток термінів", i: "cards", c: "#1C7ED6", v: s => s.cards || 0, n: 10 },
+  { id: "cards50", t: "Хранитель знань", d: "Збери 50 карток термінів", i: "cards", c: "#8E44D6", v: s => s.cards || 0, n: 50 },
+  { id: "cardsL", t: "Легендарна знахідка", d: "Відкрий легендарну картку", i: "diamond", c: "#E0A100", v: s => s.cardsL || 0, n: 1 },
   { id: "arcade", t: "Гравець на всі руки", d: "Зіграй в усі 6 міні-ігор", i: "pad", c: "#5F3DC4", v: s => s.arcade || 0, n: 6 }
 ];
 function achStats() {
   const st = store.get("st", {}) || {}, best = store.get("best", {}), gl = store.get("gl", {});
   return { games: 0, combo: 0, memo3: 0, blitz: 0, rv: 0, rvDone: 0, boss: 0, milWin: 0, obby: 0, ...st,
     stars3: Object.values(best).filter(b => b.pct >= 90).length, streak: streakNow(), pr: Object.keys(store.get("prx", {})).length,
-    words: Object.values(gl).reduce((a, v) => a + v.length, 0), kod: Object.keys(store.get("kod", {}) || {}).length, tu: Object.keys(store.get("tu", {}) || {}).length, lab: labCount(), mk: (store.get("mkver", []) || []).length, klava: Object.keys(store.get("klava", {}) || {}).length, py: Object.keys(store.get("py", {}) || {}).length, cpm: 0, ...{ cpm: st.cpm || 0 }, lvl: levelOf(store.get("xp", 0)) };
+    words: Object.values(gl).reduce((a, v) => a + v.length, 0), kod: Object.keys(store.get("kod", {}) || {}).length, tu: Object.keys(store.get("tu", {}) || {}).length, lab: labCount(), mk: (store.get("mkver", []) || []).length, klava: Object.keys(store.get("klava", {}) || {}).length, py: Object.keys(store.get("py", {}) || {}).length, cpm: 0, ...{ cpm: st.cpm || 0 }, lvl: levelOf(store.get("xp", 0)), cards: cardsCount(), cardsL: cardsLeg() };
 }
 function stat(key, v, max) { const st = store.get("st", {}) || {}; st[key] = max ? Math.max(st[key] || 0, v) : (st[key] || 0) + v; store.set("st", st); achCheck();
   if (key === "games") questEvent("game", v); else if (key === "combo" && v >= 5) questEvent("combo5", 1); else if (key === "obby") questEvent("obby", v); }
@@ -3151,7 +3184,7 @@ function glMark(yes) {
   const G = S.gl; if (!G || G.i >= G.order.length) return;
   const g = glossOf(S.k, lessonOf(S.k, S.u))[G.order[G.i]];
   if (yes) {
-    G.yes++; const all = store.get("gl", {}), arr = all[lkey()] || [];
+    cardAdd(S.k, cardKey(g.t), "g"); G.yes++; const all = store.get("gl", {}), arr = all[lkey()] || [];
     if (!arr.includes(g.t)) { arr.push(g.t); all[lkey()] = arr; store.set("gl", all); addXP(3, document.querySelector("[data-act=gyes]")); achCheck(); questEvent("words", 1); }
     beep("ok");
   } else G.again.push(G.order[G.i]);
@@ -3314,6 +3347,106 @@ function smResult() {
   </div></div>`;
   if (st === 3) { beep("win"); burst(); }
   window.scrollTo(0, 0);
+}
+
+/* ---------- Колекція карток термінів ---------- */
+const CR = [{ id: 0, n: "Звичайна", c: "#7B8794", xp: 1 }, { id: 1, n: "Рідкісна", c: "#1C7ED6", xp: 3 }, { id: 2, n: "Епічна", c: "#8E44D6", xp: 6 }, { id: 3, n: "Легендарна", c: "#E0A100", xp: 12 }];
+const CARDCAT = {};
+const cardKey = t => hid(String(t).toLowerCase());
+const cardUp = t => String(t).toUpperCase().replace(/['ʼ`]/g, "’");
+function cardRar(k, t) { const v = parseInt(hid(k + "|" + String(t).toLowerCase()), 36) % 100; return v < 56 ? 0 : v < 82 ? 1 : v < 94 ? 2 : 3; }
+function cardsOf(k) { return (store.get("cards", {}) || {})[k] || {}; }
+function cardCat(k) {
+  if (CARDCAT[k]) return CARDCAT[k];
+  const list = [], by = {}, up = {};
+  const add = (l, g) => { const key = cardKey(g.t); if (by[key]) return; const it = { key, t: g.t, m: g.m, e: g.e, u: l.n }; by[key] = it; up[cardUp(g.t)] = key; list.push(it); };
+  lessons(k).filter(l => !l.r).forEach(l => glossOf(k, l).forEach(g => add(l, g)));
+  lessons(k).filter(l => l.r).forEach(l => glossOf(k, l).forEach(g => add(l, g)));
+  return CARDCAT[k] = { list, by, up };
+}
+function cardSync(k) {
+  const gl = store.get("gl", {}) || {}, cat = cardCat(k); let changed = false; const all = store.get("cards", {}) || {}, mine = all[k] || (all[k] = {});
+  Object.keys(gl).forEach(key => { if (key.indexOf(k + "-") !== 0) return; (gl[key] || []).forEach(t => { const ck = cardKey(t), it = cat.by[ck]; if (it && !mine[ck]) { mine[ck] = { t: it.t, u: it.u, at: Date.now(), g: 1, w: 0 }; changed = true; } }); });
+  if (changed) store.set("cards", all);
+}
+function cardAdd(k, key, src) {
+  const it = cardCat(k).by[key]; if (!it) return;
+  const all = store.get("cards", {}) || {}, mine = all[k] || (all[k] = {}); let c = mine[key], isNew = false;
+  if (!c) { c = mine[key] = { t: it.t, u: it.u, at: Date.now(), g: 0, w: 0 }; isNew = true; }
+  if (src === "g") c.g = 1; else if (src === "w") c.w = 1;
+  store.set("cards", all);
+  if (isNew) cardNew(k, it);
+}
+function cardWord(k, w) { const key = cardCat(k).up[cardUp(w)]; if (key) cardAdd(k, key, "w"); }
+function cardNew(k, it) {
+  const r = CR[cardRar(k, it.t)]; addXP(r.xp); beep(r.id >= 2 ? "win" : "pop"); cardPop(k, it); achCheck();
+  const mine = cardsOf(k), terms = cardCat(k).list.filter(x => x.u === it.u), sets = store.get("cardsets", {}) || {}, sk = k + "-" + it.u;
+  if (terms.length >= 3 && !sets[sk] && terms.every(x => mine[x.key])) { sets[sk] = 1; store.set("cardsets", sets); addXP(20); walletAdd(10); setTimeout(() => toast(`Колекція уроку ${it.u} зібрана! +20 XP і 10 монет`), 2200); }
+}
+function cardPop(k, it) {
+  const old = document.getElementById("cardpop"); if (old) old.remove();
+  const r = CR[cardRar(k, it.t)], el = document.createElement("div"); el.id = "cardpop"; el.className = "cardpop"; el.style.setProperty("--rc", r.c);
+  el.innerHTML = `<span class="cp-art">${cardArt(k, it.t, 56)}</span><span><small>Нова картка · ${r.n}</small><b>${esc(it.t)}</b></span>`;
+  document.body.appendChild(el); requestAnimationFrame(() => el.classList.add("show"));
+  setTimeout(() => { el.classList.remove("show"); setTimeout(() => el.remove(), 400); }, 3600);
+}
+function cardsCount() { return Object.values(store.get("cards", {}) || {}).reduce((a, m) => a + Object.keys(m).length, 0); }
+function cardsLeg() { const all = store.get("cards", {}) || {}; let n = 0; Object.keys(all).forEach(k => Object.values(all[k]).forEach(c => { if (c.t && cardRar(+k, c.t) === 3) n++; })); return n; }
+/* малюнок істоти-гаджета: однаковий для того самого терміна */
+function cardArt(k, t, sz) {
+  const rng = seeded("card-" + k + "-" + String(t).toLowerCase()), R = cardRar(k, t), h = Math.floor(rng() * 360), h2 = (h + 40 + Math.floor(rng() * 80)) % 360, gid = "cg" + Math.floor(rng() * 1e7);
+  const body = `hsl(${h},62%,56%)`, dark = `hsl(${h},58%,36%)`, light = `hsl(${h},80%,84%)`, shape = Math.floor(rng() * 5), eyes = 1 + Math.floor(rng() * 3), mouth = Math.floor(rng() * 4), ant = Math.floor(rng() * 3), bolts = rng() < .55, rc = CR[R].c;
+  let s = `<svg viewBox="0 0 120 120" width="${sz}" height="${sz}" aria-hidden="true" focusable="false"><defs><linearGradient id="${gid}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="hsl(${h2},72%,90%)"/><stop offset="1" stop-color="hsl(${h2},60%,70%)"/></linearGradient></defs>`;
+  s += `<rect x="2" y="2" width="116" height="116" rx="22" fill="url(#${gid})" stroke="${R ? rc : "rgba(0,0,0,.12)"}" stroke-width="${R ? 4 : 2}"/>`;
+  s += `<rect x="40" y="94" width="14" height="10" rx="4" fill="${dark}"/><rect x="66" y="94" width="14" height="10" rx="4" fill="${dark}"/>`;
+  if (ant === 1) s += `<path d="M60 36V20" stroke="${dark}" stroke-width="3" stroke-linecap="round"/><circle cx="60" cy="17" r="5" fill="#FFC21A" stroke="${dark}" stroke-width="2"/>`;
+  else if (ant === 2) s += `<path d="M46 38L38 22M74 38L82 22" stroke="${dark}" stroke-width="3" stroke-linecap="round"/><circle cx="37" cy="19" r="4.5" fill="#FFC21A" stroke="${dark}" stroke-width="2"/><circle cx="83" cy="19" r="4.5" fill="#FFC21A" stroke="${dark}" stroke-width="2"/>`;
+  if (bolts) s += `<circle cx="25" cy="62" r="6" fill="${dark}"/><circle cx="95" cy="62" r="6" fill="${dark}"/><circle cx="25" cy="62" r="2.5" fill="${light}"/><circle cx="95" cy="62" r="2.5" fill="${light}"/>`;
+  const sh = `fill="${body}" stroke="${dark}" stroke-width="3.5" stroke-linejoin="round"`;
+  s += shape === 0 ? `<rect x="30" y="36" width="60" height="58" rx="18" ${sh}/>` : shape === 1 ? `<circle cx="60" cy="65" r="31" ${sh}/>` : shape === 2 ? `<polygon points="60,32 90,48 90,82 60,98 30,82 30,48" ${sh}/>` : shape === 3 ? `<path d="M40 36H80L92 94H28Z" ${sh}/>` : `<ellipse cx="60" cy="66" rx="30" ry="34" ${sh}/>`;
+  const E = (x, y, r) => `<circle cx="${x}" cy="${y}" r="${r}" fill="#fff" stroke="${dark}" stroke-width="2"/><circle cx="${x + r * .12}" cy="${y + r * .1}" r="${r * .5}" fill="#1E2433"/><circle cx="${x + r * .3}" cy="${y - r * .2}" r="${r * .18}" fill="#fff"/>`;
+  s += eyes === 1 ? E(60, 52, 9) : eyes === 2 ? E(49, 52, 7) + E(71, 52, 7) : E(45, 51, 5.5) + E(60, 47, 5.5) + E(75, 51, 5.5);
+  s += mouth === 0 ? `<path d="M50 64Q60 72 70 64" fill="none" stroke="${dark}" stroke-width="3" stroke-linecap="round"/>` : mouth === 1 ? `<path d="M52 66H68" stroke="${dark}" stroke-width="3" stroke-linecap="round"/>` : mouth === 2 ? `<path d="M52 62Q60 76 68 62Z" fill="${dark}"/>` : `<path d="M50 63Q60 73 70 63" fill="none" stroke="${dark}" stroke-width="3" stroke-linecap="round"/><rect x="55" y="66" width="4" height="4" fill="#fff"/><rect x="61" y="66" width="4" height="4" fill="#fff"/>`;
+  s += `<rect x="46" y="74" width="28" height="16" rx="4" fill="#12172B"/>`;
+  for (let r = 0; r < 3; r++) for (let c = 0; c < 4; c++) if (rng() < .55) s += `<rect x="${48 + c * 6.5}" y="${76 + r * 4.6}" width="5" height="3.6" rx=".8" fill="${light}"/>`;
+  if (R >= 2) s += `<path d="M18 22l2.5 6 6 2.5-6 2.5-2.5 6-2.5-6-6-2.5 6-2.5z" fill="${R === 3 ? "#FFE066" : "#fff"}"/><path d="M100 84l2 5 5 2-5 2-2 5-2-5-5-2 5-2z" fill="${R === 3 ? "#FFE066" : "#fff"}"/>`;
+  if (R === 3) s += `<ellipse cx="60" cy="12" rx="17" ry="4.5" fill="none" stroke="#FFC21A" stroke-width="3.5"/>`;
+  return s + "</svg>";
+}
+function cardTile(k, x, c) {
+  const r = CR[cardRar(k, x.t)];
+  return c ? `<button class="tcard r${r.id}" data-act="cardopen" data-key="${x.key}" style="--rc:${r.c}" title="${esc(x.t)}">${cardArt(k, x.t, 96)}<b>${esc(x.t)}</b>${c.g && c.w ? `<em title="Закріплено: слово зібране в грі">★</em>` : ""}</button>`
+    : `<button class="tcard lock" data-act="cardopen" data-key="${x.key}" title="Ще не відкрита"><span class="q">?</span><b>Урок ${x.u}</b></button>`;
+}
+function renderKartky() {
+  const k = S.k; setClassColor(k); store.set("lastK", k); cardSync(k);
+  const cat = cardCat(k), mine = cardsOf(k), total = cat.list.length, have = cat.list.filter(x => mine[x.key]).length, f = S.cf || "all";
+  const rar = [0, 1, 2, 3].map(r => cat.list.filter(x => mine[x.key] && cardRar(k, x.t) === r).length), sets = store.get("cardsets", {}) || {};
+  const groups = lessons(k).map(l => ({ l, t: cat.list.filter(x => x.u === l.n) })).filter(g => g.t.length).map(g => ({ ...g, n: g.t.filter(x => mine[x.key]).length, v: g.t.filter(x => f === "all" || (f === "have" ? mine[x.key] : !mine[x.key])) })).filter(g => g.v.length);
+  app.innerHTML = `<div class="band"><div class="wrap">${bot(have ? "happy" : "idle")}<div style="flex:1;min-width:0"><p class="eyebrow">${k} клас</p><h1>Картки термінів</h1><p>Вивчай слова в «Словничку» та збирай їх у грі «Склади слово» — кожне відкриває картку істоти-гаджета.</p>
+      <div class="cprog"><i style="width:${total ? have / total * 100 : 0}%"></i></div></div></div></div>
+    <div class="wrap">
+      <div class="rtiles rvstats"><div class="rtile" style="--c:#2FB457"><span>Зібрано</span><b>${have}/${total}</b></div>${CR.map((r, i) => `<div class="rtile" style="--c:${r.c}"><span>${r.n}</span><b>${rar[i]}</b></div>`).join("")}</div>
+      <div class="seg cfseg"><button data-act="cfilter" data-f="all" class="${f === "all" ? "on" : ""}">Усі</button><button data-act="cfilter" data-f="have" class="${f === "have" ? "on" : ""}">Зібрані</button><button data-act="cfilter" data-f="new" class="${f === "new" ? "on" : ""}">Нові</button></div>
+      ${groups.length ? groups.map(g => `<div class="cgrp"><p class="month"><span class="chip">Урок ${g.l.n}</span> ${esc(cleanTopic(g.l.t))} <b class="cgn ${sets[k + "-" + g.l.n] ? "full" : ""}">${g.n}/${g.t.length}${sets[k + "-" + g.l.n] ? " ✓" : ""}</b></p><div class="cgrid">${g.v.map(x => cardTile(k, x, mine[x.key])).join("")}</div></div>`).join("") : `<div class="empty">${f === "have" ? "Карток поки немає — відкрий «Словничок» будь-якого уроку." : "Усі картки зібрано!"}</div>`}
+      <div class="navrow"><a class="btn ghost small" href="#k${k}">← Усі уроки</a></div>
+    </div>`;
+}
+function cardOpen(key) {
+  const k = S.k, it = cardCat(k).by[key]; if (!it) return; const c = cardsOf(k)[key], r = CR[cardRar(k, it.t)];
+  if (!c) { modal(`<div class="cmod lock"><div class="cmod-q">?</div><h3>Картка ще закрита</h3><p>Вивчи слово в «Словничку» уроку ${it.u} або збери його в грі «Склади слово» — і картка відкриється.</p>
+    <div class="row-actions"><button class="btn ghost" data-act="close">Закрити</button><a class="btn" href="#k${k}-u${it.u}-slova" data-act="close">До словничка</a></div></div>`); return; }
+  modal(`<div class="cmod" style="--rc:${r.c}"><div class="cmod-art">${cardArt(k, it.t, 170)}</div><span class="rbadge">${r.n}</span>
+    <h3>${esc(it.t)}</h3><p class="cm">${esc(it.m)}</p>${it.e ? `<p class="ce">${IC.bulb}<span>${fmtInline(it.e)}</span></p>` : ""}
+    <p class="note">Урок ${it.u} · відкрито ${fmtDay(c.at)}${c.g && c.w ? " · ★ закріплено" : c.w ? " · зібрано в грі" : ""}</p>
+    <div class="row-actions">${VOICE ? `<button class="icon-btn" data-act="cardsay" data-key="${key}" aria-label="Послухати">${IC.sound}</button>` : ""}<button class="btn" data-act="close">Закрити</button></div></div>`);
+}
+function cardClick(a, el) {
+  if (a === "cardopen") cardOpen(el.dataset.key);
+  else if (a === "cardsay") { const it = cardCat(S.k).by[el.dataset.key]; if (it) speak(`${it.t} — ${it.m}`); }
+  else if (a === "cfilter") { S.cf = el.dataset.f; renderKartky(); }
+  else return false;
+  return true;
 }
 
 /* ---------- Мільйонер ---------- */
@@ -9160,6 +9293,7 @@ document.addEventListener("click", async e => {
   else if (a === "grestart") { const G = S.gl; G.order = shuffle(G.order.concat(G.again).filter((v, i, arr) => arr.indexOf(v) === i)); G.again = []; G.i = 0; G.yes = 0; G.flip = false; renderGloss(); }
   else if (a === "rvstart") startReview(S.k);
   else if (a === "smstart") startSmart(S.k);
+  else if (cardClick(a, el)) { }
   else if (a === "mil-setup") milSetup();
   else if (a === "obby") location.hash = `#k${S.k}-u${S.u}-obby`;
   else if (a === "obby-again") { S.view = "obby"; open3D("obby"); }
