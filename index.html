@@ -1235,6 +1235,31 @@ body.w3d-on{overflow:hidden}
 .bknudge .gi svg{width:26px;height:26px}
 .bknudge>span:nth-child(2){flex:1;min-width:0;display:grid;gap:2px}
 .bknudge small{font-size:13px;color:var(--muted);font-weight:600}
+.kmadv{display:flex;align-items:center;gap:12px;padding:12px 14px;margin-top:14px;border-color:var(--c)}
+.kmadv .gi{width:34px;height:34px;flex:none;display:grid;place-items:center;color:var(--c)}
+.kmadv .gi svg{width:26px;height:26px}
+.kmadv>span:nth-child(2){flex:1;min-width:0;display:grid;gap:2px}
+.kmadv small{font-size:13px;color:var(--muted);font-weight:600}
+.kmadv-b{display:flex;gap:8px;flex-wrap:wrap;justify-content:flex-end}
+.kmgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(70px,1fr));gap:10px;margin:8px 0 18px}
+.kmn{position:relative;display:grid;place-items:center;aspect-ratio:1;border-radius:18px;border:3px solid var(--c);background:var(--surface);color:var(--ink);text-decoration:none;overflow:hidden;box-shadow:0 4px 0 var(--line)}
+.kmn b{font-size:20px;font-weight:900;position:relative;z-index:1;display:block;line-height:1}
+.kmn b svg{width:26px;height:26px;display:block}
+.kmn i{position:absolute;left:0;bottom:0;height:7px;background:var(--c)}
+.kmn em{position:absolute;right:5px;top:3px;font-style:normal;font-size:13px;font-weight:900;color:var(--c)}
+.kmn em.o{background:var(--bad);color:#fff;border-radius:9px;min-width:18px;padding:0 4px;text-align:center;font-size:11px;line-height:18px;right:4px;top:4px}
+.kmn.new{border-color:var(--line);color:var(--muted);box-shadow:none;background:transparent}
+.kmn.stale{border-style:dashed}
+.kmn:hover{transform:translateY(-2px)}
+.kmleg{display:flex;flex-wrap:wrap;gap:6px 16px;margin:14px 0 4px;font-size:13px;font-weight:700;color:var(--muted)}
+.kmleg span{display:inline-flex;align-items:center;gap:6px}
+.kmleg i{width:14px;height:14px;border-radius:5px;display:inline-block}
+.kmleg i.st{background:transparent;border:2px dashed var(--muted)}
+.kmres{padding:6px 14px;margin:14px auto;max-width:560px;text-align:left}
+.kmres a{display:flex;align-items:center;gap:10px;padding:9px 0;border-bottom:1px solid var(--line);text-decoration:none;color:var(--ink)}
+.kmres a:last-child{border-bottom:0}
+.kmres .t{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-weight:700}
+@media(max-width:560px){.kmadv{flex-wrap:wrap}.kmadv-b{width:100%;justify-content:flex-start}}
 </style>
 
 <div id="app"></div>
@@ -1505,6 +1530,7 @@ function route() {
   else if ((m = h.match(/^k([2-9])-svit$/)) && DATA[+m[1]]) { S.view = "room"; S.k = +m[1]; S.u = null; S.spawn = "hall"; open3D("room"); }
   else if ((m = h.match(/^k([2-9])-dvir$/)) && DATA[+m[1]]) { S.view = "world"; S.k = +m[1]; S.u = null; open3D("hub"); }
   else if ((m = h.match(/^k([2-9])-povtor$/)) && DATA[+m[1]]) { S.view = "review"; S.k = +m[1]; S.u = null; renderReview(); }
+  else if ((m = h.match(/^k([2-9])-karta$/)) && DATA[+m[1]]) { S.view = "karta"; S.k = +m[1]; S.u = null; renderKarta(); }
   else if ((m = h.match(/^k([2-9])-kod$/)) && DATA[+m[1]]) { S.view = "kodmap"; S.k = +m[1]; S.u = null; renderKodMap(); }
   else if ((m = h.match(/^k([2-9])-kod-([A-D]\d)$/)) && DATA[+m[1]] && KOD.some(l => l.id === m[2])) {
     if (!kodOpen(+m[1], KOD.findIndex(l => l.id === m[2]))) { location.replace(`#k${m[1]}-kod`); return; }
@@ -1660,8 +1686,10 @@ function renderClass() {
         <a class="btn" href="#k${k}-klas" style="--c:#5F3DC4;--ce:#3B1E8E">${IC.users}Клас 3D · місії${(M => M.cls === "new" ? `<span class="misbadge">!</span>` : M.cls === "done" ? `<span class="misbadge done">✓</span>` : "")(misText(k))}</a>
         ${SHEET_URL ? `<a class="btn" href="#live" style="--c:#E5383B;--ce:#B02A2D">${IC.users}Живий квіз</a>` : ""}
         ${rvN ? `<a class="btn ghost" href="#k${k}-povtor">${IC.repeat}Помилки${rvD ? ` · ${rvD}` : ""}</a>` : ""}
+        <a class="btn ghost" href="#k${k}-karta">${IC.target}Карта знань</a>
       </div>
       <div class="homeduo">${questHtml()}${goalHtml(k)}</div>
+      ${kmAdvice(k)}
       ${arcadeHtml(k)}
       ${labHtml(k)}
       ${groups.length ? groups.map(g => `<p class="month">${g.key}</p><div class="path">${g.items.map(l => stepHtml(k, l, best, now)).join("")}</div>`).join("") : `<div class="empty">Нічого не знайдено</div>`}
@@ -1880,7 +1908,7 @@ let pairSel = null;
 function renderRound() {
   const R = S.run, r = R.rounds[R.i];
   app.className = (R.board ? "board " : "") + (young(S.k) ? "young" : ""); pairSel = null; closeSheet();
-  const kick = R.kind === "boss" ? `Раунд ${R.i + 1}${S.board.teams.length > 1 ? ` · відповідає «${esc(S.board.teams[S.board.turn].name)}»` : ""}` : R.kind === "rv" ? `Робота над помилками · ${R.i + 1}/${R.rounds.length}` : `${GNAME[r.t]} · ${R.i + 1}/${R.rounds.length}`;
+  const kick = R.kind === "boss" ? `Раунд ${R.i + 1}${S.board.teams.length > 1 ? ` · відповідає «${esc(S.board.teams[S.board.turn].name)}»` : ""}` : R.kind === "rv" ? `Робота над помилками · ${R.i + 1}/${R.rounds.length}` : R.kind === "sm" ? `Тренування слабких тем · ${R.i + 1}/${R.rounds.length}` : `${GNAME[r.t]} · ${R.i + 1}/${R.rounds.length}`;
   let body = "";
   if (r.t === "q") body = `<h2 class="qtext">${esc(r.x[0])}</h2><div class="opts">${r.order.map((oi, j) => `<button class="opt" data-act="q" data-o="${oi}"><span class="cap">${LETTERS[j]}</span><span>${esc(r.x[oi])}</span></button>`).join("")}</div>`;
   else if (r.t === "tf") body = `<h2 class="qtext">${esc(r.x[0])}</h2><div class="tf"><button class="opt" data-act="tf" data-v="1">Правда</button><button class="opt" data-act="tf" data-v="0">${young(S.k) ? "Неправда" : "Міф"}</button></div>`;
@@ -1945,7 +1973,7 @@ function nextRound() {
   if (R.kind === "boss" && R.over) return bossResult();
   if (S.board) { const tm = S.board.teams, n = tm.length; let t = S.board.turn; for (let j = 0; j < n; j++) { t = (t + 1) % n; if (!S.board.boss || tm[t].hp > 0) break; } S.board.turn = t; }
   R.i++;
-  if (R.i >= R.rounds.length) { if (R.kind === "boss") bossResult(); else if (R.kind === "rv") rvResult(); else renderResult(); }
+  if (R.i >= R.rounds.length) { if (R.kind === "boss") bossResult(); else if (R.kind === "rv") rvResult(); else if (R.kind === "sm") smResult(); else renderResult(); }
   else { renderRound(); window.scrollTo(0, 0); }
 }
 function rightAnswer(btn) {
@@ -2890,6 +2918,7 @@ const ACH = [
   { id: "word", t: "Майстер слова", d: "Склади всі слова на 3 зірки", i: "word", c: "#12B886", v: s => s.word3 || 0, n: 1 },
   { id: "snake", t: "Довга змійка", d: "Вирости змійку до 13 клітинок", i: "snake", c: "#2F9E44", v: s => s.snake || 0, n: 13 },
   { id: "ttt", t: "Розумніший за Біта", d: "Виграй у Біта 3 матчі в хрестики-нулики", i: "ttt", c: "#E64980", v: s => s.ttt || 0, n: 3 },
+  { id: "sm", t: "Наставник Біта", d: "Пройди 5 тренувань слабких тем", i: "target", c: "#E8590C", v: s => s.sm || 0, n: 5 },
   { id: "arcade", t: "Гравець на всі руки", d: "Зіграй в усі 6 міні-ігор", i: "pad", c: "#5F3DC4", v: s => s.arcade || 0, n: 6 }
 ];
 function achStats() {
@@ -3146,12 +3175,14 @@ function rvDue(k) { const t = today(); return rvItems(k).filter(v => v.due <= t)
 function rvFind(v) { const l = lessonOf(v.k, v.u); if (!l) return null; const P = pool(v.k, l); return (v.t === "q" ? P.q : P.tf).find(x => hid(x[0]) === v.h) || null; }
 function rvTrack(r, ok) {
   const R = S.run; if (!R || R.board) return;
-  if (R.kind === "rv") {
+  kmNote(S.k, r.u || S.u, ok);
+  if (R.kind === "sm") smTrack(r, ok);
+  else if (R.kind === "rv") {
     const all = rvAll(), v = all[r.rv]; if (!v) return;
     if (ok) { if (v.b >= 4) { delete all[r.rv]; R.learned++; stat("rvDone", 1); } else { v.b++; v.due = today() + RV_GAP[v.b]; } }
     else { v.b = 1; v.due = today() + 1; }
     store.set("rv", all);
-  } else if (!ok) rvAdd(S.k, S.u, r.t, r.x);
+  } else if (!ok) rvAdd(S.k, r.u || S.u, r.t, r.x);
 }
 function dayLabel(dn) { const t = today(); if (dn <= t) return "сьогодні"; if (dn === t + 1) return "завтра"; const d = new Date(dn * 86400000); return d.getUTCDate() + " " + MON[d.getUTCMonth()]; }
 function renderReview() {
@@ -3196,6 +3227,90 @@ function rvResult() {
     <p class="grade">Правильні відповіді повернуться пізніше, помилки — завтра.</p>
     ${missesHtml(R.misses)}
     <div class="res-actions">${due ? `<button class="btn g" data-act="again">Ще ${due}</button>` : ""}<a class="btn ghost" href="#k${k}-povtor">До помилок</a><a class="btn ghost" href="#k${k}">Усі уроки</a></div>
+  </div></div>`;
+  if (st === 3) { beep("win"); burst(); }
+  window.scrollTo(0, 0);
+}
+
+/* ---------- Карта знань і розумне тренування слабких тем ---------- */
+const KM_COL = ["#868E96", "#E03131", "#F08C00", "#2FB457", "#D49A00"];
+const KM_NAME = ["ще не грав", "потребує уваги", "є прогалини", "добре засвоєно", "відмінно"];
+function kmNote(k, u, ok) {
+  if (!k || !u) return; const all = store.get("km", {}) || {}, key = k + "-" + u, v = all[key] || { n: 0, e: 0, last: 0 };
+  v.n++; v.e = v.n === 1 ? (ok ? 1 : 0) : v.e * .85 + (ok ? .15 : 0); v.last = Date.now(); all[key] = v; store.set("km", all);
+}
+function kmLesson(k, l, open, km, best) {
+  const key = k + "-" + l.n; km = km || (store.get("km", {}) || {})[key]; best = best || (store.get("best", {}) || {})[key];
+  if (!km && !best) return null;
+  let m = km && best ? km.e * 100 * .6 + best.pct * .4 : km ? km.e * 100 : best.pct;
+  m -= Math.min(30, (open || 0) * 6);
+  const last = Math.max(km ? km.last : 0, best ? best.at || 0 : 0), days = last ? Math.floor((Date.now() - last) / 864e5) : 0, stale = days > 14 && m >= 40;
+  if (stale) m -= Math.min(20, days - 14);
+  m = clamp(Math.round(m), 0, 100);
+  return { m, open: open || 0, days, stale, lvl: m < 45 ? 1 : m < 70 ? 2 : m < 88 ? 3 : 4 };
+}
+function kmAll(k) {
+  const open = {}; rvItems(k).forEach(v => { open[v.u] = (open[v.u] || 0) + 1; });
+  const KM = store.get("km", {}) || {}, B = store.get("best", {}) || {};
+  return lessons(k).map(l => ({ l, s: kmLesson(k, l, open[l.n], KM[k + "-" + l.n], B[k + "-" + l.n]) }));
+}
+const kmPri = x => (100 - x.s.m) + (x.s.stale ? 15 : 0) + x.s.open * 5;
+function kmAdvice(k) {
+  const weak = kmAll(k).filter(x => x.s && (x.s.lvl <= 2 || x.s.stale)).sort((a, b) => kmPri(b) - kmPri(a));
+  if (!weak.length) return "";
+  const w = weak[0], why = w.s.open ? `у ньому ${w.s.open} ${plural(w.s.open, ["помилка", "помилки", "помилок"])} на повторення` : w.s.stale ? `ти не повторював його вже ${w.s.days} ${plural(w.s.days, ["день", "дні", "днів"])}` : `засвоєно лише ${w.s.m}%`;
+  return `<div class="tile kmadv" style="--c:${KM_COL[w.s.lvl]}"><span class="gi">${IC.bulb}</span><span><b>Біт радить повторити урок ${w.l.n}</b><small>${esc(cleanTopic(w.l.t))} — ${why}.</small></span>
+    <span class="kmadv-b"><button class="btn small" data-act="smstart">${IC.repeat} Тренування</button><a class="btn small ghost" href="#k${k}-karta">Карта знань</a></span></div>`;
+}
+function renderKarta() {
+  const k = S.k; setClassColor(k); store.set("lastK", k);
+  const all = kmAll(k), played = all.filter(x => x.s), avg = played.length ? Math.round(played.reduce((a, x) => a + x.s.m, 0) / played.length) : 0;
+  const weak = played.filter(x => x.s.lvl <= 2 || x.s.stale).length, great = played.filter(x => x.s.lvl === 4).length, groups = [];
+  all.forEach(x => { const d = dateOf(x.l.d), key = d ? MON_FULL[d.getMonth()] : "Ще без дати"; let g = groups.find(y => y.key === key); if (!g) groups.push(g = { key, items: [] }); g.items.push(x); });
+  const say = !played.length ? "Карта поки порожня. Пройди кілька уроків — і я покажу, які теми ти засвоїв добре, а які варто повторити."
+    : weak ? `Є ${weak} ${plural(weak, ["тема", "теми", "тем"])}, які варто повторити. Тисни «Тренування» — я підберу питання саме з них.` : "Усе чудово! Прогалин не видно. Можна рухатися далі або закріпити успіх.";
+  app.innerHTML = `<div class="band"><div class="wrap">${bot(weak ? "think" : "happy")}<div style="flex:1;min-width:0"><p class="eyebrow">${k} клас</p><h1>Карта знань</h1><p>Кольори показують, наскільки добре засвоєно кожну тему.</p></div></div></div>
+    <div class="wrap">
+      <div class="lead"><div class="talk"><div class="bubble" style="max-width:640px">${say}</div></div>
+        <div class="cta-row"><button class="btn big ${weak ? "g" : ""}" data-act="smstart" ${played.length ? "" : "disabled"}>${IC.repeat} Тренування слабких тем</button></div></div>
+      <div class="rtiles rvstats"><div class="rtile" style="--c:#2FB457"><span>Засвоєно</span><b>${avg}%</b></div><div class="rtile" style="--c:var(--bad)"><span>Потребують уваги</span><b>${weak}</b></div><div class="rtile" style="--c:var(--gold-edge)"><span>Відмінно</span><b>${great}</b></div></div>
+      <div class="kmleg">${KM_NAME.map((n, i) => `<span><i style="background:${KM_COL[i]}"></i>${n}</span>`).join("")}<span><i class="st"></i>давно не повторював</span></div>
+      ${groups.map(g => `<p class="month">${g.key}</p><div class="kmgrid">${g.items.map(x => { const s = x.s, c = KM_COL[s ? s.lvl : 0];
+        return `<a class="kmn ${s ? "" : "new"} ${s && s.stale ? "stale" : ""}" href="#k${k}-u${x.l.n}" style="--c:${c}" title="${esc(cleanTopic(x.l.t))}${s ? " · " + s.m + "%" : ""}"><b>${x.l.r ? IC.chest : x.l.n}</b>${s ? `<i style="width:${s.m}%"></i>${s.lvl === 4 ? `<em>★</em>` : s.open ? `<em class="o">${s.open}</em>` : ""}` : ""}</a>`; }).join("")}</div>`).join("")}
+      <div class="navrow"><a class="btn ghost small" href="#k${k}">← Усі уроки</a><a class="btn ghost small" href="#k${k}-povtor">${IC.repeat} Помилки</a></div>
+    </div>`;
+}
+function startSmart(k) {
+  const all = kmAll(k).filter(x => x.s); if (!all.length) { toast("Спершу пройди кілька уроків — тоді я зрозумію, що повторювати"); return; }
+  const weak = all.slice().sort((a, b) => kmPri(b) - kmPri(a)).slice(0, 4), us = new Set(weak.map(x => x.l.n)), rounds = [], seen = new Set();
+  const add = (t, x, u) => { const id = t + hid(x[0]); if (seen.has(id) || rounds.length >= 12) return; seen.add(id); rounds.push({ t, x, u }); };
+  shuffle(rvDue(k).filter(v => us.has(v.u))).slice(0, 5).forEach(v => { const x = rvFind(v); if (x) add(v.t, x, v.u); });
+  const bank = []; weak.forEach(w => { const P = pool(k, w.l); P.q.forEach(x => bank.push({ t: "q", x, u: w.l.n })); P.tf.forEach(x => bank.push({ t: "tf", x, u: w.l.n })); });
+  shuffle(bank).forEach(o => add(o.t, o.x, o.u));
+  if (!rounds.length) { toast("У слабких темах поки немає питань"); return; }
+  const rs = shuffle(rounds); rs.forEach(r => { r.max = 1; r.got = 0; r.finished = false; if (r.t === "q") r.order = shuffle(r.x.slice(1).map((_, i) => i + 1)); });
+  stopMini(); closeSheet(); S.gain = 0; S.board = null;
+  S.run = { kind: "sm", rounds: rs, i: 0, score: 0, max: rs.length, misses: [], board: false, lock: false, combo: 0, bestCombo: 0, t0: Date.now(), learned: 0, weak: weak.map(x => x.l.n) };
+  renderRound(); window.scrollTo(0, 0);
+}
+function smTrack(r, ok) {
+  const R = S.run, all = rvAll(), id = `${S.k}:${r.t}:${hid(r.x[0])}`, v = all[id];
+  if (v) { if (ok) { if (v.b >= 4) { delete all[id]; R.learned++; stat("rvDone", 1); } else { v.b++; v.due = today() + RV_GAP[v.b]; } } else { v.b = 1; v.due = today() + 1; } store.set("rv", all); }
+  else if (!ok) rvAdd(S.k, r.u, r.t, r.x);
+}
+function smResult() {
+  const R = S.run, k = S.k; closeSheet(); app.className = "";
+  const n = R.rounds.length, right = R.rounds.filter(r => r.got).length, pct = n ? Math.round(right / n * 100) : 0, st = starsFor(pct), by = {};
+  R.rounds.forEach(r => { const b = by[r.u] || (by[r.u] = { n: 0, ok: 0 }); b.n++; b.ok += r.got ? 1 : 0; });
+  addXP(15 + Math.round(pct / 10)); stat("games", 1); stat("sm", 1); stat("combo", R.bestCombo, true);
+  const ks = Object.keys(by).map(Number).sort((a, b) => a - b);
+  app.innerHTML = `<div class="wrap stage" style="padding-bottom:40px"><div class="result">
+    ${bot(pct >= 70 ? "happy" : "idle")}<h2>${pct >= 80 ? "Прогалини зникають!" : "Тренування завершено"}</h2><div class="note">${k} клас · слабкі теми</div>${starsHtml(st)}
+    <div class="rtiles"><div class="rtile" style="--c:var(--ok)"><span>Правильно</span><b>${right}/${n}</b></div><div class="rtile" style="--c:#8B5CF6"><span>Вивчено</span><b>${R.learned}</b></div><div class="rtile" style="--c:var(--gold-edge)"><span>Досвід</span><b>+${S.gain}</b></div></div>
+    <div class="kmres tile">${ks.map(u => { const l = lessonOf(k, u), b = by[u]; return `<a href="#k${k}-u${u}"><span class="chip">Урок ${u}</span><span class="t">${l ? esc(cleanTopic(l.t)) : ""}</span><b style="color:${b.ok === b.n ? "var(--ok)" : b.ok ? "#F08C00" : "var(--bad)"}">${b.ok}/${b.n}</b></a>`; }).join("")}</div>
+    <p class="grade">Помилки збережено в «Роботі над помилками» — Біт нагадає про них пізніше.</p>
+    ${missesHtml(R.misses)}
+    <div class="res-actions"><button class="btn g" data-act="again">${IC.repeat} Ще раз</button><a class="btn ghost" href="#k${k}-karta">Карта знань</a><a class="btn ghost" href="#k${k}">Усі уроки</a></div>
   </div></div>`;
   if (st === 3) { beep("win"); burst(); }
   window.scrollTo(0, 0);
@@ -9034,8 +9149,8 @@ document.addEventListener("click", async e => {
   else if (a === "catch") tapCatch(el);
   else if (a === "bq") blitzAnswer(el, +el.dataset.o === 1);
   else if (a === "btf") blitzAnswer(el, S.mini && +el.dataset.v === S.mini.cur.x[1]);
-  else if (a === "again") { const kind = S.run && S.run.kind; if (kind === "boss") startBoss(S.bossCfg); else if (kind === "rv") startReview(S.k); else { const B = S.board; if (B) { B.teams.forEach(t => t.score = 0); B.turn = 0; } startRun(S.run.kind, !!B); } }
-  else if (a === "quit") { if (S.mini && S.miniBack) { stopMini(); location.hash = S.miniBack; return; } stopMini(); closeSheet(); hush(); S.run = null; S.board = null; app.className = ""; if (S.view === "review") renderReview(); else if (S.view === "glossary") renderGloss(); else renderLesson(); renderTop(); window.scrollTo(0, 0); }
+  else if (a === "again") { const kind = S.run && S.run.kind; if (kind === "boss") startBoss(S.bossCfg); else if (kind === "rv") startReview(S.k); else if (kind === "sm") startSmart(S.k); else { const B = S.board; if (B) { B.teams.forEach(t => t.score = 0); B.turn = 0; } startRun(S.run.kind, !!B); } }
+  else if (a === "quit") { if (S.mini && S.miniBack) { stopMini(); location.hash = S.miniBack; return; } stopMini(); closeSheet(); hush(); S.run = null; S.board = null; app.className = ""; if (S.view === "review") renderReview(); else if (S.view === "karta") renderKarta(); else if (S.view === "glossary") renderGloss(); else renderLesson(); renderTop(); window.scrollTo(0, 0); }
   else if (a === "gflip") glFlip();
   else if (a === "gyes") glMark(true);
   else if (a === "gno") glMark(false);
@@ -9044,6 +9159,7 @@ document.addEventListener("click", async e => {
   else if (a === "gagain") { const G = S.gl; G.order = shuffle(G.again); G.again = []; G.i = 0; G.yes = 0; G.flip = false; renderGloss(); }
   else if (a === "grestart") { const G = S.gl; G.order = shuffle(G.order.concat(G.again).filter((v, i, arr) => arr.indexOf(v) === i)); G.again = []; G.i = 0; G.yes = 0; G.flip = false; renderGloss(); }
   else if (a === "rvstart") startReview(S.k);
+  else if (a === "smstart") startSmart(S.k);
   else if (a === "mil-setup") milSetup();
   else if (a === "obby") location.hash = `#k${S.k}-u${S.u}-obby`;
   else if (a === "obby-again") { S.view = "obby"; open3D("obby"); }
