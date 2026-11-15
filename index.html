@@ -1226,6 +1226,15 @@ body.w3d-on{overflow:hidden}
 .lb .t{font-family:var(--mono);font-weight:800;grid-row:span 2}
 .lb small{color:var(--muted);font-size:12px}
 @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+.bkres{margin-top:10px;font-size:14px;line-height:1.5;min-height:0}
+.bkres.ok{background:var(--sunk);border:2px solid var(--ok);border-radius:12px;padding:10px 12px}
+.bkres.bad{background:var(--sunk);border:2px solid var(--bad);border-radius:12px;padding:10px 12px;font-weight:700}
+.bkres .warn{color:var(--bad);font-weight:800}
+.bknudge{display:flex;align-items:center;gap:12px;padding:12px 14px;margin-top:14px;border-color:var(--gold-edge,#E0A800)}
+.bknudge .gi{width:34px;height:34px;flex:none;display:grid;place-items:center;color:var(--gold-edge,#B07419)}
+.bknudge .gi svg{width:26px;height:26px}
+.bknudge>span:nth-child(2){flex:1;min-width:0;display:grid;gap:2px}
+.bknudge small{font-size:13px;color:var(--muted);font-weight:600}
 </style>
 
 <div id="app"></div>
@@ -1597,6 +1606,7 @@ function renderHome() {
       ${meCard()}
     </div>
     <div class="homeduo">${questHtml()}${SHEET_URL ? `<a class="bigg" href="#live" style="--gc:#E5383B;--gce:#B02A2D;margin-top:14px"><span class="bgi">${IC.users}</span><span><b>Живий квіз</b><small>Учитель показує код на дошці — введи його й змагайся з усім класом</small></span></a>` : ""}</div>
+    ${bkNudge()}
     ${rvHome(cls)}
     ${(lk => lk && DATA[lk] ? arcadeHtml(+lk, true) : "")(store.get("lastK"))}
     <h2 class="sec">Твій клас</h2>
@@ -2939,6 +2949,7 @@ function renderProfile() {
       <h2 class="sec">Магазин Біта 3D</h2>
       <p class="note" style="margin:-6px 0 12px">Кольори, сліди й аксесуари для Біта у Світі Біта й обби. Купуй за монети, зібрані в 3D.</p>
       <div class="shopbox tile panel">${shopHtml()}</div>
+      ${bkTile()}
       <h2 class="sec">Озвучка</h2>
       <div class="tile panel"><div class="vrow"><div><b>Біт читає завдання вголос</b><p class="note" style="margin:4px 0 0">Для 2–4 класів Біт сам читає кожне питання. У старших класах є кнопка «Послухати».</p></div>
         <button class="switch ${auto ? "on" : ""}" data-act="autoread" role="switch" aria-checked="${auto}" aria-label="Читати завдання вголос"><i></i></button></div>
@@ -2946,6 +2957,94 @@ function renderProfile() {
         ${VOICE ? `<button class="btn ghost small" data-act="vtest">${IC.sound} Перевірити голос</button>` : ""}</div>
       <div class="navrow"><a class="btn ghost small" href="#">← На головну</a></div>
     </div>`;
+}
+
+/* ---------- резервна копія прогресу: код або файл ---------- */
+const BK_SKIP = ["gfx", "gfxA", "outbox", "livehost", "livep", "livesent"];
+const BK = { pending: null };
+function bkB64(str) { const b = new TextEncoder().encode(str); let s = ""; b.forEach(x => s += String.fromCharCode(x)); return btoa(s).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, ""); }
+function bkFromB64(t) { t = t.replace(/-/g, "+").replace(/_/g, "/"); while (t.length % 4) t += "="; const s = atob(t), b = new Uint8Array(s.length); for (let i = 0; i < s.length; i++) b[i] = s.charCodeAt(i); return new TextDecoder().decode(b); }
+function bkPack() {
+  const o = {};
+  try { for (let i = 0; i < localStorage.length; i++) { const k = localStorage.key(i); if (k && k.indexOf("iq:") === 0 && !BK_SKIP.includes(k.slice(3))) o[k.slice(3)] = localStorage.getItem(k); } } catch (e) {}
+  const body = JSON.stringify({ v: 1, at: Date.now(), d: o });
+  return "IQ1-" + hid(body).toUpperCase() + "-" + bkB64(body);
+}
+function bkRead(code) {
+  code = String(code || "").replace(/\s+/g, "");
+  const m = code.match(/^IQ1-([0-9A-Z]+)-([A-Za-z0-9_-]+)$/);
+  if (!m) return { err: "Це не схоже на код ІнфоКвесту. Він починається з IQ1-" };
+  let body, j; try { body = bkFromB64(m[2]); j = JSON.parse(body); } catch (e) { return { err: "Код пошкоджений — схоже, його скопіювали не повністю." }; }
+  if (hid(body).toUpperCase() !== m[1] || !j || !j.d || typeof j.d !== "object") return { err: "Код пошкоджений — схоже, його скопіювали не повністю." };
+  const g = (k, d) => { try { return j.d[k] == null ? d : JSON.parse(j.d[k]); } catch (e) { return d; } };
+  const xp = +g("xp", 0) || 0, best = g("best", {}) || {};
+  return { j, info: { name: g("name", ""), xp, lvl: levelOf(xp), done: Object.keys(best).length, ach: Object.keys(g("ach", {}) || {}).length, at: j.at } };
+}
+function bkOpenSave() {
+  const code = bkPack(); store.set("bk", Date.now());
+  modal(`<h3 style="margin:0 0 6px">Код збереження</h3>
+    <p class="note" style="margin:0 0 10px">Скопіюй код або завантаж файл і збережи в надійному місці (пошта, месенджер, хмара). На новому пристрої або після очищення браузера встав його в «Відновити прогрес» — і все повернеться.</p>
+    <textarea id="bkout" readonly rows="5" onclick="this.select()">${code}</textarea>
+    <p class="note" style="margin:6px 0 0">Довжина коду: ${code.length} символів.</p>
+    <div class="row-actions"><button class="btn ghost" data-act="close">Закрити</button><button class="btn ghost" data-act="bkfile">${IC.down} Завантажити файл</button><button class="btn" data-act="bkcopy">Скопіювати код</button></div>`);
+}
+function bkOpenLoad() {
+  BK.pending = null;
+  modal(`<h3 style="margin:0 0 6px">Відновити прогрес</h3>
+    <p class="note" style="margin:0 0 10px">Встав код збереження або обери файл, який ти завантажував раніше.</p>
+    <textarea id="bkin" rows="5" placeholder="IQ1-…" spellcheck="false"></textarea>
+    <div style="margin-top:8px"><input type="file" id="bkfilein" accept=".txt,text/plain" aria-label="Файл із кодом"></div>
+    <div id="bkres" class="bkres" aria-live="polite"></div>
+    <div class="row-actions"><button class="btn ghost" data-act="close">Скасувати</button><button class="btn" data-act="bkcheck" id="bkgo">Перевірити</button></div>`);
+  const fi = document.getElementById("bkfilein");
+  if (fi) fi.onchange = () => { const f = fi.files && fi.files[0]; if (!f) return; const r = new FileReader(); r.onload = () => { const t = document.getElementById("bkin"); if (t) t.value = String(r.result || ""); bkCheck(); }; r.readAsText(f); };
+}
+function bkCheck() {
+  const t = document.getElementById("bkin"), box = document.getElementById("bkres"), go = document.getElementById("bkgo"); if (!t || !box) return;
+  const r = bkRead(t.value);
+  if (r.err) { BK.pending = null; box.className = "bkres bad"; box.textContent = r.err; if (go) { go.textContent = "Перевірити"; go.dataset.act = "bkcheck"; } return; }
+  BK.pending = r; const i = r.info, cur = store.get("xp", 0), warn = cur > i.xp;
+  box.className = "bkres ok";
+  box.innerHTML = `<b>Знайдено збереження${i.at ? " від " + fmtDay(i.at) : ""}</b><br>${i.name ? esc(i.name) + " · " : ""}рівень ${i.lvl} · ${i.xp} XP · пройдено уроків: ${i.done} · досягнень: ${i.ach}
+    <br><span class="${warn ? "warn" : ""}">${warn ? `Увага: на цьому пристрої прогрес більший (${cur} XP). Відновлення його замінить!` : "Прогрес на цьому пристрої буде замінено."}</span>`;
+  if (go) { go.textContent = warn ? "Усе одно відновити" : "Відновити"; go.dataset.act = "bkapply"; }
+}
+function bkApply() {
+  const r = BK.pending; if (!r) return;
+  try {
+    const rm = []; for (let i = 0; i < localStorage.length; i++) { const k = localStorage.key(i); if (k && k.indexOf("iq:") === 0 && !BK_SKIP.includes(k.slice(3))) rm.push(k); }
+    rm.forEach(k => localStorage.removeItem(k));
+    Object.keys(r.j.d).forEach(k => { if (!BK_SKIP.includes(k)) localStorage.setItem("iq:" + k, r.j.d[k]); });
+    store.set("bk", Date.now());
+  } catch (e) { toast("Не вдалося відновити: браузер не дозволяє записувати дані"); return; }
+  closeModal(); location.hash = ""; location.reload();
+}
+function bkFile() {
+  const code = (document.getElementById("bkout") || {}).value || bkPack(), nm = (store.get("name", "") || "гравець").replace(/[^A-Za-zА-Яа-яІіЇїЄєҐґ0-9]+/g, "-").slice(0, 24) || "гравець";
+  try { const a = document.createElement("a"); a.href = URL.createObjectURL(new Blob([code], { type: "text/plain" })); a.download = `infoquest-${nm}-${dayStr(new Date())}.txt`; document.body.appendChild(a); a.click(); setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 500); toast("Файл збережено"); } catch (e) { toast("Не вдалося створити файл — скопіюй код"); }
+}
+function bkClick(a, el) {
+  if (a === "bksave") bkOpenSave();
+  else if (a === "bkload") bkOpenLoad();
+  else if (a === "bkcheck") bkCheck();
+  else if (a === "bkapply") bkApply();
+  else if (a === "bkfile") bkFile();
+  else if (a === "bkcopy") { const t = document.getElementById("bkout"); const code = t ? t.value : ""; (async () => { try { await navigator.clipboard.writeText(code); el.textContent = "Скопійовано"; } catch (e) { if (t) { t.select(); try { document.execCommand("copy"); el.textContent = "Скопійовано"; } catch (e2) {} } } })(); }
+  else if (a === "bkhide") { store.set("bkn", Date.now()); const n = document.getElementById("bknudge"); if (n) n.remove(); }
+  else return false;
+  return true;
+}
+function bkNudge() {
+  const xp = store.get("xp", 0), last = store.get("bk", 0), hide = store.get("bkn", 0), now = Date.now();
+  if (xp < 150 || now - last < 14 * 864e5 || now - hide < 7 * 864e5) return "";
+  return `<div class="tile bknudge" id="bknudge"><span class="gi">${IC.down}</span><span><b>Збережи свій прогрес</b><small>Скопіюй код збереження — і досягнення не пропадуть, навіть якщо зміниш пристрій.</small></span>
+    <a class="btn small" href="#profil">Зберегти</a><button class="icon-btn" data-act="bkhide" aria-label="Нагадати пізніше">${IC.x}</button></div>`;
+}
+function bkTile() {
+  const last = store.get("bk", 0);
+  return `<h2 class="sec">Збереження прогресу</h2>
+    <div class="tile panel"><p class="note" style="margin:0 0 12px">Твій прогрес зберігається в цьому браузері. Щоб не втратити його (інший пристрій, очищення даних), збережи код або файл.${last ? ` Остання копія: <b>${fmtDay(last)}</b>.` : ""}</p>
+      <div class="row-actions" style="justify-content:flex-start"><button class="btn small" data-act="bksave">${IC.down} Зберегти прогрес</button><button class="btn ghost small" data-act="bkload">${IC.up} Відновити з коду</button></div></div>`;
 }
 
 /* ---------- озвучка завдань ---------- */
@@ -8902,7 +9001,7 @@ document.addEventListener("click", async e => {
   if (kodClick(a, el)) return;
   if (pyClick(a, el)) return;
   if (shopClick(a, el)) return;
-  if (tuClick(a, el) || labClick(a, el) || mkClick(a, el) || liveClick(a, el)) return;
+  if (tuClick(a, el) || labClick(a, el) || mkClick(a, el) || liveClick(a, el) || bkClick(a, el)) return;
   if (a === "mapagain") { S.view = "map"; open3D("obby"); return; }
   if (a === "klagain") { renderKlava(KLS.i); return; }
   if (a === "metagain") { renderMeteor(); return; }
