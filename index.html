@@ -5447,7 +5447,7 @@ function trees3(list, cast, rng, deco) {
       [0, 1].forEach(k => { const ph = rng() * 6.28, th = .62 + rng() * .2, dx = -Math.sin(th) * Math.cos(ph), dz = Math.sin(th) * Math.sin(ph); shp("cyl", x + dx * .5 * s, y + 1.35 * s + Math.cos(th) * .5 * s, z + dz * .5 * s, .16 * s, 1.0 * s, .16 * s, "#8B5E3C", { r: [0, ph, th], cast: false }); }); }
   });
   const sg = new THREE.MeshBasicMaterial({ color: 0x2a1e4a, transparent: true, opacity: .22, depthWrite: false }), cm = hi ? M3("#FFFFFF") : flatMat(), ico = () => new THREE.IcosahedronGeometry(1, hi ? 1 : 0);
-  [inst3(new THREE.CylinderGeometry(.5, .5, .02, 14), sg, shad, null, rng, false),
+  [inst3(new THREE.CylinderGeometry(.5, .5, .02, 10), sg, shad, null, rng, false),
    inst3(new THREE.CylinderGeometry(.5, .75, 1, 7), flatMat("#8B5E3C"), trunks, null, rng, cast), inst3(new THREE.CylinderGeometry(.6, 1, 1, 7), flatMat("#7A5233"), flares, null, rng, false),
    inst3(ico(), cm, crowns, null, rng, cast), inst3(ico(), cm, crownsLo, null, rng, cast),
    inst3(ico(), M3("#FFFFFF"), caps, ["#FFFFFF"], rng, false)].forEach(o => { if (o && deco) W.deco.push(o); });
@@ -6832,7 +6832,7 @@ function obbyResult(o) {
 function dbox(x, y, z, w, h, d, col, o) { return box3(x, y, z, w, h, d, col, "deco", o); }
 /* фігури (циліндри, конуси, кулі) — по одному виклику малювання на вид */
 function shp(kind, x, y, z, sx, sy, sz, col, o) { o = o || {}; (W.shp = W.shp || []).push({ kind, x, y, z, sx, sy, sz, col, lod: o.lod || 0, r: o.r || null, ry: o.ry || 0, cast: o.cast !== false }); }
-const SHP_GEO = { cyl: () => new THREE.CylinderGeometry(.5, .5, 1, 12), tap: () => new THREE.CylinderGeometry(.36, .5, 1, 12), cone: () => new THREE.ConeGeometry(.5, 1, 12), pyr: () => new THREE.ConeGeometry(.7071, 1, 4).rotateY(Math.PI / 4), sph: () => new THREE.SphereGeometry(.5, 12, 8), ico: () => new THREE.IcosahedronGeometry(.5, 0), rock: () => new THREE.DodecahedronGeometry(.5, 0), rod: () => new THREE.CylinderGeometry(.5, .5, 1, 6), prism: () => { const sh = new THREE.Shape(); sh.moveTo(-.5, -.5); sh.lineTo(.5, -.5); sh.lineTo(0, .5); sh.closePath(); return new THREE.ExtrudeGeometry(sh, { depth: 1, bevelEnabled: false }).translate(0, 0, -.5); } };
+const SHP_GEO = { cyl: () => new THREE.CylinderGeometry(.5, .5, 1, 12), tap: () => new THREE.CylinderGeometry(.36, .5, 1, 12), cone: () => new THREE.ConeGeometry(.5, 1, 12), pyr: () => new THREE.ConeGeometry(.7071, 1, 4).rotateY(Math.PI / 4), sph: () => new THREE.SphereGeometry(.5, 12, 8), ico: () => new THREE.IcosahedronGeometry(.5, 0), rock: () => new THREE.DodecahedronGeometry(.5, 0), rod: () => new THREE.CylinderGeometry(.5, .5, 1, 6), dome: () => new THREE.SphereGeometry(.5, 10, 4, 0, Math.PI * 2, 0, Math.PI / 2), prism: () => { const sh = new THREE.Shape(); sh.moveTo(-.5, -.5); sh.lineTo(.5, -.5); sh.lineTo(0, .5); sh.closePath(); return new THREE.ExtrudeGeometry(sh, { depth: 1, bevelEnabled: false }).translate(0, 0, -.5); } };
 function shpFlush() {
   const L = W.shp; W.shp = null; if (!L || !L.length) return;
   const G = {}; L.forEach(o => { const key = o.kind + "|" + o.lod + "|" + (o.cast ? 1 : 0); (G[key] = G[key] || []).push(o); });
@@ -7406,10 +7406,43 @@ function topicTex(id) {
 }
 function houseWin(x, y, z, lit) { const night = W.phase === "night"; dbox(x, y, z, 1.1, 1.2, .06, lit ? "#FFE9A8" : night ? "#27344F" : "#BFE3FF", { basic: true, fx: "" }); dbox(x, y, z - .03, 1.3, 1.4, .04, "#FFFFFF", { fx: "", cast: false, lod: 1 }); dbox(x, y, z - .05, .06, 1.2, .04, "#FFFFFF", { fx: "", cast: false, lod: 1 }); }
 /* будинок уроку: стіни за темою, дах, значок, вікна, прапор стану й риштування, якщо тема слабка */
+/* мешканці біомів: пінгвіни, сніговики, верблюди, пелюстки, кажани; одна геометрія з кольорами вершин = один виклик малювання на вид */
+function mergeC(list) {
+  const P = [], N = [], C = []; list.forEach(([g, col]) => { const q = g.index ? g.toNonIndexed() : g, c = new THREE.Color(col).convertSRGBToLinear(), n = q.attributes.position.count; for (const v of q.attributes.position.array) P.push(v); for (const v of q.attributes.normal.array) N.push(v); for (let i = 0; i < n; i++) C.push(c.r, c.g, c.b); });
+  const o = new THREE.BufferGeometry(); o.setAttribute("position", new THREE.Float32BufferAttribute(P, 3)); o.setAttribute("normal", new THREE.Float32BufferAttribute(N, 3)); o.setAttribute("color", new THREE.Float32BufferAttribute(C, 3)); return o;
+}
+function critters3(rng, nearRoad) {
+  const ids = ["P", "W", "S", "E", "N"], spot = (ii, m = 6) => { const I = W.isl[ii]; for (let t = 0; t < 500; t++) { const x = I.x0 + m + rng() * (I.x1 - I.x0 - 2 * m), z = I.z0 + m + rng() * (I.z1 - I.z0 - 2 * m);
+      if (nearRoad(x, z, 5) || W.houses.some(h => Math.abs(h.x - x) < 8 && Math.abs(h.z - z) < 9) || W.noTree.some(q => Math.hypot(q[0] - x, q[1] - z) < q[2] + 1.5) || (W.bgates || []).some(g => Math.hypot(g.x - x, g.z - z) < 8)) continue; return [x, z]; } return null; };
+  const mat = new THREE.MeshLambertMaterial({ vertexColors: true }), mk = (geo, n) => { const im = new THREE.InstancedMesh(geo, mat, n); im.frustumCulled = false; im.castShadow = false; W.scene.add(im); W.deco.push(im); return im; }, dm = new THREE.Object3D();
+  const S = (r, a, b, c) => new THREE.SphereGeometry(r, 8, 6).scale(a, b, c), B = (w, h, d) => new THREE.BoxGeometry(w, h, d), set = (im, i, x, y, z, ry, rz, sc) => { dm.position.set(x, y, z); dm.rotation.set(0, ry, rz || 0); dm.scale.setScalar(sc || 1); dm.updateMatrix(); im.setMatrixAt(i, dm.matrix); };
+  const pen = mergeC([[S(.5, .85, 1.25, .75).translate(0, .75, 0), "#243050"], [S(.4, .85, 1.1, .6).translate(0, .7, .22), "#FFFFFF"], [S(.3, 1, 1, 1).translate(0, 1.5, .02), "#243050"], [new THREE.ConeGeometry(.1, .3, 5).rotateX(Math.PI / 2).translate(0, 1.47, .35), "#FF9A3C"], [B(.28, .08, .4).translate(-.22, .04, .12), "#FF9A3C"], [B(.28, .08, .4).translate(.22, .04, .12), "#FF9A3C"], [B(.1, .55, .3).translate(-.52, .8, 0), "#243050"], [B(.1, .55, .3).translate(.52, .8, 0), "#243050"]]);
+  const cam = mergeC([[B(2.0, .9, .9).translate(0, 1.7, 0), "#D8A45E"], [S(.45, 1, 1.1, 1).translate(-.4, 2.3, 0), "#D8A45E"], [S(.45, 1, 1.1, 1).translate(.4, 2.25, 0), "#CF9A52"], [B(.35, 1.1, .4).translate(1.1, 2.2, 0), "#D8A45E"], [B(.7, .38, .4).translate(1.5, 2.8, 0), "#E2B572"], [B(.25, 1.3, .25).translate(-.7, .65, -.3), "#BF8D4C"], [B(.25, 1.3, .25).translate(-.7, .65, .3), "#BF8D4C"], [B(.25, 1.3, .25).translate(.7, .65, -.3), "#BF8D4C"], [B(.25, 1.3, .25).translate(.7, .65, .3), "#BF8D4C"], [B(.1, .6, .1).translate(-1.05, 1.7, 0), "#8A5A2B"], [B(1.2, .1, 1.0).translate(0, 2.2, 0), "#C0392B"]]);
+  const man = mergeC([[S(.8, 1, 1, 1).translate(0, .8, 0), "#FFFFFF"], [S(.55, 1, 1, 1).translate(0, 1.95, 0), "#FFFFFF"], [S(.4, 1, 1, 1).translate(0, 2.75, 0), "#FFFFFF"], [new THREE.ConeGeometry(.08, .4, 5).rotateX(Math.PI / 2).translate(0, 2.75, .45), "#FF7A1A"], [new THREE.CylinderGeometry(.3, .3, .4, 8).translate(0, 3.25, 0), "#2B2B3A"], [B(.9, .06, .9).translate(0, 3.06, 0), "#2B2B3A"], [S(.07, 1, 1, 1).translate(-.14, 2.85, .34), "#222"], [S(.07, 1, 1, 1).translate(.14, 2.85, .34), "#222"], [B(.8, .12, .12).translate(0, 2.35, .45), "#E03131"]]);
+  /* пінгвіни й сніговики на льодовому острові */
+  const P = [], M = []; for (let i = 0; i < 8; i++) { const p = spot(1, 8); if (p) P.push({ x: p[0], z: p[1], r: .6 + rng() * .9, sp: .25 + rng() * .25, ph: rng() * 6.28 }); } for (let i = 0; i < 4; i++) { const p = spot(1, 8); if (p) M.push(p); }
+  if (P.length) { const im = mk(pen, P.length); W.anim.push((dt, now) => { P.forEach((p, i) => { const a = p.ph + now * p.sp, dir = p.sp > 0 ? 1 : -1; set(im, i, p.x + Math.cos(a) * p.r, Math.abs(Math.sin(now * 7 + p.ph)) * .07, p.z + Math.sin(a) * p.r, Math.atan2(-Math.sin(a), Math.cos(a)), Math.sin(now * 7 + p.ph) * .1, .95); void dir; }); im.instanceMatrix.needsUpdate = true; }); }
+  if (M.length) { const im = mk(man, M.length); M.forEach((p, i) => set(im, i, p[0], 0, p[1], rng() * 6.28, 0, .9 + rng() * .2)); im.instanceMatrix.needsUpdate = true; W.noTree.push(...M.map(p => [p[0], p[1], 1.5])); }
+  /* верблюди в пустелі */
+  const Cm = []; for (let i = 0; i < 4; i++) { const p = spot(3, 9); if (p) Cm.push({ x: p[0], z: p[1], a: rng() * 3.14, L: 2 + rng() * 2.5, sp: .12 + rng() * .1, ph: rng() * 6.28 }); }
+  if (Cm.length) { const im = mk(cam, Cm.length); W.anim.push((dt, now) => { Cm.forEach((c, i) => { const u = Math.sin(now * c.sp + c.ph), du = Math.cos(now * c.sp + c.ph) >= 0 ? 1 : -1, dx = Math.cos(c.a), dz = Math.sin(c.a); set(im, i, c.x + dx * u * c.L, Math.abs(Math.sin(now * 3 + c.ph)) * .05, c.z + dz * u * c.L, Math.atan2(-dz * du, dx * du), Math.sin(now * 3 + c.ph) * .02, 1); }); im.instanceMatrix.needsUpdate = true; }); }
+  /* пелюстки сакури над цвітучим островом */
+  { const I = W.isl[2], N = 90, pos = new Float32Array(N * 3), ph = [], cx = (I.x0 + I.x1) / 2, cz = (I.z0 + I.z1) / 2; for (let i = 0; i < N; i++) ph.push({ x: (rng() - .5) * (I.x1 - I.x0 - 6), z: (rng() - .5) * (I.z1 - I.z0 - 6), sp: .5 + rng() * .6, p: rng() * 12, sw: 1 + rng() * 1.5 });
+    const g = new THREE.BufferGeometry(); g.setAttribute("position", new THREE.BufferAttribute(pos, 3)); const pts = new THREE.Points(g, new THREE.PointsMaterial({ map: W.dotTex, color: 0xFFB3D1, size: .55, transparent: true, opacity: .9, depthWrite: false })); pts.frustumCulled = false; W.scene.add(pts); W.deco.push(pts);
+    W.anim.push((dt, now) => { for (let i = 0; i < N; i++) { const q = ph[i], t = (now * q.sp + q.p) % 12; pos[i * 3] = cx + q.x + Math.sin(now * .8 + q.p) * q.sw; pos[i * 3 + 1] = 11 - t; pos[i * 3 + 2] = cz + q.z + Math.cos(now * .6 + q.p) * q.sw; } g.attributes.position.needsUpdate = true; }); }
+  /* кажани над темним островом */
+  { const I = W.isl[4], N = 9, cx = (I.x0 + I.x1) / 2, cz = (I.z0 + I.z1) / 2, im = new THREE.InstancedMesh(new THREE.PlaneGeometry(1.1, .55), new THREE.MeshBasicMaterial({ color: 0x2A1840, side: THREE.DoubleSide }), N), F = []; for (let i = 0; i < N; i++) F.push({ r: 8 + rng() * 22, a: rng() * 6.28, sp: .3 + rng() * .35, y: 7 + rng() * 5, o: (rng() - .5) * 20 });
+    im.frustumCulled = false; W.scene.add(im); W.deco.push(im); W.anim.push((dt, now) => { F.forEach((b, i) => { const a = b.a + now * b.sp; dm.position.set(cx + Math.cos(a) * b.r, b.y + Math.sin(now * 2 + i) * .8, cz + b.o + Math.sin(a) * b.r * .6); dm.rotation.set(-Math.PI / 2 + Math.sin(a) * .2, -a, 0); dm.scale.set(.3 + Math.abs(Math.sin(now * 12 + i)) * .8, 1, 1); dm.updateMatrix(); im.setMatrixAt(i, dm.matrix); }); im.instanceMatrix.needsUpdate = true; }); }
+}
+/* хвилі-кільця від островів на воді */
+function ripples3() {
+  const g = new THREE.RingGeometry(.95, 1, 56).rotateX(-Math.PI / 2), n = W.isl.length, dm = new THREE.Object3D(), ms = [0, 1].map(() => new THREE.MeshBasicMaterial({ color: 0xFFFFFF, transparent: true, opacity: .4, depthWrite: false })), ims = ms.map(m => { const im = new THREE.InstancedMesh(g, m, n); im.frustumCulled = false; W.scene.add(im); W.deco.push(im); return im; });
+  W.anim.push((dt, now) => { ims.forEach((im, k) => { const u = (now * .16 + k * .5) % 1; ms[k].opacity = Math.sin(u * Math.PI) * .38; W.isl.forEach((I, i) => { const w = I.x1 - I.x0, d = I.z1 - I.z0; dm.position.set((I.x0 + I.x1) / 2 + 7, W.waterY + .09, (I.z0 + I.z1) / 2 + 9); dm.rotation.set(0, 0, 0); dm.scale.set(w * (.42 + u * .3), 1, d * (.42 + u * .3)); dm.updateMatrix(); im.setMatrixAt(i, dm.matrix); }); im.instanceMatrix.needsUpdate = true; }); });
+}
 function lessonHouse(px, pz, l, st, ch) {
   const id = topicOf(l), T = HT[id], L1 = { lod: 1 }, played = st.done || st.lvl > 0;
   const BS = ["ice", "blossom", "desert", "dark"][ch - 1], BW = { ice: "#DDEEFB", blossom: "#FFE6EE", desert: "#E8C98E", dark: "#4A3A5E" }[BS], BR = { ice: "#F2F9FF", blossom: "#E8648F", desert: "#C9824A", dark: "#2E2147" }[BS], shape = BS === "ice" ? "gable" : (BS === "blossom" || BS === "desert" || BS === "dark") ? BS : T.s;
-  const wall = mix(played ? mix(T.w, "#FFFFFF", .12) : mix(T.w, "#98A2AE", .5), BW, BS === "dark" ? .7 : .55), roof = mix(played ? T.r : mix(T.r, "#6B7480", .5), BR, BS === "ice" ? .88 : .62), cz = pz + 1.25, zf = pz - .78;
+  const wall = mix(played ? mix(T.w, "#FFFFFF", .12) : mix(T.w, "#98A2AE", .3), BW, { ice: .6, blossom: .6, desert: .78, dark: .72 }[BS]), roof = mix(played ? T.r : mix(T.r, "#6B7480", .3), BR, BS === "ice" ? .88 : BS === "desert" ? .8 : .66), cz = pz + 1.25, zf = pz - .78;
   box3(px, .2, cz, 6.1, .4, 4.9, mix("#B8C0CC", CH_DEF[ch - 1].col, .5), "deco", { cast: false });
   box3(px, 2.2, cz, 5.6, 3.8, 4.1, wall, "solid", { fx: "b" });
   [-1, 1].forEach(s => dbox(px + s * 2.0, 2.0, zf - .04, .22, 3.6, .1, mix(wall, "#000000", .12), { fx: "", cast: false })); dbox(px, 4.28, zf - .02, 5.7, .22, .16, "#FFFFFF", { fx: "", lod: 1 });
@@ -7426,7 +7459,7 @@ function lessonHouse(px, pz, l, st, ch) {
     [[-1, -1], [1, -1], [-1, 1], [1, 1]].forEach(([a, b]) => shp("cone", px + a * 3.45, 4.5, cz + b * 2.8, .5, 1.0, .5, rl, { lod: 1 })); dbox(px, 4.22, zf - .06, 6.2, .24, .22, "#C0392B", { fx: "", cast: false });
     shp("rod", px + 3.35, 3.4, zf - .55, .06, 1.2, .06, "#7A4B2A", { lod: 1 }); shp("sph", px + 3.35, 2.55, zf - .55, .6, .75, .6, "#FF5A5F", { lod: 1 }); shp("sph", px - 3.7, .85, pz + .5, 1.7, 1.45, 1.7, "#F8A5C8", { lod: 1 }); shp("sph", px - 3.4, 1.6, pz + .2, 1.0, .9, 1.0, "#FFC2DC", { lod: 1 }); }
   else if (shape === "desert") { dbox(px, 4.5, cz, 5.95, .4, 4.45, roof); [[0, -2.12, 5.95, .3], [0, 2.12, 5.95, .3]].forEach(([dx, dz, w, d]) => dbox(px + dx, 4.95, cz + dz, w, .6, d, mix(wall, "#000000", .06), { fx: "b" })); [-1, 1].forEach(sg => dbox(px + sg * 2.82, 4.95, cz, .3, .6, 4.45, mix(wall, "#000000", .06), { fx: "b" }));
-    shp("sph", px - 1.5, 5.0, cz + .5, 2.7, 2.7, 2.7, "#3FA7C9"); shp("rod", px - 1.5, 6.5, cz + .5, .1, 1.0, .1, "#FFD43B", { lod: 1 }); shp("cyl", px + 1.7, 5.25, cz + .6, 1.5, 1.1, 1.5, mix(wall, "#FFFFFF", .15), { lod: 1 });
+    shp("dome", px - 1.5, 4.7, cz + .5, 2.7, 2.7, 2.7, "#3FA7C9"); shp("rod", px - 1.5, 6.5, cz + .5, .1, 1.0, .1, "#FFD43B", { lod: 1 }); shp("cyl", px + 1.7, 5.25, cz + .6, 1.5, 1.1, 1.5, mix(wall, "#FFFFFF", .15), { lod: 1 });
     [-1.8, -.6, .6, 1.8].forEach(dx => shp("rod", px + dx, 4.1, zf - .5, .24, 1.0, .24, "#8B5E3C", { r: [Math.PI / 2, 0, 0], lod: 1 }));
     shp("cyl", px + 3.5, .45, pz - .2, .9, .9, .9, "#C46A4A", { lod: 1 }); shp("cone", px + 3.5, 1.3, pz - .2, .5, 1.5, .5, "#4FA84A", { lod: 1 }); }
   else if (shape === "dark") { shp("pyr", px, 6.3, cz, 6.4, 4.7, 5.2, roof); shp("cone", px, 9.0, cz, .5, 1.6, .5, "#FF9A3C"); shp("cyl", px + 2.55, 4.0, cz + 1.1, 2.0, 8.0, 2.0, mix(wall, "#000000", .1)); shp("cone", px + 2.55, 9.2, cz + 1.1, 2.7, 2.5, 2.7, mix(roof, "#7C2D96", .35)); dbox(px + 2.55, 6.3, cz + .12, .5, .9, .1, "#FFB347", { basic: true, fx: "", cast: false, lod: 1 }); dbox(px + 2.55, 4.6, cz + .12, .5, .8, .1, "#FFB347", { basic: true, fx: "", cast: false, lod: 1 });
@@ -7725,7 +7758,7 @@ function buildHub() {
   W.camera.fov = 44; W.camera.updateProjectionMatrix(); W.cp = new THREE.Vector3(spawn.x, 0, spawn.z); W.p.pos.copy(W.cp); W.yaw = 0; W.pitch = .5; W.dist = 11.5;
   const nearRoad = (x, z, m = 1.7) => W.roads.some(r => x > r[0] - m && x < r[1] + m && z > r[2] - m && z < r[3] + m), ctx = { rng, ls, spawn, segs: [], nearRoad };
   yardScene(k, rng); plazaScene(k, ctx); BK.forEach(b => blockBuild(b, ctx));
-  W.isl.slice(0).forEach(I => edgeFence3(I, nearRoad));
+  W.isl.slice(0).forEach(I => edgeFence3(I, nearRoad)); critters3(seeded("crit-" + k), nearRoad); ripples3();
   const today = dayStr(new Date()), hc = store.get("hubc", { d: "", got: [] }); if (hc.d !== today) { hc.d = today; hc.got = []; store.set("hubc", hc); }
   W.coins.forEach(c => { if (hc.got.includes(c.id)) { c.got = true; c.gone = true; } c.onGot = () => { const h = store.get("hubc", { d: today, got: [] }); if (!h.got.includes(c.id)) { h.got.push(c.id); store.set("hubc", h); addXP(1); walletAdd(1); } }; });
   [[-40, 16.6, 4], [40, 16.6, 4], [0, 38, 4]].forEach(([x, z], i) => { const c = coin3(x, 1.1, z + (i === 2 ? 0 : 0)); c.id = "pl" + i; });
