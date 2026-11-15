@@ -1398,6 +1398,20 @@ body.w3d-on{overflow:hidden}
 .tboard .trtab{font-size:16px}.tboard .trtab td.c{min-width:38px;font-size:13px}
 @media(max-width:860px){.trgrid{grid-template-columns:1fr}}
 @media print{#top,.noprint,.foot{display:none!important}.trwrap{max-height:none;overflow:visible}body{background:#fff!important}}
+@media(max-width:759px){.bossmode .w3q{top:54px;padding:8px 10px;border-radius:14px}.bossmode .w3q small{font-size:11px}.bossmode .w3q b{font-size:14.5px;line-height:1.2;margin:2px 0 6px}.bossmode .w3q ol{grid-template-columns:1fr 1fr;gap:4px 8px}.bossmode .w3q li{font-size:12.5px;gap:6px}.bossmode .w3q li span{width:20px;height:20px;font-size:11px;border-radius:6px}.bossmode .bhp{margin:6px 0 0}.bossmode .bhp b{font-size:10px;margin:0}.bossmode .bhp i{height:6px}.bossmode .w3q .ztime{margin-top:6px}}.dgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;max-width:560px;margin:0 auto}
+.dport{position:relative;min-height:96px;border-radius:16px;border:2px solid var(--line);background:var(--sunk);color:var(--muted);padding:10px 8px 12px;font:inherit;cursor:pointer;overflow:hidden;display:grid;place-items:center;text-align:center;-webkit-tap-highlight-color:transparent;transition:transform .08s}
+.dport .dn{position:absolute;left:8px;top:4px;font-size:11px;font-weight:800;opacity:.6}
+.dport .dtxt{font-size:13.5px;font-weight:800;line-height:1.25;overflow-wrap:anywhere}
+.dport .dbar{position:absolute;left:0;bottom:0;height:6px;width:0;background:#FFA94D}
+.dport.on{background:#0B3B44;border-color:#22B8CF;color:#E3FAFC;box-shadow:0 0 0 3px #22B8CF33}
+.dport.on:active{transform:scale(.97)}
+.dport.kill{animation:dkill .4s}.dport.hit{animation:dhit .45s}.dport.safe{border-color:var(--ok)}
+@keyframes dkill{0%{background:#2FB457;transform:scale(1.06)}100%{transform:scale(1)}}
+@keyframes dhit{0%,60%{background:#E03131}100%{}}
+.dsrv{display:flex;align-items:center;gap:10px;max-width:560px;margin:14px auto 0;padding:10px 14px;border-radius:14px;background:var(--surface);border:2px solid var(--line);font-weight:900;font-size:13px;letter-spacing:.08em}
+.dsb{flex:1;height:14px;border-radius:8px;background:var(--sunk);overflow:hidden}.dsb i{display:block;height:100%;background:linear-gradient(90deg,#E03131,#F08C00,#2FB457);background-size:500px 100%;transition:width .25s}
+.dsrv.hurt{animation:dshake .4s}
+@keyframes dshake{25%{transform:translateX(-5px)}75%{transform:translateX(5px)}}
 </style>
 
 <div id="app"></div>
@@ -1526,6 +1540,8 @@ const IC = {
   chest: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round"><path d="M3 10a5 5 0 0 1 5-5h8a5 5 0 0 1 5 5v9H3z"/><path d="M3 11h18M10 11v3h4v-3"/></svg>',
   word: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"><rect x="2.5" y="6" width="9" height="12" rx="2.5"/><rect x="12.5" y="6" width="9" height="12" rx="2.5"/><path d="M5.3 15l1.7-5.5 1.7 5.5M5.9 13.4h2.2" stroke-width="1.6"/><path d="M15.5 9.5v5.5h1.9a1.5 1.5 0 0 0 0-3h-1.9M15.5 9.5h2.6" stroke-width="1.6"/></svg>',
   snake: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"><path d="M4 18h5a3 3 0 0 0 3-3v-1a3 3 0 0 1 3-3h1a3 3 0 0 0 3-3V6"/><circle cx="19" cy="4.5" r="1.6" fill="currentColor"/></svg>',
+  def: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"><path d="M12 3l8 3v6c0 4.5-3.2 7.6-8 9-4.8-1.4-8-4.5-8-9V6z"/><path d="M8.5 12l2.5 2.5 4.5-5"/></svg>',
+  maze: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"><path d="M3 3h18v18H3zM3 9h9M12 9v6M8 15h4M16 3v9M16 15v6M8 3v3"/></svg>',
   ttt: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"><path d="M9 3v18M15 3v18M3 9h18M3 15h18"/></svg>',
   pad: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"><rect x="2" y="7" width="20" height="11" rx="5.5"/><path d="M7 11v3M5.5 12.5h3"/><circle cx="15.5" cy="11.5" r="1" fill="currentColor"/><circle cx="18" cy="13.5" r="1" fill="currentColor"/></svg>'
 };
@@ -1900,6 +1916,8 @@ const MINIS = [
   { id: "blitz", ic: "blitz", t: "Бліц 60 с", d: "Скільки встигнеш за хвилину?", c: "#FF8A1F", ce: "#C9620A", can: canBlitz, rec: v => `${v} ${plural(v, ["очко", "очки", "очок"])}` },
   { id: "word", ic: "word", t: "Склади слово", d: "Збери слово уроку з переплутаних літер", c: "#12B886", ce: "#0B8A63", can: canWord, rec: v => `${v} ${plural(v, ["очко", "очки", "очок"])}`, nw: 1 },
   { id: "snake", ic: "snake", t: "Змійка", d: "Веди змійку до правильної відповіді", c: "#2F9E44", ce: "#237032", can: canSnake, rec: v => `${v} ${plural(v, ["відповідь", "відповіді", "відповідей"])}`, nw: 1 },
+  { id: "def", ic: "def", t: "Захисти сервер", d: "Знищуй хибні твердження-віруси, правдиві не чіпай", c: "#0B7285", ce: "#095C6B", can: canDef, rec: v => `${v} ${plural(v, ["очко", "очки", "очок"])}`, nw: 1 },
+  { id: "maze", ic: "maze", t: "Лабіринт даних", d: "Збери правильну відповідь і тікай від вірусів", c: "#D9480F", ce: "#A93909", can: canMaze, rec: v => `${v} ${plural(v, ["відповідь", "відповіді", "відповідей"])}`, nw: 1 },
   { id: "ttt", ic: "ttt", t: "Хрестики-нулики", d: "Обіграй Біта: хід — за правильну відповідь", c: "#E64980", ce: "#B5335F", can: canTtt, rec: v => `${v} з 3 раундів`, nw: 1 }
 ];
 const miniOf = id => MINIS.find(m => m.id === id);
@@ -2274,7 +2292,7 @@ function startMini(kind) {
   if (kind === "mil") return startMil(!!S.milBoard);
   stopMini(); closeSheet(); S.run = null; S.gain = 0; app.className = young(S.k) ? "young" : "";
   const P = pool(S.k, lessonOf(S.k, S.u));
-  if (kind === "memo") startMemo(P); else if (kind === "catch") startCatch(P); else if (kind === "blitz") startBlitz(P); else if (kind === "word") startWord(P); else if (kind === "snake") startSnake(P); else if (kind === "ttt") startTtt(P);
+  if (kind === "memo") startMemo(P); else if (kind === "catch") startCatch(P); else if (kind === "blitz") startBlitz(P); else if (kind === "word") startWord(P); else if (kind === "snake") startSnake(P); else if (kind === "ttt") startTtt(P); else if (kind === "def") startDef(P); else if (kind === "maze") startMaze(P);
   window.scrollTo(0, 0);
 }
 function saveRec(kind, val, better) {
@@ -2549,6 +2567,169 @@ function wordEnd() {
   const rec = M.solved > 0 && saveRec("word", M.pts, (v, c) => v > c); stat("games", 1); if (st === 3) stat("word3", 1);
   miniResult({ kind: "word", game: "Склади слово", title: st === 3 ? "Усі слова зібрано!" : st ? "Слова зібрано" : "Спробуй ще раз", stars: st, record: rec, misses: M.misses,
     tiles: [["Очки", M.pts, "#12B886"], ["Слова", `${M.solved}/${n}`, "var(--ok-edge)"], ["Підказки", M.hints, "var(--gold-edge)"]] });
+}
+
+/* ================= Нові міні-ігри: «Захисти сервер» і «Лабіринт даних» ================= */
+const DEF_N = 9;
+function defLists(P) { const f = P.tf.filter(x => !+x[1]), t = P.tf.filter(x => +x[1]); return { f, t }; }
+function canDef(P) { const L = defLists(P); return L.f.length >= 4 && L.t.length >= 4; }
+function startDef(P) {
+  const yg = young(S.k), L = defLists(P), total = yg ? 12 : 16, nf = Math.min(L.f.length, Math.round(total * .55)), nt = Math.min(L.t.length, total - nf);
+  const items = shuffle(shuffle(L.f).slice(0, nf).concat(shuffle(L.t).slice(0, nt))).map(x => ({ x, q: x[0], truth: !!+x[1] }));
+  S.mini = { type: "def", items, next: 0, slots: Array(DEF_N).fill(null), hp: 5, kills: 0, safe: 0, errors: 0, pts: 0, combo: 0, misses: [], clock: 1, last: 0, gap: yg ? 2.5 : 1.8, yg, done: false };
+  app.innerHTML = `${miniHead("Захисти сервер", `<span class="mstat" title="Знищено вірусів">${IC.target}<b id="dk">0</b></span><span class="mstat" title="Залишилось вірусів">${IC.bug}<b id="dleft">${items.length}</b></span>`)}
+    <div class="wrap stage" style="padding-bottom:30px"><p class="note" style="margin:0 0 12px">Вірус приносить твердження. Якщо воно <b>хибне</b> — тисни на нього, поки воно не дійшло до сервера. <b>Правдиві</b> твердження не чіпай — це системні файли!${innerWidth > 700 ? " Можна клавішами 1–9." : ""}</p>
+      <div class="dgrid" id="dgrid">${Array.from({ length: DEF_N }, (_, i) => `<button class="dport" data-act="dport" data-i="${i}" aria-label="Порт ${i + 1}"><span class="dn">${i + 1}</span><span class="dtxt"></span><i class="dbar"></i></button>`).join("")}</div>
+      <div class="dsrv" id="dsrv"><span>СЕРВЕР</span><div class="dsb"><i id="dshp" style="width:100%"></i></div><b id="dshn">5/5</b></div></div>`;
+  S.mini.iv = setInterval(defTick, 100);
+}
+const defPortEl = i => document.querySelector(`.dport[data-i="${i}"]`);
+function defTick() {
+  const M = S.mini; if (!M || M.type !== "def" || M.done) return;
+  const now = performance.now(), dt = Math.min(.3, (now - (M.last || now)) / 1000); M.last = now; M.clock -= dt;
+  M.slots.forEach((s, i) => { if (!s) return; s.t -= dt; const el = defPortEl(i), bar = el && el.querySelector(".dbar"); if (bar) bar.style.width = Math.max(0, s.t / s.ttl * 100) + "%"; if (s.t <= 0) defExpire(i); });
+  if (M.done) return;
+  if (M.clock <= 0 && M.next < M.items.length && M.slots.filter(Boolean).length < (M.yg ? 2 : 3)) defSpawn();
+  if (M.next >= M.items.length && !M.slots.some(Boolean)) defEnd();
+}
+function defSpawn() {
+  const M = S.mini, free = M.slots.map((s, i) => s ? -1 : i).filter(i => i >= 0); if (!free.length) return;
+  const i = free[Math.floor(Math.random() * free.length)], it = M.items[M.next++], ttl = clamp(2.8 + it.q.length * .06, 4, 9) * (M.yg ? 1.45 : 1);
+  M.slots[i] = { it, t: ttl, ttl }; M.clock = M.gap * (.8 + Math.random() * .5);
+  const el = defPortEl(i); if (el) { el.classList.remove("kill", "hit", "safe"); el.classList.add("on"); el.querySelector(".dtxt").textContent = it.q; el.querySelector(".dbar").style.width = "100%"; }
+  const l = document.getElementById("dleft"); if (l) l.textContent = M.items.length - M.next + M.slots.filter(Boolean).length;
+}
+function defClear(i, cls) { const M = S.mini; M.slots[i] = null; const el = defPortEl(i); if (el) { el.classList.remove("on"); el.classList.add(cls); el.querySelector(".dtxt").textContent = ""; setTimeout(() => el.classList.remove(cls), 450); } const l = document.getElementById("dleft"); if (l) l.textContent = M.items.length - M.next + M.slots.filter(Boolean).length; }
+function defHurt(it, why) {
+  const M = S.mini, no = young(S.k) ? "Неправда" : "Міф"; M.hp--; M.errors++; M.combo = 0; beep("bad");
+  M.misses.push({ q: it.q, a: it.truth ? "Правда" : no, why: whyOf("tf", it.x, S.k) || (it.truth ? "" : "Це твердження хибне.") }); rvAdd(S.k, S.u, "tf", it.x);
+  const hp = Math.max(0, M.hp), b = document.getElementById("dshp"), n = document.getElementById("dshn"), v = document.getElementById("dsrv");
+  if (b) b.style.width = hp / 5 * 100 + "%"; if (n) n.textContent = hp + "/5"; if (v) { v.classList.remove("hurt"); void v.offsetWidth; v.classList.add("hurt"); }
+  if (M.hp <= 0) defEnd();
+}
+function defExpire(i) { const M = S.mini, s = M.slots[i]; if (!s) return; if (s.it.truth) { M.safe++; M.pts += 2; defClear(i, "safe"); } else { defClear(i, "hit"); defHurt(s.it, "late"); } }
+function defPort(i) {
+  const M = S.mini; if (!M || M.type !== "def" || M.done) return; const s = M.slots[i]; if (!s) return;
+  const el = defPortEl(i);
+  if (!s.it.truth) { M.kills++; M.combo++; M.pts += 10 + Math.min(10, M.combo * 2); beep("ok"); addXP(2, el); const k = document.getElementById("dk"); if (k) k.textContent = M.kills; defClear(i, "kill"); }
+  else { defClear(i, "hit"); defHurt(s.it, "wrong"); }
+}
+function defEnd() {
+  const M = S.mini; if (!M || M.done) return; M.done = true; clearInterval(M.iv);
+  const alive = M.hp > 0, st = !alive ? 0 : M.hp >= 4 && M.errors <= 2 ? 3 : M.hp >= 3 ? 2 : 1;
+  const rec = M.pts > 0 && saveRec("def", M.pts, (v, c) => v > c); stat("games", 1);
+  miniResult({ kind: "def", game: "Захисти сервер", title: st === 3 ? "Сервер у безпеці!" : st ? "Сервер вистояв" : "Сервер зламано", stars: st, record: rec, misses: M.misses,
+    tiles: [["Очки", M.pts, "#0B7285"], ["Знищено", M.kills, "var(--ok-edge)"], ["Сервер", Math.max(0, M.hp) + "/5", "var(--bad)"]] });
+}
+/* ---- Лабіринт даних ---- */
+function canMaze(P) { return snakeQs(P).length + P.tf.length >= 4; }
+function mazeGen(cols, rows) {
+  const g = Array.from({ length: rows }, () => Array(cols).fill(1)), st = [[1, 1]]; g[1][1] = 0;
+  while (st.length) { const [x, y] = st[st.length - 1], nb = shuffle([[2, 0], [-2, 0], [0, 2], [0, -2]]).filter(([dx, dy]) => { const nx = x + dx, ny = y + dy; return nx > 0 && ny > 0 && nx < cols - 1 && ny < rows - 1 && g[ny][nx]; });
+    if (!nb.length) { st.pop(); continue; } const [dx, dy] = nb[0]; g[y + dy / 2][x + dx / 2] = 0; g[y + dy][x + dx] = 0; st.push([x + dx, y + dy]); }
+  for (let y = 1; y < rows - 1; y++) for (let x = 1; x < cols - 1; x++) if (g[y][x] && ((!g[y][x - 1] && !g[y][x + 1]) || (!g[y - 1][x] && !g[y + 1][x])) && Math.random() < .22) g[y][x] = 0;
+  return g;
+}
+function mazeBfs(g, from, to) {
+  const key = (x, y) => y * 100 + x, prev = new Map([[key(from[0], from[1]), null]]), q = [from];
+  for (let h = 0; h < q.length; h++) { const [x, y] = q[h]; if (x === to[0] && y === to[1]) break; [[1, 0], [-1, 0], [0, 1], [0, -1]].forEach(([dx, dy]) => { const nx = x + dx, ny = y + dy, k = key(nx, ny); if (!g[ny] || g[ny][nx] || prev.has(k)) return; prev.set(k, [x, y]); q.push([nx, ny]); }); }
+  const dist = new Map(); let n = to, d = 0; if (!prev.has(key(to[0], to[1]))) return null; const path = [];
+  while (n) { path.push(n); n = prev.get(key(n[0], n[1])); } return path.reverse();
+}
+function startMaze(P) {
+  const no = young(S.k) ? "Неправда" : "Міф", narrow = innerWidth < 560, cols = narrow ? 11 : 17, rows = narrow ? 13 : 11, yg = young(S.k);
+  const qs = shuffle(snakeQs(P)).map(x => { const opts = shuffle([x[1], ...shuffle(x.slice(2)).slice(0, 3)]); return { t: "q", x, q: x[0], opts, ok: opts.indexOf(x[1]) }; });
+  const tfs = shuffle(P.tf).map(x => ({ t: "tf", x, q: x[0], opts: ["Правда", no], ok: +x[1] ? 0 : 1 }));
+  const rounds = shuffle(qs.slice(0, 6).concat(tfs).slice(0, 8));
+  S.mini = { type: "maze", rounds, ri: 0, cols, rows, grid: mazeGen(cols, rows), lives: 3, correct: 0, misses: [], px: 1, py: 1, pprev: [1, 1], dir: [0, 0], want: [0, 0], ghosts: [], foods: [], wait: true, lock: false, acc: 0, last: 0, tick: 0, step: yg ? 250 : 200, yg, dirty: true };
+  app.innerHTML = `${miniHead("Лабіринт даних", `<span class="mstat" title="Питання">${IC.target}<b id="snum">1/${rounds.length}</b></span><span class="hearts" id="hearts"></span>`)}
+    <div class="wrap stage" style="padding-bottom:30px"><div class="sq" id="sq"></div><div class="slegend" id="slg"></div>
+    <div class="sarea" id="sarea"><canvas id="scv" aria-label="Лабіринт"></canvas></div><div class="stip" id="stip" aria-live="polite"><span></span></div>
+    <div class="spad" aria-label="Керування"><button data-act="mdir" data-d="u" aria-label="Вгору">▲</button><button data-act="mdir" data-d="l" aria-label="Ліворуч">◀</button><button data-act="mdir" data-d="d" aria-label="Вниз">▼</button><button data-act="mdir" data-d="r" aria-label="Праворуч">▶</button></div></div>`;
+  drawHearts(); mazeFit(); mazeReset(); mazeQ();
+  const area = document.getElementById("sarea"); let tp = null;
+  area.addEventListener("touchstart", e => { const t = e.touches[0]; tp = [t.clientX, t.clientY]; }, { passive: true });
+  area.addEventListener("touchmove", e => { if (!tp) return; const t = e.touches[0], dx = t.clientX - tp[0], dy = t.clientY - tp[1]; if (Math.max(Math.abs(dx), Math.abs(dy)) < 20) return; tp = [t.clientX, t.clientY]; if (Math.abs(dx) > Math.abs(dy)) mazeDir(dx > 0 ? 1 : -1, 0); else mazeDir(0, dy > 0 ? 1 : -1); }, { passive: true });
+  const loop = ts => {
+    const M = S.mini; if (!M || M.dead || M.type !== "maze") return; const dt = M.last ? Math.min(100, ts - M.last) : 0; M.last = ts;
+    if (!M.wait && !M.lock) { M.acc += dt; let n = 0; while (M.acc >= M.step && n++ < 3) { M.acc -= M.step; mazeStep(); if (S.mini !== M || M.wait || M.lock) break; } }
+    if (S.mini !== M) return; mazeDraw(M.wait || M.lock ? 1 : Math.min(1, M.acc / M.step), ts); M.raf = requestAnimationFrame(loop);
+  };
+  S.mini.raf = requestAnimationFrame(loop);
+}
+function mazeFit() {
+  const M = S.mini, cv = document.getElementById("scv"), ref = document.getElementById("sq"); if (!M || !cv) return;
+  const w = (ref.clientWidth || 320) - 4, hmax = Math.max(220, Math.min(470, innerHeight * .5)), cell = Math.max(14, Math.floor(Math.min(w / M.cols, hmax / M.rows))), dpr = Math.min(2, window.devicePixelRatio || 1);
+  M.cell = cell; M.dpr = dpr; cv.width = M.cols * cell * dpr; cv.height = M.rows * cell * dpr; cv.style.width = M.cols * cell + "px"; cv.style.height = M.rows * cell + "px"; M.ctx = cv.getContext("2d");
+  const cs = getComputedStyle(cv), v = (n, d) => cs.getPropertyValue(n).trim() || d; M.pal = { bg: v("--surface", "#fff"), wall: isDark() ? "#3B4A7A" : "#5C6BC0", floor: v("--sunk", "#E9EDF5") };
+}
+function mazeReset() {
+  const M = S.mini, c = M.cols - 2, r = M.rows - 2, n = M.yg ? 1 : M.ri >= 4 ? 3 : 2, spots = [[c, r], [c, 1], [1, r]].filter(([x, y]) => !M.grid[y][x]);
+  M.px = 1; M.py = 1; M.pprev = [1, 1]; M.dir = [0, 0]; M.want = [0, 0]; M.wait = true; M.acc = 0; M.tick = 0;
+  M.ghosts = spots.slice(0, n).map(([x, y], i) => ({ x, y, px: x, py: y, i, last: [0, 0] }));
+}
+function mazeFoods() {
+  const M = S.mini, R = M.rounds[M.ri], used = [[M.px, M.py], ...M.ghosts.map(g => [g.x, g.y])]; M.foods = [];
+  const open = []; for (let y = 1; y < M.rows - 1; y++) for (let x = 1; x < M.cols - 1; x++) if (!M.grid[y][x]) open.push([x, y]);
+  R.opts.forEach((_, i) => { for (let t = 0; t < 300; t++) { const [x, y] = open[Math.floor(Math.random() * open.length)], far = t < 200 ? 5 : 2;
+    if (used.some(u => Math.abs(u[0] - x) + Math.abs(u[1] - y) < far) || M.foods.some(f => Math.abs(f.x - x) + Math.abs(f.y - y) < 3)) continue; M.foods.push({ x, y, i }); break; } });
+}
+function mazeQ() {
+  const M = S.mini; if (!M || M.type !== "maze") return; if (M.ri >= M.rounds.length || M.lives <= 0) return mazeEnd();
+  const R = M.rounds[M.ri], q = document.getElementById("sq"), lg = document.getElementById("slg"), n = document.getElementById("snum");
+  if (q) q.textContent = R.q; if (lg) lg.innerHTML = R.opts.map((o, i) => `<span class="slg" style="--c:${SN_COL[i]}"><i>${LETTERS[i]}</i>${esc(o)}</span>`).join(""); if (n) n.textContent = `${M.ri + 1}/${M.rounds.length}`;
+  mazeReset(); M.lock = false; mazeFoods(); snakeTip(M.ri ? "Прочитай питання й натисни стрілку" : "Збери літеру з правильною відповіддю. Тікай від вірусів! Натисни стрілку");
+}
+function mazeOk(x, y) { const M = S.mini; return M.grid[y] && !M.grid[y][x]; }
+function mazeDir(dx, dy) { const M = S.mini; if (!M || M.type !== "maze" || M.lock) return; M.want = [dx, dy]; if (M.wait) { if (mazeOk(M.px + dx, M.py + dy)) { M.dir = [dx, dy]; M.wait = false; M.acc = M.step; snakeTip(""); } } }
+function mazeKey(e) {
+  if (e.ctrlKey || e.metaKey || e.altKey) return false;
+  const map = { ArrowUp: [0, -1], ArrowDown: [0, 1], ArrowLeft: [-1, 0], ArrowRight: [1, 0], KeyW: [0, -1], KeyS: [0, 1], KeyA: [-1, 0], KeyD: [1, 0] }, d = map[e.key] || map[e.code]; if (!d) return e.key === " "; mazeDir(d[0], d[1]); return true;
+}
+function mazeStep() {
+  const M = S.mini; M.tick++; M.pprev = [M.px, M.py];
+  if (mazeOk(M.px + M.want[0], M.py + M.want[1]) && (M.want[0] || M.want[1])) M.dir = M.want; else if (!mazeOk(M.px + M.dir[0], M.py + M.dir[1])) M.dir = [0, 0];
+  M.px += M.dir[0]; M.py += M.dir[1];
+  const R = M.rounds[M.ri], chase = M.yg ? .4 : Math.min(.8, .5 + M.ri * .035), prevG = M.ghosts.map(g => [g.x, g.y]);
+  M.ghosts.forEach(g => { g.px = g.x; g.py = g.y; if (M.tick % 3 === 2) return; if (M.yg && M.tick % 6 === 4) return;
+    const nb = [[1, 0], [-1, 0], [0, 1], [0, -1]].filter(([dx, dy]) => mazeOk(g.x + dx, g.y + dy)); if (!nb.length) return; let step;
+    if (Math.random() < chase) { const p = mazeBfs(M.grid, [g.x, g.y], [M.px, M.py]); if (p && p.length > 1) step = [p[1][0] - g.x, p[1][1] - g.y]; }
+    if (!step) { const fw = nb.filter(([dx, dy]) => !(dx === -g.last[0] && dy === -g.last[1])); step = (fw.length ? fw : nb)[Math.floor(Math.random() * (fw.length ? fw.length : nb.length))]; }
+    g.last = step; g.x += step[0]; g.y += step[1]; });
+  const hit = M.ghosts.some((g, i) => (g.x === M.px && g.y === M.py) || (g.x === M.pprev[0] && g.y === M.pprev[1] && prevG[i][0] === M.px && prevG[i][1] === M.py)); if (hit) return mazeHurt(false);
+  const f = M.foods.find(f => f.x === M.px && f.y === M.py); if (f) mazeEat(f);
+}
+function mazeEat(f) {
+  const M = S.mini, R = M.rounds[M.ri], area = document.getElementById("sarea");
+  if (f.i === R.ok) { M.correct++; M.step = Math.max(130, M.step * .97); beep("ok"); addXP(5, area); if (area) { area.classList.remove("flash-ok"); void area.offsetWidth; area.classList.add("flash-ok"); } M.ri++; return mazeQ(); }
+  M.lives--; drawHearts(); beep("bad"); M.lock = true; M.foods = [];
+  M.misses.push({ q: R.q, a: R.opts[R.ok], why: whyOf(R.t, R.x) }); rvAdd(S.k, S.u, R.t, R.x);
+  if (area) { area.classList.remove("flash-bad"); void area.offsetWidth; area.classList.add("flash-bad"); }
+  document.querySelectorAll("#slg .slg").forEach((el, i) => el.classList.add(i === R.ok ? "ok" : "no")); snakeTip(`Правильно: ${LETTERS[R.ok]} — ${R.opts[R.ok]}`);
+  setTimeout(() => { if (S.mini !== M) return; M.ri++; mazeQ(); }, 1700);
+}
+function mazeHurt() {
+  const M = S.mini, area = document.getElementById("sarea"); M.lives--; drawHearts(); beep("bad"); if (area) { area.classList.remove("flash-bad"); void area.offsetWidth; area.classList.add("flash-bad"); }
+  if (M.lives <= 0) return mazeEnd(); mazeReset(); snakeTip("Вірус спіймав Біта! Натисни стрілку");
+}
+function mazeEnd() {
+  const M = S.mini, n = M.rounds.length, st = M.lives <= 0 && M.correct < 2 ? 0 : M.correct >= n && M.lives === 3 ? 3 : M.correct >= n * .75 ? 2 : M.correct >= 2 ? 1 : 0;
+  const rec = M.correct > 0 && saveRec("maze", M.correct, (v, c) => v > c); stat("games", 1);
+  miniResult({ kind: "maze", game: "Лабіринт даних", title: st === 3 ? "Лабіринт пройдено!" : st ? "Непогано!" : "Вірус був швидший", stars: st, record: rec, misses: M.misses,
+    tiles: [["Відповідей", `${M.correct}/${n}`, "#D9480F"], ["Життя", `${Math.max(0, M.lives)} з 3`, "var(--bad)"]] });
+}
+function mazeDraw(t, ts) {
+  const M = S.mini, g = M && M.ctx; if (!g) return; const c = M.cell, p = M.pal, lerp = (a, b) => a + (b - a) * t, jump = (a, b) => Math.abs(a - b) > 1;
+  g.setTransform(M.dpr, 0, 0, M.dpr, 0, 0); g.fillStyle = p.floor; g.fillRect(0, 0, M.cols * c, M.rows * c);
+  g.fillStyle = p.wall; for (let y = 0; y < M.rows; y++) for (let x = 0; x < M.cols; x++) if (M.grid[y][x]) { snakeRR(g, x * c + 1, y * c + 1, c - 2, c - 2, c * .22); g.fill(); }
+  g.textAlign = "center"; g.textBaseline = "middle"; g.font = `800 ${Math.round(c * .5)}px Unbounded, "Arial Black", sans-serif`;
+  M.foods.forEach(f => { const fx = (f.x + .5) * c, fy = (f.y + .5) * c; g.fillStyle = SN_COL[f.i]; g.beginPath(); g.arc(fx, fy, c * .42, 0, 6.2832); g.fill(); g.fillStyle = "#fff"; g.fillText(LETTERS[f.i], fx, fy + c * .04); });
+  M.ghosts.forEach((q, i) => { const x = (jump(q.px, q.x) ? q.x : lerp(q.px, q.x)) * c, y = (jump(q.py, q.y) ? q.y : lerp(q.py, q.y)) * c, w = Math.sin((ts || 0) / 140 + i) * c * .04;
+    g.fillStyle = "#E03131"; snakeRR(g, x + c * .12, y + c * .1 + w, c * .76, c * .8, c * .3); g.fill(); g.fillStyle = "#fff"; g.beginPath(); g.arc(x + c * .36, y + c * .42 + w, c * .1, 0, 6.2832); g.arc(x + c * .64, y + c * .42 + w, c * .1, 0, 6.2832); g.fill();
+    g.fillStyle = "#1E2433"; g.beginPath(); g.arc(x + c * .36, y + c * .44 + w, c * .05, 0, 6.2832); g.arc(x + c * .64, y + c * .44 + w, c * .05, 0, 6.2832); g.fill(); });
+  const x = lerp(M.pprev[0], M.px) * c, y = lerp(M.pprev[1], M.py) * c;
+  g.fillStyle = "#2FB457"; snakeRR(g, x + c * .1, y + c * .1, c * .8, c * .8, c * .26); g.fill(); g.fillStyle = "#12172B"; snakeRR(g, x + c * .2, y + c * .24, c * .6, c * .42, c * .14); g.fill();
+  g.fillStyle = "#62F2C6"; g.beginPath(); g.arc(x + c * .38, y + c * .45, c * .08, 0, 6.2832); g.arc(x + c * .62, y + c * .45, c * .08, 0, 6.2832); g.fill(); g.fillStyle = "#FFC21A"; g.fillRect(x + c * .47, y + c * .02, c * .06, c * .1);
 }
 
 /* Змійка */
@@ -3078,7 +3259,7 @@ const ACH = [
   { id: "boss1", t: "Ловець вірусів", d: "Переможи першого боса в історії", i: "bug", c: "#7A1FA2", v: s => s.chdone || 0, n: 1 },
   { id: "boss4", t: "Захисник школи", d: "Переможи чотирьох босів історії", i: "trophy", c: "#E0A100", v: s => s.chdone || 0, n: 4 },
   { id: "nywiz", t: "Новорічний чарівник", d: "Збери 50 сніжинок у Новорічній пригоді", i: "gfx", c: "#4DABF7", v: s => s.nyf || 0, n: 50 },
-  { id: "arcade", t: "Гравець на всі руки", d: "Зіграй в усі 6 міні-ігор", i: "pad", c: "#5F3DC4", v: s => s.arcade || 0, n: 6 }
+  { id: "arcade", t: "Гравець на всі руки", d: "Зіграй в усі 8 міні-ігор", i: "pad", c: "#5F3DC4", v: s => s.arcade || 0, n: 8 }
 ];
 function achStats() {
   const st = store.get("st", {}) || {}, best = store.get("best", {}), gl = store.get("gl", {});
@@ -9958,6 +10139,8 @@ document.addEventListener("click", async e => {
   else if (a === "wskip") wordSkip();
   else if (a === "sdir") { const d = { u: [0, -1], d: [0, 1], l: [-1, 0], r: [1, 0] }[el.dataset.d]; if (d) snakeDir(d[0], d[1]); }
   else if (a === "tcell") tttCell(+el.dataset.i);
+  else if (a === "dport") defPort(+el.dataset.i);
+  else if (a === "mdir") { const d = { u: [0, -1], d: [0, 1], l: [-1, 0], r: [1, 0] }[el.dataset.d]; if (d) mazeDir(d[0], d[1]); }
   else if (a === "tq") tttAnswer(el, +el.dataset.o === 1);
   else if (a === "ttf") tttAnswer(el, !!S.mini && !!S.mini.cur && +el.dataset.v === +S.mini.cur.x[1]);
   else if (a === "gomini") goMini(+el.dataset.k, +el.dataset.u, el.dataset.kind);
@@ -10024,6 +10207,8 @@ document.addEventListener("keydown", e => {
   }
   if (S.mini && S.mini.type === "word") { if (wordKey(e)) e.preventDefault(); return; }
   if (S.mini && S.mini.type === "snake") { if (snakeKey(e)) e.preventDefault(); return; }
+  if (S.mini && S.mini.type === "maze") { if (mazeKey(e)) e.preventDefault(); return; }
+  if (S.mini && S.mini.type === "def") { const n = parseInt(e.key, 10); if (n >= 1 && n <= DEF_N) defPort(n - 1); return; }
   const n = parseInt(e.key, 10); if (!n) return;
   if (S.mini && S.mini.type === "blitz") { const b = document.querySelectorAll("[data-act=bq],[data-act=btf]")[n - 1]; if (b) b.click(); return; }
   if (S.mini && S.mini.type === "ttt") { const b = document.querySelectorAll("[data-act=tq],[data-act=ttf]")[n - 1]; if (b && !b.disabled) b.click(); return; }
