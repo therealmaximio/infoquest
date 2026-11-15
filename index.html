@@ -1296,7 +1296,32 @@ body.w3d-on{overflow:hidden}
 .w3chip.ahead{color:#69DB7C}.w3chip.behind{color:#FFA8A8}
 .ghcmp{font-weight:800}.ghcmp.win{color:var(--ok)}
 @media(max-width:560px){#w3gh{display:none}}
-</style>
+.chlist{display:grid;gap:12px;margin:14px 0}
+.chp{display:flex;align-items:center;gap:14px;padding:12px 14px;border-color:var(--c)}
+.chp.wait,.chp.keys{opacity:.88}
+.chp.wait .chart{filter:grayscale(.85) brightness(.8)}
+.chart{flex:none;line-height:0}
+.chart svg{border-radius:20px;display:block}
+.chbody{flex:1;min-width:0;display:grid;gap:3px}
+.chbody small{font-size:12px;font-weight:800;color:var(--muted);text-transform:uppercase;letter-spacing:.04em}
+.chbody b{font-size:19px}
+.chbody p{margin:2px 0 4px;font-size:14px;color:var(--muted);font-weight:600;line-height:1.35}
+.chbody em{font-style:normal;font-size:12px;font-weight:800;color:var(--muted)}
+.chkeys{display:block;height:8px;background:var(--sunk);border-radius:6px;overflow:hidden;max-width:320px}
+.chkeys i{display:block;height:100%;background:var(--c);border-radius:6px}
+.chact{flex:none;display:grid;gap:6px;justify-items:end}
+.chip.ok{background:var(--ok);color:#fff}
+.chip svg{width:14px;height:14px;vertical-align:-2px}
+.cert{margin:16px auto;max-width:520px;text-align:center;padding:18px 20px;border:4px double #E0A100;border-radius:18px;background:var(--surface);box-shadow:0 0 0 3px #E0A10033}
+.cert span{display:block;font-size:13px;font-weight:900;letter-spacing:.18em;text-transform:uppercase;color:#B07419}
+.cert h2{margin:4px 0;font-size:30px;color:#E0A100}
+.cert p{margin:2px 0;font-size:18px;font-weight:800}
+.cert small{display:block;color:var(--muted);font-weight:600;margin-top:4px}
+.bossbar{height:16px;max-width:360px;margin:12px auto 0;border-radius:9px;background:var(--sunk);overflow:hidden;border:2px solid var(--c)}
+.bossbar i{display:block;height:100%;background:var(--c)}
+.storyin p{margin:8px 0;line-height:1.5}
+@media(max-width:620px){.chp{flex-wrap:wrap}.chact{width:100%;justify-items:start;grid-auto-flow:column;justify-content:start}.chart svg{width:64px;height:64px}}
+.bhp{display:flex;align-items:center;gap:8px;margin:8px 0 2px}.bhp b{font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--c)}.bhp span{display:flex;gap:3px;flex:1}.bhp i{flex:1;height:9px;border-radius:4px;background:rgba(255,255,255,.18)}.bhp i.on{background:var(--c)}@media(min-width:760px){.bossmode .w3q{left:12px;transform:none;width:min(350px,36vw);top:62px}.bossmode .w3q ol{grid-template-columns:1fr}.bossmode .w3q b{font-size:clamp(15px,1.7vw,19px)}}</style>
 
 <div id="app"></div>
 
@@ -1566,6 +1591,8 @@ function route() {
   else if ((m = h.match(/^k([2-9])-svit$/)) && DATA[+m[1]]) { S.view = "room"; S.k = +m[1]; S.u = null; S.spawn = "hall"; open3D("room"); }
   else if ((m = h.match(/^k([2-9])-dvir$/)) && DATA[+m[1]]) { S.view = "world"; S.k = +m[1]; S.u = null; open3D("hub"); }
   else if ((m = h.match(/^k([2-9])-povtor$/)) && DATA[+m[1]]) { S.view = "review"; S.k = +m[1]; S.u = null; renderReview(); }
+  else if ((m = h.match(/^k([2-9])-istoriya$/)) && DATA[+m[1]]) { S.view = "story"; S.k = +m[1]; S.u = null; renderStory(); }
+  else if ((m = h.match(/^k([2-9])-boss-([1-4])$/)) && DATA[+m[1]]) { const ci = chInfo(+m[1], +m[2]); if (ci.state !== "ready" && ci.state !== "done") { location.replace(`#k${m[1]}-istoriya`); return; } S.view = "boss"; S.k = +m[1]; S.u = null; S.ch = +m[2]; open3D("obby"); }
   else if ((m = h.match(/^k([2-9])-kartky$/)) && DATA[+m[1]]) { S.view = "kartky"; S.k = +m[1]; S.u = null; renderKartky(); }
   else if ((m = h.match(/^k([2-9])-karta$/)) && DATA[+m[1]]) { S.view = "karta"; S.k = +m[1]; S.u = null; renderKarta(); }
   else if ((m = h.match(/^k([2-9])-kod$/)) && DATA[+m[1]]) { S.view = "kodmap"; S.k = +m[1]; S.u = null; renderKodMap(); }
@@ -1720,6 +1747,7 @@ function renderClass() {
         <input class="search" id="search" type="search" placeholder="Пошук теми або номера уроку" value="${esc(S.q)}" aria-label="Пошук уроку">
         ${now ? `<a class="btn" href="#k${k}-u${now.n}">${IC.play}${isToday(now.d) ? "Сьогоднішній урок" : "Наступний урок"}</a>` : ""}
         <a class="btn" href="#k${k}-svit" style="--c:#0B7A55;--ce:#055238">${IC.cube}Світ Біта 3D</a>
+        <a class="btn" href="#k${k}-istoriya" style="--c:#7A1FA2;--ce:#4F0F6E">${IC.bug}Історія${storyReady(k) ? `<span class="misbadge">!</span>` : ""}</a>
         <a class="btn" href="#k${k}-klas" style="--c:#5F3DC4;--ce:#3B1E8E">${IC.users}Клас 3D · місії${(M => M.cls === "new" ? `<span class="misbadge">!</span>` : M.cls === "done" ? `<span class="misbadge done">✓</span>` : "")(misText(k))}</a>
         ${SHEET_URL ? `<a class="btn" href="#live" style="--c:#E5383B;--ce:#B02A2D">${IC.users}Живий квіз</a>` : ""}
         ${rvN ? `<a class="btn ghost" href="#k${k}-povtor">${IC.repeat}Помилки${rvD ? ` · ${rvD}` : ""}</a>` : ""}
@@ -2962,6 +2990,8 @@ const ACH = [
   { id: "cards50", t: "Хранитель знань", d: "Збери 50 карток термінів", i: "cards", c: "#8E44D6", v: s => s.cards || 0, n: 50 },
   { id: "cardsL", t: "Легендарна знахідка", d: "Відкрий легендарну картку", i: "diamond", c: "#E0A100", v: s => s.cardsL || 0, n: 1 },
   { id: "ghost", t: "Обігнав призрака", d: "Обжени в обби призрака друга", i: "flame", c: "#5F3DC4", v: s => s.ghostwin || 0, n: 1 },
+  { id: "boss1", t: "Ловець вірусів", d: "Переможи першого боса в історії", i: "bug", c: "#7A1FA2", v: s => s.chdone || 0, n: 1 },
+  { id: "boss4", t: "Захисник школи", d: "Переможи чотирьох босів історії", i: "trophy", c: "#E0A100", v: s => s.chdone || 0, n: 4 },
   { id: "arcade", t: "Гравець на всі руки", d: "Зіграй в усі 6 міні-ігор", i: "pad", c: "#5F3DC4", v: s => s.arcade || 0, n: 6 }
 ];
 function achStats() {
@@ -4573,7 +4603,7 @@ async function open3D(mode) {
 function w3dFail(mode, msg) {
   stop3D(); document.body.classList.remove("w3d-on");
   app.innerHTML = `<div class="wrap stage"><div class="result">${bot("sad")}<h2>3D недоступне</h2><p class="note">${esc(msg)}</p>
-    <div class="res-actions">${mode === "obby" ? `<a class="btn" href="#k${S.k}-u${S.u}">До уроку</a>` : `<a class="btn" href="#k${S.k}">До уроків</a>`}</div></div></div>`;
+    <div class="res-actions">${S.view === "boss" ? `<a class="btn" href="#k${S.k}-istoriya">До історії</a>` : mode === "obby" ? `<a class="btn" href="#k${S.k}-u${S.u}">До уроку</a>` : `<a class="btn" href="#k${S.k}">До уроків</a>`}</div></div></div>`;
 }
 /* матеріали: Phong (або Lambert на слабких ПК) + шейдерні «фаски», шипи Roblox, трава, плитка, лава */
 function M3(color, opts, fx = "") {
@@ -4765,7 +4795,7 @@ const GFX_NAMES = { a: "авто", 2: "висока", 1: "середня", 0: "�
 function start3D(mode) {
   const k = S.k, host = document.getElementById("w3d"), coarse = !!(window.matchMedia && matchMedia("(pointer: coarse)").matches);
   host.innerHTML = `<canvas id="w3c"></canvas><div class="w3vig"></div><div class="w3flash" id="w3flash"></div>
-    <div class="w3hud"><button class="w3b" data-w3="exit" aria-label="Вийти">${IC.x}</button><div class="w3t"><b>${mode === "room" ? "Школа Біта" : S.view === "map" && mapOf(S.map) ? esc(mapOf(S.map).n) + (S.mmode && S.mmode !== "parkour" ? " · " + esc(modeOf(S.mmode).n) : "") : S.view === "makerplay" && S.world ? esc(S.world.t) : mode === "obby" ? `<i class="w3long">Обби · у</i><i class="w3short">У</i>рок ${S.u}` : "Світ " + k + " класу"}</b><span id="w3sub"></span></div>
+    <div class="w3hud"><button class="w3b" data-w3="exit" aria-label="Вийти">${IC.x}</button><div class="w3t"><b>${mode === "room" ? "Школа Біта" : S.view === "map" && mapOf(S.map) ? esc(mapOf(S.map).n) + (S.mmode && S.mmode !== "parkour" ? " · " + esc(modeOf(S.mmode).n) : "") : S.view === "boss" ? "Бос: " + esc(CH_DEF[S.ch - 1].n) : S.view === "makerplay" && S.world ? esc(S.world.t) : mode === "obby" ? `<i class="w3long">Обби · у</i><i class="w3short">У</i>рок ${S.u}` : "Світ " + k + " класу"}</b><span id="w3sub"></span></div>
       <span class="spacer"></span><span class="w3chip" id="w3coins">${IC.coin}<b>0</b></span>${mode === "obby" ? `<span class="w3chip" id="w3time">${IC.clock}<b>0:00.0</b></span>` : ""}
       ${VOICE ? `<button class="w3b" data-w3="say" aria-label="Прочитати">${IC.sound}</button>` : ""}<button class="w3b" data-w3="gfx" aria-label="Якість графіки" title="Якість графіки">${IC.gfx}</button><button class="w3b" data-w3="full" aria-label="На весь екран">${IC.full}</button></div>
     <div class="w3q" id="w3q" hidden></div><div class="w3mis" id="w3mis" hidden></div><div class="w3prompt" id="w3prompt" hidden></div><div class="w3msg" id="w3msg"></div><div class="w3dlg" id="w3dlg" hidden></div>
@@ -4788,7 +4818,7 @@ function start3D(mode) {
     cOn: lin("#FFE066"), cOff: lin("#6B5A2E"), cOk: lin("#5CFF9A"), tramps: [], spins: [], vanish: [], look: look3d(), seas: SEAS[season3()] || SEAS.summer };
   W.gbox = new THREE.BoxGeometry(1, 1, 1);
   W.custom = mode === "obby" && S.view === "makerplay" ? S.world : null;
-  W.hemi = hemi; W.map = mode === "obby" && S.view === "map" ? S.map : null; W.mmode = W.map ? (S.mmode || "parkour") : null;
+  W.hemi = hemi; W.map = mode === "obby" && S.view === "map" ? S.map : null; W.boss = mode === "obby" && S.view === "boss" ? S.ch : 0; W.mmode = W.map ? (S.mmode || "parkour") : null;
   W.dotTex = radTex([[0, "rgba(255,255,255,1)"], [.45, "rgba(255,255,255,.65)"], [1, "rgba(255,255,255,0)"]]);
   W.starTex = texText(64, 64, g => { g.translate(32, 32); g.fillStyle = "#FFFFFF"; g.beginPath(); for (let i = 0; i < 8; i++) { const r = i % 2 ? 5 : 30, a = i * Math.PI / 4; g.lineTo(Math.cos(a) * r, Math.sin(a) * r); } g.closePath(); g.fill(); });
   W.heartTex = texText(64, 64, g => { g.fillStyle = "#FFFFFF"; g.beginPath(); g.moveTo(32, 54); g.bezierCurveTo(4, 34, 6, 10, 22, 10); g.bezierCurveTo(28, 10, 32, 16, 32, 20); g.bezierCurveTo(32, 16, 36, 10, 42, 10); g.bezierCurveTo(58, 10, 60, 34, 32, 54); g.fill(); });
@@ -4797,7 +4827,7 @@ function start3D(mode) {
   const sh = new THREE.Mesh(new THREE.PlaneGeometry(1.15, 1.15), new THREE.MeshBasicMaterial({ map: radTex([[0, "rgba(0,0,0,.9)"], [.55, "rgba(0,0,0,.55)"], [1, "rgba(0,0,0,0)"]]), transparent: true, opacity: .5, depthWrite: false, polygonOffset: true, polygonOffsetFactor: -2 }));
   sh.rotation.x = -Math.PI / 2; scene.add(sh); W.shadow = sh;
   skyDome();
-  if (mode === "obby") { if (W.custom) buildCustom(); else if (W.map) buildMap(); else buildObby(); } else if (mode === "room") buildRoom(); else buildHub();
+  if (mode === "obby") { if (W.custom) buildCustom(); else if (W.boss) buildBoss(); else if (W.map) buildMap(); else buildObby(); } else if (mode === "room") buildRoom(); else buildHub();
   flushBatch(); shpFlush(); coinsBuild();
   if (W.look.a === "pet") W.pet = makePet(); else if (W.look.a === "cat") W.pet = makeCat();
   if (W.seas.fall) fall3(W.seas.fall);
@@ -4997,7 +5027,7 @@ function bind3D() {
   }
   on(document.getElementById("w3d"), "click", e => {
     const b = e.target.closest("[data-w3]"); if (!b || !W) return; const a = b.dataset.w3;
-    if (a === "exit") location.hash = W.map ? `#k${W.k}-klas` : W.mode === "room" ? `#k${W.k}` : W.custom ? `#k${W.k}-maker` : W.mode === "obby" ? `#k${W.k}-u${W.u}` : `#k${W.k}`;
+    if (a === "exit") location.hash = W.boss ? `#k${W.k}-istoriya` : W.map ? `#k${W.k}-klas` : W.mode === "room" ? `#k${W.k}` : W.custom ? `#k${W.k}-maker` : W.mode === "obby" ? `#k${W.k}-u${W.u}` : `#k${W.k}`;
     else if (a === "full") { try { if (document.fullscreenElement) document.exitFullscreen(); else document.documentElement.requestFullscreen(); } catch (er) {} }
     else if (a === "say") { const q = document.getElementById("w3q"); const d = document.getElementById("w3dlg"); speak((!d.hidden ? d : q).dataset.say || ""); }
     else if (a === "obby" || a === "lesson") { const p = W.near && W.near.l; if (p) location.hash = `#k${W.k}-u${p.n}${a === "obby" ? "-obby" : ""}`; }
@@ -5308,6 +5338,231 @@ function ghClick(a, el) {
 function ghTile(k, u) {
   const list = ghList(k, u), mine = list.find(x => x.mine);
   return `<button class="bigg" data-act="ghostdlg" style="--gc:#5F3DC4;--gce:#3B1E8E"><span class="bgi">${IC.users}</span><span><b>Гонка з призраком</b><small>Побий свій рекорд обби або обжени друга за його кодом</small></span>${mine ? `<span class="rec">${fmtMs(mine.ms)}</span>` : list.length ? `<span class="rec">${list.length}</span>` : ""}</button>`;
+}
+
+/* ================= Історія: врятуй школу від Вірусу-X — розділи й босси ================= */
+const CH_DEF = [
+  { n: "Глюк", t: "Тихий збій", col: "#4DABF7", body: "#2B3A67", eyes: 2, blurb: "Дрібний вірус, що ховається в тиші. Через нього в школі зникають шрифти, а екрани мерехтять.",
+    start: "Хі-хі! Я Глюк! Спробуй мене впіймати!", p2: "Ой, я глючу ще дужче!", p3: "Н-н-не… так… швидко…", hit: ["Влучив! Мої пікселі!", "Ай! Файли тремтять!", "Бах! Ще один удар!"], bad: ["Хибна зона! Глюк регоче.", "Не та відповідь — мінус життя."],
+    win: "Глюк розсипався на пікселі. Перший ключ до шкільного сервера — у тебе!", rew: { xp: 80, coins: 40, item: "t:fire" } },
+  { n: "Спамілла", t: "Лавина листів", col: "#F783AC", body: "#5C2A5E", eyes: 3, blurb: "Засипає школу листами-пастками. Її слабкість — обережність: не відкривай підозрілі посилання!",
+    start: "Тобі прийшов ПОДАРУНОК! Тисни скоріше!", p2: "Читай мої листи! Усі! Негайно!", p3: "Спам-спам-спам… Годі!", hit: ["Мій список розсилки!", "Ой! Вона зловила спам-фільтр!", "Бах! Мінус сотня листів!"], bad: ["Хибна зона! Спамілла сміється.", "Попалася на листа! Мінус життя."],
+    win: "Спамілла замовкла: усі листи-пастки зникли. Другий ключ — твій!", rew: { xp: 100, coins: 50, item: "a:cape" } },
+  { n: "Троян", t: "Подарунок із сюрпризом", col: "#FFA94D", body: "#5C3B1E", eyes: 1, blurb: "Ховається в «подарунках» і відчиняє двері іншим вірусам. Виглядає безневинно — тому такий небезпечний.",
+    start: "Я просто безкоштовна гра. Заходь, не бійся…", p2: "Відчиняйте двері, друзі-віруси!", p3: "Мій кінь… розвалюється!", hit: ["Мою маску зірвано!", "Ай! Антивірус поруч!", "Бах! Діра в моєму коні!"], bad: ["Хибна зона! Троян ховає посмішку.", "Не відкривай чужі подарунки! Мінус життя."],
+    win: "Троян викрито й видалено. Третій ключ — у тебе!", rew: { xp: 120, coins: 60, item: "a:wings" } },
+  { n: "Вірус-X", t: "Головний ворог", col: "#FF6B6B", body: "#3B0F4D", eyes: 2, blurb: "Той, хто розбив шкільний сервер на частини. Хоче стерти всі знання школи, але ти вже знаєш, як його перемогти.",
+    start: "Усі ваші знання — мої! Ви нічого не пам’ятаєте!", p2: "Я копіюю себе! Мене не зупинити!", p3: "Не… не може… бути…", hit: ["Мій код тріщить!", "Ай! Ти знаєш більше, ніж я думав!", "Бах! Ще удар!"], bad: ["Хибна зона! Вірус-X тріумфує.", "Він пам’ятає більше? Ні! Мінус життя."],
+    win: "Вірус-X знищено, а шкільний сервер знову працює! Школа врятована — ти справжній захисник!", rew: { xp: 200, coins: 120, item: "c:gold", item2: "a:halo" } }
+];
+const CH_KEYS = .6;
+function chLessons(k, n) { const L = lessons(k), q = Math.ceil(L.length / 4); return L.slice((n - 1) * q, n * q); }
+function storyOf(k) { return ((store.get("story", {}) || {})[k]) || {}; }
+function chInfo(k, n) {
+  const ls = chLessons(k, n), best = store.get("best", {}) || {}, have = ls.filter(l => best[`${k}-${l.n}`]).length, need = Math.max(2, Math.ceil(ls.length * CH_KEYS)), st = storyOf(k), done = st[n] || null;
+  const prev = n === 1 || !!st[n - 1], keysOk = have >= need;
+  return { ls, have, need, done, prev, keysOk, state: done ? "done" : !prev ? "wait" : keysOk ? "ready" : "keys", from: ls[0], to: ls[ls.length - 1] };
+}
+function storyReady(k) { return [1, 2, 3, 4].some(n => chInfo(k, n).state === "ready"); }
+function ownGive(id) { const own = store.get("own3d", []) || []; if (id && !own.includes(id)) { own.push(id); store.set("own3d", own); return true; } return false; }
+function itemName(id) { const it = typeof SHOP3 !== "undefined" ? SHOP3.find(x => x.id === id) : null; return it ? it.n : id; }
+/* портрет боса */
+function bossArt(n, sz) {
+  const D = CH_DEF[n - 1], c = D.col, d = D.body, E = (x, y, r) => `<circle cx="${x}" cy="${y}" r="${r + 2.5}" fill="${c}" opacity=".3"/><circle cx="${x}" cy="${y}" r="${r}" fill="${c}"/><circle cx="${x + 1}" cy="${y + 1}" r="${r * .45}" fill="#14082A"/>`;
+  let s = `<svg viewBox="0 0 120 120" width="${sz}" height="${sz}" aria-hidden="true" focusable="false"><rect x="2" y="2" width="116" height="116" rx="22" fill="#1B0B33" stroke="${c}" stroke-width="3"/>`;
+  s += `<path d="M34 34L28 14L48 30ZM86 34L92 14L72 30Z" fill="${c}"/><rect x="28" y="30" width="64" height="64" rx="12" fill="${d}" stroke="${c}" stroke-width="3.5"/>`;
+  s += D.eyes === 1 ? E(60, 54, 12) : D.eyes === 2 ? E(46, 54, 8) + E(74, 54, 8) : E(40, 56, 6.5) + E(60, 50, 6.5) + E(80, 56, 6.5);
+  s += `<path d="M34 42L56 49M86 42L64 49" stroke="#14082A" stroke-width="5" stroke-linecap="round"/><path d="M38 80l7-9 7 9 8-9 8 9 7-9 7 9" fill="none" stroke="#fff" stroke-width="3.5" stroke-linejoin="round" stroke-linecap="round"/>`;
+  s += `<rect x="16" y="66" width="10" height="5" fill="${c}" opacity=".7"/><rect x="96" y="40" width="9" height="5" fill="${c}" opacity=".7"/><rect x="92" y="88" width="14" height="4" fill="${c}" opacity=".5"/>`;
+  if (n === 4) s += `<path d="M52 22l16 12M68 22L52 34" stroke="#fff" stroke-width="3" stroke-linecap="round"/>`;
+  return s + "</svg>";
+}
+function storyIntro(k) {
+  modal(`<div class="storyin"><div class="talk" style="margin-bottom:10px">${bot("wow")}<div class="bubble">Біда! Хтось запустив <b>ВІРУС-X</b> — і він розбив шкільний сервер на 4 частини! Кожну охороняє свій бос: Глюк, Спамілла, Троян і сам Вірус-X.</div></div>
+    <p>Проходь уроки — за кожен отримуєш <b>ключ</b>. Коли ключів достатньо, ставай на бій: у 3D-арені Біт відповідає на питання з тем розділу. Правильна відповідь — удар по босу, хибна — мінус життя.</p>
+    <p>Переможи всіх чотирьох — і отримаєш грамоту захисника школи та особливі нагороди для Біта!</p>
+    <div class="row-actions"><button class="btn" data-act="close">Допоможу!</button></div></div>`);
+  store.set("storyseen", 1);
+}
+function renderStory() {
+  const k = S.k; setClassColor(k); store.set("lastK", k);
+  const I = [1, 2, 3, 4].map(n => chInfo(k, n)), won = I.filter(x => x.done).length, name = store.get("name", "");
+  const say = won === 4 ? "Школу врятовано! Ти переміг усіх босів і повернув усі чотири ключі." : I.some(x => x.state === "ready") ? "Ключів достатньо — один із босів чекає на тебе! Готовий до битви?" : "Проходь уроки розділу, щоб зібрати ключі. Кожен пройдений урок — це ключ.";
+  const cert = won === 4 ? `<div class="cert"><span>Грамота</span><h2>Захисник школи</h2><p>${name ? esc(name) : "Відважний гравець"} · ${k} клас</p><small>за перемогу над Вірусом-X і порятунок шкільного сервера</small></div>` : "";
+  app.innerHTML = `<div class="band"><div class="wrap">${bot(won === 4 ? "happy" : "think")}<div style="flex:1;min-width:0"><p class="eyebrow">Історія · ${k} клас</p><h1>Врятуй школу від Вірусу-X</h1><p>Чотири розділи, чотири боси. Перемагай їх питаннями з уроків.</p></div></div></div>
+    <div class="wrap"><div class="lead"><div class="talk"><div class="bubble" style="max-width:640px">${say}</div></div><div class="cta-row"><button class="btn ghost" data-act="storyintro">${IC.book} Про що історія</button></div></div>
+      <div class="rtiles rvstats"><div class="rtile" style="--c:#7A1FA2"><span>Босів переможено</span><b>${won}/4</b></div><div class="rtile" style="--c:var(--gold-edge)"><span>Ключів зібрано</span><b>${I.reduce((a, x) => a + (x.done ? x.need : Math.min(x.have, x.need)), 0)}</b></div></div>
+      ${cert}
+      <div class="chlist">${I.map((x, i) => { const n = i + 1, D = CH_DEF[i], pct = Math.min(100, Math.round(x.have / x.need * 100)), dates = (a => a ? `${fmtDate(x.from.d)} — ${fmtDate(a.d)}` : "")(x.from && x.from.d ? x.ls.slice().reverse().find(l => l.d) : null);
+        const act = x.state === "done" ? `<span class="chip ok">${IC.trophy} ${fmtMs(x.done.ms)}</span><a class="btn ghost small" href="#k${k}-boss-${n}">Ще раз</a>`
+          : x.state === "ready" ? `<a class="btn g" href="#k${k}-boss-${n}">${IC.bug} Битва</a>`
+          : x.state === "keys" ? `<span class="chip">${IC.lock} Ще ${x.need - x.have} ${plural(x.need - x.have, ["ключ", "ключі", "ключів"])}</span>` : `<span class="chip">${IC.lock} Спершу розділ ${n - 1}</span>`;
+        return `<div class="chp tile ${x.state}" style="--c:${D.col}"><span class="chart">${bossArt(n, 84)}</span>
+          <span class="chbody"><small>Розділ ${n}${dates ? " · " + dates : ""}</small><b>${esc(D.n)} — ${esc(D.t)}</b><p>${esc(D.blurb)}</p>
+            <span class="chkeys"><i style="width:${x.done ? 100 : pct}%"></i></span><em>Ключі: ${x.done ? x.need : Math.min(x.have, x.need)} з ${x.need} · уроки ${x.from ? x.from.n : ""}–${x.to ? x.to.n : ""}</em></span>
+          <span class="chact">${act}</span></div>`; }).join("")}</div>
+      <div class="navrow"><a class="btn ghost small" href="#k${k}">← Усі уроки</a></div></div>`;
+  if (!store.get("storyseen", 0)) setTimeout(() => { if (S.view === "story") storyIntro(k); }, 400);
+}
+function chapterBank(k, n) {
+  const all = [], add = l => { const P = pool(k, l); P.q.filter(q => q.length >= 3 && q.length <= 5).forEach(x => all.push({ t: "q", x, u: l.n })); P.tf.forEach(x => all.push({ t: "tf", x, u: l.n })); };
+  chLessons(k, n).filter(l => !l.r).forEach(add);
+  if (all.length < 16) lessons(k).filter(l => !l.r && hasGames(k, l)).forEach(add);
+  return { all, used: new Set() };
+}
+/* ---- 3D: арена босса ---- */
+function bossFaceTex(D, n) {
+  const r = seeded("bossface-" + n);
+  return texText(256, 256, (g, w, h) => {
+    g.fillStyle = "#14082A"; g.fillRect(0, 0, w, h);
+    for (let i = 0; i < 16; i++) { g.globalAlpha = .1 + r() * .2; g.fillStyle = D.col; g.fillRect(r() * w, r() * h, 14 + r() * 60, 3 + r() * 10); } g.globalAlpha = 1;
+    for (let y = 0; y < h; y += 6) { g.fillStyle = "rgba(0,0,0,.18)"; g.fillRect(0, y, w, 2); }
+    const eye = (x, y, rr) => { g.fillStyle = D.col; g.shadowColor = D.col; g.shadowBlur = 24; g.beginPath(); g.arc(x, y, rr, 0, 7); g.fill(); g.shadowBlur = 0; g.fillStyle = "#14082A"; g.beginPath(); g.arc(x + 3, y + 3, rr * .45, 0, 7); g.fill(); };
+    if (D.eyes === 1) eye(128, 100, 34); else if (D.eyes === 2) { eye(80, 100, 24); eye(176, 100, 24); } else { eye(62, 108, 19); eye(128, 92, 19); eye(194, 108, 19); }
+    g.strokeStyle = "#14082A"; g.lineWidth = 16; g.lineCap = "round"; g.beginPath(); g.moveTo(34, 56); g.lineTo(116, 84); g.moveTo(222, 56); g.lineTo(140, 84); g.stroke();
+    g.strokeStyle = "#fff"; g.lineWidth = 10; g.lineJoin = "round"; g.beginPath(); for (let i = 0; i <= 8; i++) g.lineTo(46 + i * 20.5, i % 2 ? 190 : 222); g.stroke();
+    if (n === 4) { g.strokeStyle = "#fff"; g.lineWidth = 12; g.beginPath(); g.moveTo(104, 20); g.lineTo(152, 56); g.moveTo(152, 20); g.lineTo(104, 56); g.stroke(); }
+  });
+}
+function bossHpTex(B) {
+  return texText(512, 110, (g, w, h) => {
+    rrect(g, 6, 6, w - 12, h - 12, 26); g.fillStyle = "rgba(14,6,30,.92)"; g.fill(); g.lineWidth = 6; g.strokeStyle = B.D.col; g.stroke();
+    g.font = '900 34px Nunito, "Segoe UI", Arial, sans-serif'; g.fillStyle = "#FFFFFF"; g.textAlign = "center"; g.textBaseline = "middle"; g.fillText(B.D.n.toUpperCase(), w / 2, 36);
+    const n = B.max, bw = (w - 60) / n; for (let i = 0; i < n; i++) { g.fillStyle = i < B.hp ? B.D.col : "rgba(255,255,255,.16)"; rrect(g, 30 + i * bw + 2, 62, bw - 4, 30, 8); g.fill(); }
+  });
+}
+function bossHpHtml(B) { return `<div class="bhp" style="--c:${B.D.col}"><b>${esc(B.D.n)}</b><span>${Array.from({ length: B.max }, (_, i) => `<i class="${i < B.hp ? "on" : ""}"></i>`).join("")}</span></div>`; }
+function bossPhase() { const B = W.bs, r = B.hp / B.max; return r > .66 ? 1 : r > .33 ? 2 : 3; }
+function buildBoss() {
+  const n = W.boss, D = CH_DEF[n - 1], k = W.k, yg = k <= 4; W.speed = yg ? 6 : 6.6; { const h = document.getElementById("w3d"); if (h) h.classList.add("bossmode"); }
+  W.bank = chapterBank(k, n); if (!W.bank.all.length) W.bank = mapBank(k);
+  /* нічне цифрове небо */
+  if (W.sky) { W.sky.material.uniforms.top.value.set("#0B031A"); W.sky.material.uniforms.hz.value.set("#4B1D7A"); }
+  W.scene.background.set("#2A1148"); W.scene.fog.color.set("#2A1148"); W.scene.fog.near = 45; W.scene.fog.far = 200; W.fogFar = 200;
+  if (W.hemi) { W.hemi.color.copy(lin("#B9A0FF")); W.hemi.groundColor.copy(lin("#2A1D5E")); W.hemi.intensity = .85; }
+  W.sun.color.copy(lin("#C9A7FF")); W.sun.intensity = .55; W.seas = Object.assign({}, W.seas, { fall: null });
+  const S2 = 6.6, G = .3, off = S2 / 2 + G / 2;
+  W.zpads = [[off, off], [-off, off], [off, -off], [-off, -off]].map(([x, z], i) => {
+    const b = box3(x, -.4, z, S2, .8, S2, LANE_C[i], "solid", { dyn: true, fx: "b" });
+    const lab = new THREE.Mesh(new THREE.PlaneGeometry(3, 3), new THREE.MeshBasicMaterial({ map: bigLetterTex(i), transparent: true, depthWrite: false })); lab.rotation.set(-Math.PI / 2, 0, Math.PI); lab.position.set(x, .02, z); W.scene.add(lab);
+    return { b, lab, i, x, z, y: -.4 };
+  });
+  const R = S2 + G / 2 + .9; [[-R, -R], [R, -R], [-R, R], [R, R]].forEach(([x, z]) => { box3(x, 1.4, z, .5, 3.6, .5, D.col, "deco"); const s = fxSprite(W.dotTex, D.col, true, .8); s.position.set(x, 3.5, z); s.scale.setScalar(1.8); W.scene.add(s); });
+  /* фон: сітка внизу й плаваючі блоки даних */
+  box3(0, -16, 10, 220, 1, 220, "#1A0B2E", "deco", { fx: "c", cast: false });
+  const er = seeded("bossenv-" + n), cubes = []; for (let i = 0; i < 46; i++) { const a = er() * 6.283, r = 26 + er() * 60, s = 1 + er() * 3.2; cubes.push([Math.cos(a) * r, -6 + er() * 26, 10 + Math.sin(a) * r, s, s, s, er() * 6]); }
+  W.deco.push(inst3(new THREE.BoxGeometry(1, 1, 1), flatMat(), cubes, ["#3B1E8E", "#5F3DC4", "#7048E8", "#2B1459", D.body], er, false));
+  /* бос */
+  const g = new THREE.Group(); g.position.set(0, 0, 13); W.scene.add(g);
+  const bodyM = new THREE.MeshLambertMaterial({ color: lin(D.body) }), face = new THREE.MeshBasicMaterial({ map: bossFaceTex(D, n) });
+  const body = new THREE.Mesh(W.gbox, [bodyM, bodyM, bodyM, bodyM, bodyM, face]); body.scale.set(7, 7, 7); body.position.y = 3.6; body.castShadow = true; g.add(body);
+  [-2.3, 2.3].forEach(x => { const h = new THREE.Mesh(new THREE.ConeGeometry(.9, 2.6, 6), M3(D.col, { basic: true })); h.position.set(x, 8.6, 0); g.add(h); });
+  const base = new THREE.Mesh(new THREE.CylinderGeometry(4.6, 5.8, 1.6, 6), M3("#241046")); base.position.y = .1; g.add(base);
+  const arms = [-1, 1].map(s => { const a = new THREE.Group(); a.position.set(s * 5.3, 6.2, 0); g.add(a); const m = new THREE.Mesh(W.gbox, M3(D.body)); m.scale.set(1.9, 5.6, 1.9); m.position.y = -2.8; m.castShadow = true; a.add(m); const f = new THREE.Mesh(W.gbox, M3(D.col, { basic: true })); f.scale.set(2.2, 1.1, 2.2); f.position.y = -5.6; a.add(f); return a; });
+  const bg = new THREE.Group(); g.add(bg); W.deco.push(bg); const bits = [];
+  for (let i = 0; i < 9; i++) { const m = new THREE.Mesh(W.gbox, M3(i % 2 ? D.col : "#FFFFFF", { basic: true })); m.scale.setScalar(.6 + (i % 3) * .25); bg.add(m); bits.push({ m, a: i * .7, r: 8 + (i % 3) * 1.4, v: .5 + (i % 4) * .15, y: (i % 5) - 2 }); }
+  const glow = fxSprite(W.dotTex, D.col, true, .45); glow.position.set(0, 4, -1); glow.scale.setScalar(24); g.add(glow);
+  W.beams = [beam3(-13, 17, D.col), beam3(13, 17, D.col)];
+  const B = W.bs = { n, D, g, body, bodyM, arms, bits, glow, max: yg ? 5 + n : 7 + n, lives: 3, ph: "wait", t: 2.8, Q: null, sec: -1, fallsSeen: 0, round: 0, shake: 0, atk: 0, shots: [], dead: 0, hits: 0, phase: 1 };
+  B.hp = B.max; B.hpS = sprite3(bossHpTex(B), 0, 9.4, 13, 8, 1.74);
+  sprite3(signTex("БИТВА З БОСОМ", `${k} клас · розділ ${n}`, D.col), -11.5, 3.6, 1, 3.4, 1.7);
+  /* вірусні кубики: з’являються на 2-й і 3-й фазі */
+  B.haz = [[-3.45, .9, 7.2], [3.45, 1.15, 7.2]].map(([z, sp, amp], i) => { const b = box3(0, .5, z, 1.1, 1.1, 1.1, "#FF3B1F", "lava", { ox: 0, oz: z, amp, sp, ph: i * 3, t: 0, axis: "x", dx: 0, dz: 0, dyn: true, off: true }); b.m.visible = false; W.movers.push(b); return b; });
+  W.cp = new THREE.Vector3(0, 0, -2.4); W.p.pos.copy(W.cp); W.yaw = 0; W.pitch = .17; W.dist = innerWidth < innerHeight * .9 ? 21 : 15; W.killY = -9;
+  W.mtick = bossTick; W.manim = bossAnim;
+  W.msub = () => `${D.n} · ${"♥".repeat(Math.max(0, B.lives))}${"♡".repeat(3 - Math.max(0, B.lives))}`;
+  W.mstats = () => [["Удари", B.hits, D.col], ["Життя", `${Math.max(0, B.lives)} з 3`, "var(--bad)"]];
+  hud3D();
+}
+function bossAsk() {
+  const B = W.bs, yg = W.k <= 4, Q = itemSet(takeItem(null, B.round % 3 === 2)), n = Q.labels.length, ph = bossPhase();
+  Object.assign(B, { ph: "ask", Q, T: Math.max(5, (yg ? 11 : 9) - (ph - 1) * 1.3 - B.round * .12), sec: -1 }); B.t = B.T; W.qItem = Q;
+  W.zpads.forEach(p => { const on = p.i < n; p.b.m.material = M3(on ? LANE_C[p.i] : "#868E96", null, "b"); p.lab.visible = on; });
+  qPanel(`${B.D.n} · ${"♥".repeat(Math.max(0, B.lives))} · стань на колір правильної відповіді`, Q, `${bossHpHtml(B)}<div class="ztime"><i style="width:100%"></i><b>${Math.ceil(B.T)}</b></div>`); hud3D();
+}
+function bossDrop() {
+  const B = W.bs, Q = B.Q, cp = W.zpads[Q.cor], b = cp.b, pos = W.p.pos;
+  const ok = pos.x > b.x0 && pos.x < b.x1 && pos.z > b.z0 && pos.z < b.z1 && pos.y > -.6;
+  Object.assign(B, { ph: "drop", t: 2.3, ok, atk: 1.6 });
+  W.zpads.forEach(p => { if (p.i !== Q.cor) { p.b.off = true; p.drop = true; } });
+  cp.b.m.material = M3("#40C057", null, "b"); W.cp = new THREE.Vector3(cp.x, 0, cp.z); beep("pop"); W.shake = .25;
+  const qp = document.getElementById("w3q"), t = qp.querySelector(".ztime"); if (t) t.outerHTML = `<p class="zans">Правильна відповідь — <span style="background:${LANE_C[Q.cor]}">${LETTERS[Q.cor]}</span> ${esc(Q.labels[Q.cor])}</p>`;
+  kmNote(W.k, Q.it.u, ok);
+  if (ok) { W.right++; B.shots.push({ t: 0, s: bossShotMesh() }); }
+  else { W.wrong++; missAdd(Q); B.lives--; hud3D(); flash3D("bad"); msg3D(rnd(B.D.bad), "bad"); }
+}
+function bossShotMesh() { const s = fxSprite(W.dotTex, "#62F2C6", true, .95); s.scale.setScalar(2); s.position.copy(W.p.pos); s.position.y += 1.5; W.scene.add(s); s.userData.from = s.position.clone(); return s; }
+function bossHit() {
+  const B = W.bs; if (!B || B.ph === "dead") return; B.hp--; B.hits++; B.shake = .6; addXP(3); beep("combo");
+  B.bodyM.color.set(0xFFFFFF); setTimeout(() => { if (W && W.bs === B) B.bodyM.color.copy(lin(B.D.body)); }, 90);
+  sparkle3(0, 4.4, 9.4, "#FFFFFF", 14); confetti3(0, 5, 9.4, [B.D.col, "#FFFFFF", "#62F2C6"], 18);
+  if (B.hpS.material.map) B.hpS.material.map.dispose(); B.hpS.material.map = bossHpTex(B); B.hpS.material.needsUpdate = true;
+  if (B.hp <= 0) { B.ph = "dead"; B.dead = 0; document.getElementById("w3q").hidden = true; W.qItem = null; msg3D(B.D.win.split(".")[0] + "!", "ok"); beep("win"); W.shake = .5; return; }
+  const ph = bossPhase(); if (ph !== B.phase) { B.phase = ph; B.haz.forEach((h, i) => { const on = i < ph - 1; h.off = !on; h.m.visible = on; }); msg3D(ph === 2 ? B.D.p2 : B.D.p3, "bad"); W.shake = .4; }
+  else msg3D(rnd(B.D.hit), "ok");
+}
+function bossRise() {
+  const B = W.bs; if (B.lives <= 0) return bossFail("Життя закінчилися");
+  B.ph = "rise"; B.t = 1.5; B.round++; B.fallsSeen = W.falls;
+  W.zpads.forEach(p => { p.b.off = false; p.drop = false; p.b.m.material = M3("#ADB5BD", null, "b"); p.lab.visible = false; });
+  W.cp = new THREE.Vector3(0, 0, 0); document.getElementById("w3q").hidden = true; W.qItem = null; hud3D();
+}
+function bossTick() {
+  const B = W.bs, dt = 1 / 60, qp = document.getElementById("w3q");
+  if (W.falls > B.fallsSeen) { if (B.ph === "ask" || B.ph === "wait") { B.lives--; hud3D(); if (B.lives <= 0) return bossFail("Життя закінчилися"); msg3D(`Мінус життя! Залишилось ${B.lives}`, "bad"); } B.fallsSeen = W.falls; }
+  if (B.ph === "dead") return;
+  if (!W.started) { if (B.ph === "wait" && qp.hidden) { qp.innerHTML = `<small>Битва з босом · ${esc(B.D.n)}</small><b>${esc(B.D.start)}</b><p style="margin:8px 0 0;font-size:15px">Рухайся, щоб почати! Коли з’явиться питання — стань на колір правильної відповіді. Правильна зона — удар по босу, хибна — мінус життя.</p>`; qp.hidden = false; } return; }
+  B.t -= dt;
+  if (B.ph === "wait") { if (B.t <= 0) bossAsk(); }
+  else if (B.ph === "ask") { const s = Math.ceil(B.t * 4); if (s !== B.sec) { B.sec = s; const bar = qp.querySelector(".ztime i"), num = qp.querySelector(".ztime b"); if (bar) bar.style.width = Math.max(0, B.t / B.T * 100) + "%"; if (num) num.textContent = Math.max(0, Math.ceil(B.t)); if (s % 4 === 0 && B.t < 3.2 && B.t > 0) beep("tick"); } if (B.t <= 0) bossDrop(); }
+  else if (B.ph === "drop") { if (B.t <= 0) bossRise(); }
+  else if (B.ph === "rise") { if (B.t <= 0) bossAsk(); }
+}
+function bossAnim(dt, now) {
+  const B = W.bs; if (!B) return; zonesAnim(dt);
+  const g = B.g, dead = B.ph === "dead"; B.shake = Math.max(0, B.shake - dt); g.position.x = B.shake > 0 ? (Math.random() - .5) * B.shake * 1.6 : 0;
+  if (!dead) g.position.y = Math.sin(now * 1.3) * .5;
+  B.atk = Math.max(0, B.atk - dt); B.arms.forEach(a => { a.rotation.x += ((B.atk > 0 ? -2.3 : -.25) - a.rotation.x) * Math.min(1, dt * 6); });
+  B.bits.forEach(b => { b.a += dt * b.v * (dead ? 6 : 1); b.m.position.set(Math.cos(b.a) * b.r, 4 + Math.sin(b.a * 1.7) * 1.6 + b.y, Math.sin(b.a) * b.r * .6); b.m.rotation.y += dt * 2; });
+  B.shots = B.shots.filter(s => { s.t += dt; const f = Math.min(1, s.t / .55), a = s.s.userData.from; s.s.position.set(a.x * (1 - f), a.y + (4.4 - a.y) * f + Math.sin(f * Math.PI) * 2, a.z + (9.4 - a.z) * f); s.s.scale.setScalar(2 + Math.sin(f * 20) * .3); if (f >= 1) { W.scene.remove(s.s); s.s.material.dispose(); bossHit(); return false; } return true; });
+  if (dead) { B.dead += dt; const f = Math.min(1, B.dead / 2.4); g.rotation.y = f * 6; g.scale.setScalar(Math.max(.02, 1 - f * f)); B.glow.material.opacity = .45 * (1 - f); if (Math.random() < dt * 14) confetti3((Math.random() - .5) * 8, 2 + Math.random() * 6, 12, [B.D.col, "#FFFFFF", "#FFD43B"], 8); if (B.dead > 2.6 && !B.fin) { B.fin = 1; obbyFinish(); } }
+}
+function bossFail(why) {
+  if (W.done) return; W.done = true; W.paused = true; document.getElementById("w3q").hidden = true; beep("bad");
+  const B = W.bs, n = B.n, D = B.D, k = W.k, hits = B.hits, left = B.hp, max = B.max, misses = W.misses; addXP(5 + hits * 3); stat("games", 1);
+  setTimeout(() => {
+    if (S.view !== "boss") return; stop3D(); app.className = "";
+    app.innerHTML = `<div class="wrap stage" style="padding-bottom:40px"><div class="result">${bot("think")}<h2>${esc(D.n)} переміг цього разу</h2><div class="note">${k} клас · розділ ${n} · ${esc(why)}</div>
+      <div class="bossbar" style="--c:${D.col}"><i style="width:${left / max * 100}%"></i></div><p class="note" style="margin-top:4px">У боса лишилось ${left} з ${max} ударів. Ти завдав ${hits}.</p>
+      <p class="note">Не здавайся! Біт збереже питання з помилками — повтори їх і повертайся.</p>${missesHtml(misses)}
+      <div class="res-actions"><button class="btn g" data-act="bossagain">${IC.repeat} Ще раз</button><a class="btn ghost" href="#k${k}-karta">Карта знань</a><a class="btn ghost" href="#k${k}-istoriya">${IC.bug} До історії</a></div></div></div>`;
+    window.scrollTo(0, 0);
+  }, 1100);
+}
+function bossWin(ms) {
+  const B = W.bs, n = B.n, D = B.D, k = W.k, st = (store.get("story", {}) || {}), mine = st[k] || (st[k] = {}), first = !mine[n], was = mine[n] ? mine[n].ms : 0, rec = !was || ms < was, lives = B.lives, misses = W.misses, rw = D.rew;
+  mine[n] = { at: Date.now(), ms: rec ? ms : was, lives: Math.max(lives, (mine[n] || {}).lives || 0) }; store.set("story", st);
+  let items = []; if (first) { addXP(rw.xp); walletAdd(rw.coins); stat("chdone", 1); [rw.item, rw.item2].forEach(id => { if (id) { ownGive(id); items.push(itemName(id)); } }); } else { addXP(25); walletAdd(10); }
+  stat("games", 1); sheetSend({ k, u: 0, topic: "Історія", game: `Бос «${D.n}»`, res: fmtMs(ms) + ` · життів ${lives}`, stars: first ? 3 : 0 });
+  const all4 = [1, 2, 3, 4].every(i => mine[i]), name = store.get("name", ""), stars = lives >= 3 ? 3 : lives === 2 ? 2 : 1;
+  setTimeout(() => {
+    if (S.view !== "boss") return; stop3D(); app.className = "";
+    app.innerHTML = `<div class="wrap stage" style="padding-bottom:40px"><div class="result">${bot("happy")}<h2>${esc(D.n)} переможено!</h2><div class="note">${k} клас · розділ ${n} · ${esc(D.t)}</div>${starsHtml(stars)}
+      <p class="bubble" style="margin:10px auto;max-width:560px">${esc(D.win)}</p>
+      <div class="rtiles"><div class="rtile" style="--c:${D.col}"><span>Час</span><b>${fmtMs(ms)}</b></div><div class="rtile" style="--c:var(--bad)"><span>Життів лишилось</span><b>${lives}</b></div><div class="rtile" style="--c:var(--gold-edge)"><span>Монети</span><b>+${first ? rw.coins : 10}</b></div><div class="rtile" style="--c:#8B5CF6"><span>Досвід</span><b>+${first ? rw.xp : 25}</b></div></div>
+      ${items.length ? `<p class="grade"><b>Нагорода для Біта:</b> ${items.map(esc).join(", ")}. Одягни в профілі або в магазині Біта!</p>` : ""}
+      ${first && n < 4 ? `<p class="note">Наступний розділ: «${esc(CH_DEF[n].n)}». Збери ключі — пройди уроки розділу.</p>` : ""}
+      ${all4 ? `<div class="cert"><span>Грамота</span><h2>Захисник школи</h2><p>${name ? esc(name) : "Відважний гравець"} · ${k} клас</p><small>за перемогу над Вірусом-X і порятунок шкільного сервера</small></div>` : ""}
+      ${rec && was ? `<p class="grade"><b>Новий рекорд!</b> Було ${fmtMs(was)}</p>` : ""}${missesHtml(misses)}
+      <div class="res-actions"><a class="btn g" href="#k${k}-istoriya">${IC.bug} До історії</a><button class="btn ghost" data-act="bossagain">${IC.repeat} Ще раз</button><a class="btn ghost" href="#k${k}">Усі уроки</a></div></div></div>`;
+    if (stars === 3) burst(); window.scrollTo(0, 0);
+  }, 1200);
+}
+function storyClick(a, el) {
+  if (a === "storyintro") storyIntro(S.k);
+  else if (a === "bossagain") { S.view = "boss"; open3D("obby"); }
+  else return false;
+  return true;
 }
 
 /* ---------- обби уроку ---------- */
@@ -5952,6 +6207,7 @@ function obbyFinish() {
   beep("win"); burst3D(W.p.pos.x, W.p.pos.y + 2, W.p.pos.z, ["#FFD43B", "#FF6B6B", "#4DABF7", "#20C997", "#9775FA"]); W.av.cheer = 2;
   if (W.arch) W.arch.forEach(a => confetti3(a.x, a.y, a.z, ["#FFD43B", "#FF6B6B", "#4DABF7", "#20C997", "#FFFFFF"], 30));
   const ms = Math.round(W.time * 1000), key = `${W.k}-${W.u}`, at = Date.now(), name = store.get("name", "") || "Без імені";
+  if (W.boss) { bossWin(ms); return; }
   if (W.custom) { makerFinish(ms); return; }
   if (W.map) { mapFinish(ms); return; }
   const firstOb = !((store.get("obby", {}) || {})[key] || []).length;
@@ -9361,7 +9617,7 @@ document.addEventListener("click", async e => {
   if (kodClick(a, el)) return;
   if (pyClick(a, el)) return;
   if (shopClick(a, el)) return;
-  if (tuClick(a, el) || labClick(a, el) || mkClick(a, el) || liveClick(a, el) || bkClick(a, el) || ghClick(a, el)) return;
+  if (tuClick(a, el) || labClick(a, el) || mkClick(a, el) || liveClick(a, el) || bkClick(a, el) || ghClick(a, el) || storyClick(a, el)) return;
   if (a === "mapagain") { S.view = "map"; open3D("obby"); return; }
   if (a === "klagain") { renderKlava(KLS.i); return; }
   if (a === "metagain") { renderMeteor(); return; }
