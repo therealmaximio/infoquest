@@ -1321,7 +1321,34 @@ body.w3d-on{overflow:hidden}
 .bossbar i{display:block;height:100%;background:var(--c)}
 .storyin p{margin:8px 0;line-height:1.5}
 @media(max-width:620px){.chp{flex-wrap:wrap}.chact{width:100%;justify-items:start;grid-auto-flow:column;justify-content:start}.chart svg{width:64px;height:64px}}
-.bhp{display:flex;align-items:center;gap:8px;margin:8px 0 2px}.bhp b{font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--c)}.bhp span{display:flex;gap:3px;flex:1}.bhp i{flex:1;height:9px;border-radius:4px;background:rgba(255,255,255,.18)}.bhp i.on{background:var(--c)}@media(min-width:760px){.bossmode .w3q{left:12px;transform:none;width:min(350px,36vw);top:62px}.bossmode .w3q ol{grid-template-columns:1fr}.bossmode .w3q b{font-size:clamp(15px,1.7vw,19px)}}</style>
+.bhp{display:flex;align-items:center;gap:8px;margin:8px 0 2px}.bhp b{font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--c)}.bhp span{display:flex;gap:3px;flex:1}.bhp i{flex:1;height:9px;border-radius:4px;background:rgba(255,255,255,.18)}.bhp i.on{background:var(--c)}@media(min-width:760px){.bossmode .w3q{left:12px;transform:none;width:min(350px,36vw);top:62px}.bossmode .w3q ol{grid-template-columns:1fr}.bossmode .w3q b{font-size:clamp(15px,1.7vw,19px)}}.bitrow{margin-top:8px}
+.bitbat{flex:none;position:relative;width:34px;height:16px;border:2px solid currentColor;border-radius:5px;display:inline-block;margin-right:2px}
+.bitbat::after{content:"";position:absolute;right:-5px;top:3px;width:3px;height:6px;background:currentColor;border-radius:0 2px 2px 0}
+.bitbat i{position:absolute;left:1px;top:1px;bottom:1px;width:calc(var(--p)*1% - 2px);min-width:2px;background:#2FB457;border-radius:2px}
+.bitbig{flex:none;width:130px;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.bitbig svg{width:100%;height:auto;display:block}
+.bitbig.bounce{animation:bitb .6s}
+@keyframes bitb{0%{transform:scale(1)}30%{transform:scale(1.12) rotate(-4deg)}60%{transform:scale(.96) rotate(3deg)}100%{transform:scale(1)}}
+.bch{display:flex;justify-content:space-between;align-items:baseline;font-size:18px;margin-bottom:8px}
+.bch span{font-size:24px;font-weight:900}
+.bchbar{height:16px;border-radius:9px;background:var(--sunk);overflow:hidden}
+.bchbar i{display:block;height:100%;width:calc(var(--p)*1%);background:linear-gradient(90deg,#E03131,#F08C00 35%,#2FB457 70%);background-size:calc(10000%/max(var(--p),1)) 100%;border-radius:9px}
+.bearned{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.bearned span{width:36px;height:36px;border-radius:12px;display:grid;place-items:center;color:#fff;background:var(--bc);border:3px solid var(--tc)}
+.bearned svg{width:20px;height:20px}
+.bmods{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:12px;margin-bottom:16px}
+.bmod{display:flex;gap:12px;align-items:flex-start;padding:12px 14px;opacity:.72}
+.bmod.on{opacity:1;border-color:var(--tc)}
+.bmi{flex:none;position:relative;width:48px;height:48px;border-radius:14px;display:grid;place-items:center;color:#fff;background:var(--c);border:3px solid var(--tc)}
+.bmi svg{width:26px;height:26px}
+.bmi em{position:absolute;right:-6px;bottom:-6px;min-width:18px;height:18px;border-radius:9px;background:var(--tc);color:#fff;font-style:normal;font-size:11px;font-weight:900;display:grid;place-items:center}
+.bmb{flex:1;min-width:0;display:grid;gap:3px}
+.bmb small{font-size:12px;font-weight:700;color:var(--muted)}
+.bmb .bmd{font-weight:600}
+.bmbar{display:block;height:7px;border-radius:5px;background:var(--sunk);overflow:hidden}
+.bmbar i{display:block;height:100%;background:var(--c);border-radius:5px}
+@media(max-width:560px){.bitbig{width:96px}}
+</style>
 
 <div id="app"></div>
 
@@ -1496,7 +1523,7 @@ function bumpStreak() { const t = dayStr(new Date()); const s = store.get("strea
 function addXP(n, el) {
   if (!n || (S.run && S.run.board)) return;
   const before = levelOf(store.get("xp", 0)), xp = store.get("xp", 0) + n;
-  store.set("xp", xp); bumpStreak(); S.gain += n;
+  store.set("xp", xp); bumpStreak(); S.gain += n; bitFeed(n);
   floatXP(n, el); renderStats();
   const xpc = document.getElementById("xpc"); if (xpc && (S.run || S.mini)) xpc.textContent = `+${S.gain} XP`;
   if (levelOf(xp) > before) setTimeout(() => levelUp(levelOf(xp)), 500); else achCheck();
@@ -1620,6 +1647,7 @@ function route() {
   else if (h === "live-host") { S.view = "livehost"; S.k = null; S.u = null; liveHostOpen(); }
   else if (h === "live-play") { S.view = "liveplay"; S.k = null; S.u = null; livePlayOpen(); }
   else if ((m = h.match(/^live(?:-(\d{5}))?$/))) { S.view = "live"; S.k = null; S.u = null; liveJoinRender(m[1]); }
+  else if (h === "bit") { S.view = "bit"; S.k = null; S.u = null; renderBit(); }
   else if (h === "profil") { S.view = "profile"; S.k = null; S.u = null; renderProfile(); }
   else if ((m = h.match(/^k([2-9])-u(\d+)$/)) && lessonOf(+m[1], +m[2])) { S.view = "lesson"; S.k = +m[1]; S.u = +m[2]; renderLesson(); if (S.autoMini) { const am = S.autoMini; S.autoMini = null; if (am.k === S.k && am.u === S.u) { S.miniBack = am.back || null; startMini(am.kind); } } }
   else if ((m = h.match(/^k([2-9])$/)) && DATA[+m[1]]) { S.view = "class"; S.k = +m[1]; S.u = null; renderClass(); }
@@ -1679,6 +1707,7 @@ function meCard() {
     <div class="xpbar"><i style="width:${li.pct}%"></i></div>
     <div class="me-stats"><div><b>${st}</b><span>днів поспіль</span></div><div><b>${done}</b><span>уроків пройдено</span></div><div><b>${xp}</b><span>досвіду</span></div></div>
     <a class="mylink" href="#profil">${IC.trophy}<span>Досягнення ${ACH.filter(a => (store.get("ach", {}) || {})[a.id]).length} з ${ACH.length} · гардероб Біта</span><span>→</span></a>
+    ${bitRow()}
   </div>`;
 }
 function renderHome() {
@@ -1691,7 +1720,7 @@ function renderHome() {
       <div>
         <h1>Інформатика, яку проходиш як гру</h1>
         <p>До кожного уроку з календарного плану — 30 завдань і міні-ігри. Заробляй досвід, піднімай рівень і не переривай серію.</p>
-        <div class="talk">${bot("happy")}<div class="bubble">Привіт${name ? ", " + esc(name.split(" ").slice(-1)[0]) : ""}! Я Біт. Обирай свій клас — і поїхали!</div></div>
+        <div class="talk">${bot("happy")}<div class="bubble">Привіт${name ? ", " + esc(name.split(" ").slice(-1)[0]) : ""}! Я Біт. ${(c => c < 30 ? "Мені бракує заряду — давай розв’яжемо кілька питань!" : c >= 80 ? "Заряд повний — ходімо вчитися!" : "Обирай свій клас — і поїхали!")(bitNow())}</div></div>
       </div>
       ${meCard()}
     </div>
@@ -3004,6 +3033,7 @@ function stat(key, v, max) { const st = store.get("st", {}) || {}; st[key] = max
   if (key === "games") questEvent("game", v); else if (key === "combo" && v >= 5) questEvent("combo5", 1); else if (key === "obby") questEvent("obby", v); }
 function achCheck(silent) {
   const got = store.get("ach", {}) || {}, s = achStats(); let changed = false;
+  bitMods(s, silent);
   ACH.forEach(a => { if (!got[a.id] && a.v(s) >= a.n) { got[a.id] = Date.now(); changed = true; if (!silent) achPop(a); } });
   if (changed) store.set("ach", got);
 }
@@ -3147,6 +3177,66 @@ function bkTile() {
   return `<h2 class="sec">Збереження прогресу</h2>
     <div class="tile panel"><p class="note" style="margin:0 0 12px">Твій прогрес зберігається в цьому браузері. Щоб не втратити його (інший пристрій, очищення даних), збережи код або файл.${last ? ` Остання копія: <b>${fmtDay(last)}</b>.` : ""}</p>
       <div class="row-actions" style="justify-content:flex-start"><button class="btn small" data-act="bksave">${IC.down} Зберегти прогрес</button><button class="btn ghost small" data-act="bkload">${IC.up} Відновити з коду</button></div></div>`;
+}
+
+/* ---------- Мій Біт: заряд, модулі й стадії розвитку ---------- */
+const BIT_TIERS = ["", "бронзовий", "срібний", "золотий"], BIT_TC = ["#868E96", "#B0693A", "#9AA5B1", "#E0A100"];
+const BIT_STAGES = [{ n: "Малюк", p: 0 }, { n: "Юний Біт", p: 3 }, { n: "Біт-розумник", p: 7 }, { n: "Біт-майстер", p: 12 }, { n: "Легендарний Біт", p: 17 }];
+const BIT_MODS = [
+  { id: "mem", n: "Пам’ять", d: "Збирай картки термінів", ic: "cards", c: "#1C7ED6", tiers: [10, 40, 100], v: s => s.cards || 0, unit: "карток" },
+  { id: "shield", n: "Щит", d: "Перемагай босів в історії", ic: "bug", c: "#7A1FA2", tiers: [1, 2, 4], v: s => s.chdone || 0, unit: "босів" },
+  { id: "radar", n: "Радар", d: "Добре засвоюй теми уроків", ic: "target", c: "#2FB457", tiers: [5, 15, 30], v: () => bitRadar(), unit: "тем" },
+  { id: "turbo", n: "Турбо", d: "Проходь 3D-обби", ic: "bolt", c: "#F08C00", tiers: [1, 5, 15], v: s => s.obby || 0, unit: "обби" },
+  { id: "cpu", n: "Процесор", d: "Програмуй, малюй і досліджуй у лабораторії", ic: "code", c: "#E64980", tiers: [3, 10, 25], v: s => (s.kod || 0) + (s.py || 0) + (s.tu || 0) + (s.lab || 0), unit: "завдань" },
+  { id: "bat", n: "Батарея+", d: "Не переривай серію днів — і Біт довше тримає заряд", ic: "flame", c: "#E8590C", tiers: [3, 7, 14], v: s => s.streak || 0, unit: "днів поспіль" }
+];
+function bitRadar() { return Object.values(store.get("km", {}) || {}).filter(v => v.n >= 12 && v.e >= .7).length; }
+function bitGet() { const b = store.get("bit", null); return b && typeof b === "object" ? { c: 70, t: Date.now(), mods: {}, daily: "", ...b, mods: b.mods || {} } : { c: 70, t: Date.now(), mods: {}, daily: "" }; }
+function bitNow(b) { b = b || bitGet(); const h = Math.max(0, (Date.now() - b.t) / 36e5), mul = [1, .8, .6, .4][b.mods.bat || 0]; return clamp(b.c - h * 1.6 * mul, 0, 100); }
+function bitFeed(n) { if (!(n > 0)) return; const b = bitGet(); b.c = clamp(bitNow(b) + n * .3, 0, 100); b.t = Date.now(); store.set("bit", b); }
+function bitPoints(b) { return BIT_MODS.reduce((a, m) => a + (b.mods[m.id] || 0), 0); }
+function bitStage(b) { const p = bitPoints(b || bitGet()); let i = 0; BIT_STAGES.forEach((s, j) => { if (p >= s.p) i = j; }); return { i, ...BIT_STAGES[i], next: BIT_STAGES[i + 1] || null, p }; }
+function bitMood(c) { return c >= 70 ? "happy" : c >= 40 ? "idle" : c >= 15 ? "think" : "sad"; }
+function bitMods(s, silent) {
+  const b = bitGet(); let ch = false; if (!b.init) { b.init = 1; silent = true; ch = true; }
+  BIT_MODS.forEach(m => { const v = m.v(s), t = m.tiers.filter(x => v >= x).length; if (t > (b.mods[m.id] || 0)) { b.mods[m.id] = t; ch = true; if (!silent) popup(`<span class="badge on" style="--bc:${m.c}">${IC[m.ic]}</span><div><small>Новий модуль для Біта</small><b>${esc(m.n)} · ${BIT_TIERS[t]}</b>${esc(m.d)}</div>`); } });
+  if (ch) store.set("bit", b);
+}
+function bitLine(c, hello) {
+  const L = c >= 80 ? ["Я повний сил! Ходімо вчитися далі?", "Заряд на максимумі — можна братися й за боса!", "Відчуваю, що сьогодні все вийде!"]
+    : c >= 50 ? ["Почуваюся чудово. Ще кілька питань — і буду на всі 100%.", "Давай продовжимо? Я готовий!", "З тобою навчатися цікаво."]
+    : c >= 25 ? ["Трохи втомився. Розв’яжи кілька завдань — і я оживу.", "Мій заряд падає… А знання його повертають!"]
+    : ["Мені бракує заряду… Пройди хоча б один урок, будь ласка.", "Зззз… Я майже заснув. Розбуди мене питаннями!"];
+  return L[Math.floor(Math.random() * L.length)];
+}
+function bitRow() {
+  const b = bitGet(), c = Math.round(bitNow(b)), st = bitStage(b);
+  return `<a class="mylink bitrow" href="#bit"><span class="bitbat" style="--p:${c}"><i></i></span><span>Мій Біт · ${esc(st.n)} · заряд ${c}%</span><span>→</span></a>`;
+}
+function renderBit() {
+  setClassColor(store.get("lastK", 6)); const s = achStats(); bitMods(s, true);
+  const b = bitGet(), c = Math.round(bitNow(b)), st = bitStage(b), today = dayStr(new Date()), got = b.daily === today;
+  const mods = BIT_MODS.map(m => { const v = m.v(s), t = b.mods[m.id] || 0, nx = m.tiers[t], pct = nx ? Math.min(100, Math.round(v / nx * 100)) : 100;
+    return `<div class="bmod tile ${t ? "on" : ""}" style="--c:${m.c};--tc:${BIT_TC[t]}"><span class="bmi">${IC[m.ic]}<em>${t ? t : ""}</em></span><span class="bmb"><b>${esc(m.n)}</b><small>${t ? BIT_TIERS[t] + " рівень" : "ще не відкрито"}</small><span class="bmbar"><i style="width:${pct}%"></i></span><small>${nx ? `${Math.min(v, nx)} з ${nx} ${m.unit}` : "максимум!"}</small><small class="bmd">${esc(m.d)}</small></span></div>`; }).join("");
+  const earned = BIT_MODS.filter(m => b.mods[m.id]);
+  app.innerHTML = `<div class="band"><div class="wrap"><div class="bitbig" id="bitbig" data-act="bitpoke" role="button" tabindex="0" aria-label="Погладити Біта">${bot(bitMood(c), "", undefined, false)}</div><div style="flex:1;min-width:0"><p class="eyebrow">Мій Біт</p><h1>${esc(st.n)}</h1>
+      <p>${st.next ? `До «${esc(st.next.n)}» — ще ${st.next.p - st.p} ${plural(st.next.p - st.p, ["рівень", "рівні", "рівнів"])} модулів` : "Усі модулі прокачано до максимуму!"}</p></div></div></div>
+    <div class="wrap">
+      <div class="lead"><div class="talk"><div class="bubble" id="bitsay" style="max-width:640px">${esc(bitLine(c))}</div></div>
+        <div class="cta-row"><button class="btn big ${got ? "" : "g"}" data-act="bitdaily" ${got ? "disabled" : ""}>${IC.chest} ${got ? "Бонус на сьогодні отримано" : "Щоденний бонус · +5 монет"}</button></div></div>
+      <div class="tile panel bitcharge"><div class="bch"><b>Заряд Біта</b><span>${c}%</span></div><div class="bchbar" style="--p:${c}"><i></i></div>
+        <p class="note" style="margin:8px 0 0">З часом заряд зменшується (≈ 1,5% на годину). Навчання його відновлює: чим більше завдань, ігор і боїв, тим швидше Біт заряджається.</p>
+        ${earned.length ? `<div class="bearned">${earned.map(m => `<span title="${esc(m.n)} · ${BIT_TIERS[b.mods[m.id]]}" style="--bc:${m.c};--tc:${BIT_TC[b.mods[m.id]]}">${IC[m.ic]}</span>`).join("")}</div>` : ""}</div>
+      <h2 class="sec">Модулі Біта</h2><p class="note" style="margin:-6px 0 12px">Кожен модуль прокачується від бронзи до золота. Нові модулі відкриваються за знання, а не за час.</p>
+      <div class="bmods">${mods}</div>
+      <div class="navrow"><a class="btn ghost small" href="#profil">${IC.user} Гардероб і досягнення</a><a class="btn ghost small" href="#">← На головну</a></div>
+    </div>`;
+}
+function bitClick(a, el) {
+  if (a === "bitpoke") { const say = document.getElementById("bitsay"), big = document.getElementById("bitbig"); if (say) say.textContent = rnd(["Хі-хі, лоскотно!", "Біп-буп! Я тут!", "Ходімо вчитися? Я готовий!", "Ти мій найкращий друг-програміст!", "Мені подобається, коли ти вчишся!"]); if (big) { big.classList.remove("bounce"); void big.offsetWidth; big.classList.add("bounce"); } beep("pop"); }
+  else if (a === "bitdaily") { const b = bitGet(), today = dayStr(new Date()); if (b.daily === today) return true; b.daily = today; b.c = clamp(bitNow(b) + 12, 0, 100); b.t = Date.now(); store.set("bit", b); walletAdd(5); beep("coin"); toast("Біт подарував 5 монет і підзарядився!"); renderBit(); }
+  else return false;
+  return true;
 }
 
 /* ---------- озвучка завдань ---------- */
@@ -9618,7 +9708,7 @@ document.addEventListener("click", async e => {
   if (kodClick(a, el)) return;
   if (pyClick(a, el)) return;
   if (shopClick(a, el)) return;
-  if (tuClick(a, el) || labClick(a, el) || mkClick(a, el) || liveClick(a, el) || bkClick(a, el) || ghClick(a, el) || storyClick(a, el)) return;
+  if (tuClick(a, el) || labClick(a, el) || mkClick(a, el) || liveClick(a, el) || bkClick(a, el) || ghClick(a, el) || storyClick(a, el) || bitClick(a, el)) return;
   if (a === "mapagain") { S.view = "map"; open3D("obby"); return; }
   if (a === "klagain") { renderKlava(KLS.i); return; }
   if (a === "metagain") { renderMeteor(); return; }
