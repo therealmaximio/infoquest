@@ -5491,8 +5491,9 @@ function underside3(I, B, rng, rocks, cones) {
       const r = r0 * (.8 + rng() * .4); rocks.push([cx + x * .98, y - r * .3, cz + z * .98, r, r * (1 + rng() * .5), r, rng() * 6, B.rock[Math.floor(rng() * B.rock.length)]]); } }
   const r = Math.min(w, d) * .24; cones.push([cx, -10.5, cz, r, 10, r, rng() * 6, B.rock[0]], [cx + w * .17, -9.5, cz - d * .12, r * .7, 8, r * .7, rng() * 6, B.rock[1]], [cx - w * .19, -9, cz + d * .14, r * .75, 7, r * .75, rng() * 6, B.rock[2]]);
 }
-function cloudSea3(cx, cz, R, rng) {
+function cloudSea3(cx, cz, R, rng, isl) {
   const puffs = [];
+  (isl || []).forEach(I => { for (let c = 0; c < 7; c++) { const side = Math.floor(rng() * 4), t = rng(), o = 3 + rng() * 5, w = I.x1 - I.x0, d = I.z1 - I.z0; let x, z; if (side === 0) { x = I.x0 + t * w; z = I.z0 - o; } else if (side === 1) { x = I.x0 + t * w; z = I.z1 + o; } else if (side === 2) { x = I.x0 - o; z = I.z0 + t * d; } else { x = I.x1 + o; z = I.z0 + t * d; } const y = -8 - rng() * 6, s = 3.5 + rng() * 3, n = 3 + Math.floor(rng() * 3); for (let i = 0; i < n; i++) { const sc = s * (.7 + rng() * .5); puffs.push([x + (i - n / 2) * s * .8, y + rng() * s * .3, z + (rng() - .5) * s, sc, sc * .62, sc, rng() * 6]); } } });
   for (let c = 0; c < 46; c++) { const a = rng() * Math.PI * 2, r = 20 + Math.sqrt(rng()) * R, x = cx + Math.cos(a) * r, z = cz + Math.sin(a) * r, y = -15 + rng() * 7, s = 5 + rng() * 5, n = 4 + Math.floor(rng() * 4);
     for (let i = 0; i < n; i++) { const sc = s * (.7 + rng() * .5) * (1 - Math.abs(i - (n - 1) / 2) / n * .5); puffs.push([x + (i - (n - 1) / 2) * s * .9, y + rng() * s * .25, z + (rng() - .5) * s * .9, sc, sc * .6, sc, rng() * 6]); } }
   const m = inst3(new THREE.IcosahedronGeometry(1, 1), new THREE.MeshLambertMaterial({ color: 0xFFFFFF, emissive: lin("#A9B8D8") }), puffs, null, rng, false); m.receiveShadow = false; W.deco.push(m);
@@ -5632,6 +5633,7 @@ function move3(ax, d) {
     if (b.off || !hit3(b)) continue;
     if (b.kind === "lava") W.burn = true;
     if (ax === "y") { if (d < 0) { p.y = b.y1; P.vy = 0; P.ground = true; P.on = b; } else { p.y = b.y0 - H3; P.vy = 0; } }
+    else if (b.step && P.coyote > .05 && P.vy <= 0.5 && b.y1 > p.y && b.y1 - p.y <= .36) { p.y = b.y1; P.on = b; }
     else if (ax === "x") { p.x = d > 0 ? b.x0 - R3 : b.x1 + R3; P.vx = 0; }
     else { p.z = d > 0 ? b.z0 - R3 : b.z1 + R3; P.vz = 0; }
   }
@@ -7488,12 +7490,16 @@ function fountain3(x, z) {
 }
 function signpost3(x, z, boards) { shp("cyl", x, 2.2, z, .22, 4.4, .22, "#7A4B2A"); box3(x, 2.2, z, .5, 4.4, .5, null); boards.forEach(b => sprite3(signTex(b.t, b.s, b.c), x + b.dx, b.dy, z + b.dz, 3.6, 1.8)); }
 function bridge3(x0, x1, z0, z1) {
-  const cx = (x0 + x1) / 2, cz = (z0 + z1) / 2, w = x1 - x0, d = z1 - z0, alongX = w > d, L1 = { lod: 1 };
-  box3(cx, -.2, cz, w, .4, d, "#A0723F", "solid", { fx: "nb" }); W.roads.push([x0, x1, z0, z1]);
-  const n = Math.floor((alongX ? w : d) / 4);
-  [-1, 1].forEach(s => { if (alongX) { dbox(cx, .95, cz + s * (d / 2 - .1), w, .12, .12, "#7A4B2A"); dbox(cx, .55, cz + s * (d / 2 - .1), w, .1, .1, "#7A4B2A", L1); box3(cx, .5, cz + s * (d / 2 + .05), w, 1, .2, null); } else { dbox(cx + s * (w / 2 - .1), .95, cz, .12, .12, d, "#7A4B2A"); dbox(cx + s * (w / 2 - .1), .55, cz, .1, .1, d, "#7A4B2A", L1); box3(cx + s * (w / 2 + .05), .5, cz, .2, 1, d, null); }
-    for (let i = 0; i <= n; i++) { const t = (i + .5) / (n + 1); if (alongX) shp("cyl", x0 + t * w, .5, cz + s * (d / 2 - .1), .16, 1, .16, "#5C3B1E", L1); else shp("cyl", cx + s * (w / 2 - .1), .5, z0 + t * d, .16, 1, .16, "#5C3B1E", L1); } });
-  for (let i = 1; i < n; i += 2) { const t = (i + .5) / (n + 1), x = alongX ? x0 + t * w : cx, z = alongX ? cz : z0 + t * d; box3(x, 1.4, z, .16, 2.4, .16, "#3D4A66", "deco"); box3(x, 2.7, z, .44, .5, .44, "#FFE08A", "deco", { basic: true, fx: "" }); (W.lamps = W.lamps || []).push([x, 2.7, z]); }
+  const cx = (x0 + x1) / 2, cz = (z0 + z1) / 2, w = x1 - x0, d = z1 - z0, alongX = w > d, L1 = { lod: 1 }, len = alongX ? w : d, H = Math.min(1.1, len * .03), ns = Math.max(4, Math.ceil(len / 1.6)), sl = len / ns, hAt = t => H * Math.sin(Math.PI * t);
+  W.roads.push([x0, x1, z0, z1]);
+  for (let i = 0; i < ns; i++) { const t = (i + .5) / ns, h = hAt(t), p = (alongX ? x0 : z0) + t * len, bx = alongX ? p : cx, bz = alongX ? cz : p, tilt = Math.atan2(H * Math.PI * Math.cos(Math.PI * t), len) * .0;
+    box3(bx, h - .2, bz, alongX ? sl + .08 : w, .4, alongX ? d : sl + .08, i % 2 ? "#A0723F" : "#B07E49", "solid", { fx: "nb", step: true }); void tilt;
+    [-1, 1].forEach(sg => { const rx = alongX ? p : cx + sg * (w / 2 - .1), rz = alongX ? cz + sg * (d / 2 - .1) : p; dbox(rx, h + .95, rz, alongX ? sl + .06 : .12, .12, alongX ? .12 : sl + .06, "#7A4B2A"); dbox(rx, h + .55, rz, alongX ? sl + .06 : .1, .1, alongX ? .1 : sl + .06, "#7A4B2A", L1); if (i % 2 === 0) shp("cyl", rx, h + .5, rz, .16, 1, .16, "#5C3B1E", L1); }); }
+  [-1, 1].forEach(sg => { if (alongX) box3(cx, .7, cz + sg * (d / 2 + .05), w, 1.4, .2, null); else box3(cx + sg * (w / 2 + .05), .7, cz, .2, 1.4, d, null); });
+  /* підпірні арки під настилом */
+  for (let i = 0; i < ns; i += 2) { const t = (i + .5) / ns, h = hAt(t), p = (alongX ? x0 : z0) + t * len; [-1, 1].forEach(sg => { const rx = alongX ? p : cx + sg * (w / 2 - .3), rz = alongX ? cz + sg * (d / 2 - .3) : p; dbox(rx, h - .75, rz, alongX ? .3 : .26, .7, alongX ? .26 : .3, "#8A5A32", L1); }); }
+  const n = Math.floor(len / 4);
+  for (let i = 1; i < n; i += 2) { const t = (i + .5) / (n + 1), p = (alongX ? x0 : z0) + t * len, x = alongX ? p : cx, z = alongX ? cz : p, h = hAt(t); box3(x, h + 1.4, z, .16, 2.4, .16, "#3D4A66", "deco"); box3(x, h + 2.7, z, .44, .5, .44, "#FFE08A", "deco", { basic: true, fx: "" }); (W.lamps = W.lamps || []).push([x, h + 2.7, z]); }
 }
 /* один острів-район: дороги, будинки, галявини з об'єктами, ворота боса */
 function blockBuild(bk, ctx) {
@@ -7687,8 +7693,11 @@ function buildHub() {
   { const rocks = [], cones = [], ur = seeded("under-" + k), ids = ["P", "W", "S", "E", "N"];
     W.isl.forEach((I, ii) => { const w = I.x1 - I.x0, d = I.z1 - I.z0, cx = (I.x0 + I.x1) / 2, cz = (I.z0 + I.z1) / 2, B = BIOME[ids[ii]];
       box3(cx, -1.6, cz, w, 3.2, d, B.top || W.seas.grass, "solid", { fx: B.fx }); box3(cx, -.14, cz, w + .8, .28, d + .8, B.lip, "deco", { fx: "b", cast: false }); underside3(I, B, ur, rocks, cones); });
+    { const sh = [], sh2 = []; W.isl.forEach(I => { const w = I.x1 - I.x0, d = I.z1 - I.z0, cx = (I.x0 + I.x1) / 2, cz = (I.z0 + I.z1) / 2; sh.push([cx + 7, W.waterY + .05, cz + 9, w * .62, 1, d * .62, 0]); sh2.push([cx + 7, W.waterY + .07, cz + 9, w * .4, 1, d * .4, 0]); });
+      const gm = new THREE.CircleGeometry(1, 28).rotateX(-Math.PI / 2); [[sh, .13], [sh2, .12]].forEach(([L, op]) => W.deco.push(inst3(gm, new THREE.MeshBasicMaterial({ color: 0x07506e, transparent: true, opacity: op, depthWrite: false }), L, null, ur, false))); }
     inst3(new THREE.IcosahedronGeometry(1, 0), flatMat(), rocks, null, ur, false); inst3(new THREE.ConeGeometry(1, 1, 9).rotateX(Math.PI), flatMat(), cones, null, ur, false); }
   goalHub(); W.phase = null; dayApply(); const KMA = kmAll(k), pads = [], swl = []; let spawn = null;
+  if (W.phase === "day") { const HZP = "#E9DDF8"; if (W.sky) { W.sky.material.uniforms.top.value.set("#78A6EE"); W.sky.material.uniforms.hz.value.set(HZP); } W.scene.background.set(HZP); W.scene.fog.color.set(HZP); W.scene.fog.near = 70; W.scene.fog.far = 240; W.fogFar = 240; W.water.userData.full.color.copy(lin("#2DB3CC")); W.water.userData.lite.color.copy(lin("#45C4D8")); }
   ls.forEach((l, i) => {
     const bk = BK[Math.min(3, Math.floor(i / Math.ceil(L / 4)))], j = i - bk.i0, { px, pz } = bkPos(bk, j), done = best[`${k}-${l.n}`], games = hasGames(k, l), isNext = nl && nl.n === l.n, st = houseState(k, l, best, KMA[i]);
     lessonHouse(px, pz, l, st, bk.ch); W.houses.push({ x: px, z: pz, st });
@@ -7736,7 +7745,7 @@ function buildHub() {
   const chestOpen = store.get("chest", "") === today, ch = chest3(chX, chZ, chestOpen); box3(chX, .5, chZ, 1.3, 1, .9, null);
   W.chest = { x: chX, z: chZ, open: chestOpen, lid: ch.lid, glow: ch.glow, sg: chestOpen ? null : sprite3(signTex("СКРИНЯ", "дня", "#B07419"), chX, 2.4, chZ, 1.8, .9) };
   const er = seeded("hub-env-" + k), R0 = Math.max(gx1 - gx0, gz1 - gz0) / 2;
-  cloudSea3(icx, icz, R0 + 90, er); clouds3(icx, icz, R0 + 40, [24, 30], er); sky3(icx, icz, R0);
+  cloudSea3(icx, icz, R0 + 90, er, W.isl); clouds3(icx, icz, R0 + 40, [24, 30], er); sky3(icx, icz, R0);
   secret3("back", 0, 1.0, P.z0 + 2.6); dayExtras(); butterflies3(seeded("bf-" + k), W.isl); W.killY = -40; hud3D(); secChip(); hubMapInit(best, KMA); guideInit();
 }
 function chest3(x, z, open) {
