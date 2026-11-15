@@ -1,0 +1,150 @@
+<!doctype html>
+<html lang="uk"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ІнфоКвест — самоперевірка</title>
+<style>
+body{font:15px/1.45 -apple-system,Segoe UI,Arial,sans-serif;margin:0;padding:20px;background:#12172B;color:#E9EEF3}
+h1{margin:0 0 4px;font-size:22px}p{margin:4px 0 14px;color:#9AA5B1}
+button{font:inherit;font-weight:800;padding:9px 18px;border:0;border-radius:10px;background:#2FB457;color:#fff;cursor:pointer}
+#sum{margin:14px 0;font-weight:800;font-size:17px}
+ol{list-style:none;margin:0;padding:0;display:grid;gap:6px}
+li{padding:8px 12px;border-radius:10px;background:#1B2340;display:flex;gap:10px;align-items:baseline}
+li b{flex:none;width:18px}li span{flex:1}li small{color:#9AA5B1;white-space:nowrap}
+li.ok b{color:#69DB7C}li.fail{background:#3B1B24}li.fail b{color:#FF8787}li.skip b{color:#FFD43B}
+li pre{margin:4px 0 0;white-space:pre-wrap;font:12px/1.4 ui-monospace,Menlo,monospace;color:#FFC9C9}
+iframe{width:1100px;max-width:100%;height:640px;border:2px solid #2B3558;border-radius:12px;margin-top:18px;background:#fff}
+</style></head><body>
+<h1>Самоперевірка ІнфоКвесту</h1>
+<p>Запусти з локального сервера (у папці репозиторію: <code>python3 -m http.server 8000</code>, потім відкрий <code>http://localhost:8000/tests/run.html</code>).
+Ваш прогрес у браузері на час перевірки зберігається й після неї відновлюється. Параметри: <code>?auto</code> — запустити відразу, <code>?skip3d</code> — без 3D, <code>?only=текст</code> — лише перевірки з цим словом у назві.</p>
+<button id="go">Запустити перевірку</button><div id="sum"></div><ol id="list"></ol>
+<iframe id="f" src="../index.html" title="гра"></iframe>
+<script>
+const Q = new URLSearchParams(location.search), f = document.getElementById("f"), list = document.getElementById("list"), sum = document.getElementById("sum");
+const sl = ms => new Promise(r => setTimeout(r, ms)); let w, errs = [];
+const R = fn => w.eval("(" + fn.toString() + ")()"), RA = (fn, a) => w.eval("(" + fn.toString() + ")(" + JSON.stringify(a) + ")");
+const tests = [], T = (n, g, fn) => tests.push({ n, g, fn });
+const KS = [2, 3, 4, 5, 6, 7, 8, 9];
+
+/* ---------- дані ---------- */
+T("Дані: структура уроків і питань", "data", () => R(function () {
+  const bad = []; let q = 0, tf = 0, ls = 0;
+  Object.keys(DATA).forEach(k => { const L = DATA[k].lessons; __ok(L && L.length > 20, "клас " + k + ": замало уроків");
+    L.forEach(l => { ls++; if (!l.t) bad.push(`${k}/${l.n}: без теми`);
+      (l.q || []).forEach(x => { q++; if (!Array.isArray(x) || x.length < 3 || x.length > 6 || x.some(v => typeof v !== "string" || !v.trim())) bad.push(`${k}/${l.n} q «${String(x && x[0]).slice(0, 30)}»`); });
+      (l.tf || []).forEach(x => { tf++; if (!Array.isArray(x) || typeof x[0] !== "string" || !x[0].trim() || ![0, 1, true, false].includes(x[1])) bad.push(`${k}/${l.n} tf «${String(x && x[0]).slice(0, 30)}»`); });
+      (l.p || []).forEach(x => { if (!Array.isArray(x) || x.length !== 2 || x.some(v => typeof v !== "string" || !v.trim())) bad.push(`${k}/${l.n} пара`); }); }); });
+  __ok(!bad.length, `${bad.length} проблем: ` + bad.slice(0, 6).join("; ")); return `${ls} уроків, ${q} питань, ${tf} тверджень`;
+}));
+T("Дані: пояснення до тверджень «так/ні»", "data", () => R(function () {
+  let n = 0, miss = []; Object.keys(DATA).forEach(k => DATA[k].lessons.forEach(l => (l.tf || []).forEach(x => { n++; if (!whyOf("tf", x, +k)) miss.push(`${k}/${l.n}: ${x[0].slice(0, 30)}`); })));
+  __ok(miss.length <= n * .02, `без пояснення ${miss.length} з ${n}: ` + miss.slice(0, 4).join("; ")); return `без пояснення ${miss.length} з ${n}`;
+}));
+
+/* ---------- сторінки ---------- */
+T("Сторінки класів (2–9): уроки, карта, картки, історія, помилки", "route", () => RA(async ks => {
+  for (const k of ks) for (const h of ["", "-karta", "-kartky", "-istoriya", "-povtor"]) { location.hash = "#k" + k + h; await __sl(70); __ok(app.innerText.length > 100, "порожня сторінка " + location.hash); } return ks.length * 5 + " сторінок";
+}, KS));
+T("Сторінки уроків і словничків", "route", () => RA(async ks => {
+  let n = 0; for (const k of ks) { const L = DATA[k].lessons, pick = [L[0], L[Math.floor(L.length / 2)], L[L.length - 1]]; for (const l of pick) { for (const h of ["", "-slova"]) { location.hash = `#k${k}-u${l.n}${h}`; await __sl(70); __ok(app.innerText.length > 60, "порожньо " + location.hash); n++; } } } return n + " сторінок";
+}, KS));
+T("Службові сторінки: профіль, Біт, подія, вчитель, журнал", "route", () => R(async function () {
+  store.set("evdate", "2026-12-20"); for (const h of ["#profil", "#bit", "#podiya", "#vchytel", "#zhurnal", "#"]) { location.hash = h; await __sl(100); __ok(app.innerText.length > 40, "порожньо " + h); } store.set("evdate", ""); return "ок";
+}));
+
+/* ---------- логіка ---------- */
+T("Міні-ігри запускаються (класи 3, 6, 9)", "game", () => RA(async ks => {
+  let n = 0; for (const k of ks) { const l = DATA[k].lessons.find(x => !x.r && hasGames(k, x)); location.hash = `#k${k}-u${l.n}`; await __sl(100); const P = pool(k, l);
+    for (const m of MINIS) { if (!m.can(P)) continue; startMini(m.id); await __sl(120); __ok(S.mini && app.innerText.length > 40, `${m.id} (${k} кл.) не запустилась`); stopMini(); n++; } } return n + " запусків";
+}, [3, 6, 9]));
+T("Проходження уроку: питання, помилки, результат", "game", () => R(async function () {
+  store.set("xp", 0); location.hash = "#k6-u3"; await __sl(120); startRun("q"); await __sl(100); const R0 = S.run; __ok(R0 && R0.rounds.length > 5, "немає раундів");
+  for (let i = 0; i < R0.rounds.length; i++) { const wrong = i % 3 === 0, r = R0.rounds[i]; const btn = [...document.querySelectorAll("[data-act=q]")].find(b => (+b.dataset.o === 1) !== wrong); btn.click(); await __sl(40); const nb = document.getElementById("nextBtn"); if (nb) nb.click(); await __sl(50); }
+  await __sl(200); __ok(document.querySelector(".result"), "немає екрана результату"); __ok(store.get("xp", 0) > 0, "XP не нараховано"); __ok(Object.keys(rvAll()).length > 0, "помилки не потрапили в повторення"); return "XP " + store.get("xp", 0);
+}));
+T("Карта знань і тренування слабких тем", "game", () => R(async function () {
+  const L = lessons(6), now = Date.now(), km = {}, best = {}; L.slice(0, 8).forEach((l, i) => { km["6-" + l.n] = { n: 30, e: [.9, .8, .6, .4, .3, .5, .95, .2][i], last: now }; best["6-" + l.n] = { pct: 60, at: now }; }); store.set("km", km); store.set("best", best);
+  const all = kmAll(6).filter(x => x.s); __ok(all.length === 8, "карта: " + all.length + " з 8"); startSmart(6); await __sl(100); const R0 = S.run; __ok(R0 && R0.kind === "sm" && R0.rounds.length >= 8, "тренування не створило раундів");
+  for (let i = 0; i < R0.rounds.length; i++) { const r = R0.rounds[i]; let b; if (r.t === "q") b = [...document.querySelectorAll("[data-act=q]")].find(x => +x.dataset.o === 1); else b = [...document.querySelectorAll("[data-act=tf]")].find(x => +x.dataset.v === r.x[1]); b.click(); await __sl(40); const nb = document.getElementById("nextBtn"); if (nb) nb.click(); await __sl(50); }
+  await __sl(200); __ok(document.querySelector(".result"), "немає результату"); return R0.rounds.length + " питань";
+}));
+T("Картки термінів: каталог, малюнки, відкриття", "game", () => R(function () {
+  const cat = cardCat(6); __ok(cat.list.length > 150, "мало термінів: " + cat.list.length); cat.list.forEach(x => { const s = cardArt(6, x.t, 64); __ok(s.indexOf("<svg") === 0 && s.length > 400, "поганий малюнок: " + x.t); });
+  const before = cardsCount(); cardAdd(6, cat.list[0].key, "g"); __ok(cardsCount() === before + 1, "картка не додалась"); cardAdd(6, cat.list[0].key, "w"); __ok(cardsCount() === before + 1, "дубль картки"); const c = cardsOf(6)[cat.list[0].key]; __ok(c.g && c.w, "позначки джерел"); return cat.list.length + " карток";
+}));
+T("Код збереження: круговий шлях і захист від підробки", "game", () => R(function () {
+  store.set("xp", 777); store.set("name", "Перевірка"); const code = bkPack(), r = bkRead(code); __ok(!r.err && r.info.xp === 777 && r.info.name === "Перевірка", "не прочиталось: " + (r.err || JSON.stringify(r.info)));
+  __ok(bkRead(code.slice(0, -4) + "AAAA").err, "підробку не виявлено"); __ok(bkRead("hello").err, "сміття прийнято"); return "довжина " + code.length;
+}));
+T("Призраки: кодування шляху й код друга", "game", () => R(function () {
+  const pts = []; let x = 0, y = 0, z = 0; for (let i = 0; i < 400; i++) { x += Math.sin(i / 7) * 1.2; z += 1.4; y = i % 60 < 5 ? 1.5 : 0; if (i === 200) { x = 3; z = 10; } pts.push([Math.round(x * 10), Math.round(y * 10), Math.round(z * 10)]); }
+  const dec = ghDec(ghEnc(pts)); __ok(dec.length === pts.length, "довжина " + dec.length); dec.forEach((p, i) => pts[i].forEach((v, j) => __ok(Math.abs(v / 10 - p[j]) < .001, "розбіжність " + i)));
+  const code = ghCode(6, 3, { ms: 41000, n: "Друг", tr: ghEnc(pts) }), p = ghParse(code); __ok(!p.err && p.ms === 41000 && p.n === "Друг", "код призрака: " + p.err); __ok(ghParse(code.slice(0, -3) + "AAA").err, "підробку не виявлено"); return "код " + code.length + " символів";
+}));
+T("Звіти вчителя: звіт учня, імпорт, ціль класу", "game", () => R(function () {
+  store.set("tr", []); store.set("tgoal", {}); store.set("name", "Учень Перший"); const L = lessons(6); const km = {}; L.slice(0, 5).forEach(l => { km["6-" + l.n] = { n: 20, e: .6, last: Date.now() }; }); store.set("km", km);
+  const code = trPack(), p = trParse(code); __ok(!p.err && Object.keys(p.r.c).includes("6"), "звіт: " + p.err); trImport(code); __ok(trList().length === 1, "не додано учня"); trImport(code); __ok(trList().length === 1, "дубль учня");
+  __ok(trParse(code.slice(0, -3) + "AAA").err, "підробку не виявлено"); return "звіт " + code.length + " символів";
+}));
+T("Історія: розділи, ключі, нагороди", "game", () => R(function () {
+  const L = lessons(6).length; let sum = 0; [1, 2, 3, 4].forEach(n => { sum += chInfo(6, n).ls.length; }); __ok(sum === L, "розділи не покривають усі уроки: " + sum + "/" + L);
+  store.set("best", {}); store.set("story", {}); __ok(chInfo(6, 1).state === "keys", "розділ 1 має чекати ключів"); const b = {}; chLessons(6, 1).forEach(l => { b["6-" + l.n] = { pct: 90, at: Date.now() }; }); store.set("best", b); __ok(chInfo(6, 1).state === "ready", "розділ 1 має бути готовий"); __ok(chInfo(6, 2).state === "wait", "розділ 2 має чекати"); return "ок";
+}));
+T("Подія: Новорічна пригода (сніжинки, нагороди, календар)", "game", () => R(function () {
+  store.set("ev", {}); store.set("evskins", []); store.set("evdate", "2027-02-01"); __ok(!evCur(), "подія поза датами"); store.set("evdate", "2026-12-20"); __ok(evCur(), "подія має діяти");
+  evFlake(5); __ok(nyFlakes() === 5 && skinOpen(SKINS.find(s => s.id === "santa")), "нагорода за 5 сніжинок"); evFlake(50); __ok(evData("ny").got.length === 5, "не всі нагороди"); store.set("evdate", ""); return "ок";
+}));
+T("Мій Біт: заряд і модулі", "game", () => R(function () {
+  store.set("bit", null); const b = bitGet(); b.c = 80; b.t = Date.now() - 24 * 36e5; store.set("bit", b); const c = bitNow(bitGet()); __ok(c > 38 && c < 46, "розряд за добу: " + c); const s = achStats(); bitMods(s, true); __ok(typeof bitGet().mods === "object", "модулі"); return "заряд за добу: " + Math.round(c) + "%";
+}));
+
+/* ---------- 3D ---------- */
+const open3 = h => RA(async h => { location.hash = "#"; await __sl(120); location.hash = h; const t0 = Date.now(); while (Date.now() - t0 < 20000) { if (typeof W !== "undefined" && W && W.scene && W.p && !document.querySelector(".w3load")) break; await __sl(100); } __ok(typeof W !== "undefined" && W && W.scene, "3D не запустилося: " + h); await __sl(300); return true; }, h);
+const run3 = (n = 150) => RA(n => { for (let i = 0; i < n; i++) { step3D(1 / 60); if (W.manim) W.manim(1 / 60, i / 60); } W.renderer.render(W.scene, W.camera); const r = W.renderer.info.render; __ok(r.calls > 5 && r.triangles > 100, "порожня сцена"); return `${r.calls} викликів, ${Math.round(r.triangles / 1000)}k трик.`; }, n);
+const scene = (name, hash) => T("3D: " + name, "3d", async () => { await open3(hash); return await run3(); });
+scene("обби уроку (2 клас)", "#k2-u5-obby"); scene("обби уроку (6 клас)", "#k6-u21-obby"); scene("обби уроку (9 клас)", "#k9-u10-obby");
+scene("двір (2 клас)", "#k2-dvir"); scene("двір (6 клас)", "#k6-dvir"); scene("двір (9 клас)", "#k9-dvir");
+scene("школа: коридор", "#k6-svit"); scene("школа: клас", "#k6-klas");
+["", "-glass", "-zones", "-words"].forEach(m => scene("мапа «Острів»" + (m ? " " + m : " (паркур)"), "#k6-mapa-island" + m));
+T("3D: станції обби (скляний міст, дропер, блоки, байт)", "3d", async () => { await open3("#k6-u21-obby"); return await R(async function () {
+  W.started = true; const out = [], S1 = k => W.sts.find(s => s.kind === k); __ok(W.sts.length === 4, "станцій " + W.sts.length);
+  const cpOf = k => W.solids.find(b => b.cp && Math.abs(b.cp.z - (S1(k).z0 + 1.7)) < .2).cp, put = (x, y, z) => { W.p.pos.set(x, y, z); W.p.vx = W.p.vy = W.p.vz = 0; };
+  const g = S1("glass"), row = g.rows[0], ok = row.panels.find(p => p.i === row.cor); put(ok.b.x, cpOf("glass").y + .5, ok.b.z); for (let i = 0; i < 60; i++) step3D(1 / 60); __ok(row.cleared, "скло: правильна відповідь");
+  const bad = g.rows[1].panels.find(p => p.i !== g.rows[1].cor); const w0 = W.wrong; put(bad.b.x, cpOf("glass").y + .5, bad.b.z); for (let i = 0; i < 200; i++) step3D(1 / 60); __ok(W.wrong === w0 + 1, "скло: хибна відповідь"); if (W.dlg) dlgClose();
+  const bt = S1("bits"), c = cpOf("bits"); bt.bits.forEach(b => { put(b.x, c.y + .1, b.z); for (let i = 0; i < 3; i++) step3D(1 / 60); }); for (let i = 0; i < 5; i++) step3D(1 / 60); __ok(bt.cleared, "байт: лазер не вимкнено");
+  const bl = S1("blocks"), c2 = cpOf("blocks"), cor = bl.pads[bl.Q.cor]; put(cor.b.x, c2.y + .3, cor.b.z); for (let i = 0; i < 40; i++) step3D(1 / 60); __ok(bl.ph === "ask" || bl.ph === "idle", "блоки: стан " + bl.ph);
+  return "ок"; }); });
+T("3D: битви з босами 1–4 (повний бій)", "3d", async () => { for (const n of [1, 2, 3, 4]) { await R(function () { const b = {}; lessons(6).forEach(l => { b["6-" + l.n] = { pct: 90, at: Date.now() }; }); store.set("best", b); store.set("story", { 6: { 1: { at: 1, ms: 1, lives: 3 }, 2: { at: 1, ms: 1, lives: 3 }, 3: { at: 1, ms: 1, lives: 3 } } }); }); await open3("#k6-boss-" + n);
+  const r = await RA(async n => { W.started = true; const B = W.bs; __ok(B && B.hp > 0, "бос не створений"); let guard = 0, lastQ = null;
+    while (!W.done && guard++ < 9000) { if (B.ph === "ask" && B.Q !== lastQ) { lastQ = B.Q; const p = W.zpads[B.Q.cor]; W.p.pos.set(p.x, .2, p.z); W.p.vx = W.p.vy = W.p.vz = 0; B.t = .02; } step3D(1 / 60); bossAnim(1 / 60, guard / 60); }
+    __ok(B.ph === "dead" && W.done, "бій не завершився: фаза " + B.ph + ", життя " + B.lives); __ok(((store.get("story", {}) || {})[6] || {})[n], "перемогу не збережено"); return "ударів " + B.hits; }, n); }
+  return "4 бої"; });
+T("Старі ПК: рівні графіки у дворі (ліміти викликів)", "3d", async () => { await open3("#k6-dvir"); return await R(function () { const out = []; for (const t of [2, 1, 0, -1]) { gfxApply(t); for (let i = 0; i < 3; i++) W.renderer.render(W.scene, W.camera); const r = W.renderer.info.render; __ok(r.calls < 260, `рівень ${t}: ${r.calls} викликів`); out.push(t + ":" + r.calls + "/" + Math.round(r.triangles / 1000) + "k"); } return out.join(" "); }); });
+
+/* ---------- запуск ---------- */
+function row(cls, mark, name, info, err) { const li = document.createElement("li"); li.className = cls; li.innerHTML = `<b>${mark}</b><span>${name}${err ? `<pre>${String(err).replace(/</g, "&lt;")}</pre>` : ""}</span><small>${info || ""}</small>`; list.appendChild(li); return li; }
+async function runAll() {
+  document.getElementById("go").disabled = true; list.innerHTML = ""; sum.textContent = "Виконується…"; window.__done = false; window.__results = [];
+  if (f.contentDocument.readyState !== "complete") await new Promise(r => f.addEventListener("load", r, { once: true })); w = f.contentWindow; await sl(500);
+  w.eval("window.__ok = (c, m) => { if (!c) throw new Error(m); }; window.__sl = ms => new Promise(r => setTimeout(r, ms));");
+  w.addEventListener("error", e => errs.push(e.message + " @" + (e.lineno || "?"))); w.addEventListener("unhandledrejection", e => errs.push("promise: " + (e.reason && e.reason.message || e.reason)));
+  const snap = {}; for (let i = 0; i < w.localStorage.length; i++) { const k = w.localStorage.key(i); if (k.indexOf("iq:") === 0) snap[k] = w.localStorage.getItem(k); }
+  Object.keys(snap).forEach(k => w.localStorage.removeItem(k)); w.eval('store.set("name","Перевірка");store.set("asked",1)');
+  const gl = w.eval("typeof webglOk === 'function' && webglOk()"); let pass = 0, fail = 0, skip = 0;
+  for (const t of tests) {
+    if (Q.get("only") && !t.n.toLowerCase().includes(Q.get("only").toLowerCase())) continue;
+    if (t.g === "3d" && (Q.has("skip3d") || !gl)) { row("skip", "–", t.n, Q.has("skip3d") ? "пропущено" : "немає WebGL"); skip++; window.__results.push({ n: t.n, s: "skip" }); continue; }
+    const e0 = errs.length, t0 = performance.now(); let res = "", err = null;
+    try { res = await Promise.race([t.fn(), new Promise((_, rj) => setTimeout(() => rj(new Error("перевищено час (60 с)")), 60000))]); } catch (e) { err = e && e.message || String(e); }
+    if (!err && errs.length > e0) err = "помилки в консолі гри:\n" + errs.slice(e0, e0 + 3).join("\n");
+    const ms = Math.round(performance.now() - t0) + " мс" + (res ? " · " + res : "");
+    if (err) { fail++; row("fail", "✗", t.n, ms, err); } else { pass++; row("ok", "✓", t.n, ms); }
+    window.__results.push({ n: t.n, s: err ? "fail" : "ok", e: err });
+    sum.textContent = `Виконується… ✓ ${pass}  ✗ ${fail}  – ${skip}`;
+  }
+  w.location.hash = "#"; await sl(200);
+  Object.keys(w.localStorage).filter(k => k.indexOf("iq:") === 0).forEach(k => w.localStorage.removeItem(k)); Object.keys(snap).forEach(k => w.localStorage.setItem(k, snap[k]));
+  sum.textContent = (fail ? `Є помилки: ${fail}. ` : "Усе гаразд. ") + `Пройдено ${pass}, не пройдено ${fail}, пропущено ${skip}.`; sum.style.color = fail ? "#FF8787" : "#69DB7C";
+  window.__summary = { pass, fail, skip }; window.__done = true; document.getElementById("go").disabled = false;
+}
+document.getElementById("go").onclick = runAll; if (Q.has("auto")) runAll();
+</script></body></html>
