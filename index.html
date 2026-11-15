@@ -1152,6 +1152,7 @@ a.mm{text-decoration:none}
 /* Світ Біта (3D) */
 body.w3d-on{overflow:hidden}
 .w3d [hidden]{display:none!important}
+.w3d.w3fx>canvas:not(.w3map){filter:saturate(1.1) contrast(1.05)}.w3d.w3fx::after{content:"";position:absolute;inset:0;pointer-events:none;z-index:1;background:radial-gradient(ellipse at 50% 45%,transparent 58%,rgba(14,28,64,.2) 100%)}
 .w3d{position:fixed;inset:0;z-index:15;background:linear-gradient(#3D8DE3,#CFE9FF 70%);overflow:hidden;user-select:none;-webkit-user-select:none}
 .w3d canvas{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:none;outline:none}
 .w3vig{position:absolute;inset:0;pointer-events:none;background:radial-gradient(ellipse at 50% 46%,transparent 58%,rgba(8,22,52,.3) 100%)}
@@ -5318,8 +5319,8 @@ function start3D(mode) {
   const pref = store.get("gfx", "a"), tier = pref === "a" ? gfxAuto(renderer, coarse) : clamp(+pref || 0, -1, 2);
   const HZ = "#CFE9FF", scene = new THREE.Scene(); scene.background = new THREE.Color(HZ); scene.fog = new THREE.Fog(HZ, 55, 190);
   const camera = new THREE.PerspectiveCamera(60, 1, .1, 260);
-  const hemi = new THREE.HemisphereLight(lin("#E4F1FF"), lin("#7C8F5E"), .5); scene.add(hemi);
-  const sun = new THREE.DirectionalLight(lin("#FFF0D8"), .72), sunDir = new THREE.Vector3(.5, .82, -.32).normalize();
+  const hemi = new THREE.HemisphereLight(lin("#EAF4FF"), lin("#8FA667"), .56); scene.add(hemi);
+  const sun = new THREE.DirectionalLight(lin("#FFEBC4"), .8), sunDir = new THREE.Vector3(.5, .82, -.32).normalize();
   sun.position.copy(sunDir).multiplyScalar(70); sun.shadow.bias = -.0005; sun.shadow.normalBias = .035; sun.shadow.camera.near = 5; sun.shadow.camera.far = 170; scene.add(sun, sun.target);
   W = { mode, k, u: S.u, scene, camera, renderer, canvas, off: [], mats: {}, solids: [], movers: [], coins: [], keys: {}, joy: { x: 0, y: 0 },
     yaw: 0, pitch: .4, dist: 8.5, acc: 0, last: 0, time: 0, started: false, paused: false, coinsN: 0, falls: 0, wrong: 0, right: 0, misses: [], coarse,
@@ -5390,7 +5391,7 @@ function gfxApply(t) {
   }
   W.shExt = ext; W.shadow.material.opacity = sh ? .26 : .45;
   R.setPixelRatio(gfxPR(t)); R.shadowMap.autoUpdate = t !== 1; R.shadowMap.needsUpdate = true; W.shF = 0;
-  const host = document.getElementById("w3d"); if (host) host.classList.toggle("w3lite", t <= 0);
+  const host = document.getElementById("w3d"); if (host) { host.classList.toggle("w3lite", t <= 0); host.classList.toggle("w3fx", t >= 2); }
   if (W.sky) W.sky.visible = t >= 0; W.camera.far = t < 0 ? 150 : 260; W.camera.updateProjectionMatrix(); W.scene.fog.far = t < 0 ? Math.min(W.fogFar || 190, 120) : (W.fogFar || 190);
   resize3D();
 }
@@ -5433,16 +5434,21 @@ function mountains3(cx, cz, R, y0, n, rng, hs = 1) {
 }
 /* list: [x, y, z, size, 0 — кругле дерево / 1 — ялинка] */
 function trees3(list, cast, rng, deco) {
-  const trunks = [], crowns = [], pines = [];
+  const trunks = [], flares = [], crowns = [], crownsLo = [], pines = [], caps = [], shad = [], hi = W.tier >= 2, snowy = W.seas.snowy, cp = W.seas.crowns, pp = W.seas.pines;
   list.forEach(([x, y, z, s, t]) => {
-    trunks.push([x, y + .7 * s, z, .26 * s, 1.4 * s, .26 * s, rng() * 6]);
-    if (t) { pines.push([x, y + 2.1 * s, z, 1.25 * s, 2 * s, 1.25 * s, rng() * 6]); pines.push([x, y + 3.15 * s, z, .9 * s, 1.6 * s, .9 * s, rng() * 6]); }
-    else { crowns.push([x, y + 2.15 * s, z, 1.25 * s, 1.1 * s, 1.25 * s, rng() * 6]); crowns.push([x + .35 * s, y + 2.8 * s, z - .2 * s, .8 * s, .75 * s, .8 * s, rng() * 6]); }
+    trunks.push([x, y + .7 * s, z, .26 * s, 1.4 * s, .26 * s, rng() * 6]); flares.push([x, y + .14 * s, z, .46 * s, .32 * s, .46 * s, rng() * 6]); shad.push([x, y + .09, z, (t ? 3 : 3.5) * s, 1, (t ? 3 : 3.5) * s, 0]);
+    if (t) { const c = pp[Math.floor(rng() * pp.length)], hl = mix(c, "#FFFFFF", .16);
+      pines.push([x, y + 1.8 * s, z, 1.5 * s, 1.9 * s, 1.5 * s, rng() * 6, c]); pines.push([x, y + 2.8 * s, z, 1.12 * s, 1.7 * s, 1.12 * s, rng() * 6, c]); pines.push([x, y + 3.75 * s, z, .76 * s, 1.5 * s, .76 * s, rng() * 6, hl]);
+      if (snowy) { caps.push([x, y + 2.15 * s, z, .7 * s, .7 * s, .7 * s, rng() * 6]); caps.push([x, y + 3.15 * s, z, .55 * s, .6 * s, .55 * s, rng() * 6]); } }
+    else { const c = cp[Math.floor(rng() * cp.length)], hl = mix(c, "#FFFFFF", .17), dk = mix(c, "#000000", .1);
+      crowns.push([x, y + 2.1 * s, z, 1.45 * s, 1.15 * s, 1.45 * s, rng() * 6, dk]); crownsLo.push([x + .75 * s, y + 2.4 * s, z + .2 * s, .95 * s, .85 * s, .95 * s, rng() * 6, c]); crownsLo.push([x - .65 * s, y + 2.5 * s, z - .35 * s, .9 * s, .8 * s, .9 * s, rng() * 6, c]); crowns.push([x + .05 * s, y + 3.05 * s, z - .05 * s, 1.0 * s, .85 * s, 1.0 * s, rng() * 6, hl]); }
   });
-  [inst3(new THREE.CylinderGeometry(.5, .7, 1, 6), flatMat("#8B5E3C"), trunks, null, rng, cast),
-   inst3(new THREE.IcosahedronGeometry(1, 0), flatMat(), crowns, W.seas.crowns, rng, cast),
-   inst3(new THREE.ConeGeometry(1, 1, 7), flatMat(), pines, W.seas.pines, rng, cast),
-   W.seas.snowy ? inst3(new THREE.ConeGeometry(1, 1, 7), flatMat("#F4F8FB"), pines.map(p => [p[0], p[1] + p[4] * .32, p[2], p[3] * .45, p[4] * .4, p[5] * .45, p[6]]), null, rng, false) : null].forEach(o => { if (o && deco) W.deco.push(o); });
+  const sg = new THREE.MeshBasicMaterial({ color: 0x14280f, transparent: true, opacity: .24, depthWrite: false });
+  [inst3(new THREE.CylinderGeometry(.5, .5, .02, 14), sg, shad, null, rng, false),
+   inst3(new THREE.CylinderGeometry(.5, .7, 1, 6), flatMat("#8B5E3C"), trunks, null, rng, cast), inst3(new THREE.CylinderGeometry(.6, 1, 1, 6), flatMat("#7A5233"), flares, null, rng, false),
+   inst3(new THREE.IcosahedronGeometry(1, hi ? 1 : 0), flatMat(), crowns, null, rng, cast), inst3(new THREE.IcosahedronGeometry(1, 0), flatMat(), crownsLo, null, rng, cast),
+   inst3(new THREE.ConeGeometry(1, 1, hi ? 9 : 7), flatMat(), pines, null, rng, cast),
+   snowy ? inst3(new THREE.ConeGeometry(1, 1, 7), flatMat("#F4F8FB"), caps, null, rng, false) : null].forEach(o => { if (o && deco) W.deco.push(o); });
 }
 function islands3(path, rng) {
   const caps = [], rocks = [], tl = [], z0 = path[0].z - 24, z1 = path[path.length - 1].z + 24, n = Math.max(8, Math.round((z1 - z0) / 11));
@@ -6791,7 +6797,7 @@ function obbyResult(o) {
 function dbox(x, y, z, w, h, d, col, o) { return box3(x, y, z, w, h, d, col, "deco", o); }
 /* фігури (циліндри, конуси, кулі) — по одному виклику малювання на вид */
 function shp(kind, x, y, z, sx, sy, sz, col, o) { o = o || {}; (W.shp = W.shp || []).push({ kind, x, y, z, sx, sy, sz, col, lod: o.lod || 0, r: o.r || null, ry: o.ry || 0, cast: o.cast !== false }); }
-const SHP_GEO = { cyl: () => new THREE.CylinderGeometry(.5, .5, 1, 12), tap: () => new THREE.CylinderGeometry(.36, .5, 1, 12), cone: () => new THREE.ConeGeometry(.5, 1, 12), pyr: () => new THREE.ConeGeometry(.7071, 1, 4).rotateY(Math.PI / 4), sph: () => new THREE.SphereGeometry(.5, 12, 8), ico: () => new THREE.IcosahedronGeometry(.5, 0), rock: () => new THREE.DodecahedronGeometry(.5, 0) };
+const SHP_GEO = { cyl: () => new THREE.CylinderGeometry(.5, .5, 1, 12), tap: () => new THREE.CylinderGeometry(.36, .5, 1, 12), cone: () => new THREE.ConeGeometry(.5, 1, 12), pyr: () => new THREE.ConeGeometry(.7071, 1, 4).rotateY(Math.PI / 4), sph: () => new THREE.SphereGeometry(.5, 12, 8), ico: () => new THREE.IcosahedronGeometry(.5, 0), rock: () => new THREE.DodecahedronGeometry(.5, 0), prism: () => { const sh = new THREE.Shape(); sh.moveTo(-.5, -.5); sh.lineTo(.5, -.5); sh.lineTo(0, .5); sh.closePath(); return new THREE.ExtrudeGeometry(sh, { depth: 1, bevelEnabled: false }).translate(0, 0, -.5); } };
 function shpFlush() {
   const L = W.shp; W.shp = null; if (!L || !L.length) return;
   const G = {}; L.forEach(o => { const key = o.kind + "|" + o.lod + "|" + (o.cast ? 1 : 0); (G[key] = G[key] || []).push(o); });
@@ -7373,13 +7379,17 @@ function lessonHouse(px, pz, l, st, ch) {
   [-1, 1].forEach(s => dbox(px + s * 2.0, 2.0, zf - .04, .22, 3.6, .1, mix(wall, "#000000", .12), { fx: "", cast: false })); dbox(px, 4.28, zf - .02, 5.7, .22, .16, "#FFFFFF", { fx: "", lod: 1 });
   [-1, 1].forEach(s => dbox(px + s * 1.45, 1.7, zf - .1, .3, 3.4, .22, "#5C3B1E", { fx: "" })); dbox(px, 3.5, zf - .1, 3.2, .3, .22, "#5C3B1E", { fx: "" });
   houseWin(px - 2.2, 2.7, zf - .03, st.done || st.lvl >= 3); houseWin(px + 2.2, 2.7, zf - .03, st.done || st.lvl >= 3);
-  (W.hIcons = W.hIcons || {})[id] = (W.hIcons[id] || []).concat([[px, 4.9, zf - .26]]);
+  (W.hIcons = W.hIcons || {})[id] = (W.hIcons[id] || []).concat([[px, 4.9, T.s === "gable" ? pz - 1.5 : zf - .26]]);
   // дах
-  if (T.s === "gable") { [-1, 1].forEach(s => dbox(px + s * 1.4, 5.0, cz, 3.5, .35, 5.0, roof, { r: [0, 0, s * .52] })); dbox(px, 5.78, cz, .5, .22, 5.0, mix(roof, "#000000", .2), L1); }
+  if (T.s === "gable") { shp("prism", px, 5.1, cz, 6.6, 2.0, 5.2, roof); shp("prism", px, 4.97, cz, 5.7, 1.75, 5.32, mix(wall, "#FFFFFF", .1)); dbox(px, 6.14, cz, .34, .22, 5.35, mix(roof, "#000000", .22), L1); dbox(px + 1.9, 6.1, cz + .9, .72, 1.7, .72, "#B0583A", L1); dbox(px + 1.9, 7.0, cz + .9, .92, .16, .92, "#7A3B2A", L1); }
   else if (T.s === "pyr") shp("pyr", px, 5.6, cz, 6.6, 3, 5.4, roof);
   else if (T.s === "dome") { shp("sph", px, 4.9, cz, 5.2, 3.8, 4.2, roof); }
   else if (T.s === "glass") { dbox(px, 5.2, cz, 5.0, 1.9, 3.6, "#CDEFD6", { fx: "", cast: false }); dbox(px, 6.2, cz, 5.2, .2, 3.8, roof); [-1.6, 0, 1.6].forEach(d => dbox(px + d, 5.2, zf - .1, .1, 1.9, .1, roof, L1)); }
   else { dbox(px, 4.55, cz, 6.0, .3, 4.5, roof); dbox(px, 4.9, zf - .1, 6.0, .4, .16, roof, L1); }
+  /* оздоблення: цоколь, кутові колони, віконниці, ящики з квітами, навіс над дверима */
+  dbox(px, .55, cz, 5.85, .5, 4.35, mix(wall, "#6B7280", .5), { fx: "b" }); [-1, 1].forEach(sx => dbox(px + sx * 2.82, 2.2, zf - .02, .3, 3.8, .3, mix(wall, "#FFFFFF", .38), { fx: "", cast: false, lod: 1 }));
+  [-2.2, 2.2].forEach((wx, wi) => { [-1, 1].forEach(sx => dbox(px + wx + sx * .95, 2.7, zf - .12, .36, 1.4, .1, CH_DEF[ch - 1].col, { fx: "", cast: false, lod: 1 })); dbox(px + wx, 1.95, zf - .26, 1.5, .26, .34, "#8B5E3C", { fx: "", cast: false, lod: 1 }); [-.45, 0, .45].forEach((d, k) => dbox(px + wx + d, 2.2, zf - .26, .3, .26, .3, ["#FF6B6B", "#FFD43B", "#F783AC", "#FFFFFF"][(wi + k) % 4], { fx: "", cast: false, lod: 1 })); });
+  { const ac = CH_DEF[ch - 1].col; dbox(px, 3.95, zf - .5, 3.5, .14, 1.15, ac, { fx: "", r: [.35, 0, 0], cast: false }); [-1.2, 0, 1.2].forEach(d => dbox(px + d, 3.95, zf - .5, .55, .16, 1.17, "#FFFFFF", { fx: "", r: [.35, 0, 0], cast: false, lod: 1 })); }
   // деталі теми
   if (id === "net") { dbox(px + 1.8, 6.2, cz, .14, 3, .14, "#CED4DA", L1); shp("cone", px - 1.4, 5.0, cz, 1.8, .7, 1.8, "#F8F9FA", { lod: 1, r: [1.9, 0, 0] }); }
   else if (id === "safety") { dbox(px, 6.3, cz, .8, .5, .8, "#FF6B6B", { basic: true, fx: "", lod: 1 }); }
@@ -7666,6 +7676,7 @@ function buildHub() {
   const trees = [];
   for (let t = 0; t < 900 && trees.length < 110; t++) { const [x, z] = rndPt(2);
     if (nearRoad(x, z, 2.2) || W.noTree.some(q => Math.hypot(q[0] - x, q[1] - z) < q[2]) || W.portals.some(p => Math.hypot(p.x - x, p.z + 1.7 - z) < 3.6) || Math.hypot(x - spawn.x, z - spawn.z) < 4 || trees.some(q => Math.hypot(q[0] - x, q[1] - z) < 2.6)) continue; trees.push([x, z, .8 + rng() * .6]); }
+  for (let t = 0; t < 70; t++) { const [x, z] = rndPt(5); if (nearRoad(x, z, 3.5) || W.houses.some(h => Math.abs(h.x - x) < 5 && Math.abs(h.z - z) < 6)) continue; const d = 6 + rng() * 9; shp("cyl", x, .05, z, d, .02, d * (.7 + rng() * .5), mix(W.seas.grass, rng() < .5 ? "#FFFFFF" : "#000000", .05 + rng() * .04), { cast: false, lod: 1, ry: rng() * 3 }); }
   trees.forEach(([x, z, s]) => box3(x, .9 * s, z, .5 * s, 1.8 * s, .5 * s, null)); trees3(trees.map(([x, z, s]) => [x, 0, z, s, rng() < .35 ? 1 : 0]), true, rng);
   const chX = 12, chZ = 27, shX = -12, shZ = 27; kiosk3(shX, shZ);
   const free = (x, z, rad) => !nearRoad(x, z, 1) && !W.noTree.some(q => Math.hypot(q[0] - x, q[1] - z) < q[2] + rad) && !W.portals.some(p => Math.hypot(p.x - x, p.z + 1.7 - z) < 3.2 + rad) && Math.hypot(x - chX, z - chZ) > 2 && Math.hypot(x - shX, z - shZ) > 2.4 && !trees.some(q => Math.hypot(q[0] - x, q[1] - z) < 1.2 + rad);

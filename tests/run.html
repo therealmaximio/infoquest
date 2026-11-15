@@ -98,7 +98,7 @@ T("Мій Біт: заряд і модулі", "game", () => R(function () {
 }));
 
 /* ---------- 3D ---------- */
-const open3 = h => RA(async h => { location.hash = "#"; await __sl(120); location.hash = h; const t0 = Date.now(); while (Date.now() - t0 < 20000) { if (typeof W !== "undefined" && W && W.scene && W.p && !document.querySelector(".w3load")) break; await __sl(100); } __ok(typeof W !== "undefined" && W && W.scene, "3D не запустилося: " + h); await __sl(300); return true; }, h);
+const open3 = h => RA(async h => { location.hash = "#"; await __sl(120); location.hash = h; const t0 = Date.now(); while (Date.now() - t0 < 20000) { if (typeof W !== "undefined" && W && W.scene && W.p && !document.querySelector(".w3load")) break; await __sl(100); } __ok(typeof W !== "undefined" && W && W.scene, "3D не запустилося: " + h + " [" + location.hash + "; " + document.body.innerText.replace(/\s+/g, " ").slice(0, 120) + "]"); await __sl(300); return true; }, h);
 const run3 = (n = 150) => RA(n => { for (let i = 0; i < n; i++) { step3D(1 / 60); if (W.manim) W.manim(1 / 60, i / 60); } W.renderer.render(W.scene, W.camera); const r = W.renderer.info.render; __ok(r.calls > 5 && r.triangles > 100, "порожня сцена"); return `${r.calls} викликів, ${Math.round(r.triangles / 1000)}k трик.`; }, n);
 const scene = (name, hash) => T("3D: " + name, "3d", async () => { await open3(hash); return await run3(); });
 scene("обби уроку (2 клас)", "#k2-u5-obby"); scene("обби уроку (6 клас)", "#k6-u21-obby"); scene("обби уроку (9 клас)", "#k9-u10-obby");
@@ -130,7 +130,7 @@ T("3D: секрети двору (8 кристалів) і час доби", "3d
       for (const s of W.secrets.slice()) { W.p.pos.set(s.x, s.y - .95, s.z); W.p.vx = W.p.vy = W.p.vz = 0; secretsTick(1 / 60, 1); } __ok(secCount(6) === 8 && W.secrets.length === 0, "зібрано " + secCount(6)); __ok(store.get("secdone", {})[6], "нагороду не видано");
       for (let i = 0; i < 90; i++) { step3D(1 / 60); dayTick(1 / 60, i / 60); } W.renderer.render(W.scene, W.camera); return W.phase + ":" + W.renderer.info.render.calls; }, h)); }
   await RA(() => { store.set("hour", ""); }, 0); return info.join(" "); });
-T("Старі ПК: рівні графіки у дворі (ліміти викликів)", "3d", async () => { await open3("#k6-dvir"); return await R(function () { const out = []; for (const t of [2, 1, 0, -1]) { gfxApply(t); for (let i = 0; i < 3; i++) W.renderer.render(W.scene, W.camera); const r = W.renderer.info.render; __ok(r.calls < 260, `рівень ${t}: ${r.calls} викликів`); out.push(t + ":" + r.calls + "/" + Math.round(r.triangles / 1000) + "k"); } return out.join(" "); }); });
+T("Старі ПК: рівні графіки у дворі (ліміти викликів)", "3d", async () => { await open3("#k6-dvir"); return await R(function () { const out = []; for (const t of [2, 1, 0, -1]) { gfxApply(t); for (let i = 0; i < 3; i++) W.renderer.render(W.scene, W.camera); const r = W.renderer.info.render; __ok(r.calls < 260, `рівень ${t}: ${r.calls} викликів`); if (t <= 0) __ok(r.triangles < 120000, `рівень ${t}: ${Math.round(r.triangles / 1000)}k трикутників`); out.push(t + ":" + r.calls + "/" + Math.round(r.triangles / 1000) + "k"); } return out.join(" "); }); });
 
 T("3D: стиль «Fortnite» (піна, пальми, візитівки островів) і вимкнення на слабких ПК", "3d", async () => { await open3("#k7-dvir"); return await R(function () {
   gfxApply(2); let foam = 0, palms = 0, mk = 0; W.scene.traverse(o => { if (o.geometry && o.geometry.attributes && o.geometry.attributes.aD) foam++; if (o.isInstancedMesh && o.geometry.attributes.position.count > 100 && o.count >= 3 && o.visible && o.geometry.boundingSphere === null) palms++; });
@@ -145,7 +145,7 @@ function row(cls, mark, name, info, err) { const li = document.createElement("li
 async function runAll() {
   document.getElementById("go").disabled = true; list.innerHTML = ""; sum.textContent = "Виконується…"; window.__done = false; window.__results = [];
   if (f.contentDocument.readyState !== "complete") await new Promise(r => f.addEventListener("load", r, { once: true })); w = f.contentWindow; await sl(500);
-  w.eval("window.__ok = (c, m) => { if (!c) throw new Error(m); }; window.__sl = ms => new Promise(r => setTimeout(r, ms));");
+  w.eval("store.set(\"gfx\", 0); store.set(\"hour\", \"13\");"); w.eval("window.__ok = (c, m) => { if (!c) throw new Error(m); }; window.__sl = ms => new Promise(r => setTimeout(r, ms));");
   w.addEventListener("error", e => errs.push(e.message + " @" + (e.lineno || "?"))); w.addEventListener("unhandledrejection", e => errs.push("promise: " + (e.reason && e.reason.message || e.reason)));
   const snap = {}; for (let i = 0; i < w.localStorage.length; i++) { const k = w.localStorage.key(i); if (k.indexOf("iq:") === 0) snap[k] = w.localStorage.getItem(k); }
   Object.keys(snap).forEach(k => w.localStorage.removeItem(k)); w.eval('store.set("name","Перевірка");store.set("asked",1)');
