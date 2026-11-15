@@ -1348,6 +1348,35 @@ body.w3d-on{overflow:hidden}
 .bmbar{display:block;height:7px;border-radius:5px;background:var(--sunk);overflow:hidden}
 .bmbar i{display:block;height:100%;background:var(--c);border-radius:5px}
 @media(max-width:560px){.bitbig{width:96px}}
+.evchip{color:#8FD3FF;font-weight:900;gap:4px}
+.evchip b{font-size:14px}
+.evban{display:flex;align-items:center;gap:12px;padding:12px 14px;margin-top:14px;border-color:#4DABF7;background:linear-gradient(90deg,rgba(77,171,247,.16),transparent)}
+.evban .evi{font-size:30px;color:#8FD3FF;flex:none;width:36px;text-align:center}
+.evban>span:nth-child(2){flex:1;min-width:0;display:grid;gap:2px}
+.evban small{font-size:13px;color:var(--muted);font-weight:600}
+.evban .go{font-weight:900;color:#4DABF7;white-space:nowrap}
+.nyband{position:relative;overflow:hidden;background:linear-gradient(180deg,#14305E,#2B5C9E)!important}
+.nyband h1,.nyband p{color:#fff}
+.snowfield{position:absolute;inset:0;pointer-events:none;overflow:hidden}
+.snowfield i{position:absolute;top:-24px;color:#fff;opacity:.8;font-style:normal;animation:nysnow linear infinite}
+@keyframes nysnow{0%{transform:translateY(-10px) translateX(0)}50%{transform:translateY(110px) translateX(14px)}100%{transform:translateY(240px) translateX(-6px)}}
+@media(prefers-reduced-motion:reduce){.snowfield i{animation:none;top:20%}}
+.evbar{position:relative;height:18px;border-radius:10px;background:var(--sunk);margin:14px 6px 22px}
+.evbar>i{display:block;height:100%;border-radius:10px;background:linear-gradient(90deg,#4DABF7,#B2F2FF)}
+.evbar em{position:absolute;top:22px;transform:translateX(-50%);font-style:normal;font-size:12px;font-weight:800;color:var(--muted)}
+.evbar em.on{color:#4DABF7}
+.evmil{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:10px}
+.evm{display:flex;align-items:center;gap:12px;padding:10px 14px;opacity:.75}
+.evm.on{opacity:1;border-color:#4DABF7}
+.evm small{display:block;font-size:12px;color:var(--muted);font-weight:700}
+.evn{flex:none;width:42px;height:42px;border-radius:50%;display:grid;place-items:center;background:var(--sunk);font-weight:900}
+.evm.on .evn{background:#4DABF7;color:#fff}
+.evcal{display:grid;grid-template-columns:repeat(auto-fill,minmax(64px,1fr));gap:8px;margin-bottom:16px}
+.evday{display:grid;gap:0;place-items:center;padding:8px 4px;cursor:pointer;font:inherit;color:var(--ink);opacity:.6}
+.evday b{font-size:18px}.evday small{font-size:11px;color:var(--muted);font-weight:700;text-transform:uppercase}.evday span{font-size:16px;margin-top:2px}
+.evday.open{opacity:1;border-color:#4DABF7;box-shadow:0 0 0 3px #4DABF755,0 4px 0 var(--line);animation:evpulse 1.6s infinite}
+.evday.got{opacity:1;border-color:var(--ok)}
+@keyframes evpulse{50%{box-shadow:0 0 0 6px #4DABF722,0 4px 0 var(--line)}}
 </style>
 
 <div id="app"></div>
@@ -1647,6 +1676,7 @@ function route() {
   else if (h === "live-host") { S.view = "livehost"; S.k = null; S.u = null; liveHostOpen(); }
   else if (h === "live-play") { S.view = "liveplay"; S.k = null; S.u = null; livePlayOpen(); }
   else if ((m = h.match(/^live(?:-(\d{5}))?$/))) { S.view = "live"; S.k = null; S.u = null; liveJoinRender(m[1]); }
+  else if (h === "podiya") { S.view = "podiya"; S.k = null; S.u = null; renderPodiya(); }
   else if (h === "bit") { S.view = "bit"; S.k = null; S.u = null; renderBit(); }
   else if (h === "profil") { S.view = "profile"; S.k = null; S.u = null; renderProfile(); }
   else if ((m = h.match(/^k([2-9])-u(\d+)$/)) && lessonOf(+m[1], +m[2])) { S.view = "lesson"; S.k = +m[1]; S.u = +m[2]; renderLesson(); if (S.autoMini) { const am = S.autoMini; S.autoMini = null; if (am.k === S.k && am.u === S.u) { S.miniBack = am.back || null; startMini(am.kind); } } }
@@ -1691,7 +1721,7 @@ function renderTop() {
     <a class="brand" href="#">${bot("idle")}<span>ІнфоКвест</span></a>
     <nav class="crumbs">${crumbs.join("")}</nav>
     <span class="spacer"></span>
-    <span id="stats" style="display:flex;align-items:center">${statsHtml()}</span>
+    <span id="stats" style="display:flex;align-items:center">${statsHtml()}</span>${evChip()}
     ${T.owner ? `<a class="icon-btn" href="#zhurnal" title="Журнал результатів">${IC.book}<span class="hide-s">Журнал</span></a>` : ""}
     <a class="icon-btn" href="#profil" title="Профіль, досягнення й гардероб Біта">${IC.user}<span class="who hide-s">${name ? esc(name) : "Профіль"}</span></a>
     <button class="icon-btn" data-act="sound" aria-label="${snd ? "Вимкнути звук" : "Увімкнути звук"}">${snd ? IC.sound : IC.mute}</button>
@@ -1725,6 +1755,7 @@ function renderHome() {
       ${meCard()}
     </div>
     <div class="homeduo">${questHtml()}${SHEET_URL ? `<a class="bigg" href="#live" style="--gc:#E5383B;--gce:#B02A2D;margin-top:14px"><span class="bgi">${IC.users}</span><span><b>Живий квіз</b><small>Учитель показує код на дошці — введи його й змагайся з усім класом</small></span></a>` : ""}</div>
+    ${evBanner()}
     ${bkNudge()}
     ${rvHome(cls)}
     ${(lk => lk && DATA[lk] ? arcadeHtml(+lk, true) : "")(store.get("lastK"))}
@@ -2962,16 +2993,19 @@ const SKINS = [
   { id: "grad", n: "Академічна шапочка", u: { ach: ["stars10"] }, ant: 0, svg: '<path d="M38 20v12q22 9 44 0V20z" fill="#263238"/><path d="M60 0L114 15 60 30 6 15z" fill="#37474F" stroke="#263238" stroke-width="2" stroke-linejoin="round"/><path d="M60 15L100 22v18" fill="none" stroke="var(--gold)" stroke-width="3" stroke-linecap="round"/><circle cx="100" cy="42" r="4" fill="var(--gold)"/><circle cx="60" cy="15" r="3.5" fill="var(--gold)"/>' },
   { id: "wizard", n: "Капелюх чарівника", u: { ach: ["words50"] }, ant: 0, svg: '<path d="M22 28L62 -30 98 28z" fill="#5E35B1"/><ellipse cx="60" cy="28" rx="50" ry="8" fill="#4527A0"/><path d="M52 6l2 5 5 1-4 3 1 5-4-3-4 3 1-5-4-3 5-1z" fill="var(--gold)"/><circle cx="72" cy="-6" r="3" fill="var(--gold)"/><circle cx="44" cy="16" r="2.5" fill="var(--gold)"/>' },
   { id: "helmet", n: "Каска будівельника", u: { ach: ["obby"] }, ant: 0, svg: '<path d="M14 32C14 9 34 2 60 2s46 7 46 30z" fill="#FFC107"/><path d="M55 3h10v28H55z" fill="#FFA000"/><rect x="6" y="26" width="108" height="10" rx="5" fill="#FFA000"/>' },
+  { id: "santa", n: "Шапка Санти", u: { ev: "santa" }, ant: 0, svg: '<path d="M22 34C24 8 52 -2 80 8c14 5 22 15 24 26z" fill="#E53935"/><path d="M16 34h88v12H16z" fill="#fff"/><circle cx="102" cy="12" r="9" fill="#fff"/>' },
   { id: "crown", n: "Корона", u: { ach: ["boss", "million"] }, ant: 0, svg: '<path d="M28 24L32 0l14 12L60 -6l14 18L88 0l4 24z" fill="var(--gold)" stroke="var(--gold-edge)" stroke-width="2.5" stroke-linejoin="round"/><circle cx="46" cy="18" r="3.5" fill="#E53935"/><circle cx="60" cy="16" r="4" fill="#1E88E5"/><circle cx="74" cy="18" r="3.5" fill="#43A047"/>' }
 ];
 function skinOpen(sk) {
   if (!sk || !sk.u) return true;
   if (sk.u.lvl) return levelOf(store.get("xp", 0)) >= sk.u.lvl;
+  if (sk.u.ev) return (store.get("evskins", []) || []).includes(sk.id);
   const got = store.get("ach", {}) || {}; return sk.u.ach.some(a => got[a]);
 }
 function skinCond(sk) {
   if (!sk.u) return "";
   if (sk.u.lvl) return `Рівень ${sk.u.lvl}`;
+  if (sk.u.ev) return "Новорічна пригода: 5 сніжинок";
   return sk.u.ach.map(id => (ACH.find(a => a.id === id) || {}).t).filter(Boolean).map(t => `«${t}»`).join(" або ");
 }
 function skinOf(id, force) { const sk = SKINS.find(s => s.id === id); return sk && sk.id && (force || skinOpen(sk)) ? sk : null; }
@@ -3021,15 +3055,16 @@ const ACH = [
   { id: "ghost", t: "Обігнав призрака", d: "Обжени в обби призрака друга", i: "flame", c: "#5F3DC4", v: s => s.ghostwin || 0, n: 1 },
   { id: "boss1", t: "Ловець вірусів", d: "Переможи першого боса в історії", i: "bug", c: "#7A1FA2", v: s => s.chdone || 0, n: 1 },
   { id: "boss4", t: "Захисник школи", d: "Переможи чотирьох босів історії", i: "trophy", c: "#E0A100", v: s => s.chdone || 0, n: 4 },
+  { id: "nywiz", t: "Новорічний чарівник", d: "Збери 50 сніжинок у Новорічній пригоді", i: "gfx", c: "#4DABF7", v: s => s.nyf || 0, n: 50 },
   { id: "arcade", t: "Гравець на всі руки", d: "Зіграй в усі 6 міні-ігор", i: "pad", c: "#5F3DC4", v: s => s.arcade || 0, n: 6 }
 ];
 function achStats() {
   const st = store.get("st", {}) || {}, best = store.get("best", {}), gl = store.get("gl", {});
   return { games: 0, combo: 0, memo3: 0, blitz: 0, rv: 0, rvDone: 0, boss: 0, milWin: 0, obby: 0, ...st,
     stars3: Object.values(best).filter(b => b.pct >= 90).length, streak: streakNow(), pr: Object.keys(store.get("prx", {})).length,
-    words: Object.values(gl).reduce((a, v) => a + v.length, 0), kod: Object.keys(store.get("kod", {}) || {}).length, tu: Object.keys(store.get("tu", {}) || {}).length, lab: labCount(), mk: (store.get("mkver", []) || []).length, klava: Object.keys(store.get("klava", {}) || {}).length, py: Object.keys(store.get("py", {}) || {}).length, cpm: 0, ...{ cpm: st.cpm || 0 }, lvl: levelOf(store.get("xp", 0)), cards: cardsCount(), cardsL: cardsLeg() };
+    words: Object.values(gl).reduce((a, v) => a + v.length, 0), kod: Object.keys(store.get("kod", {}) || {}).length, tu: Object.keys(store.get("tu", {}) || {}).length, lab: labCount(), mk: (store.get("mkver", []) || []).length, klava: Object.keys(store.get("klava", {}) || {}).length, py: Object.keys(store.get("py", {}) || {}).length, cpm: 0, ...{ cpm: st.cpm || 0 }, lvl: levelOf(store.get("xp", 0)), cards: cardsCount(), cardsL: cardsLeg(), nyf: nyFlakes() };
 }
-function stat(key, v, max) { const st = store.get("st", {}) || {}; st[key] = max ? Math.max(st[key] || 0, v) : (st[key] || 0) + v; store.set("st", st); achCheck();
+function stat(key, v, max) { const st = store.get("st", {}) || {}; st[key] = max ? Math.max(st[key] || 0, v) : (st[key] || 0) + v; store.set("st", st); if (!max) evHook(key, v); achCheck();
   if (key === "games") questEvent("game", v); else if (key === "combo" && v >= 5) questEvent("combo5", 1); else if (key === "obby") questEvent("obby", v); }
 function achCheck(silent) {
   const got = store.get("ach", {}) || {}, s = achStats(); let changed = false;
@@ -3234,8 +3269,68 @@ function renderBit() {
 }
 function bitClick(a, el) {
   if (a === "bitpoke") { const say = document.getElementById("bitsay"), big = document.getElementById("bitbig"); if (say) say.textContent = rnd(["Хі-хі, лоскотно!", "Біп-буп! Я тут!", "Ходімо вчитися? Я готовий!", "Ти мій найкращий друг-програміст!", "Мені подобається, коли ти вчишся!"]); if (big) { big.classList.remove("bounce"); void big.offsetWidth; big.classList.add("bounce"); } beep("pop"); }
-  else if (a === "bitdaily") { const b = bitGet(), today = dayStr(new Date()); if (b.daily === today) return true; b.daily = today; b.c = clamp(bitNow(b) + 12, 0, 100); b.t = Date.now(); store.set("bit", b); walletAdd(5); beep("coin"); toast("Біт подарував 5 монет і підзарядився!"); renderBit(); }
+  else if (a === "bitdaily") { const b = bitGet(), today = dayStr(new Date()); if (b.daily === today) return true; b.daily = today; b.c = clamp(bitNow(b) + 12, 0, 100); b.t = Date.now(); store.set("bit", b); walletAdd(5); evFlake(1, "bit"); beep("coin"); toast("Біт подарував 5 монет і підзарядився!"); renderBit(); }
   else return false;
+  return true;
+}
+
+/* ---------- Сезонні події: «Новорічна пригода» ---------- */
+const EVENTS = [{ id: "ny", y: 2026, n: "Новорічна пригода", from: new Date(2026, 11, 15), to: new Date(2027, 0, 11), goal: 50,
+  mil: [
+    { f: 5, t: "Шапка Санти для Біта", skin: "santa" },
+    { f: 12, t: "Слід «Сніжинки» і 30 монет", coins: 30, item: "t:snow" },
+    { f: 22, t: "Колір «Сніговик» і 40 XP", xp: 40, item: "c:#E9EEF3" },
+    { f: 35, t: "Реактивний ранець і 60 монет", coins: 60, item: "a:jet" },
+    { f: 50, t: "100 XP, 100 монет і значок «Новорічний чарівник»", xp: 100, coins: 100 }
+  ] }];
+const evNow = () => { const o = store.get("evdate", ""); return o ? new Date(o + "T12:00:00") : new Date(); };
+const evActive = e => { const n = evNow(); return n >= e.from && n < e.to; };
+function evCur() { return EVENTS.find(evActive) || null; }
+function evData(id) { const all = store.get("ev", {}) || {}; return { f: 0, got: [], cal: [], ...(all[id] || {}) }; }
+function evSave(id, d) { const all = store.get("ev", {}) || {}; all[id] = d; store.set("ev", all); }
+function nyFlakes() { return evData("ny").f; }
+function evFlake(n, src) {
+  const e = evCur(); if (!e || !(n > 0)) return; const d = evData(e.id), before = d.f; d.f = before + n;
+  e.mil.forEach(m => { if (before < m.f && d.f >= m.f && !d.got.includes(m.f)) { d.got.push(m.f); evReward(e, m); } });
+  evSave(e.id, d); const c = document.querySelector(".evchip b"); if (c) c.textContent = d.f; achCheck();
+}
+function evReward(e, m) {
+  if (m.skin) { const o = store.get("evskins", []) || []; if (!o.includes(m.skin)) { o.push(m.skin); store.set("evskins", o); } }
+  if (m.item) ownGive(m.item); if (m.coins) walletAdd(m.coins); if (m.xp) addXP(m.xp);
+  popup(`<span class="badge on" style="--bc:#4DABF7">${IC.gift || IC.chest}</span><div><small>Нагорода події · ${m.f} сніжинок</small><b>${esc(m.t)}</b>${esc(e.n)}</div>`);
+}
+function evHook(key, v) { if (key === "games") evFlake(v, "game"); else if (key === "chdone") evFlake(3 * v, "boss"); }
+function evChip() {
+  const e = evCur(); if (!e) return "";
+  return `<a class="icon-btn evchip" href="#podiya" title="${esc(e.n)}">❄<b>${evData(e.id).f}</b></a>`;
+}
+function evBanner() {
+  const e = evCur(); if (!e) return "";
+  const d = evData(e.id), nx = e.mil.find(m => d.f < m.f), day = Math.floor((evNow() - e.from) / 864e5), cal = (d.cal || []).length;
+  return `<a class="tile evban" href="#podiya"><span class="evi">❄</span><span><b>${esc(e.n)}</b><small>${nx ? `Сніжинок ${d.f} з ${nx.f} — далі: ${esc(nx.t)}` : "Усі нагороди зібрано!"} · календар: день ${day + 1}</small></span><span class="go">До події →</span></a>`;
+}
+/* календар подарунків: за кожен день події — маленький подарунок */
+function evCalDay(i, e) { const last = Math.round((e.to - e.from) / 864e5) - 1; return i === last ? { coins: 50, t: "50 монет" } : (i + 1) % 5 === 0 ? { f: 3, t: "3 сніжинки" } : { coins: 3 + (i % 4) * 2, t: `${3 + (i % 4) * 2} монет` }; }
+function renderPodiya() {
+  setClassColor(store.get("lastK", 6)); const e = EVENTS[0], act = evActive(e), d = evData(e.id), now = evNow(), today = Math.floor((now - e.from) / 864e5), days = Math.round((e.to - e.from) / 864e5);
+  const pct = Math.min(100, Math.round(d.f / e.goal * 100)), hasAny = d.f || (d.cal || []).length;
+  if (!act && !hasAny) { app.innerHTML = `<div class="wrap"><div class="empty">Подій зараз немає. Наступна — «${esc(e.n)}» ${e.from.getDate()} ${MON[e.from.getMonth()]}.</div><div class="navrow"><a class="btn ghost small" href="#">← На головну</a></div></div>`; return; }
+  const flakes = Array.from({ length: 26 }, (_, i) => `<i style="left:${(i * 37) % 100}%;animation-delay:${-(i * 1.3) % 9}s;animation-duration:${7 + (i % 5) * 1.6}s;font-size:${10 + (i % 4) * 4}px">❄</i>`).join("");
+  app.innerHTML = `<div class="band nyband"><div class="snowfield" aria-hidden="true">${flakes}</div><div class="wrap">${bot("happy", "", "santa", true)}<div style="flex:1;min-width:0"><p class="eyebrow">${act ? (en => `до ${en.getDate()} ${MON[en.getMonth()]}`)(new Date(e.to.getTime() - 864e5)) : "подію завершено"}</p><h1>${esc(e.n)}</h1><p>Збирай сніжинки знань: кожна гра чи урок — одна сніжинка, бій з босом — три. За них — подарунки для Біта!</p></div></div></div>
+    <div class="wrap">
+      <div class="tile panel"><div class="bch"><b>❄ Сніжинки</b><span>${d.f}</span></div><div class="evbar"><i style="width:${pct}%"></i>${e.mil.map(m => `<em class="${d.f >= m.f ? "on" : ""}" style="left:${m.f / e.goal * 100}%" title="${esc(m.t)}">${m.f}</em>`).join("")}</div></div>
+      <h2 class="sec">Нагороди</h2><div class="evmil">${e.mil.map(m => `<div class="tile evm ${d.f >= m.f ? "on" : ""}"><span class="evn">${m.f}</span><span><b>${esc(m.t)}</b><small>${d.f >= m.f ? "отримано" : `ще ${m.f - d.f} ${plural(m.f - d.f, ["сніжинка", "сніжинки", "сніжинок"])}`}</small></span></div>`).join("")}</div>
+      <h2 class="sec">Календар подарунків</h2><p class="note" style="margin:-6px 0 12px">Щодня відкривається новий подарунок. Пропущені дні забрати теж можна.</p>
+      <div class="evcal">${Array.from({ length: days }, (_, i) => { const dt = new Date(e.from.getTime() + i * 864e5), g = evCalDay(i, e), got = (d.cal || []).includes(i), open = i <= today && act;
+        return `<button class="evday tile ${got ? "got" : open ? "open" : ""}" data-act="evday" data-i="${i}" ${open && !got ? "" : "disabled"}><b>${dt.getDate()}</b><small>${MON[dt.getMonth()].slice(0, 3)}</small><span>${got ? "✓" : open ? "🎁" : "🔒"}</span></button>`; }).join("")}</div>
+      <div class="navrow"><a class="btn ghost small" href="#profil">${IC.user} Гардероб Біта</a><a class="btn ghost small" href="#">← На головну</a></div>
+    </div>`;
+}
+function evClick(a, el) {
+  if (a === "evday") {
+    const e = EVENTS[0], i = +el.dataset.i, d = evData(e.id); if (!evActive(e) || d.cal.includes(i) || i > Math.floor((evNow() - e.from) / 864e5)) return true;
+    d.cal.push(i); evSave(e.id, d); const g = evCalDay(i, e); if (g.coins) walletAdd(g.coins); beep("coin"); toast(`Подарунок: ${g.t}!`); if (g.f) evFlake(g.f, "cal"); renderPodiya();
+  } else return false;
   return true;
 }
 
@@ -3509,7 +3604,7 @@ function cardAdd(k, key, src) {
 }
 function cardWord(k, w) { const key = cardCat(k).up[cardUp(w)]; if (key) cardAdd(k, key, "w"); }
 function cardNew(k, it) {
-  const r = CR[cardRar(k, it.t)]; addXP(r.xp); beep(r.id >= 2 ? "win" : "pop"); cardPop(k, it); achCheck();
+  evFlake(1, "card"); const r = CR[cardRar(k, it.t)]; addXP(r.xp); beep(r.id >= 2 ? "win" : "pop"); cardPop(k, it); achCheck();
   const mine = cardsOf(k), terms = cardCat(k).list.filter(x => x.u === it.u), sets = store.get("cardsets", {}) || {}, sk = k + "-" + it.u;
   if (terms.length >= 3 && !sets[sk] && terms.every(x => mine[x.key])) { sets[sk] = 1; store.set("cardsets", sets); addXP(20); walletAdd(10); setTimeout(() => toast(`Колекція уроку ${it.u} зібрана! +20 XP і 10 монет`), 2200); }
 }
@@ -9708,7 +9803,7 @@ document.addEventListener("click", async e => {
   if (kodClick(a, el)) return;
   if (pyClick(a, el)) return;
   if (shopClick(a, el)) return;
-  if (tuClick(a, el) || labClick(a, el) || mkClick(a, el) || liveClick(a, el) || bkClick(a, el) || ghClick(a, el) || storyClick(a, el) || bitClick(a, el)) return;
+  if (tuClick(a, el) || labClick(a, el) || mkClick(a, el) || liveClick(a, el) || bkClick(a, el) || ghClick(a, el) || storyClick(a, el) || bitClick(a, el) || evClick(a, el)) return;
   if (a === "mapagain") { S.view = "map"; open3D("obby"); return; }
   if (a === "klagain") { renderKlava(KLS.i); return; }
   if (a === "metagain") { renderMeteor(); return; }
