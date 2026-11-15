@@ -7172,10 +7172,10 @@ function mill3(x, z, dir) {
   W.anim.push(dt => { g.rotation.x += dt * .7 * dir; });
   [[1.6, 1.9], [2.1, 1.3]].forEach(([dx, dz], i) => shp("sph", x + dir * dx, .32, z + dz, .6, .64, .5, "#E3C98F", L1));
 }
-function treehouse3(x, z) {
-  W.noTree.push([x, z, 5]); const L1 = { lod: 1 }, WD2 = "#7A4B2A";
+function treehouse3(x, z, pal) {
+  W.noTree.push([x, z, 5]); const L1 = { lod: 1 }, WD2 = "#7A4B2A", CR = pal || W.seas.crowns;
   shp("cyl", x, 2.4, z, 1.2, 4.8, 1.2, "#8B5E3C"); box3(x, 2.4, z, .9, 4.8, .9, null);
-  shp("ico", x, 6.4, z, 6, 3.6, 6, W.seas.crowns[0]); shp("ico", x + 1.2, 7.3, z - .7, 3.6, 2.4, 3.6, W.seas.crowns[1 % W.seas.crowns.length], L1); shp("ico", x - 1.4, 6.9, z + .9, 3.2, 2.2, 3.2, W.seas.crowns[2 % W.seas.crowns.length], L1);
+  shp("ico", x, 6.4, z, 6, 3.6, 6, CR[0]); shp("ico", x + 1.2, 7.3, z - .7, 3.6, 2.4, 3.6, CR[1 % CR.length], L1); shp("ico", x - 1.4, 6.9, z + .9, 3.2, 2.2, 3.2, CR[2 % CR.length], L1);
   box3(x, 2.55, z, 3.6, .3, 3.6, "#A0723F", "solid", { fx: "nb" });
   [[2.5, 1, .9], [2.5, -.4, 1.8]].forEach(([dx, dz, h], i) => box3(x + dx, h / 2, z + dz, 1.3, h, 1.3, i ? "#C08552" : "#C9A26B", "solid", { fx: "nb" }));
   [[0, 1.74, 3.6, .08], [0, -1.74, 3.6, .08], [-1.74, 0, .08, 3.6]].forEach(([dx, dz, w, d]) => { dbox(x + dx, 3.5, z + dz, w, .1, d, WD2, L1); dbox(x + dx, 3.1, z + dz, w, .08, d, WD2, L1); });
@@ -7523,13 +7523,14 @@ function houseState(k, l, best, km) { const b = best[`${k}-${l.n}`], s = km && k
 /* ================= Архіпелаг: центральна площа + чотири острови-райони (по главах історії) ================= */
 const AR = { C: 8, SX: 7, SZ: 19, SS: 26, half: 24.5, pad: 29.1, P: { x0: -48, x1: 48, z0: -23, z1: 44 } };
 function archLayout(L) {
-  const q = Math.ceil(L / 4), defs = [{ id: "W", sr: true, zd: 1, ox: -119.5, z0: 20 }, { id: "S", sr: false, zd: 1, ox: 29.1, z0: 85.4 }, { id: "E", sr: false, zd: 1, ox: 119.5, z0: 20 }, { id: "N", sr: true, zd: -1, ox: -29.1, z0: -67 }];
-  return defs.map((d, b) => { const i0 = b * q, i1 = Math.min(L, (b + 1) * q), n = Math.max(1, i1 - i0), streets = Math.ceil(n / (2 * AR.C)), Rz0 = d.z0 - 3.4, lastR = Rz0 + d.zd * (streets - 1) * AR.SS;
-    return { ...d, b, ch: b + 1, i0, i1, n, streets, Rz0, lastR, x0: d.ox - AR.half - 17, x1: d.ox + AR.half + 17, z0i: d.zd > 0 ? Rz0 - 12.1 : lastR - 18, z1i: d.zd > 0 ? lastR + 18 : Rz0 + 12.1 }; });
+  const q = Math.ceil(L / 4), defs = [{ id: "W", sr: true, zd: 1 }, { id: "S", sr: false, zd: 1 }, { id: "E", sr: false, zd: 1 }, { id: "N", sr: true, zd: -1 }];
+  return defs.map((d, b) => { const i0 = b * q, i1 = Math.min(L, (b + 1) * q), n = Math.max(1, i1 - i0), streets = Math.ceil(n / 18), per = Math.ceil(n / streets), C = clamp(Math.ceil(per / 2), 5, 9), half = (C - 1) * AR.SX / 2, pad = half + 6, fsd = d.sr ? -1 : 1;
+    const ox = d.id === "W" ? -(95 + half) : d.id === "E" ? 95 + half : d.id === "S" ? pad : -pad, z0 = d.id === "S" ? 85.4 : d.id === "N" ? -67 : 20, Rz0 = z0 - 3.4, lastR = Rz0 + d.zd * (streets - 1) * AR.SS;
+    return { ...d, ox, z0, b, ch: b + 1, i0, i1, n, streets, per, C, half, pad, fsd, Rz0, lastR, x0: ox - half - 17, x1: ox + half + 17, z0i: d.zd > 0 ? Rz0 - 12.1 : lastR - 19, z1i: d.zd > 0 ? lastR + 19 : Rz0 + 12.1 }; });
 }
-/* вулиця: дві шеренги будинків уздовж спільної дороги (північна розвернута до дороги) */
-function bkPos(bk, j) { const C = AR.C, s = Math.floor(j / (2 * C)), k = j % (2 * C), north = k < C, col = north ? k : 2 * C - 1 - k, cc = bk.sr ? C - 1 - col : col, Rz = bk.Rz0 + bk.zd * s * AR.SS;
-  return { s, north, flip: north, Rz, px: bk.ox - AR.half + cc * AR.SX, pz: north ? Rz - 5.9 : Rz + 3.4 }; }
+/* вулиця: уроки йдуть від входу на острів до воріт боса, по черзі північний і південний бік дороги */
+function bkPos(bk, j) { const s = Math.floor(j / bk.per), k = j % bk.per, north = k % 2 === 0, col = Math.floor(k / 2), Rz = bk.Rz0 + bk.zd * s * AR.SS;
+  return { s, north, flip: north, Rz, px: bk.ox - bk.fsd * bk.half + bk.fsd * col * AR.SX, pz: north ? Rz - 5.9 : Rz + 3.4 }; }
 function fountain3(x, z) {
   W.noTree.push([x, z, 7.5]); const WT = "#7FD6F7", ST = "#D3D9E3";
   shp("cyl", x, .36, z, 10.4, .72, 10.4, ST); shp("cyl", x, .78, z, 8.8, .1, 8.8, WT, { cast: false }); box3(x, .35, z, 8.8, .7, 8.8, null);
@@ -7552,22 +7553,29 @@ function bridge3(x0, x1, z0, z1) {
 }
 /* один острів-район: дороги, будинки, галявини з об'єктами, ворота боса */
 function blockBuild(bk, ctx) {
-  const { half, pad, SS, SX, C } = AR, D = CH_DEF[bk.ch - 1], rng = ctx.rng, ls = ctx.ls, L1 = { lod: 1 };
+  const { SS, SX } = AR, { half, pad, C, fsd } = bk, D = CH_DEF[bk.ch - 1], rng = ctx.rng, ls = ctx.ls, L1 = { lod: 1 }, TF = W.treeFix;
   const flat = (cx, cz, w, d) => { box3(cx, .03, cz, w, .06, d, "#DCCBA4", "deco", { fx: "t", cast: false }); W.roads.push([cx - w / 2, cx + w / 2, cz - d / 2, cz + d / 2]); };
   const ccx = (bk.x0 + bk.x1) / 2, ccz = (bk.z0i + bk.z1i) / 2;
   box3(ccx, .02, ccz, bk.x1 - bk.x0 - 4, .04, bk.z1i - bk.z0i - 4, mix(BIOME[bk.id].top || W.seas.grass, D.col, BIOME[bk.id].top ? .08 : .3), "deco", { fx: BIOME[bk.id].top ? "nb" : "n", cast: false });
   const feats = { W: [pond3, stones3, picnic3, stall3, hay3, camp3], S: [tower3, hay3, camp3, pond3, picnic3, stall3], E: [camp3, stall3, picnic3, hay3, pond3, tower3], N: [pond3, stones3, camp3, hay3, stall3, picnic3] }[bk.id];
+  const lamp = (x, z) => { box3(x, 1.2, z, .16, 2.4, .16, "#3D4A66", "deco"); box3(x, 2.62, z, .44, .5, .44, "#FFE08A", "deco", { basic: true, fx: "" }); (W.lamps = W.lamps || []).push([x, 2.62, z]); box3(x, 2.94, z, .6, .14, .6, "#2B3550", "deco"); box3(x, 1.2, z, .3, 2.4, .3, null); };
   for (let st = 0; st < bk.streets; st++) {
-    const Rz = bk.Rz0 + bk.zd * st * SS, a = ls[bk.i0 + st * 2 * C], b = ls[Math.min(bk.i1, bk.i0 + (st + 1) * 2 * C) - 1];
+    const Rz = bk.Rz0 + bk.zd * st * SS, a = ls[bk.i0 + st * bk.per], b = ls[Math.min(bk.i1, bk.i0 + (st + 1) * bk.per) - 1];
     flat(bk.ox, Rz, 2 * pad, 2.8); ctx.segs.push({ x0: bk.ox - half, x1: bk.ox + half, z: Rz });
     [-1.48, 1.48].forEach(d => dbox(bk.ox, .04, Rz + d, 2 * pad, .08, .16, "#BFA77A", { lod: 1, fx: "", cast: false }));
     for (let x = bk.ox - half; x <= bk.ox + half; x += 3.5) if (rng() < .45) { const c = coin3(x + 1.75, 1.1, Rz); c.id = `${bk.id}${st}:${Math.round(x)}`; }
-    for (let c = 0; c < C - 1; c++) { const x = bk.ox - half + c * SX + SX / 2; [-1.85, 1.85].forEach(dz => { const z = Rz + dz; if (Math.hypot(x - ctx.spawn.x, z - ctx.spawn.z) < 1.5) return; box3(x, 1.2, z, .16, 2.4, .16, "#3D4A66", "deco"); box3(x, 2.62, z, .44, .5, .44, "#FFE08A", "deco", { basic: true, fx: "" }); (W.lamps = W.lamps || []).push([x, 2.62, z]); box3(x, 2.94, z, .6, .14, .6, "#2B3550", "deco"); box3(x, 1.2, z, .3, 2.4, .3, null); }); }
-    if (st < bk.streets - 1) flat(bk.ox + (bk.sr ? pad : -pad), Rz + bk.zd * SS / 2, 2.8, SS + 2.8);
-    if (a && b) { const px2 = bk.ox + (bk.sr ? -1 : 1) * (pad - .9), pzz = Rz + 2.2; shp("cyl", px2, 1.3, pzz, .16, 2.6, .16, "#7A4B2A"); box3(px2, 1.3, pzz, .3, 2.6, .3, null); W.deco.push(sprite3(signTex(streetName(a, st), a.n === b.n ? "урок " + a.n : "уроки " + a.n + "–" + b.n, "#7A4B2A"), px2, 3.2, pzz, 2.6, 1.3)); }
-    const zc = Rz + bk.zd * SS / 2; feats[(st * 2) % feats.length](bk.ox - 13 + (rng() - .5) * 6, zc, rng); feats[(st * 2 + 1) % feats.length](bk.ox + 13 + (rng() - .5) * 6, zc, rng);
-    let n = 0; for (let t = 0; t < 80 && n < 7; t++) { const x = bk.x0 + 4 + rng() * (bk.x1 - bk.x0 - 8), z = zc + (rng() - .5) * 7.6; if (W.noTree.some(q => Math.hypot(q[0] - x, q[1] - z) < q[2] + 1.1) || ctx.nearRoad(x, z)) continue; n++; blockProp(bk.ch, x, z, n, D); }
+    for (let c = 0; c < C - 1; c++) { const x = bk.ox - half + c * SX + SX / 2; [-1.85, 1.85].forEach(dz => { if (Math.hypot(x - ctx.spawn.x, Rz + dz - ctx.spawn.z) >= 1.5) lamp(x, Rz + dz); }); }
+    if (st < bk.streets - 1) { flat(bk.ox + fsd * pad, Rz + bk.zd * SS / 2, 2.8, SS + 2.8); const zc = Rz + bk.zd * SS / 2; feats[(st * 2) % feats.length](bk.ox - 13, zc, rng); feats[(st * 2 + 1) % feats.length](bk.ox + 13, zc, rng); }
+    if (a && b) { const px2 = bk.ox - fsd * (half + 3.9), pzz = Rz - bk.zd * 2.3; shp("cyl", px2, 1.3, pzz, .16, 2.6, .16, "#7A4B2A"); box3(px2, 1.3, pzz, .3, 2.6, .3, null); W.deco.push(sprite3(signTex(streetName(a, st), a.n === b.n ? "урок " + a.n : "уроки " + a.n + "–" + b.n, "#7A4B2A"), px2, 3.2, pzz, 2.6, 1.3)); }
+    /* живопліт із дерев за будинками з внутрішнього боку */
+    for (let c = -1; c < C; c++) { const x = bk.ox - half + c * SX + SX / 2, z = Rz - bk.zd * 10; if (!ctx.nearRoad(x, z, 2.4) && Math.abs(x - bk.ox) < half + 12) TF.push([x, z, .72, null]); }
   }
+  /* набережна за останньою вулицею: оглядова вежа біля входу, розваги вздовж стежки, візитівка острова біля воріт боса */
+  const zd = bk.zd, Rl = bk.lastR, pzP = Rl + zd * 9.3, fz = Rl + zd * 14.3, pth = (x, z, w, d) => { box3(x, .03, z, w, .06, d, "#E6D8B4", "deco", { fx: "t", cast: false }); W.roads.push([x - w / 2, x + w / 2, z - d / 2, z + d / 2]); };
+  pth(bk.ox, pzP, bk.x1 - bk.x0 - 7, 2); [-1, 1].forEach(sg => pth(bk.ox + sg * pad, (Rl + pzP) / 2, 2.2, Math.abs(pzP - Rl)));
+  { const m = clamp(Math.floor((2 * half - 1) / 11) + 1, 2, 5), sp = (2 * half - 1) / (m - 1), list = { W: [stones3, (x, z) => treehouse3(x, z, BIOME.W.pal), pond3, picnic3, camp3], S: [tower3, (x, z) => mill3(x, z, 1), hay3, stall3, pond3], E: [(x, z) => mill3(x, z, -1), camp3, stall3, hay3, picnic3], N: [camp3, pond3, picnic3, hay3, stall3] }[bk.id].slice(0, m);
+    const order = m === 5 ? [2, 0, 3, 1, 4] : m === 4 ? [2, 0, 1, 3] : m === 3 ? [1, 0, 2] : [0, 1];
+    order.forEach((fi, i) => { const x = bk.ox - fsd * (half - .5) + fsd * i * sp; list[fi](x, fz, rng); if (i < m - 1) { const mx = x + fsd * sp / 2; lamp(mx, pzP + zd * 1.5); blockProp(bk.ch, mx, fz + zd * 2.2, i, D); } }); }
   /* виїзд до площі: міст до центрального острова */
   const rz0 = bk.Rz0, P = AR.P;
   if (bk.id === "W") { flat((bk.ox + pad + P.x0) / 2, rz0, P.x0 - (bk.ox + pad), 2.8); bridge3(bk.x1, P.x0, rz0 - 1.8, rz0 + 1.8); }
@@ -7580,14 +7588,12 @@ function blockBuild(bk, ctx) {
     else if (bk.id === "S") { archway3(0, bk.z0i + 1.6, false, D.col, nm); archway3(0, P.z1 - 1.6, false, D.col, ""); }
     else { archway3(0, bk.z1i - 1.6, false, D.col, nm); archway3(0, P.z0 + 1.6, false, D.col, ""); } }
   /* ворота боса: за кінцем дороги останнього ряду */
-  const fsd = bk.sr ? -1 : 1, gx = bk.ox + fsd * (pad + 4), gz = bk.lastR;
+  const gx = bk.ox + fsd * (pad + 4), gz = bk.lastR;
   flat(bk.ox + fsd * (pad + 2.5), gz, 5, 2.8); bossGate3(bk.ch === undefined ? 1 : bk.ch, gx, gz);
   /* берег: маяк, будиночок, пірс, пляж */
-  const mz = (bk.z0i + bk.z1i) / 2;
-  if (bk.id === "W") { treehouse3(bk.x0 + 7.5, mz + 6); lighthouse3(bk.x0, mz - 8, rng); }
-  else if (bk.id === "E") { pier3(bk.x1, mz - 4, 1); mill3(bk.x1 - 9, mz + 14, -1); }
-  else if (bk.id === "S") { mill3(bk.x0 + 9, mz + 4, 1); }
-  landmark3(bk, ctx);
+  if (bk.id === "W") { pth(bk.x0 + 2, pzP, 4, 2); lighthouse3(bk.x0, pzP, rng); }
+  else if (bk.id === "E") { pth(bk.x1 - 2, pzP, 4, 2); pier3(bk.x1, pzP, 1); }
+  landmark3(bk, ctx, bk.ox + fsd * (half + 10.5), fz, bk.ox - fsd * (half + 11.5), fz);
 }
 /* світловий стовп-орієнтир: видно з будь-якої точки архіпелагу */
 function skyBeam3(x, z, col, h) {
@@ -7620,14 +7626,8 @@ function hill3(x, z, col, id, rng) {
   const c = coin3(x, 4.1, z - 1); c.id = "hl" + id;
 }
 /* візитівка острова: велика споруда на вільному місці далі від центру */
-function landmark3(bk, ctx) {
-  const I = { x0: bk.x0, x1: bk.x1, z0: bk.z0i, z1: bk.z1i }, R = 5; let best = null, bd = -1;
-  for (let x = I.x0 + 6; x <= I.x1 - 6; x += 2) for (let z = I.z0 + 6; z <= I.z1 - 6; z += 2) {
-    if (ctx.nearRoad(x, z, R) || W.houses.some(h => Math.abs(h.x - x) < 7.5 && Math.abs(h.z - z) < 8) || W.noTree.some(q => Math.hypot(q[0] - x, q[1] - z) < q[2] + R - 1) || (W.bgates || []).some(g => Math.hypot(g.x - x, g.z - z) < 10)) continue;
-    const dd = Math.hypot(x - 0, z - 18); if (dd > bd) { bd = dd; best = [x, z]; } }
-  if (!best) return; const [x, z] = best, D = CH_DEF[bk.ch - 1], L1 = { lod: 1 }, rng = ctx.rng; W.noTree.push([x, z, R + 1.5]); skyBeam3(x, z, D.col, 70);
-  { const cx0 = (I.x0 + I.x1) / 2, cz0 = (I.z0 + I.z1) / 2, cand = []; for (const rr of [11, 14, 17, 21]) for (let k = 0; k < 12; k++) { const a = k / 12 * 6.283; cand.push([x + Math.cos(a) * rr, z + Math.sin(a) * rr]); } 
-    const ok = cand.find(([px, pz]) => px > I.x0 + 4.4 && px < I.x1 - 4.4 && pz > I.z0 + 4.4 && pz < I.z1 - 4.4 && !ctx.nearRoad(px, pz, 4.2) && !W.houses.some(h => Math.abs(h.x - px) < 6.9 && Math.abs(h.z + 1.25 - pz) < 6.4) && !W.noTree.some(q => Math.hypot(q[0] - px, q[1] - pz) < q[2] + 3.5) && !(W.bgates || []).some(g => Math.hypot(g.x - px, g.z - pz) < 9)); if (ok) lookout3(ok[0], ok[1], D.col, bk.id); }
+function landmark3(bk, ctx, x, z, lx, lz) {
+  const R = 5, D = CH_DEF[bk.ch - 1], L1 = { lod: 1 }, rng = ctx.rng; W.noTree.push([x, z, R + 1.5]); skyBeam3(x, z, D.col, 70); lookout3(lx, lz, D.col, bk.id);
   if (bk.id === "W") { /* піксельна вежа-глюк */
     const bl = ["#4DABF7", "#339AF0", "#74C0FC", "#1C7ED6"], fl = [];
     for (let i = 0; i < 8; i++) { const w = 4.2 - i * .38, o = (i % 3 - 1) * .45; dbox(x + o, .8 + i * 1.5, z - o * .6, w, 1.5, w, bl[i % 4], { fx: "b" }); }
@@ -7707,7 +7707,7 @@ function plazaScene(k, ctx) {
   /* прапори розділів між ліхтарями */
   for (let a = 0; a < 8; a++) { const ang = a / 8 * 6.283 + .39 + .39, x = Math.cos(ang) * 14.6, z = cz + Math.sin(ang) * 14.6; if (ctx.nearRoad(x, z, 1.4) || Math.hypot(x, z - (cz - 12.5)) < 3.5 || (Math.abs(x) < 3 && z > cz + 11)) continue;
     const col = CH_DEF[a % 4].col, rot = -ang + Math.PI / 2; dbox(x, 2, z, .12, 4, .12, "#E8ECF2"); dbox(x, 4.1, z, .3, .3, .3, "#FFD43B"); dbox(x + Math.cos(rot) * .02, 3.15, z - Math.sin(rot) * .02, .06, 1.7, .9, col, { fx: "" }); dbox(x, 2.35, z, .08, .12, .96, "#FFFFFF", { fx: "" }); }
-  hill3(-32, 32, CH_DEF[0].col, 0, ctx.rng); hill3(32, 32, CH_DEF[2].col, 1, ctx.rng);
+  hill3(-38, 34, CH_DEF[0].col, 0, ctx.rng); hill3(38, 34, CH_DEF[2].col, 1, ctx.rng); centerZones(k, ctx);
   /* пам'ятник Біту: золотий робот на п'єдесталі */
   { const bx = 7.4, bz = cz + 7.6; W.noTree.push([bx, bz, 2.6]); shp("cyl", bx, .3, bz, 3.4, .6, 3.4, "#B8C0CC"); shp("cyl", bx, .9, bz, 2.4, .6, 2.4, "#CED4DA"); box3(bx, .6, bz, 3, 1.2, 3, null);
     const G = "#FFD34D", G2 = "#F0A81C";
@@ -7715,6 +7715,34 @@ function plazaScene(k, ctx) {
     dbox(bx, 3.78, bz, .08, .5, .08, "#B8C0CC"); shp("sph", bx, 4.15, bz, .3, .3, .3, "#FF6B6B"); dbox(bx - .85, 2.1, bz, .35, 1.0, .35, G2); dbox(bx + .85, 2.5, bz, .35, 1.0, .35, G2); dbox(bx - .3, 1.0, bz, .4, .5, .5, G2); dbox(bx + .3, 1.0, bz, .4, .5, .5, G2);
     sprite3(signTex("БІТ", "хранитель знань", "#B07419"), bx, 5.2, bz, 2.6, 1.3);
     const sp = fxSprite(W.dotTex, "#FFE08A", true, .5); sp.position.set(bx, 4.15, bz); sp.scale.setScalar(1.6); W.scene.add(sp); W.deco.push(sp); W.anim.push((dt, now) => { sp.scale.setScalar(1.4 + Math.sin(now * 2.4) * .3); }); }
+}
+/* центральний острів: бульвари з алеями, ярмарок, сад зі ставком, табір і пікнік біля пагорбів */
+function centerZones(k, ctx) {
+  const rng = ctx.rng, TF = W.treeFix, L1 = { lod: 1 }, cz = 18;
+  const path = (x, z, w, d) => { box3(x, .03, z, w, .06, d, "#E6D8B4", "deco", { fx: "t", cast: false }); W.roads.push([x - w / 2, x + w / 2, z - d / 2, z + d / 2]); };
+  const lamp = (x, z) => { box3(x, 1.2, z, .16, 2.4, .16, "#3D4A66", "deco"); box3(x, 2.62, z, .44, .5, .44, "#FFE08A", "deco", { basic: true, fx: "" }); (W.lamps = W.lamps || []).push([x, 2.62, z]); box3(x, 2.94, z, .6, .14, .6, "#2B3550", "deco"); box3(x, 1.2, z, .3, 2.4, .3, null); };
+  const sign = (x, z, t, sub, col) => { shp("cyl", x, 1.3, z, .16, 2.6, .16, "#7A4B2A"); box3(x, 1.3, z, .3, 2.6, .3, null); W.deco.push(sprite3(signTex(t, sub, col), x, 3.3, z, 2.8, 1.4)); };
+  const FL = ["#FF6B6B", "#FFD43B", "#F783AC", "#FFFFFF", "#B197FC", "#FFA94D"];
+  /* бульвари: алеї дерев і квіткові бордюри вздовж доріг до мостів */
+  [-1, 1].forEach(sx => { for (let x = 21; x <= 45.5; x += 4.9) [-3.7, 3.7].forEach(dz => { if (Math.abs(x - 32) < 2.6 && dz < 0 || Math.abs(x - 38) < 2.6 && dz > 0) return; TF.push([sx * x, 16.6 + dz, .78, 0]); });
+    [-2.05, 2.05].forEach(dz => { [[19.5, 29.6], [34.4, 46.5]].forEach(([a, b], gi) => { const A = dz < 0 ? [[19.5, 30.2], [33.8, 45.4]][gi] : [[19.5, 36.2], [39.8, 45.4]][gi]; dbox(sx * (A[0] + A[1]) / 2, .1, 16.6 + dz, A[1] - A[0], .2, .6, "#5FBF5A", { fx: "", cast: false }); for (let x = A[0] + .6; x < A[1]; x += 1.5) shp("sph", sx * x, .3, 16.6 + dz, .34, .3, .34, FL[Math.floor(rng() * FL.length)], { lod: 1, cast: false }); }); }); });
+  [-3.7, 3.7].forEach(dx => [37.5, 41.8].forEach(z => TF.push([dx, z, .78, 0])));
+  for (let a = 0; a < 8; a++) { const ang = a / 8 * 6.283 + .39, x = Math.cos(ang) * 20.2, z = cz + Math.sin(ang) * 20.2; if (!ctx.nearRoad(x, z, 3)) TF.push([x, z, .95, 0]); }
+  /* ярмарок (північний захід) */
+  { const mx = -32, mz = 4; W.noTree.push([mx, mz, 12.5]); box3(mx, .025, mz, 23, .05, 11.5, "#E3D4AE", "deco", { fx: "t", cast: false }); W.roads.push([mx - 11.5, mx + 11.5, mz - 5.75, mz + 5.75]); path(mx, 12.5, 2.2, 5.6);
+    stall3(mx - 5.6, mz - 2.2, rng); stall3(mx + 5.6, mz - 2.2, rng); sign(mx - 1.6, 10.6, "ЯРМАРОК", "смаколики й дрібнички", "#E8590C");
+    [-9.5, 9.5].forEach(dx => { lamp(mx + dx, mz + 4.6); bench3(mx + dx * .62, mz + 4.2, false); });
+    for (let i = 0; i < 7; i++) { const x = mx - 9 + i * 3; dbox(x, 4.3, mz - 5.2, .9, .7, .05, FL[i % FL.length], { fx: "", cast: false, lod: 1 }); } dbox(mx, 4.72, mz - 5.2, 19.4, .06, .06, "#7A4B2A", L1); [-9.7, 9.7].forEach(dx => { dbox(mx + dx, 2.4, mz - 5.2, .16, 4.8, .16, "#7A4B2A"); box3(mx + dx, 1.2, mz - 5.2, .3, 2.4, .3, null); }); }
+  /* сад Біта (північний схід): ставок із містком, лави, клумби */
+  { const gx = 32, gz = 4; W.noTree.push([gx, gz, 10]); path(gx, 11.3, 2.2, 7.8); pond3(gx, gz, rng); sign(gx + 1.7, 10.6, "САД БІТА", "тихе місце біля ставка", "#2B8A3E");
+    [[-6.6, 3.6], [6.6, 3.6], [-6.6, -3.6], [6.6, -3.6]].forEach(([dx, dz], i) => planter3(gx + dx, gz + dz, i % 2 ? ["#FF6B6B", "#FFD43B", "#F783AC"] : ["#B197FC", "#FFFFFF", "#FFA94D"]));
+    bench3(gx - 5.2, gz + 4.6, false); bench3(gx + 5.2, gz + 4.6, false); lamp(gx - 8.4, gz + 5.4); lamp(gx + 8.4, gz + 5.4);
+    [[-9.6, -1.5], [9.6, -1.5], [-10.2, 2.6], [10.2, 2.6]].forEach(([dx, dz]) => TF.push([gx + dx, gz + dz, .85, 0])); }
+  /* південь: табір біля західного пагорба й пікнік біля східного */
+  path(-38, 23, 2.2, 10); path(38, 23, 2.2, 10);
+  camp3(-24, 36.5, rng); sign(-29.6, 31.2, "ТАБІР", "багаття й намети", "#C2410C"); path(-27.5, 30.6, 2, 2); path(-32.4, 28.9, 11.6, 2);
+  picnic3(24, 36.5, rng); sign(29.6, 31.2, "ПІКНІК", "відпочинок після уроків", "#1C7ED6"); path(32.4, 28.9, 11.6, 2);
+  [[-45, 24], [-45, 42], [-30.5, 42], [45, 24], [45, 42], [30.5, 42], [-16, 42], [16, 42]].forEach(([x, z]) => TF.push([x, z, .9, null]));
 }
 function hubPeople(rng) {
   const kids = [["Ліна", "#F06595", { h: "party" }, [[-9, 14], [9, 14]]], ["Остап", "#12B886", { h: "cowboy" }, [[-66, 18.6], [-52, 18.6]]], ["Ярина", "#FAB005", { a: "balloon" }, [[52, 18.6], [66, 18.6]]]];
@@ -7760,7 +7788,7 @@ function buildHub() {
   if (!spawn) spawn = { x: 0, z: 30 };
   W.camera.fov = 44; W.camera.updateProjectionMatrix(); W.cp = new THREE.Vector3(spawn.x, 0, spawn.z); W.p.pos.copy(W.cp); W.yaw = 0; W.pitch = .5; W.dist = 11.5;
   const nearRoad = (x, z, m = 1.7) => W.roads.some(r => x > r[0] - m && x < r[1] + m && z > r[2] - m && z < r[3] + m), ctx = { rng, ls, spawn, segs: [], nearRoad };
-  yardScene(k, rng); plazaScene(k, ctx); BK.forEach(b => blockBuild(b, ctx));
+  W.treeFix = []; yardScene(k, rng); plazaScene(k, ctx); BK.forEach(b => blockBuild(b, ctx));
   W.isl.slice(0).forEach(I => edgeFence3(I, nearRoad)); critters3(seeded("crit-" + k), nearRoad); ripples3();
   const today = dayStr(new Date()), hc = store.get("hubc", { d: "", got: [] }); if (hc.d !== today) { hc.d = today; hc.got = []; store.set("hubc", hc); }
   W.coins.forEach(c => { if (hc.got.includes(c.id)) { c.got = true; c.gone = true; } c.onGot = () => { const h = store.get("hubc", { d: today, got: [] }); if (!h.got.includes(c.id)) { h.got.push(c.id); store.set("hubc", h); addXP(1); walletAdd(1); } }; });
@@ -7769,11 +7797,10 @@ function buildHub() {
   if (S.from === "school") { S.from = null; W.cp.set(0, 0, -7.5); W.p.pos.copy(W.cp); W.yaw = 0; }
   const inIsl = (x, z, m) => W.isl.some(I => x > I.x0 + m && x < I.x1 - m && z > I.z0 + m && z < I.z1 - m), areas = W.isl.map(I => (I.x1 - I.x0) * (I.z1 - I.z0)), tot = areas.reduce((a, v) => a + v, 0);
   const rndPt = m => { let t = rng() * tot, i = 0; while (i < areas.length - 1 && t > areas[i]) { t -= areas[i]; i++; } const I = W.isl[i]; return [I.x0 + m + rng() * (I.x1 - I.x0 - 2 * m), I.z0 + m + rng() * (I.z1 - I.z0 - 2 * m)]; };
-  const trees = [];
-  for (let t = 0; t < 900 && trees.length < 110; t++) { const [x, z] = rndPt(2);
-    if (nearRoad(x, z, 2.2) || W.noTree.some(q => Math.hypot(q[0] - x, q[1] - z) < q[2]) || W.portals.some(p => Math.hypot(p.x - x, p.hz - z) < 3.6) || Math.hypot(x - spawn.x, z - spawn.z) < 4 || trees.some(q => Math.hypot(q[0] - x, q[1] - z) < 2.6)) continue; trees.push([x, z, .8 + rng() * .6]); }
-  for (let t = 0; t < 70; t++) { const [x, z] = rndPt(5); if (nearRoad(x, z, 3.5) || W.houses.some(h => Math.abs(h.x - x) < 5 && Math.abs(h.z - z) < 6)) continue; const d = 6 + rng() * 9; shp("cyl", x, .05, z, d, .02, d * (.7 + rng() * .5), mix(W.seas.grass, rng() < .5 ? "#FFFFFF" : "#000000", .05 + rng() * .04), { cast: false, lod: 1, ry: rng() * 3 }); }
-  trees.forEach(([x, z, s]) => box3(x, .9 * s, z, .5 * s, 1.8 * s, .5 * s, null)); { const BI = ["P", "W", "S", "E", "N"], bio = (x, z) => { const ii = W.isl.findIndex(I => x > I.x0 && x < I.x1 && z > I.z0 && z < I.z1); return ii > 0 ? BIOME[BI[ii]] : null; }; trees3(trees.map(([x, z, s]) => { const B = bio(x, z); return [x, 0, z, s, rng() < (B && B.pp != null ? B.pp : .35) ? 1 : 0, B]; }), true, rng); }
+  const trees = W.treeFix.filter(([x, z]) => inIsl(x, z, 1) && !W.noTree.some(q => Math.hypot(q[0] - x, q[1] - z) < q[2] - .6)), nFix = trees.length;
+  for (let t = 0; t < 900 && trees.length < nFix + 44; t++) { const [x, z] = rndPt(2.5);
+    if (nearRoad(x, z, 2.6) || W.noTree.some(q => Math.hypot(q[0] - x, q[1] - z) < q[2]) || W.portals.some(p => Math.hypot(p.x - x, p.hz - z) < 3.6) || Math.hypot(x - spawn.x, z - spawn.z) < 4 || trees.some(q => Math.hypot(q[0] - x, q[1] - z) < 3.4)) continue; trees.push([x, z, .8 + rng() * .6, null]); }
+  trees.forEach(([x, z, s]) => box3(x, .9 * s, z, .5 * s, 1.8 * s, .5 * s, null)); { const BI = ["P", "W", "S", "E", "N"], bio = (x, z) => { const ii = W.isl.findIndex(I => x > I.x0 && x < I.x1 && z > I.z0 && z < I.z1); return ii > 0 ? BIOME[BI[ii]] : null; }; trees3(trees.map(([x, z, s, t]) => { const B = bio(x, z); return [x, 0, z, s, t != null ? t : rng() < (B && B.pp != null ? B.pp : .35) ? 1 : 0, B]; }), true, rng); }
   const chX = 12, chZ = 27, shX = -12, shZ = 27; kiosk3(shX, shZ);
   const free = (x, z, rad) => !nearRoad(x, z, 1) && !W.noTree.some(q => Math.hypot(q[0] - x, q[1] - z) < q[2] + rad) && !W.portals.some(p => Math.hypot(p.x - x, p.hz - z) < 3.2 + rad) && Math.hypot(x - chX, z - chZ) > 2 && Math.hypot(x - shX, z - shZ) > 2.4 && !trees.some(q => Math.hypot(q[0] - x, q[1] - z) < 1.2 + rad);
   const fl = [], FC = ["#FF6B6B", "#FFD43B", "#F783AC", "#FFFFFF", "#B197FC", "#FFA94D"];
