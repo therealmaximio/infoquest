@@ -1412,6 +1412,8 @@ body.w3d-on{overflow:hidden}
 .dsb{flex:1;height:14px;border-radius:8px;background:var(--sunk);overflow:hidden}.dsb i{display:block;height:100%;background:linear-gradient(90deg,#E03131,#F08C00,#2FB457);background-size:500px 100%;transition:width .25s}
 .dsrv.hurt{animation:dshake .4s}
 @keyframes dshake{25%{transform:translateX(-5px)}75%{transform:translateX(5px)}}
+#w3d .w3map{position:absolute;left:auto;bottom:auto;right:10px;top:62px;z-index:3;border-radius:12px;border:2px solid rgba(255,255,255,.55);background:rgba(18,23,43,.5);pointer-events:none;box-shadow:0 3px 10px rgba(0,0,0,.3)}
+@media(max-width:560px){#w3d .w3map{width:64px!important;height:auto!important;top:58px}}
 </style>
 
 <div id="app"></div>
@@ -7165,9 +7167,9 @@ function hubScene(k, ls, C, rows, half, SZ, minX, maxX, minZ, maxZ) {
   for (let r = 0; r < rows; r++) {
     const rz = r * SZ - 3.4, pz = r * SZ, s = r % 2 ? 1 : -1, a = ls[r * C], b = ls[Math.min(ls.length, (r + 1) * C) - 1];
     [-1.48, 1.48].forEach(d => dbox(0, .04, rz + d, 2 * half + 7, .08, .16, "#BFA77A", { lod: 1, fx: "", cast: false }));
-    const px = s * (half + 3.5), pzz = pz + .4; shp("cyl", px, 1.3, pzz, .16, 2.6, .16, "#7A4B2A"); box3(px, 1.3, pzz, .3, 2.6, .3, null);
-    if (a && b) W.deco.push(sprite3(signTex(a.n === b.n ? String(a.n) : a.n + "–" + b.n, "уроки · ряд " + (r + 1), "#7A4B2A"), px, 3.2, pzz, 2.2, 1.1));
-    const zc = pz + 5.7; feats[(off + r * 2) % feats.length](-13 + (rng() - .5) * 7, zc, rng); feats[(off + r * 2 + 1) % feats.length](13 + (rng() - .5) * 7, zc, rng);
+    const px = s * (half + 4.6), pzz = pz + .4; shp("cyl", px, 1.3, pzz, .16, 2.6, .16, "#7A4B2A"); box3(px, 1.3, pzz, .3, 2.6, .3, null);
+    if (a && b) W.deco.push(sprite3(signTex(streetName(a, r), a.n === b.n ? "урок " + a.n : "уроки " + a.n + "–" + b.n, "#7A4B2A"), px, 3.2, pzz, 2.6, 1.3));
+    const zc = pz + 9.2; feats[(off + r * 2) % feats.length](-13 + (rng() - .5) * 7, zc, rng); feats[(off + r * 2 + 1) % feats.length](13 + (rng() - .5) * 7, zc, rng);
   }
   const zL = (rows - 1) * SZ + 4;
   treehouse3(minX + 5, 5.6); mill3(maxX - 5, rows > 1 ? zL + 1.5 : 6, -1); if (rows > 2) mill3(minX + 5, Math.floor(rows / 2) * SZ + 6, 1);
@@ -7298,8 +7300,150 @@ function roomDetail(k) {
   W.anim.push(dt => { lt += dt; if (lt < .4 || !led.visible) return; lt = 0; for (let i = 0; i < 12; i++) led.setColorAt(i, cc.set(LC[Math.floor(Math.random() * 4)]).convertSRGBToLinear()); led.instanceColor.needsUpdate = true; });
   shp("tap", -2.3, .32, -3.5, .5, .64, .5, "#868E96", { r: [Math.PI, 0, 0] });
 }
+/* ================= Двір-селище: кожен урок — будинок за темою, стан будинку показує знання ================= */
+const HT = {
+  test:   { w: "#C9A26B", r: "#7A4B2A", s: "flat",  n: "Повторення" },
+  safety: { w: "#EF8A80", r: "#B71C1C", s: "gable", n: "Безпека", re: /безпек|бжд|правила поведінки|небезпек|охорон/i },
+  lock:   { w: "#9AA5B1", r: "#3D4A66", s: "pyr",   n: "Захист", re: /парол|кібер|шахра|вірус|захист|облік/i },
+  mail:   { w: "#F7A8A8", r: "#C92A2A", s: "gable", n: "Пошта", re: /пошт|лист|повідомл|месенджер|комунікац/i },
+  net:    { w: "#74C0FC", r: "#1864AB", s: "flat",  n: "Мережа", re: /інтернет|мереж|веб|сайт|браузер|пошук|онлайн|сервіс|html|хмар|публікац/i },
+  code:   { w: "#FFB86B", r: "#C2410C", s: "gable", n: "Майстерня", re: /алгоритм|програм|код\b|кодув|python|скретч|scratch|цикл|умов|змінн|робот|виконавц/i },
+  table:  { w: "#8CE99A", r: "#2B8A3E", s: "glass", n: "Таблиці", re: /таблиц|діаграм|формул|електронн\S* таблиц|excel/i },
+  art:    { w: "#F8BBD9", r: "#C2255C", s: "dome",  n: "Галерея", re: /зображ|малюн|графік|презентац|слайд|фото|відео|аудіо|мультимед|анімац/i },
+  doc:    { w: "#B197FC", r: "#5F3DC4", s: "gable", n: "Бібліотека", re: /текст|документ|word|редактор|форматув|абзац|шрифт/i },
+  files:  { w: "#D6A77A", r: "#7A4B2A", s: "gable", n: "Архів", re: /файл|папк|архів|збер|каталог|носі|диск/i },
+  keys:   { w: "#FFE066", r: "#E67700", s: "gable", n: "Клавіатура", re: /клавіатур|друк|введен|набір|набору/i },
+  hw:     { w: "#A5D8FF", r: "#364FC7", s: "flat",  n: "Техніка", re: /пристр|комп.ютер|апарат|процесор|пам.ят|принтер|монітор|мишк|смартфон|планшет|ноутбук|обладнан/i },
+  data:   { w: "#63E6BE", r: "#087F5B", s: "flat",  n: "Дані", re: /інформац|дані|двійков|біт|байт|представл|вимірюв|кількість/i },
+  house:  { w: "#E9D7B4", r: "#B5382A", s: "gable", n: "Урок" }
+};
+function topicOf(l) { if (l.r || /оцінюван|узагальн|повторенн/i.test(l.t)) return "test"; for (const id of ["safety", "lock", "mail", "net", "code", "table", "art", "doc", "files", "keys", "hw", "data"]) if (HT[id].re.test(l.t)) return id; return "house"; }
+const HT_TEX = {};
+function topicTex(id) {
+  if (HT_TEX[id]) return HT_TEX[id]; const T = HT[id];
+  return HT_TEX[id] = texText(128, 128, (g, w) => {
+    rrect(g, 6, 6, w - 12, w - 12, 26); g.fillStyle = mix(T.r, "#000000", .15); g.fill(); g.lineWidth = 6; g.strokeStyle = "#FFFFFF"; g.stroke();
+    g.strokeStyle = "#FFFFFF"; g.fillStyle = "#FFFFFF"; g.lineWidth = 9; g.lineCap = "round"; g.lineJoin = "round"; const P = (d) => g.stroke(new Path2D(d)), F = (d) => g.fill(new Path2D(d));
+    if (id === "safety") { P("M64 28L94 40V68C94 86 80 98 64 104C48 98 34 86 34 68V40Z"); P("M64 50V80M49 65H79"); }
+    else if (id === "lock") { P("M44 62V50a20 20 0 0 1 40 0V62"); F("M38 62h52v38H38z"); }
+    else if (id === "mail") { P("M30 44h68v46H30z"); P("M30 44l34 26 34-26"); }
+    else if (id === "net") { P("M32 56a45 45 0 0 1 64 0M44 70a28 28 0 0 1 40 0M56 83a11 11 0 0 1 16 0"); F("M64 96m-5 0a5 5 0 1 0 10 0a5 5 0 1 0-10 0"); }
+    else if (id === "code") { P("M48 44L26 64l22 20M80 44l22 20-22 20M72 36L56 92"); }
+    else if (id === "table") { P("M28 32h72v64H28zM28 54h72M28 76h72M52 32v64M76 32v64"); }
+    else if (id === "art") { P("M28 34h72v62H28z"); P("M28 84l20-22 16 14 14-18 22 26"); F("M82 50m-6 0a6 6 0 1 0 12 0a6 6 0 1 0-12 0"); }
+    else if (id === "doc") { P("M40 28h36l16 16v60H40z"); P("M52 62h28M52 78h28"); }
+    else if (id === "files") { P("M28 46h28l8 10h36v40H28z"); }
+    else if (id === "keys") { P("M26 44h76v46H26z"); P("M38 58h8M54 58h8M70 58h8M86 58h4M44 74h40"); }
+    else if (id === "hw") { P("M30 36h68v46H30zM52 98h24M64 82v16"); }
+    else if (id === "data") { g.font = "900 44px Nunito, Arial"; g.textAlign = "center"; g.textBaseline = "middle"; g.fillText("0 1", 64, 54); g.fillText("1 0", 64, 92); }
+    else if (id === "test") { P("M44 32h40v24a20 20 0 0 1-40 0zM44 40H30v6a14 14 0 0 0 14 14M84 40h14v6a14 14 0 0 1-14 14M64 76v16M48 98h32"); }
+    else { P("M30 62L64 32l34 30M40 58v38h48V58"); }
+  });
+}
+function houseWin(x, y, z, lit) { const night = W.phase === "night"; dbox(x, y, z, 1.1, 1.2, .06, lit ? "#FFE9A8" : night ? "#27344F" : "#BFE3FF", { basic: true, fx: "" }); dbox(x, y, z - .03, 1.3, 1.4, .04, "#FFFFFF", { fx: "", cast: false, lod: 1 }); dbox(x, y, z - .05, .06, 1.2, .04, "#FFFFFF", { fx: "", cast: false, lod: 1 }); }
+/* будинок уроку: стіни за темою, дах, значок, вікна, прапор стану й риштування, якщо тема слабка */
+function lessonHouse(px, pz, l, st, ch) {
+  const id = topicOf(l), T = HT[id], L1 = { lod: 1 }, played = st.done || st.lvl > 0;
+  const wall = played ? mix(T.w, "#FFFFFF", .12) : mix(T.w, "#98A2AE", .5), roof = played ? T.r : mix(T.r, "#6B7480", .5), cz = pz + 1.25, zf = pz - .78;
+  box3(px, .2, cz, 6.1, .4, 4.9, mix("#B8C0CC", CH_DEF[ch - 1].col, .5), "deco", { cast: false });
+  box3(px, 2.2, cz, 5.6, 3.8, 4.1, wall, "solid", { fx: "b" });
+  [-1, 1].forEach(s => dbox(px + s * 2.0, 2.0, zf - .04, .22, 3.6, .1, mix(wall, "#000000", .12), { fx: "", cast: false })); dbox(px, 4.28, zf - .02, 5.7, .22, .16, "#FFFFFF", { fx: "", lod: 1 });
+  [-1, 1].forEach(s => dbox(px + s * 1.45, 1.7, zf - .1, .3, 3.4, .22, "#5C3B1E", { fx: "" })); dbox(px, 3.5, zf - .1, 3.2, .3, .22, "#5C3B1E", { fx: "" });
+  houseWin(px - 2.2, 2.7, zf - .03, st.done || st.lvl >= 3); houseWin(px + 2.2, 2.7, zf - .03, st.done || st.lvl >= 3);
+  (W.hIcons = W.hIcons || {})[id] = (W.hIcons[id] || []).concat([[px, 4.9, zf - .26]]);
+  // дах
+  if (T.s === "gable") { [-1, 1].forEach(s => dbox(px + s * 1.4, 5.0, cz, 3.5, .35, 5.0, roof, { r: [0, 0, s * .52] })); dbox(px, 5.78, cz, .5, .22, 5.0, mix(roof, "#000000", .2), L1); }
+  else if (T.s === "pyr") shp("pyr", px, 5.6, cz, 6.6, 3, 5.4, roof);
+  else if (T.s === "dome") { shp("sph", px, 4.9, cz, 5.2, 3.8, 4.2, roof); }
+  else if (T.s === "glass") { dbox(px, 5.2, cz, 5.0, 1.9, 3.6, "#CDEFD6", { fx: "", cast: false }); dbox(px, 6.2, cz, 5.2, .2, 3.8, roof); [-1.6, 0, 1.6].forEach(d => dbox(px + d, 5.2, zf - .1, .1, 1.9, .1, roof, L1)); }
+  else { dbox(px, 4.55, cz, 6.0, .3, 4.5, roof); dbox(px, 4.9, zf - .1, 6.0, .4, .16, roof, L1); }
+  // деталі теми
+  if (id === "net") { dbox(px + 1.8, 6.2, cz, .14, 3, .14, "#CED4DA", L1); shp("cone", px - 1.4, 5.0, cz, 1.8, .7, 1.8, "#F8F9FA", { lod: 1, r: [1.9, 0, 0] }); }
+  else if (id === "safety") { dbox(px, 6.3, cz, .8, .5, .8, "#FF6B6B", { basic: true, fx: "", lod: 1 }); }
+  else if (id === "code") { shp("cyl", px + 1.8, 6.2, cz + 1, .9, 1.7, .9, "#868E96", L1); shp("cyl", px - 1.5, 6.1, cz - .6, 1.5, .2, 1.5, "#F59F00", { lod: 1, r: [Math.PI / 2, 0, 0] }); }
+  else if (id === "hw") dbox(px, 5.6, cz, 3.2, 1.7, .25, "#1C3FA0", { fx: "", lod: 1 });
+  else if (id === "data") [-1.6, 1.6].forEach(d => { dbox(px + d, 5.6, cz, .9, 1.9, 1.2, "#12172B", L1); dbox(px + d, 6.2, zf + 1.1, .5, .12, .06, "#69DB7C", { basic: true, fx: "", lod: 1 }); });
+  else if (id === "mail") { dbox(px - 3.6, .9, zf - .6, .6, 1.2, .6, "#E03131", L1); dbox(px - 3.6, .3, zf - .6, .12, .6, .12, "#495057", L1); }
+  else if (id === "files") [0, 1].forEach(i => dbox(px + 3.7, .45 + i * .8, zf - .5, .9, .8, .9, "#B07A3E", L1));
+  else if (id === "art") { dbox(px + 3.6, 1.1, zf - .6, 1.1, 1.4, .08, "#FFFFFF", L1); dbox(px + 3.6, .5, zf - .55, .1, 1.0, .1, "#7A4B2A", L1); }
+  else if (id === "test") shp("sph", px, 5.1, cz, .9, .9, .9, "#FFC21A", L1);
+  // прапор стану: колір = засвоєння
+  const fc = st.done && !st.lvl ? "#FFC21A" : st.lvl ? KM_COL[st.lvl] : "#ADB5BD", fx = px + 2.5, fz = pz + 2.7;
+  shp("cyl", fx, 6.3, fz, .09, 2.2, .09, "#CED4DA", L1); dbox(fx + .55, 7.1, fz, 1.1, .6, .06, fc, { fx: "", cast: false });
+  if (st.lvl === 4) shp("sph", fx, 7.5, fz, .3, .3, .3, "#FFE066", L1);
+  if (st.lvl === 1 || st.lvl === 2) { [-1, 1].forEach(s => dbox(px + s * 3.25, 2.2, zf + .6, .14, 4.4, .14, "#A0723F", L1)); [1.2, 2.6, 3.9].forEach(y => dbox(px + 3.25, y, zf + .6, .14, .14, 2.8, "#A0723F", L1)); dbox(px - 3.25, 3.1, zf + .6, .14, .14, 2.4, "#A0723F", L1); }
+  W.noTree.push([px, cz, 4.2]);
+}
+function houseIconsFlush() {
+  const I = W.hIcons; if (!I) return; const dm = W.dm;
+  Object.keys(I).forEach(id => { const L = I[id], im = new THREE.InstancedMesh(new THREE.PlaneGeometry(1.15, 1.15), new THREE.MeshBasicMaterial({ map: topicTex(id), transparent: true }), L.length);
+    L.forEach((p, i) => { dm.position.set(p[0], p[1], p[2]); dm.rotation.set(0, Math.PI, 0); dm.scale.set(1, 1, 1); dm.updateMatrix(); im.setMatrixAt(i, dm.matrix); }); dm.rotation.set(0, 0, 0); im.frustumCulled = false; W.scene.add(im); });
+  W.hIcons = null;
+}
+/* ---- райони за розділами історії, ворота босів, мініпідказки (карта й стрілка) ---- */
+const MG_GEN = ["січня", "лютого", "березня", "квітня", "травня", "червня", "липня", "серпня", "вересня", "жовтня", "листопада", "грудня"], ST_UND = ["Знань", "Пригод", "Науки", "Відкриттів", "Підсумків"];
+function streetName(a, r) { const d = a && a.d ? dateOf(a.d) : null; return d ? "вул. " + MG_GEN[d.getMonth()][0].toUpperCase() + MG_GEN[d.getMonth()].slice(1) : "вул. " + ST_UND[r % ST_UND.length]; }
+function chOfIndex(i, L) { return Math.min(4, Math.floor(i / Math.ceil(L / 4)) + 1); }
+function districts(k, ls, C, rows, half, SZ, minX, maxX, rng) {
+  const L = ls.length, IW = maxX - minX, cxm = (minX + maxX) / 2; W.bgates = [];
+  for (let r = 0; r < rows; r++) {
+    const ch = chOfIndex(Math.min(L - 1, r * C + (C >> 1)), L), D = CH_DEF[ch - 1], rz = r * SZ - 3.4, pz = r * SZ;
+    box3(cxm, .02, rz + SZ / 2 - 1.2, IW - 2, .04, SZ - .4, mix(W.seas.grass, D.col, .3), "deco", { fx: "n", cast: false });
+    let n = 0; for (let t = 0; t < 80 && n < 7; t++) {
+      const x = minX + 4 + rng() * (IW - 8), z = pz + 5.4 + rng() * 7.6;
+      if (W.noTree.some(q => Math.hypot(q[0] - x, q[1] - z) < q[2] + 1.1)) continue; n++; const L1 = { lod: 1 };
+      if (ch === 1) { dbox(x, .6, z, 1.2, 1.2, 1.2, mix(D.col, "#FFFFFF", .35), { fx: "b" }); dbox(x + .5, 1.5, z - .3, .8, .8, .8, mix(D.col, "#FFFFFF", .55), L1); }
+      else if (ch === 2) { shp("cyl", x, .9, z, .12, 1.8, .12, "#6D4C41", L1); dbox(x, 1.9, z, .9, .55, .6, "#F783AC", { fx: "b" }); dbox(x + .55, 2.2, z, .08, .5, .08, "#E03131", L1); }
+      else if (ch === 3) { dbox(x, .5, z, 1, 1, 1, ["#FF6B6B", "#4DABF7", "#FFD43B", "#69DB7C"][n % 4], { fx: "b" }); dbox(x, .5, z, 1.04, 1.04, .16, "#FFFFFF", L1); dbox(x, .5, z, .16, 1.04, 1.04, "#FFFFFF", L1); }
+      else { dbox(x, 2.2, z, .35, 4.4, .35, "#3B2A5E", { fx: "b" }); dbox(x, 4.6, z, 1.2, .12, .12, "#3B2A5E", L1); dbox(x, 4.75, z, .3, .3, .3, "#FF3B1F", { basic: true, fx: "", lod: 1 }); }
+    }
+  }
+  /* ворота босів: після останнього уроку розділу, на повороті дороги */
+  [1, 2, 3, 4].forEach(n => {
+    const e = Math.min(L - 1, n * Math.ceil(L / 4) - 1), r = Math.min(rows - 1, Math.floor(e / C)), rz = r * SZ - 3.4, ex = (r % 2 ? -half - 4.6 : half + 4.6), gz = r < rows - 1 ? rz + SZ / 2 : rz + 5;
+    if (W.bgates.some(g => Math.abs(g.z - gz) < 6 && Math.abs(g.x - ex) < 2)) return; bossGate3(k, n, ex, gz);
+  });
+}
+function bossGate3(k, n, gx, gz) {
+  const D = CH_DEF[n - 1], I = chInfo(k, n), col = I.state === "done" ? "#40C057" : I.state === "ready" ? D.col : "#868E96", L1 = { lod: 1 };
+  [-2.7, 2.7].forEach(s => { box3(gx + s, 3, gz, 1.0, 6, 1.0, "#2B1459", "solid", { fx: "b" }); shp("sph", gx + s, 6.5, gz, 1.1, 1.1, 1.1, col, L1); });
+  dbox(gx, 6.2, gz, 6.8, .9, 1.0, "#3B1E8E", { fx: "b" }); dbox(gx, 6.8, gz, 7.2, .25, 1.3, col, L1);
+  const m = new THREE.MeshBasicMaterial({ map: bossFaceTex(D, n) }), p1 = wallPlane(m, gx, 6.2, gz - .52, 1.4, 1.4, Math.PI), p2 = wallPlane(m, gx, 6.2, gz + .52, 1.4, 1.4, 0);
+  const txt = I.state === "done" ? "переможено" : I.state === "ready" ? "Битва!" : I.state === "keys" ? `ключів ${I.have}/${I.need}` : `спершу розділ ${n - 1}`;
+  sprite3(signTex("БОС: " + D.n.toUpperCase(), txt, D.col), gx, 8.8, gz, 3.8, 1.9);
+  if (I.state === "ready") { const gl = fxSprite(W.dotTex, D.col, true, .6); gl.position.set(gx, 3, gz); gl.scale.set(6, 6, 1); W.scene.add(gl); W.deco.push(gl); W.anim.push((dt, now) => { gl.material.opacity = .4 + Math.sin(now * 3) * .2; }); }
+  W.noTree.push([gx, gz, 5]); W.bgates.push({ n, x: gx, z: gz });
+}
+/* мініпідказка: карта двору в куті */
+function hubMapInit(ls, C, SZ, half, minX, maxX, minZ, maxZ, best, KMA) {
+  const host = document.getElementById("w3d"); if (!host) return; const IW = maxX - minX, ID = maxZ - minZ, sc = Math.min(100 / IW, 210 / ID), w = Math.max(40, Math.round(IW * sc)), h = Math.max(60, Math.round(ID * sc));
+  const cv = document.createElement("canvas"); cv.className = "w3map"; cv.width = w; cv.height = h; cv.style.width = w + "px"; cv.style.height = h + "px"; host.appendChild(cv);
+  const bg = document.createElement("canvas"); bg.width = w; bg.height = h; const g = bg.getContext("2d"), X = x => (x - minX) * sc, Z = z => (z - minZ) * sc, rows = Math.ceil(ls.length / C);
+  g.fillStyle = "rgba(60,150,200,.35)"; g.fillRect(0, 0, w, h); g.fillStyle = W.seas.grass; g.fillRect(X(minX + 1), Z(minZ + 1), (IW - 2) * sc, (ID - 2) * sc);
+  g.fillStyle = "#E3D4AE"; for (let r = 0; r < rows; r++) { const rz = r * SZ - 3.4; g.fillRect(X(-half - 4.6), Z(rz - 1.4), (2 * half + 9.2) * sc, 2.8 * sc); if (r < rows - 1) g.fillRect(X(r % 2 ? -half - 6 : half + 3.2), Z(rz), 2.8 * sc, (SZ) * sc); }
+  g.fillRect(X(-1.4), Z(-16), 2.8 * sc, 12 * sc); g.fillStyle = "#9C6B3F"; g.fillRect(X(-9), Z(-17), 18 * sc, 6 * sc);
+  ls.forEach((l, i) => { const r = Math.floor(i / C), c = i % C, cc = r % 2 ? C - 1 - c : c, px = -half + cc * 7, pz = r * SZ, st = houseState(W.k, l, best, KMA[i]); g.fillStyle = st.lvl ? KM_COL[st.lvl] : st.done ? "#FFC21A" : "#E9ECEF"; g.fillRect(X(px - 2.7), Z(pz - .8), 5.4 * sc, 4.4 * sc); });
+  (W.bgates || []).forEach(b => { g.fillStyle = "#7A1FA2"; g.fillRect(X(b.x) - 3, Z(b.z) - 3, 6, 6); });
+  const nx = W.portals.find(p => p.isNext); W.hmap = { cv, g: cv.getContext("2d"), bg, sc, minX, minZ, w, h, t: 0, next: nx ? [nx.x, nx.z + 1.7] : null };
+}
+function hubMapTick(dt, now) {
+  const M = W.hmap; if (!M) return; M.t -= dt; if (M.t > 0) return; M.t = .12; const g = M.g, p = W.p.pos, X = x => (x - M.minX) * M.sc, Z = z => (z - M.minZ) * M.sc;
+  g.drawImage(M.bg, 0, 0);
+  if (M.next) { g.strokeStyle = "#62F2C6"; g.lineWidth = 2; g.beginPath(); g.arc(X(M.next[0]), Z(M.next[1]), 4 + Math.sin(now * 4) * 1.5, 0, 6.283); g.stroke(); }
+  const a = W.p.face || 0, cx = X(p.x), cz = Z(p.z); g.fillStyle = "#FF3B6B"; g.strokeStyle = "#fff"; g.lineWidth = 1.5; g.beginPath(); g.moveTo(cx + Math.sin(a) * 6, cz + Math.cos(a) * 6); g.lineTo(cx + Math.sin(a + 2.5) * 4.5, cz + Math.cos(a + 2.5) * 4.5); g.lineTo(cx + Math.sin(a - 2.5) * 4.5, cz + Math.cos(a - 2.5) * 4.5); g.closePath(); g.fill(); g.stroke();
+}
+/* стрілка-підказка до наступного уроку, коли він далеко */
+function guideInit() {
+  const nx = W.portals.find(p => p.isNext); if (!nx) return;
+  const m = new THREE.Mesh(new THREE.ConeGeometry(.38, 1.2, 3).rotateX(Math.PI / 2), new THREE.MeshBasicMaterial({ color: lin("#62F2C6"), transparent: true, opacity: .85, depthWrite: false })); m.visible = false; W.scene.add(m); W.guide = { m, tx: nx.x, tz: nx.z };
+}
+function guideTick(dt, now) {
+  const G = W.guide; if (!G) return; const p = W.p.pos, dx = G.tx - p.x, dz = G.tz - p.z, d = Math.hypot(dx, dz), on = d > 10 && !W.dlg;
+  G.m.visible = on; if (!on) return; const a = Math.atan2(dx, dz); G.m.position.set(p.x + Math.sin(a) * 2.3, .5 + Math.sin(now * 4) * .08, p.z + Math.cos(a) * 2.3); G.m.rotation.y = a;
+}
+function houseState(k, l, best, km) { const b = best[`${k}-${l.n}`], s = km && km.s; return { done: !!b, lvl: s ? s.lvl : b ? (b.pct >= 88 ? 4 : b.pct >= 70 ? 3 : b.pct >= 45 ? 2 : 1) : 0 }; }
 function buildHub() {
-  const k = W.k, ls = lessons(k), rng = seeded("hub-" + k), C = 8, SX = 7, SZ = 15, best = store.get("best", {}), nl = nextLesson(k);
+  const k = W.k, ls = lessons(k), rng = seeded("hub-" + k), C = 8, SX = 7, SZ = 19, best = store.get("best", {}), nl = nextLesson(k);
   W.speed = 7;
   const rows = Math.ceil(ls.length / C), half = (C - 1) / 2 * SX, minX = -half - 14, maxX = half + 14, minZ = -23, maxZ = (rows - 1) * SZ + 12;
   const icx = (minX + maxX) / 2, icz = (minZ + maxZ) / 2, IW = maxX - minX, ID = maxZ - minZ;
@@ -7310,36 +7454,34 @@ function buildHub() {
   const shal = new THREE.Mesh(new THREE.PlaneGeometry(IW + 20, ID + 20), new THREE.MeshBasicMaterial({ color: lin("#8FE3E8"), transparent: true, opacity: .42, depthWrite: false })); shal.rotation.x = -Math.PI / 2; shal.position.set(icx, W.waterY + .03, icz); W.scene.add(shal); W.deco.push(shal);
   const flat = (x, z, w, d) => box3(x, .03, z, w, .06, d, "#DCCBA4", "deco", { fx: "t", cast: false });
   for (let r = 0; r < rows; r++) {
-    const rz = r * SZ - 3.4; flat(0, rz, 2 * half + 7, 2.8);
-    if (r < rows - 1) flat(r % 2 ? -half - 3.5 : half + 3.5, rz + SZ / 2, 2.8, SZ + 2.8);
+    const rz = r * SZ - 3.4; flat(0, rz, 2 * half + 9.2, 2.8);
+    if (r < rows - 1) flat(r % 2 ? -half - 4.6 : half + 4.6, rz + SZ / 2, 2.8, SZ + 2.8);
     for (let x = -half; x <= half; x += 3.5) if (rng() < .45) { const c = coin3(x + 1.75, 1.1, rz); c.id = `${r}:${x}`; }
   }
   flat(0, -9.5, 2.8, 12);
   goalHub();
-  W.phase = null; dayApply(); const pads = [], swl = []; let spawn = null;
+  W.phase = null; dayApply(); const KMA = kmAll(k), pads = [], swl = []; let spawn = null;
   ls.forEach((l, i) => {
     const r = Math.floor(i / C), c = i % C, cc = r % 2 ? C - 1 - c : c, px = -half + cc * SX, pz = r * SZ, done = best[`${k}-${l.n}`], games = hasGames(k, l), isNext = nl && nl.n === l.n;
     const col = done ? "#FFBF1F" : l.r ? "#8D6E63" : games ? COLORS[k] : "#ADB5BD", trim = mix(col, "#000000", .28);
-    box3(px - 1.6, 2.2, pz, .6, 4.4, .6, col); box3(px + 1.6, 2.2, pz, .6, 4.4, .6, col);
-    box3(px, 4.05, pz, 4.3, .7, .9, trim, "deco"); box3(px, 4.55, pz, 3.2, .3, .72, col, "deco");
-    box3(px - 1.6, .22, pz, .95, .44, .95, "#B8C0CC", "deco"); box3(px + 1.6, .22, pz, .95, .44, .95, "#B8C0CC", "deco");
+    lessonHouse(px, pz, l, houseState(k, l, best, KMA[i]), chOfIndex(i, ls.length));
     pads.push([px, .05, pz - 1.7, 1, 1, 1, 0, isNext ? "#62F2C6" : done ? "#FFD866" : "#DDE3EA"]);
-    swl.push([px, 1.85, pz, isNext ? "#62F2C6" : done ? "#FFD866" : games ? mix(COLORS[k], "#FFFFFF", .5) : "#B8C2CE", isNext ? 1 : done ? .8 : games ? .65 : .35]);
+    swl.push([px, 1.75, pz - .93, isNext ? "#62F2C6" : done ? "#FFD866" : games ? mix(COLORS[k], "#FFFFFF", .5) : "#B8C2CE", isNext ? 1 : done ? .8 : games ? .65 : .35]);
     const stars = done ? "★".repeat(starsFor(done.pct)) + "☆".repeat(3 - starsFor(done.pct)) : isNext ? (isToday(l.d) ? "СЬОГОДНІ" : "ДАЛІ") : l.r ? "ПОВТОРЕННЯ" : "";
-    const sg = sprite3(signTex(String(l.n), stars, isNext ? "#0B7A55" : done ? "#B07419" : "#18203A"), px, 5.6, pz, 2.4, 1.2);
+    const sg = sprite3(signTex(String(l.n), stars, isNext ? "#0B7A55" : done ? "#B07419" : "#18203A"), px, 8.4, pz + 1.2, 2.4, 1.2);
     W.portals.push({ l, x: px, z: pz - 1.7, sg, games, isNext });
     if (isNext) { spawn = { x: px, z: pz - 4.6 }; W.beam = beam3(px, pz, "#62F2C6"); }
   });
-  inst3(new THREE.CylinderGeometry(1.5, 1.5, .1, 28), M3("#FFFFFF"), pads, [], rng);
+  houseIconsFlush(); inst3(new THREE.CylinderGeometry(1.5, 1.5, .1, 28), M3("#FFFFFF"), pads, [], rng);
   swirls3(swl);
   if (!spawn) spawn = { x: -half, z: -4.6 };
   W.cp = new THREE.Vector3(spawn.x, 0, spawn.z); W.p.pos.copy(W.cp); W.yaw = 0; W.pitch = .5; W.dist = 8;
-  hubScene(k, ls, C, rows, half, SZ, minX, maxX, minZ, maxZ);
+  hubScene(k, ls, C, rows, half, SZ, minX, maxX, minZ, maxZ); districts(k, ls, C, rows, half, SZ, minX, maxX, rng);
   const today = dayStr(new Date()), hc = store.get("hubc", { d: "", got: [] }); if (hc.d !== today) { hc.d = today; hc.got = []; store.set("hubc", hc); }
   W.coins.forEach(c => { if (hc.got.includes(c.id)) { c.got = true; c.gone = true; } c.onGot = () => { const h = store.get("hubc", { d: today, got: [] }); if (!h.got.includes(c.id)) { h.got.push(c.id); store.set("hubc", h); addXP(1); walletAdd(1); } }; });
   misHub();
   if (S.from === "school") { S.from = null; W.cp.set(0, 0, -7.5); W.p.pos.copy(W.cp); W.yaw = 0; }
-  const roadZ = r => r * SZ - 3.4, nearRoad = (x, z) => { for (let r = 0; r < rows; r++) if (Math.abs(z - roadZ(r)) < 2.6 && Math.abs(x) < half + 5) return true; return (Math.abs(Math.abs(x) - half - 3.5) < 2.6 && z > -4 && z < maxZ - 10) || (Math.abs(x) < 2.5 && z < -3); };
+  const roadZ = r => r * SZ - 3.4, nearRoad = (x, z) => { for (let r = 0; r < rows; r++) if (Math.abs(z - roadZ(r)) < 2.6 && Math.abs(x) < half + 5) return true; return (Math.abs(Math.abs(x) - half - 4.6) < 2.6 && z > -4 && z < maxZ - 10) || (Math.abs(x) < 2.5 && z < -3); };
   const trees = [];
   for (let t = 0; t < 560 && trees.length < 84; t++) {
     const x = minX + 2 + rng() * (maxX - minX - 4), z = minZ + 2 + rng() * (maxZ - minZ - 4);
@@ -7382,7 +7524,7 @@ function buildHub() {
   const er = seeded("hub-env-" + k);
   mountains3(icx, icz, Math.max(IW, ID) / 2 + 105, W.waterY - 2, 26, er, .68);
   clouds3(icx, icz, Math.max(IW, ID) / 2 + 40, [24, 30], er);
-  secret3("back", 0, 1.0, minZ + 2.6); dayExtras(); W.killY = -6; hud3D(); secChip();
+  secret3("back", 0, 1.0, minZ + 2.6); dayExtras(); W.killY = -6; hud3D(); secChip(); hubMapInit(ls, C, SZ, half, minX, maxX, minZ, maxZ, best, KMA); guideInit();
 }
 function chest3(x, z, open) {
   const ch = new THREE.Group(); ch.position.set(x, 0, z);
@@ -7422,7 +7564,8 @@ function hubTick() {
   if (W.chest && !W.chest.open) { const d = Math.hypot(W.chest.x - p.x, W.chest.z - p.z); if (d < Math.min(best, 2.4)) { best = d; near = { kind: "chest" }; } }
   if (W.shop) { const d = Math.hypot(W.shop.x - p.x, W.shop.z - p.z); if (d < Math.min(best, 2.6)) near = { kind: "shop" }; }
   if (W.school && Math.hypot(W.school.x - p.x, W.school.z - p.z) < 3) near = { kind: "school" };
-  const key = near ? near.kind + (near.l ? near.l.n : near.o ? W.npcs.indexOf(near.o) + (near.o.n || "") : "") : "";
+  (W.bgates || []).forEach(g => { if (Math.hypot(g.x - p.x, g.z - p.z) < 3.6) near = { kind: "bossgate", g }; });
+  const key = near ? near.kind + (near.l ? near.l.n : near.o ? W.npcs.indexOf(near.o) + (near.o.n || "") : near.g ? near.g.n : "") : "";
   if (key === W.nearKey) return; W.nearKey = key; W.near = near;
   const el = document.getElementById("w3prompt"); if (!near) { el.hidden = true; return; }
   const kb = W.coarse ? "" : `<kbd>E</kbd>`;
@@ -7432,6 +7575,7 @@ function hubTick() {
       <div class="w3pa">${canObby(P) ? `<button class="btn small g" data-w3="obby">${IC.cube} Обби ${kb}</button>` : ""}<button class="btn small ghost" data-w3="lesson">Відкрити урок</button></div>`;
   } else if (near.kind === "npc") el.innerHTML = `<div class="w3pt"><small>Робот-вартовий</small><b>${near.o.done ? "Дякую! Ти вже відповів." : "Відповіси на моє питання? За правильну відповідь — бонус!"}</b></div>${near.o.done ? "" : `<div class="w3pa"><button class="btn small" data-w3="talk">Говорити ${kb}</button></div>`}`;
   else if (near.kind === "walker") { const [s1, s2, btn] = npcPrompt(near.o); el.innerHTML = `<div class="w3pt"><small>${esc(s1)}</small><b>${esc(s2)}</b></div><div class="w3pa"><button class="btn small" data-w3="talk">${btn}${kb}</button></div>`; }
+  else if (near.kind === "bossgate") { const g = near.g, D = CH_DEF[g.n - 1], I = chInfo(W.k, g.n), go = I.state === "ready" || I.state === "done"; el.innerHTML = `<div class="w3pt"><small>Розділ ${g.n} · ${esc(D.t)}</small><b>${I.state === "done" ? `Бос «${esc(D.n)}» переможений — можна повторити` : I.state === "ready" ? `Бос «${esc(D.n)}» чекає на тебе!` : I.state === "keys" ? `Бос «${esc(D.n)}»: ще ${I.need - I.have} ${plural(I.need - I.have, ["ключ", "ключі", "ключів"])} — пройди уроки розділу` : "Спершу переможи боса попереднього розділу"}</b></div>${go ? `<div class="w3pa"><button class="btn small g" data-w3="talk">${IC.bug} До битви ${kb}</button></div>` : ""}`; }
   else if (near.kind === "school") el.innerHTML = `<div class="w3pt"><small>Школа · ${esc(misText(W.k).t)}</small><b>Коридор, клас інформатики й учні з дорученнями</b></div><div class="w3pa"><button class="btn small" data-w3="talk" style="--c:#5F3DC4;--ce:#3B1E8E">Увійти${kb}</button></div>`;
   else if (near.kind === "shop") el.innerHTML = `<div class="w3pt"><small>Магазин Біта · у гаманці ${wallet()} ${plural(wallet(), ["монета", "монети", "монет"])}</small><b>Кольори, сліди й аксесуари для Біта</b></div><div class="w3pa"><button class="btn small" data-w3="talk" style="--c:#7048E8;--ce:#5030B8">Відкрити ${kb}</button></div>`;
   else el.innerHTML = `<div class="w3pt"><small>Скриня дня</small><b>Відкривається правильною відповіддю. Усередині — 25 XP і 15 монет!</b></div><div class="w3pa"><button class="btn small y" data-w3="talk">Відкрити ${kb}</button></div>`;
@@ -7444,6 +7588,7 @@ function act3D() {
   else if (n.kind === "walker") npcTalk(n.o);
   else if (n.kind === "shop") { shopOpen3D(); W.nearKey = ""; }
   else if (n.kind === "school") location.hash = `#k${W.k}-svit`;
+  else if (n.kind === "bossgate") { const I = chInfo(W.k, n.g.n); if (I.state === "ready" || I.state === "done") location.hash = `#k${W.k}-boss-${n.g.n}`; }
   else if (n.kind === "chest" && W.qpool.length) dlgOpen(rnd(W.qpool), { title: "Скриня дня", mood: "happy", okText: "Скриню відкрито! +25 XP і 15 монет", onClose: ok => { if (ok) { store.set("chest", dayStr(new Date())); addXP(25); walletAdd(15); misEvent("chest", 1); chestOpen3(); burst3D(W.chest.x, 1.5, W.chest.z, ["#FFD43B", "#FFC21A", "#FF922B"]); W.nearKey = ""; } else msg3D("Спробуй ще — буде нове питання", ""); } });
 }
 function hubAnim(dt, now) {
@@ -7459,7 +7604,7 @@ function hubAnim(dt, now) {
     o.av.g.position.y = Math.abs(Math.sin(now * 2 + o.ph)) * .2; animAvatar(o.av, null, dt, now); o.sg.position.y = 3.4 + Math.sin(now * 2 + o.ph) * .15;
     if (d2 < 40) o.av.g.rotation.y += angDiff(Math.atan2(dx, dz), o.av.g.rotation.y) * Math.min(1, dt * 4);
   });
-  walkersTick(dt, now); secretsTick(dt, now); dayTick(dt, now);
+  walkersTick(dt, now); secretsTick(dt, now); dayTick(dt, now); hubMapTick(dt, now); guideTick(dt, now);
   goalHubAnim(dt, now); misHubAnim(dt, now);
   const c = W.chest;
   if (c) {
