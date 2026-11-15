@@ -1377,6 +1377,27 @@ body.w3d-on{overflow:hidden}
 .evday.open{opacity:1;border-color:#4DABF7;box-shadow:0 0 0 3px #4DABF755,0 4px 0 var(--line);animation:evpulse 1.6s infinite}
 .evday.got{opacity:1;border-color:var(--ok)}
 @keyframes evpulse{50%{box-shadow:0 0 0 6px #4DABF722,0 4px 0 var(--line)}}
+.trgrid{display:grid;grid-template-columns:minmax(0,320px) minmax(0,1fr);gap:16px;align-items:start;margin-top:14px}
+.tboard .trgrid{grid-template-columns:1fr}
+.trwrap{overflow:auto;border:2px solid var(--line);border-radius:14px;max-height:70vh}
+.trtab{border-collapse:separate;border-spacing:0;font-size:13px;min-width:100%}
+.trtab th,.trtab td{padding:6px 8px;border-bottom:1px solid var(--line);white-space:nowrap;text-align:left;background:var(--surface)}
+.trtab thead th{position:sticky;top:0;z-index:2;font-size:12px;color:var(--muted)}
+.trtab tbody th{position:sticky;left:0;z-index:1;min-width:150px}
+.trtab thead th:first-child{left:0;z-index:3}
+.trtab th small{margin-left:6px;color:var(--muted)}
+.trtab td.old{color:var(--bad);font-weight:800}
+.trtab td.c{min-width:30px;text-align:center;color:#fff;font-weight:800;font-size:11px;padding:6px 2px;border-left:1px solid var(--surface)}
+.trtab th.l{text-align:center;padding:6px 2px}
+.trweak{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:10px}
+.trw{display:flex;align-items:center;gap:10px;padding:10px 12px;text-decoration:none;color:var(--ink);border-color:var(--bad)}
+.trw .t{flex:1;min-width:0;font-weight:700;font-size:14px;line-height:1.25;overflow-wrap:anywhere}
+.trwn{flex:none;text-align:right;display:grid;max-width:130px}.trwn small{font-size:11px;color:var(--muted);font-weight:700;white-space:normal}
+.trgoal.done{border-color:var(--ok)}
+.tboard{font-size:120%}.tboard .filters{flex-wrap:wrap}
+.tboard .trtab{font-size:16px}.tboard .trtab td.c{min-width:38px;font-size:13px}
+@media(max-width:860px){.trgrid{grid-template-columns:1fr}}
+@media print{#top,.noprint,.foot{display:none!important}.trwrap{max-height:none;overflow:visible}body{background:#fff!important}}
 </style>
 
 <div id="app"></div>
@@ -1676,6 +1697,7 @@ function route() {
   else if (h === "live-host") { S.view = "livehost"; S.k = null; S.u = null; liveHostOpen(); }
   else if (h === "live-play") { S.view = "liveplay"; S.k = null; S.u = null; livePlayOpen(); }
   else if ((m = h.match(/^live(?:-(\d{5}))?$/))) { S.view = "live"; S.k = null; S.u = null; liveJoinRender(m[1]); }
+  else if (h === "vchytel") { S.view = "vchytel"; S.k = null; S.u = null; renderVchytel(); }
   else if (h === "podiya") { S.view = "podiya"; S.k = null; S.u = null; renderPodiya(); }
   else if (h === "bit") { S.view = "bit"; S.k = null; S.u = null; renderBit(); }
   else if (h === "profil") { S.view = "profile"; S.k = null; S.u = null; renderProfile(); }
@@ -1780,7 +1802,7 @@ function renderHome() {
       <div class="tile"><b>Ігри й словничок</b><p>Мемо, Ловець, Бліц, Склади слово, Змійка, Хрестики-нулики з Бітом, Мільйонер, Бос уроку і 3D-обби у Світі Біта. А Словничок Біта допоможе вивчити слова уроку.</p></div>
       <div class="tile"><b>Досвід і досягнення</b><p>За правильні відповіді — XP і нові рівні, за успіхи — значки й наряди для Біта. Помилки Біт збереже й повторить із тобою пізніше.</p></div>
     </div>
-    <div class="foot">Сікорський М. І. · за календарно-тематичним плануванням 2026/2027 н. р.</div>
+    <div class="foot">Сікорський М. І. · за календарно-тематичним плануванням 2026/2027 н. р. · <a href="#vchytel">Для вчителя</a></div>
   </div>`;
 }
 
@@ -3211,7 +3233,7 @@ function bkTile() {
   const last = store.get("bk", 0);
   return `<h2 class="sec">Збереження прогресу</h2>
     <div class="tile panel"><p class="note" style="margin:0 0 12px">Твій прогрес зберігається в цьому браузері. Щоб не втратити його (інший пристрій, очищення даних), збережи код або файл.${last ? ` Остання копія: <b>${fmtDay(last)}</b>.` : ""}</p>
-      <div class="row-actions" style="justify-content:flex-start"><button class="btn small" data-act="bksave">${IC.down} Зберегти прогрес</button><button class="btn ghost small" data-act="bkload">${IC.up} Відновити з коду</button></div></div>`;
+      <div class="row-actions" style="justify-content:flex-start"><button class="btn small" data-act="bksave">${IC.down} Зберегти прогрес</button><button class="btn ghost small" data-act="bkload">${IC.up} Відновити з коду</button><button class="btn ghost small" data-act="trmake">${IC.doc} Звіт для вчителя</button></div></div>`;
 }
 
 /* ---------- Мій Біт: заряд, модулі й стадії розвитку ---------- */
@@ -3331,6 +3353,112 @@ function evClick(a, el) {
     const e = EVENTS[0], i = +el.dataset.i, d = evData(e.id); if (!evActive(e) || d.cal.includes(i) || i > Math.floor((evNow() - e.from) / 864e5)) return true;
     d.cal.push(i); evSave(e.id, d); const g = evCalDay(i, e); if (g.coins) walletAdd(g.coins); beep("coin"); toast(`Подарунок: ${g.t}!`); if (g.f) evFlake(g.f, "cal"); renderPodiya();
   } else return false;
+  return true;
+}
+
+/* ---------- Панель вчителя: звіти учнів, теплова карта, слабкі теми й ціль класу ---------- */
+const TR = { k: 0, board: 0, msg: "", ok: 1 };
+const trLvl = m => m < 0 ? 0 : m < 45 ? 1 : m < 70 ? 2 : m < 88 ? 3 : 4;
+function trList() { return store.get("tr", []) || []; }
+function trPack() {
+  const c = {}; [2, 3, 4, 5, 6, 7, 8, 9].filter(k => DATA[k]).forEach(k => { const a = kmAll(k); if (a.some(x => x.s)) c[k] = { m: a.map(x => x.s ? x.s.m : -1), o: a.map(x => x.s ? x.s.open : 0), d: completedCount(k) }; });
+  const st = store.get("st", {}) || {}, body = JSON.stringify({ v: 1, n: (store.get("name", "") || "").trim(), t: Date.now(), xp: store.get("xp", 0), s: streakNow(), b: st.chdone || 0, cd: cardsCount(), c });
+  return "IQR1-" + hid(body).toUpperCase() + "-" + bkB64(body);
+}
+function trParse(code) {
+  const m = String(code || "").replace(/\s+/g, "").match(/^IQR1-([0-9A-Z]+)-([A-Za-z0-9_-]+)$/); if (!m) return { err: "Це не схоже на звіт учня (має починатися з IQR1-)" };
+  let body, j; try { body = bkFromB64(m[2]); j = JSON.parse(body); } catch (e) { return { err: "Звіт пошкоджений — скопійовано не повністю" }; }
+  if (hid(body).toUpperCase() !== m[1] || !j || typeof j.n !== "string" || !j.n.trim() || !j.c || typeof j.c !== "object") return { err: "Звіт пошкоджений або без імені учня" };
+  const c = {}; Object.keys(j.c).forEach(k => { const x = j.c[k]; if (DATA[k] && x && Array.isArray(x.m) && x.m.length === lessons(+k).length && x.m.every(v => typeof v === "number" && v >= -1 && v <= 100)) c[k] = { m: x.m, o: Array.isArray(x.o) ? x.o : [], d: +x.d || 0 }; });
+  if (!Object.keys(c).length) return { err: `Звіт «${j.n}» не підходить до цієї версії гри (інша кількість уроків)` };
+  return { r: { n: j.n.trim().slice(0, 60), t: +j.t || Date.now(), xp: +j.xp || 0, s: +j.s || 0, b: +j.b || 0, cd: +j.cd || 0, c } };
+}
+function trAdd(r) {
+  const a = trList(), id = hid(r.n.toLowerCase()), i = a.findIndex(x => x.id === id), old = i < 0 ? null : a[i];
+  if (old && r.t <= old.t) return "old";
+  const h = (old ? old.h : []).concat([{ t: r.t, xp: r.xp }]).slice(-40), rec = { id, n: r.n, t: r.t, xp: r.xp, s: r.s, b: r.b, cd: r.cd, c: r.c, h };
+  if (old) a[i] = rec; else a.push(rec); store.set("tr", a);
+  const g = store.get("tgoal", {}) || {}; Object.keys(r.c).forEach(k => { const G = g[k]; if (G && G.base && G.base[id] == null) G.base[id] = old ? old.xp : r.xp; }); store.set("tgoal", g);
+  return old ? "upd" : "new";
+}
+function trImport(text) {
+  const codes = String(text || "").match(/IQR1-[0-9A-Z]+-[A-Za-z0-9_-]+/g) || [], res = { new: 0, upd: 0, old: 0, bad: [] };
+  if (!codes.length) { TR.msg = "Не знайдено жодного звіту. Звіт починається з IQR1-"; TR.ok = 0; return; }
+  codes.forEach(c => { const p = trParse(c); if (p.err) res.bad.push(p.err); else res[trAdd(p.r)]++; });
+  TR.msg = `Додано: ${res.new}, оновлено: ${res.upd}${res.old ? `, вже були новішими: ${res.old}` : ""}${res.bad.length ? `. Помилки (${res.bad.length}): ${res.bad[0]}` : ""}`; TR.ok = res.bad.length ? 0 : 1;
+}
+function trWeek(s) { const cut = Date.now() - 7 * 864e5, past = s.h.filter(x => x.t <= cut).pop() || s.h[0]; return Math.max(0, s.xp - (past ? past.xp : s.xp)); }
+function trAvg(s, k) { const m = s.c[k].m.filter(v => v >= 0); return m.length ? Math.round(m.reduce((a, v) => a + v, 0) / m.length) : 0; }
+function trAgo(t) { const d = Math.floor((Date.now() - t) / 864e5); return d <= 0 ? "сьогодні" : d === 1 ? "вчора" : `${d} дн. тому`; }
+function trGoalHtml(k, list) {
+  const G = (store.get("tgoal", {}) || {})[k];
+  if (!G) return `<div class="tile panel trgoal"><b>Ціль класу</b><p class="note" style="margin:4px 0 10px">Скільки XP має набрати весь клас разом, починаючи з сьогодні. Прогрес оновлюється, коли учні надсилають нові звіти.</p>
+    <div class="row-actions" style="justify-content:flex-start;gap:8px"><input id="trgoal" type="number" min="100" step="100" placeholder="Напр. 5000" style="width:150px"><button class="btn small" data-act="trgoalset">Поставити ціль</button></div></div>`;
+  const gain = list.reduce((a, s) => a + Math.max(0, s.xp - (G.base[s.id] != null ? G.base[s.id] : s.xp)), 0), pct = Math.min(100, Math.round(gain / G.target * 100));
+  return `<div class="tile panel trgoal ${pct >= 100 ? "done" : ""}"><div class="bch"><b>Ціль класу${pct >= 100 ? " виконано!" : ""}</b><span>${fmtN(gain)} / ${fmtN(G.target)} XP</span></div><div class="bchbar" style="--p:${pct}"><i></i></div>
+    <p class="note" style="margin:8px 0 0">${pct >= 100 ? "Клас молодець! Можна ставити нову ціль." : `Залишилось ${fmtN(G.target - gain)} XP · від ${fmtDay(G.t)}`}</p>
+    <div class="row-actions noprint" style="justify-content:flex-start"><button class="btn ghost small" data-act="trgoalcancel">${pct >= 100 ? "Нова ціль" : "Скасувати ціль"}</button></div></div>`;
+}
+function renderVchytel() {
+  setClassColor(7); const all = trList(), ks = [2, 3, 4, 5, 6, 7, 8, 9].filter(k => all.some(s => s.c[k]));
+  if (!TR.k || !ks.includes(TR.k)) TR.k = ks.slice().sort((a, b) => all.filter(s => s.c[b]).length - all.filter(s => s.c[a]).length)[0] || 0;
+  const k = TR.k, list = k ? all.filter(s => s.c[k]).sort((a, b) => a.n.localeCompare(b.n, "uk")) : [], L = k ? lessons(k) : [];
+  const idx = []; if (k) L.forEach((l, i) => { if (list.some(s => s.c[k].m[i] >= 0)) idx.push(i); });
+  const tools = TR.board ? "" : `<div class="tile panel noprint"><b>Додати звіти учнів</b><p class="note" style="margin:4px 0 10px">Учень відкриває «Профіль → Звіт для вчителя», копіює код (або завантажує файл) і надсилає вам. Вставте коди сюди — по одному в рядок — або оберіть файли. Новий звіт того ж учня оновлює старий.</p>
+      <textarea id="trin" rows="3" placeholder="IQR1-…" spellcheck="false"></textarea><div style="margin-top:6px"><input type="file" id="trfiles" accept=".txt,text/plain" multiple aria-label="Файли зі звітами"></div>
+      <div class="msg ${TR.ok ? "ok" : "bad"}" id="trmsg" aria-live="polite">${esc(TR.msg)}</div>
+      <div class="row-actions" style="justify-content:flex-start"><button class="btn g small" data-act="trimport">Додати звіти</button>${all.length ? `<button class="btn ghost small" data-act="trcsv">Експорт CSV</button><button class="btn ghost small" data-act="trprint">${IC.print || ""} Друк</button><button class="btn ghost small" data-act="trclear">Видалити всіх</button>` : ""}</div></div>`;
+  let body = "";
+  if (!all.length) body = `<div class="empty">Звітів поки немає. Додайте перший звіт учня — і тут з’явиться карта класу.</div>`;
+  else {
+    const avg = Math.round(list.reduce((a, s) => a + trAvg(s, k), 0) / Math.max(1, list.length)), xpAvg = Math.round(list.reduce((a, s) => a + s.xp, 0) / Math.max(1, list.length)), week = list.reduce((a, s) => a + trWeek(s), 0);
+    const weak = idx.map(i => { const v = list.map(s => s.c[k].m[i]).filter(m => m >= 0), w = v.filter(m => m < 70).length; return { i, n: v.length, w, avg: Math.round(v.reduce((a, m) => a + m, 0) / v.length), open: list.reduce((a, s) => a + (s.c[k].o[i] || 0), 0) }; })
+      .filter(x => x.w > 0).sort((a, b) => b.w / b.n - a.w / a.n || a.avg - b.avg).slice(0, 6);
+    body = `<div class="rtiles rvstats"><div class="rtile" style="--c:#1C7ED6"><span>Учнів</span><b>${list.length}</b></div><div class="rtile" style="--c:#2FB457"><span>Засвоєння</span><b>${avg}%</b></div><div class="rtile" style="--c:var(--gold-edge)"><span>Середній XP</span><b>${fmtN(xpAvg)}</b></div><div class="rtile" style="--c:#8B5CF6"><span>XP за тиждень</span><b>+${fmtN(week)}</b></div></div>
+      ${trGoalHtml(k, list)}
+      <h2 class="sec">Що варто повторити з класом</h2>
+      ${weak.length ? `<div class="trweak">${weak.map(x => `<a class="tile trw" href="#k${k}-u${L[x.i].n}"><span class="chip">Урок ${L[x.i].n}</span><span class="t">${esc(cleanTopic(L[x.i].t))}</span><span class="trwn"><b>${x.w} з ${x.n}</b><small>слабко · середнє ${x.avg}%${x.open ? ` · помилок ${x.open}` : ""}</small></span></a>`).join("")}</div>` : `<p class="note">Слабких тем не видно — клас добре засвоює матеріал.</p>`}
+      <h2 class="sec">Карта класу</h2><div class="kmleg">${KM_NAME.map((n, i) => `<span><i style="background:${KM_COL[i]}"></i>${n}</span>`).join("")}</div>
+      <div class="trwrap"><table class="trtab"><thead><tr><th>Учень</th><th title="Середнє засвоєння">%</th><th>XP</th><th>Звіт</th>${TR.board ? "" : `<th class="noprint"></th>`}${idx.map(i => `<th class="l" title="${esc(cleanTopic(L[i].t))}">${L[i].n}</th>`).join("")}</tr></thead><tbody>
+      ${list.map(s => { const old = Date.now() - s.t > 14 * 864e5; return `<tr><th><b>${esc(s.n)}</b>${s.s ? `<small>🔥${s.s}</small>` : ""}</th><td>${trAvg(s, k)}%</td><td>${fmtN(s.xp)}</td><td class="${old ? "old" : ""}">${trAgo(s.t)}</td>${TR.board ? "" : `<td class="noprint"><button class="icon-btn" data-act="trdel" data-id="${s.id}" aria-label="Видалити звіт">${IC.x}</button></td>`}
+        ${idx.map(i => { const m = s.c[k].m[i], o = s.c[k].o[i] || 0; return `<td class="c" style="background:${KM_COL[trLvl(m)]}${m < 0 ? "33" : ""}" title="Урок ${L[i].n}${m >= 0 ? " · " + m + "%" : " · не грав"}${o ? " · помилок " + o : ""}">${m >= 0 ? m : ""}</td>`; }).join("")}</tr>`; }).join("")}</tbody></table></div>`;
+  }
+  app.innerHTML = `<div class="wrap ${TR.board ? "tboard" : ""}"><div class="hero" style="grid-template-columns:1fr;padding-bottom:6px"><div><h1>Панель вчителя</h1><p>Карта знань класу за звітами учнів: хто й що засвоїв, які теми варто повторити, скільки XP набрав клас. Дані зберігаються лише на цьому пристрої.</p></div></div>
+    ${ks.length ? `<div class="filters noprint"><div class="seg">${ks.map(x => `<button data-act="trk" data-k="${x}" class="${x === k ? "on" : ""}" style="flex:none">${x} кл.</button>`).join("")}</div><span class="spacer"></span><button class="btn ghost small" data-act="trboard">${TR.board ? "Звичайний вигляд" : "На дошку"}</button></div>` : ""}
+    <div class="trgrid">${tools}<div>${body}</div></div><div class="navrow noprint"><a class="btn ghost small" href="#">← На головну</a></div></div>`;
+  const fi = document.getElementById("trfiles");
+  if (fi) fi.onchange = async () => { let t = ""; for (const f of fi.files) t += (await f.text()) + "\n"; trImport(t); renderVchytel(); };
+}
+function trOpenMake() {
+  const name = (store.get("name", "") || "").trim();
+  if (!name) { modal(`<h3 style="margin:0 0 6px">Звіт для вчителя</h3><p class="note">Щоб учитель знав, чий це звіт, вкажи прізвище та ім’я.</p><div class="field"><input id="trname" maxlength="40" autocomplete="name" placeholder="Прізвище та ім’я"></div><div class="row-actions"><button class="btn ghost" data-act="close">Скасувати</button><button class="btn" data-act="trnamego">Далі</button></div>`); return; }
+  const code = trPack();
+  modal(`<h3 style="margin:0 0 6px">Звіт для вчителя</h3><p class="note" style="margin:0 0 10px">У звіті: ім’я «${esc(name)}», XP, серія днів і те, наскільки добре засвоєно кожен урок. Надішли код або файл учителю.</p>
+    <textarea id="trout" readonly rows="5" onclick="this.select()">${code}</textarea>
+    <div class="row-actions"><button class="btn ghost" data-act="close">Закрити</button><button class="btn ghost" data-act="trdl">${IC.down} Файл</button><button class="btn" data-act="trcopy">Скопіювати код</button></div>`);
+}
+function trCsv(k) {
+  const L = lessons(k), list = trList().filter(s => s.c[k]).sort((a, b) => a.n.localeCompare(b.n, "uk")), q = v => `"${String(v).replace(/"/g, '""')}"`;
+  const rows = [["Учень", "XP", "Серія днів", "Боси", "Картки", "Засвоєння %", "Звіт від", ...L.map(l => "Урок " + l.n)].map(q).join(";")];
+  list.forEach(s => rows.push([s.n, s.xp, s.s, s.b, s.cd, trAvg(s, k), dayStr(new Date(s.t)), ...s.c[k].m.map(m => m >= 0 ? m : "")].map(q).join(";")));
+  return "﻿" + rows.join("\r\n");
+}
+function trDownload(text, name) { try { const a = document.createElement("a"); a.href = URL.createObjectURL(new Blob([text], { type: "text/plain;charset=utf-8" })); a.download = name; document.body.appendChild(a); a.click(); setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 500); } catch (e) { toast("Не вдалося створити файл"); } }
+function trClick(a, el) {
+  if (a === "trmake") trOpenMake();
+  else if (a === "trnamego") { const v = ((document.getElementById("trname") || {}).value || "").trim(); if (!v) return true; store.set("name", v); store.set("asked", 1); renderTop(); trOpenMake(); }
+  else if (a === "trcopy") { const t = document.getElementById("trout"); (async () => { try { await navigator.clipboard.writeText(t.value); el.textContent = "Скопійовано"; } catch (e) { t.select(); try { document.execCommand("copy"); el.textContent = "Скопійовано"; } catch (e2) {} } })(); }
+  else if (a === "trdl") { const nm = (store.get("name", "") || "uchen").replace(/[^A-Za-zА-Яа-яІіЇїЄєҐґ0-9]+/g, "-").slice(0, 24); trDownload((document.getElementById("trout") || {}).value || trPack(), `zvit-${nm}-${dayStr(new Date())}.txt`); }
+  else if (a === "trimport") { trImport((document.getElementById("trin") || {}).value); renderVchytel(); }
+  else if (a === "trk") { TR.k = +el.dataset.k; renderVchytel(); }
+  else if (a === "trboard") { TR.board = TR.board ? 0 : 1; renderVchytel(); }
+  else if (a === "trdel") { store.set("tr", trList().filter(s => s.id !== el.dataset.id)); renderVchytel(); }
+  else if (a === "trclear") { if (el.dataset.sure) { store.set("tr", []); store.set("tgoal", {}); renderVchytel(); } else { el.dataset.sure = 1; el.textContent = "Точно видалити?"; } }
+  else if (a === "trcsv") trDownload(trCsv(TR.k), `klas-${TR.k}-${dayStr(new Date())}.csv`);
+  else if (a === "trprint") window.print();
+  else if (a === "trgoalset") { const v = +((document.getElementById("trgoal") || {}).value || 0); if (!(v >= 100)) { toast("Вкажи ціль від 100 XP"); return true; } const g = store.get("tgoal", {}) || {}, base = {}; trList().filter(s => s.c[TR.k]).forEach(s => { base[s.id] = s.xp; }); g[TR.k] = { target: Math.round(v), t: Date.now(), base }; store.set("tgoal", g); renderVchytel(); }
+  else if (a === "trgoalcancel") { const g = store.get("tgoal", {}) || {}; delete g[TR.k]; store.set("tgoal", g); renderVchytel(); }
+  else return false;
   return true;
 }
 
@@ -9803,7 +9931,7 @@ document.addEventListener("click", async e => {
   if (kodClick(a, el)) return;
   if (pyClick(a, el)) return;
   if (shopClick(a, el)) return;
-  if (tuClick(a, el) || labClick(a, el) || mkClick(a, el) || liveClick(a, el) || bkClick(a, el) || ghClick(a, el) || storyClick(a, el) || bitClick(a, el) || evClick(a, el)) return;
+  if (tuClick(a, el) || labClick(a, el) || mkClick(a, el) || liveClick(a, el) || bkClick(a, el) || ghClick(a, el) || storyClick(a, el) || bitClick(a, el) || evClick(a, el) || trClick(a, el)) return;
   if (a === "mapagain") { S.view = "map"; open3D("obby"); return; }
   if (a === "klagain") { renderKlava(KLS.i); return; }
   if (a === "metagain") { renderMeteor(); return; }
