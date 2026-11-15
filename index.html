@@ -5470,7 +5470,7 @@ function buildBoss() {
   B.haz = [[-3.45, .9, 7.2], [3.45, 1.15, 7.2]].map(([z, sp, amp], i) => { const b = box3(0, .5, z, 1.1, 1.1, 1.1, "#FF3B1F", "lava", { ox: 0, oz: z, amp, sp, ph: i * 3, t: 0, axis: "x", dx: 0, dz: 0, dyn: true, off: true }); b.m.visible = false; W.movers.push(b); return b; });
   W.cp = new THREE.Vector3(0, 0, -2.4); W.p.pos.copy(W.cp); W.yaw = 0; W.pitch = .17; W.dist = innerWidth < innerHeight * .9 ? 21 : 15; W.killY = -9;
   W.mtick = bossTick; W.manim = bossAnim;
-  W.msub = () => `${D.n} · ${"♥".repeat(Math.max(0, B.lives))}${"♡".repeat(3 - Math.max(0, B.lives))}`;
+  W.msub = () => `${D.n} · ${"♥".repeat(clamp(B.lives, 0, 3))}${"♡".repeat(3 - clamp(B.lives, 0, 3))}`;
   W.mstats = () => [["Удари", B.hits, D.col], ["Життя", `${Math.max(0, B.lives)} з 3`, "var(--bad)"]];
   hud3D();
 }
