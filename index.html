@@ -3259,13 +3259,14 @@ const ACH = [
   { id: "boss1", t: "Ловець вірусів", d: "Переможи першого боса в історії", i: "bug", c: "#7A1FA2", v: s => s.chdone || 0, n: 1 },
   { id: "boss4", t: "Захисник школи", d: "Переможи чотирьох босів історії", i: "trophy", c: "#E0A100", v: s => s.chdone || 0, n: 4 },
   { id: "nywiz", t: "Новорічний чарівник", d: "Збери 50 сніжинок у Новорічній пригоді", i: "gfx", c: "#4DABF7", v: s => s.nyf || 0, n: 50 },
+  { id: "secrets", t: "Шукач секретів", d: "Знайди всі 8 секретів у Світі класу", i: "diamond", c: "#7048E8", v: s => s.secrets || 0, n: 8 },
   { id: "arcade", t: "Гравець на всі руки", d: "Зіграй в усі 8 міні-ігор", i: "pad", c: "#5F3DC4", v: s => s.arcade || 0, n: 8 }
 ];
 function achStats() {
   const st = store.get("st", {}) || {}, best = store.get("best", {}), gl = store.get("gl", {});
   return { games: 0, combo: 0, memo3: 0, blitz: 0, rv: 0, rvDone: 0, boss: 0, milWin: 0, obby: 0, ...st,
     stars3: Object.values(best).filter(b => b.pct >= 90).length, streak: streakNow(), pr: Object.keys(store.get("prx", {})).length,
-    words: Object.values(gl).reduce((a, v) => a + v.length, 0), kod: Object.keys(store.get("kod", {}) || {}).length, tu: Object.keys(store.get("tu", {}) || {}).length, lab: labCount(), mk: (store.get("mkver", []) || []).length, klava: Object.keys(store.get("klava", {}) || {}).length, py: Object.keys(store.get("py", {}) || {}).length, cpm: 0, ...{ cpm: st.cpm || 0 }, lvl: levelOf(store.get("xp", 0)), cards: cardsCount(), cardsL: cardsLeg(), nyf: nyFlakes() };
+    words: Object.values(gl).reduce((a, v) => a + v.length, 0), kod: Object.keys(store.get("kod", {}) || {}).length, tu: Object.keys(store.get("tu", {}) || {}).length, lab: labCount(), mk: (store.get("mkver", []) || []).length, klava: Object.keys(store.get("klava", {}) || {}).length, py: Object.keys(store.get("py", {}) || {}).length, cpm: 0, ...{ cpm: st.cpm || 0 }, lvl: levelOf(store.get("xp", 0)), cards: cardsCount(), cardsL: cardsLeg(), nyf: nyFlakes(), secrets: secMax() };
 }
 function stat(key, v, max) { const st = store.get("st", {}) || {}; st[key] = max ? Math.max(st[key] || 0, v) : (st[key] || 0) + v; store.set("st", st); if (!max) evHook(key, v); achCheck();
   if (key === "games") questEvent("game", v); else if (key === "combo" && v >= 5) questEvent("combo5", 1); else if (key === "obby") questEvent("obby", v); }
@@ -6774,7 +6775,7 @@ function clock3(x, y, z, size, ry) {
 /* вікно з рамою: ax = 0 — на фасаді (дивиться на +z), ±1 — на бічній стіні */
 function win3(x, y, z, w, h, lit, ax) {
   const P = (du, dy, ww, hh, out, col, o) => ax ? dbox(x + ax * out, y + dy, z + du, .06, hh, ww, col, o) : dbox(x + du, y + dy, z + out, ww, hh, .06, col, o);
-  P(0, 0, w, h, 0, lit ? "#FFE9A8" : "#BFE3FF", { basic: true, fx: "" });
+  P(0, 0, w, h, 0, lit || W.phase === "night" ? "#FFE9A8" : "#BFE3FF", { basic: true, fx: "" });
   const L = { lod: 1, fx: "", cast: false };
   P(0, h / 2, w + .2, .1, .03, "#FFFFFF", L); P(0, -h / 2, w + .2, .1, .03, "#FFFFFF", L); P(-w / 2, 0, .1, h, .03, "#FFFFFF", L); P(w / 2, 0, .1, h, .03, "#FFFFFF", L); P(0, 0, .07, h, .03, "#FFFFFF", L); P(0, h * .16, w, .07, .03, "#FFFFFF", L);
   P(0, -h / 2 - .1, w + .36, .1, .08, "#C9CED6", { lod: 1, cast: false });
@@ -6864,6 +6865,68 @@ function court3(cx, cz) {
     dbox(x - s * 3.2, .066, cz, 3.6, .012, .1, "#FFFFFF", { fx: "", cast: false, lod: 1 }); });
   bench3(cx - 3, cz - 4.7, false); bench3(cx + 3, cz - 4.7, false);
 }
+/* ================= Секрети Світу класу, час доби: день · сутінки · ніч ================= */
+const SEC_N = 8;
+function secData(k) { return ((store.get("secrets", {}) || {})[k]) || {}; }
+function secCount(k) { return Object.keys(secData(k)).length; }
+function secMax() { return Math.max(0, ...Object.values(store.get("secrets", {}) || {}).map(o => Object.keys(o).length)); }
+/* зареєструвати кристал у сцені двору (кожен секрет — раз на клас) */
+function secret3(id, x, y, z) {
+  W.secrets = W.secrets || []; if (secData(W.k)[id] || W.secrets.some(s => s.id === id)) return;
+  const m = new THREE.Mesh(new THREE.OctahedronGeometry(.46, 0), M3("#B197FC", { basic: true })); m.position.set(x, y, z); m.scale.y = 1.35; W.scene.add(m);
+  const gl = fxSprite(W.dotTex, "#B197FC", true, .75); gl.position.set(x, y, z); gl.scale.setScalar(2.6); W.scene.add(gl);
+  W.secrets.push({ id, x, y, z, m, gl, ph: Math.random() * 6, hint: 0 });
+}
+function secChip() {
+  const el = document.getElementById("w3sec"), n = secCount(W.k);
+  if (el) { el.querySelector("b").textContent = n + "/" + SEC_N; return; }
+  const c = document.getElementById("w3coins"); if (!c || !c.parentNode) return; const e = document.createElement("span"); e.className = "w3chip"; e.id = "w3sec"; e.title = "Секрети Світу"; e.innerHTML = `<span style="color:#B197FC;font-size:15px">✦</span><b>${n}/${SEC_N}</b>`; c.parentNode.insertBefore(e, c);
+}
+function secretsTick(dt, now) {
+  const S3 = W.secrets; if (!S3 || !S3.length) return; const p = W.p.pos;
+  for (let i = S3.length - 1; i >= 0; i--) {
+    const s = S3[i]; s.m.rotation.y += dt * 1.6; const b = Math.sin(now * 2 + s.ph) * .15; s.m.position.y = s.y + b; s.gl.position.y = s.y + b; s.gl.material.opacity = .55 + Math.sin(now * 3 + s.ph) * .2;
+    const d = Math.hypot(p.x - s.x, p.z - s.z);
+    if (d < 1.4 && Math.abs(p.y + 1 - s.y) < 2.1) { secFound(s); S3.splice(i, 1); continue; }
+    if (d < 11 && now > s.hint) { s.hint = now + 25; msg3D("✦ Тут щось блищить…", ""); sparkle3(s.x, s.y, s.z, "#D0BFFF", 6); }
+  }
+}
+function secFound(s) {
+  W.scene.remove(s.m); W.scene.remove(s.gl); const all = store.get("secrets", {}) || {}, mine = all[W.k] || (all[W.k] = {}); mine[s.id] = Date.now(); store.set("secrets", all);
+  const n = Object.keys(mine).length; sparkle3(s.x, s.y, s.z, "#D0BFFF", 16); confetti3(s.x, s.y, s.z, ["#B197FC", "#FFFFFF", "#FFD43B"], 20); beep(n === SEC_N ? "win" : "coin"); addXP(5); walletAdd(3); secChip(); achCheck();
+  msg3D(n === SEC_N ? "Усі секрети знайдено!" : `Секрет ${n} з ${SEC_N}!`, "ok");
+  const done = store.get("secdone", {}) || {}; if (n >= SEC_N && !done[W.k]) { done[W.k] = 1; store.set("secdone", done); ownGive("t:rainbow"); addXP(60); walletAdd(50); popup(`<span class="badge on" style="--bc:#7048E8">${IC.diamond}</span><div><small>Усі секрети Світу класу</small><b>Слід «Веселка» + 50 монет</b>Шукач секретів — молодець!</div>`); }
+}
+/* ---- час доби ---- */
+function dayPhase() { const o = store.get("hour", ""), h = o !== "" && o != null ? +o : new Date().getHours(); return h >= 21 || h < 6 ? "night" : h >= 18 || (h >= 6 && h < 8) ? "dusk" : "day"; }
+function dayApply() {
+  const ph = W.phase = dayPhase(); if (ph === "day") return;
+  const night = ph === "night", C = night ? { top: "#050B22", hz: "#1B2A5C", fog: "#0F1A3D", near: 38, far: 150, hemi: ["#7F94E8", "#1A2140", .42], sun: ["#8FA8FF", .34], water: .42 } : { top: "#3C4A9A", hz: "#FFB07A", fog: "#E8A585", near: 50, far: 190, hemi: ["#FFD0B0", "#5C4A66", .5], sun: ["#FFB36B", .55], water: .7 };
+  if (W.sky) { W.sky.material.uniforms.top.value.set(C.top); W.sky.material.uniforms.hz.value.set(C.hz); W.sky.material.uniforms.sun = { value: night ? new THREE.Vector3(0, -1, 0) : new THREE.Vector3(.7, .1, -.3).normalize() }; }
+  W.scene.background.set(C.fog); W.scene.fog.color.set(C.fog); W.scene.fog.near = C.near; W.scene.fog.far = C.far; W.fogFar = C.far;
+  if (W.hemi) { W.hemi.color.copy(lin(C.hemi[0])); W.hemi.groundColor.copy(lin(C.hemi[1])); W.hemi.intensity = C.hemi[2]; } W.sun.color.copy(lin(C.sun[0])); W.sun.intensity = C.sun[1]; W.dayWater = C.water;
+}
+function dayExtras() {
+  const ph = W.phase; if (!ph || ph === "day") return; const night = ph === "night", D = W.deco;
+  if (W.water && W.dayWater) [W.water.userData.full, W.water.userData.lite].forEach(m => m.color.multiplyScalar(W.dayWater));
+  if (W.clouds) { W.clouds.material.color.copy(lin(night ? "#3A4A7A" : "#F0B898")); W.clouds.material.emissive.copy(lin(night ? "#0B1030" : "#7A5A66")); }
+  const lamps = W.lamps || [];
+  if (lamps.length) { const pos = new Float32Array(lamps.length * 3); lamps.forEach((l, i) => { pos[i * 3] = l[0]; pos[i * 3 + 1] = l[1] + .1; pos[i * 3 + 2] = l[2]; }); const g = new THREE.BufferGeometry(); g.setAttribute("position", new THREE.BufferAttribute(pos, 3));
+    const pts = new THREE.Points(g, new THREE.PointsMaterial({ map: W.dotTex, color: 0xFFE08A, size: 5, transparent: true, opacity: .9, depthWrite: false, blending: THREE.AdditiveBlending })); pts.frustumCulled = false; W.scene.add(pts); D.push(pts); }
+  if (night) {
+    const n = 360, sp = new Float32Array(n * 3); for (let i = 0; i < n; i++) { const u = .05 + Math.random() * .95, a = Math.random() * 6.283, r = 170, s = Math.sqrt(1 - u * u); sp[i * 3] = Math.cos(a) * s * r; sp[i * 3 + 1] = u * r; sp[i * 3 + 2] = Math.sin(a) * s * r; }
+    const g = new THREE.BufferGeometry(); g.setAttribute("position", new THREE.BufferAttribute(sp, 3)); const st = new THREE.Points(g, new THREE.PointsMaterial({ color: 0xFFFFFF, size: 1.2, sizeAttenuation: false, fog: false, depthWrite: false })); st.frustumCulled = false; W.scene.add(st); D.push(st); W.stars = st;
+    const moon = fxSprite(W.dotTex, "#EAF2FF", false, 1); moon.scale.setScalar(16); moon.position.set(-90, 95, 120); moon.material.fog = false; W.scene.add(moon); D.push(moon); W.moon = moon;
+    const fn = 40, fp = new Float32Array(fn * 3), base = []; const P = W.p.pos; for (let i = 0; i < fn; i++) { const b = [(Math.random() - .5) * 90, .6 + Math.random() * 1.8, -10 + Math.random() * 90, Math.random() * 6]; base.push(b); fp[i * 3] = b[0]; fp[i * 3 + 1] = b[1]; fp[i * 3 + 2] = b[2]; }
+    const fg = new THREE.BufferGeometry(); fg.setAttribute("position", new THREE.BufferAttribute(fp, 3)); const ff = new THREE.Points(fg, new THREE.PointsMaterial({ map: W.dotTex, color: 0xCFFF6B, size: .9, transparent: true, opacity: .95, depthWrite: false, blending: THREE.AdditiveBlending })); ff.frustumCulled = false; W.scene.add(ff); D.push(ff); W.fireflies = { ff, base };
+  }
+  setTimeout(() => { if (W && W.mode === "hub") msg3D(night ? "Настала ніч — на подвір’ї з’явилися світлячки" : "Сутінки у Світі класу", ""); }, 1500);
+}
+function dayTick(dt, now) {
+  const F = W.fireflies; if (!F || !F.ff.visible) return; const a = F.ff.geometry.attributes.position;
+  F.base.forEach((b, i) => { a.array[i * 3] = b[0] + Math.sin(now * .6 + b[3]) * 3; a.array[i * 3 + 1] = b[1] + Math.sin(now * 1.3 + b[3] * 2) * .5; a.array[i * 3 + 2] = b[2] + Math.cos(now * .5 + b[3]) * 3; }); a.needsUpdate = true;
+}
+
 function playground3(cx, cz) {
   W.noTree.push([cx, cz, 8]); const L1 = { lod: 1 };
   dbox(cx, .025, cz, 14, .05, 10, "#E3C98F", { fx: "n", cast: false });
@@ -6877,7 +6940,7 @@ function playground3(cx, cz) {
   [[-.78, -.78], [.78, -.78], [-.78, .78], [.78, .78]].forEach(([dx, dz]) => dbox(gx + dx, 2.3, gz + dz, .12, 1.4, .12, "#E03131", L1)); shp("pyr", gx, 3.42, gz, 2.2, .9, 2.2, "#E03131");
   dbox(gx, .86, gz + 2.35, 1.1, .12, 3.6, "#E03131", { r: [.44, 0, 0] }); [-.58, .58].forEach(dx => dbox(gx + dx, .98, gz + 2.35, .08, .3, 3.6, "#C92A2A", { r: [.44, 0, 0], lod: 1 }));
   box3(gx, .6, gz + 1.3, 1.1, 1.2, .9, null); box3(gx, .4, gz + 2.2, 1.1, .8, .9, null); box3(gx, .2, gz + 3.1, 1.1, .4, .9, null);
-  xcoin("pg", gx, 2.7, gz);
+  xcoin("pg", gx, 2.7, gz); secret3("slide", gx, 3.7, gz);
   // гойдалка
   const sx = cx - 1, sz = cz - 3.4;
   [-1.4, 1.4].forEach(dx => { dbox(sx + dx, 1.3, sz, .14, 2.6, .14, "#1C7ED6"); box3(sx + dx, 1.3, sz, .2, 2.6, .2, null); }); dbox(sx, 2.62, sz, 3, .14, .14, "#1C7ED6");
@@ -6924,7 +6987,7 @@ function garden3(cx, cz, rng) {
   // опудало
   const ox = cx + 2.6, oz = cz - 1.6; shp("cyl", ox, 1, oz, .1, 2, .1, "#7A4B2A"); dbox(ox, 1.5, oz, 1.6, .1, .1, "#7A4B2A", L1); dbox(ox, 1.35, oz, .6, .7, .26, "#E64980", L1);
   shp("sph", ox, 2.12, oz, .44, .44, .44, "#F3D9A4", L1); shp("cone", ox, 2.5, oz, .7, .5, .7, "#8D5A2B", L1); shp("cyl", ox, 2.28, oz, .9, .04, .9, "#8D5A2B", L1); box3(ox, 1, oz, .3, 2, .3, null);
-  well3(cx + 2.8, cz + 2.2);
+  well3(cx + 2.8, cz + 2.2); secret3("garden", cx + 3.9, 1.0, cz + 2.3);
   // лійка й ящик
   dbox(cx + .9, .22, cz + 3.1, .7, .44, .5, "#C9A26B", L1); shp("cyl", cx - .3, .24, cz + 3.2, .36, .44, .36, "#2F9E8F", L1);
 }
@@ -6960,7 +7023,7 @@ function stones3(cx, cz, rng) {
   for (let i = 0; i < 8; i++) { const a = i / 8 * 6.283 + .39, x = cx + Math.cos(a) * 3, z = cz + Math.sin(a) * 3, h = 1.7 + rng() * 1.3;
     dbox(x, h / 2, z, .8, h, .55, "#8E99A6", { r: [0, -a, (rng() - .5) * .16], fx: "nb" }); if (i % 2 === 0) dbox(x, h + .1, z, 1.1, .24, .76, "#7B8794", { r: [0, -a, 0], lod: 1 }); box3(x, h / 2, z, .6, h, .6, null); }
   box3(cx, .35, cz, 1.2, .7, 1.2, "#9AA5B1", "solid", { fx: "nb" }); dbox(cx, .715, cz, .8, .03, .8, "#62F2C6", { basic: true, fx: "" });
-  xcoin("st" + Math.round(cz), cx, 1.8, cz);
+  xcoin("st" + Math.round(cz), cx, 1.8, cz); secret3("stones", cx, 2.7, cz);
   const gl = fxSprite(W.dotTex, "#62F2C6", true, .5); gl.position.set(cx, 1.1, cz); gl.scale.setScalar(2.6); W.scene.add(gl); W.deco.push(gl);
   W.anim.push((dt, now) => { gl.material.opacity = .35 + Math.sin(now * 2.2) * .18; });
 }
@@ -6972,7 +7035,7 @@ function tower3(cx, cz) {
   dbox(cx, 1.5, cz + 1.1, 2.4, .12, .1, WD2, { r: [0, 0, .75], lod: 1 }); dbox(cx, 1.5, cz - 1.1, 2.4, .12, .1, WD2, { r: [0, 0, -.75], lod: 1 }); dbox(cx + 1.1, 1.5, cz, .1, .12, 2.4, WD2, { r: [.75, 0, 0], lod: 1 });
   [[0, 1.24, 2.6, .08], [0, -1.24, 2.6, .08], [1.24, 0, .08, 2.6]].forEach(([dx, dz, w, d]) => dbox(cx + dx, 3.95, cz + dz, w, .1, d, WD2, L1));
   shp("pyr", cx, 5.75, cz, 3.5, 1.2, 3.5, "#8E2A20"); shp("cyl", cx, 6.7, cz, .06, .9, .06, "#495057", L1); dbox(cx + .32, 6.95, cz, .6, .34, .03, "#FFD43B", { fx: "", lod: 1 });
-  xcoin("tw" + Math.round(cz) + "a", cx - .5, 4.3, cz - .3); xcoin("tw" + Math.round(cz) + "b", cx + .6, 4.3, cz + .4);
+  xcoin("tw" + Math.round(cz) + "a", cx - .5, 4.3, cz - .3); xcoin("tw" + Math.round(cz) + "b", cx + .6, 4.3, cz + .4); secret3("tower", cx, 5.0, cz + .1);
 }
 function picnic3(cx, cz, rng) {
   W.noTree.push([cx, cz, 4.2]); const L1 = { lod: 1 };
@@ -7027,7 +7090,7 @@ function treehouse3(x, z) {
   [[-1.7, -1.7], [1.7, -1.7], [-1.7, 1.7], [1.7, 1.7]].forEach(([dx, dz]) => dbox(x + dx, 3.15, z + dz, .14, .9, .14, WD2, L1));
   dbox(x - 1, 3.2, z - 1, 1.3, 1, 1.3, "#C08552"); shp("pyr", x - 1, 4.05, z - 1, 1.8, .7, 1.8, "#8E2A20"); dbox(x - .34, 3.1, z - 1, .04, .7, .5, "#3D2A14", { fx: "", lod: 1 });
   dbox(x + 1.5, 3.3, z + 1.5, .22, .3, .22, "#FFE08A", { basic: true, fx: "", lod: 1 });
-  xcoin("th1", x + .6, 3.8, z + .9); xcoin("th2", x + .9, 3.8, z - .9);
+  xcoin("th1", x + .6, 3.8, z + .9); xcoin("th2", x + .9, 3.8, z - .9); secret3("tree", x - .4, 4.9, z);
 }
 function boat3(x, z, ry, sail) {
   const g = new THREE.Group(); g.position.set(x, W.waterY + .1, z); g.rotation.y = ry; W.scene.add(g); W.deco.push(g);
@@ -7044,7 +7107,7 @@ function pier3(x0, z, dir) {
   [[-2.4, 1], [2.4, 1], [-2.4, -1], [2.4, -1]].forEach(([dz, s]) => { shp("cyl", hx + dir * s * 1.45, .1, z + dz, .3, 1.6, .3, "#7A4B2A"); shp("sph", hx + dir * s * 1.45, .95, z + dz, .34, .2, .34, "#F8F9FA", L1); });
   shp("cyl", hx + dir * 1.3, 1.3, z, .1, 2.6, .1, "#3D4A66"); dbox(hx + dir * 1.3, 2.7, z, .34, .4, .34, "#FFE08A", { basic: true, fx: "" });
   shp("cyl", hx - dir * .9, .5, z + 1.8, .8, 1, .8, "#8B5E3C", L1); dbox(hx - dir * .9, .3, z - 1.8, .6, .6, .6, "#C9A26B", L1);
-  for (let i = 0; i < 3; i++) xcoin("pier" + i, x0 + dir * (3 + i * 3.4), 1.1, z); xcoin("pier3", hx, 1.1, z + 1.2);
+  for (let i = 0; i < 3; i++) xcoin("pier" + i, x0 + dir * (3 + i * 3.4), 1.1, z); xcoin("pier3", hx, 1.1, z + 1.2); secret3("pier", hx + dir * 1.1, 1.7, z - 1.3);
   boat3(hx + dir * .2, z - 4.1, dir * 1.5708, null);
 }
 function lighthouse3(x0, z, rng) {
@@ -7061,7 +7124,7 @@ function lighthouse3(x0, z, rng) {
   [0, Math.PI].forEach(a => { const p = new THREE.Mesh(new THREE.PlaneGeometry(16, 1.1), bmat); p.position.set(Math.cos(a) * 8.6, 0, -Math.sin(a) * 8.6); p.rotation.y = a; bm.add(p); const q = p.clone(); q.rotation.x = Math.PI / 2; bm.add(q); });
   const gl = fxSprite(W.dotTex, "#FFE9A8", true, .7); gl.position.set(ix, 7.9, z); gl.scale.setScalar(5); W.scene.add(gl);
   W.anim.push((dt, now) => { bm.rotation.y += dt * .6; gl.material.opacity = .55 + Math.sin(now * 3) * .12; });
-  [[-2.3, -2.3], [2.3, -2.3], [-2.3, 2.3], [2.3, 2.3]].forEach(([dx, dz], i) => xcoin("lh" + i, ix + dx, 1.1, z + dz));
+  [[-2.3, -2.3], [2.3, -2.3], [-2.3, 2.3], [2.3, 2.3]].forEach(([dx, dz], i) => xcoin("lh" + i, ix + dx, 1.1, z + dz)); secret3("light", ix - 3.4, 1.7, z);
   [[-2.9, .4], [2.6, 1.2], [.3, -3]].forEach(([dx, dz]) => { const s = .5 + rng() * .5; shp("rock", ix + dx, s * .3, z + dz, s, s * .7, s, "#9AA5B1", { ry: rng() * 6, lod: 1 }); });
   trees3([[ix - .4, 0, z + 2.7, .8, 1]], true, rng, false); boat3(ix + 7.4, z - 4.2, .6, null);
 }
@@ -7253,7 +7316,7 @@ function buildHub() {
   }
   flat(0, -9.5, 2.8, 12);
   goalHub();
-  const pads = [], swl = []; let spawn = null;
+  W.phase = null; dayApply(); const pads = [], swl = []; let spawn = null;
   ls.forEach((l, i) => {
     const r = Math.floor(i / C), c = i % C, cc = r % 2 ? C - 1 - c : c, px = -half + cc * SX, pz = r * SZ, done = best[`${k}-${l.n}`], games = hasGames(k, l), isNext = nl && nl.n === l.n;
     const col = done ? "#FFBF1F" : l.r ? "#8D6E63" : games ? COLORS[k] : "#ADB5BD", trim = mix(col, "#000000", .28);
@@ -7300,7 +7363,7 @@ function buildHub() {
   W.deco.push(inst3(new THREE.DodecahedronGeometry(1, 0), flatMat(), rk, ["#9AA5B1", "#8492A0", "#B0B8C2"], rng, true));
   for (let r = 0; r < rows; r++) for (let c = 0; c < C - 1; c++) {
     const x = -half + c * SX + SX / 2, z = roadZ(r) - 1.85; if ((r === 0 && Math.abs(x) < 2) || Math.hypot(x - spawn.x, z - spawn.z) < 1.5 || Math.hypot(x - chX, z - chZ) < 2.6 || Math.hypot(x - shX, z - shZ) < 2.8) continue;
-    box3(x, 1.2, z, .16, 2.4, .16, "#3D4A66", "deco"); box3(x, 2.62, z, .44, .5, .44, "#FFE08A", "deco", { basic: true, fx: "" }); box3(x, 2.94, z, .6, .14, .6, "#2B3550", "deco"); box3(x, 1.2, z, .3, 2.4, .3, null);
+    box3(x, 1.2, z, .16, 2.4, .16, "#3D4A66", "deco"); box3(x, 2.62, z, .44, .5, .44, "#FFE08A", "deco", { basic: true, fx: "" }); (W.lamps = W.lamps || []).push([x, 2.62, z]); box3(x, 2.94, z, .6, .14, .6, "#2B3550", "deco"); box3(x, 1.2, z, .3, 2.4, .3, null);
   }
   const pool9 = []; ls.forEach(l => { const P = pool(k, l); if (!l.r) { P.q.forEach(x => x.length >= 3 && pool9.push({ t: "q", x, u: l.n })); P.tf.forEach(x => pool9.push({ t: "tf", x, u: l.n })); } });
   W.qpool = pool9;
@@ -7319,7 +7382,7 @@ function buildHub() {
   const er = seeded("hub-env-" + k);
   mountains3(icx, icz, Math.max(IW, ID) / 2 + 105, W.waterY - 2, 26, er, .68);
   clouds3(icx, icz, Math.max(IW, ID) / 2 + 40, [24, 30], er);
-  W.killY = -6; hud3D();
+  secret3("back", 0, 1.0, minZ + 2.6); dayExtras(); W.killY = -6; hud3D(); secChip();
 }
 function chest3(x, z, open) {
   const ch = new THREE.Group(); ch.position.set(x, 0, z);
@@ -7396,7 +7459,7 @@ function hubAnim(dt, now) {
     o.av.g.position.y = Math.abs(Math.sin(now * 2 + o.ph)) * .2; animAvatar(o.av, null, dt, now); o.sg.position.y = 3.4 + Math.sin(now * 2 + o.ph) * .15;
     if (d2 < 40) o.av.g.rotation.y += angDiff(Math.atan2(dx, dz), o.av.g.rotation.y) * Math.min(1, dt * 4);
   });
-  walkersTick(dt, now);
+  walkersTick(dt, now); secretsTick(dt, now); dayTick(dt, now);
   goalHubAnim(dt, now); misHubAnim(dt, now);
   const c = W.chest;
   if (c) {

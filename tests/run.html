@@ -118,6 +118,12 @@ T("3D: битви з босами 1–4 (повний бій)", "3d", async () =
     while (!W.done && guard++ < 9000) { if (B.ph === "ask" && B.Q !== lastQ) { lastQ = B.Q; const p = W.zpads[B.Q.cor]; W.p.pos.set(p.x, .2, p.z); W.p.vx = W.p.vy = W.p.vz = 0; B.t = .02; } step3D(1 / 60); bossAnim(1 / 60, guard / 60); }
     __ok(B.ph === "dead" && W.done, "бій не завершився: фаза " + B.ph + ", життя " + B.lives); __ok(((store.get("story", {}) || {})[6] || {})[n], "перемогу не збережено"); return "ударів " + B.hits; }, n); }
   return "4 бої"; });
+T("3D: секрети двору (8 кристалів) і час доби", "3d", async () => { const info = [];
+  for (const h of ["", "19", "22"]) { await RA(h => { store.set("hour", h); store.set("secrets", {}); store.set("secdone", {}); }, h); await open3("#k6-dvir");
+    info.push(await RA(async h => { const want = h === "22" ? "night" : h === "19" ? "dusk" : "day"; __ok(W.phase === want, "фаза " + W.phase + " замість " + want); __ok(W.secrets.length === 8, "секретів " + W.secrets.length);
+      for (const s of W.secrets.slice()) { W.p.pos.set(s.x, s.y - .95, s.z); W.p.vx = W.p.vy = W.p.vz = 0; secretsTick(1 / 60, 1); } __ok(secCount(6) === 8 && W.secrets.length === 0, "зібрано " + secCount(6)); __ok(store.get("secdone", {})[6], "нагороду не видано");
+      for (let i = 0; i < 90; i++) { step3D(1 / 60); dayTick(1 / 60, i / 60); } W.renderer.render(W.scene, W.camera); return W.phase + ":" + W.renderer.info.render.calls; }, h)); }
+  await RA(() => { store.set("hour", ""); }, 0); return info.join(" "); });
 T("Старі ПК: рівні графіки у дворі (ліміти викликів)", "3d", async () => { await open3("#k6-dvir"); return await R(function () { const out = []; for (const t of [2, 1, 0, -1]) { gfxApply(t); for (let i = 0; i < 3; i++) W.renderer.render(W.scene, W.camera); const r = W.renderer.info.render; __ok(r.calls < 260, `рівень ${t}: ${r.calls} викликів`); out.push(t + ":" + r.calls + "/" + Math.round(r.triangles / 1000) + "k"); } return out.join(" "); }); });
 
 /* ---------- запуск ---------- */
