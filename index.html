@@ -7111,7 +7111,7 @@ function camp3(cx, cz, rng) {
 }
 function stones3(cx, cz, rng) {
   W.noTree.push([cx, cz, 4.4]);
-  shp("cyl", cx, .03, cz, 7.2, .06, 7.2, "#B8AE96", { cast: false }); shp("cyl", cx, .04, cz, 3.2, .06, 3.2, "#A39A82", { cast: false, lod: 1 });
+  shp("cyl", cx, .03, cz, 7.2, .06, 7.2, "#B8AE96", { cast: false }); shp("cyl", cx, .055, cz, 3.2, .06, 3.2, "#A39A82", { cast: false, lod: 1 });
   for (let i = 0; i < 8; i++) { const a = i / 8 * 6.283 + .39, x = cx + Math.cos(a) * 3, z = cz + Math.sin(a) * 3, h = 1.7 + rng() * 1.3;
     dbox(x, h / 2, z, .8, h, .55, "#8E99A6", { r: [0, -a, (rng() - .5) * .16], fx: "nb" }); if (i % 2 === 0) dbox(x, h + .1, z, 1.1, .24, .76, "#7B8794", { r: [0, -a, 0], lod: 1 }); box3(x, h / 2, z, .6, h, .6, null); }
   box3(cx, .35, cz, 1.2, .7, 1.2, "#9AA5B1", "solid", { fx: "nb" }); dbox(cx, .715, cz, .8, .03, .8, "#62F2C6", { basic: true, fx: "" });
@@ -7142,7 +7142,7 @@ function stall3(cx, cz, rng) {
   W.noTree.push([cx, cz, 4.4]); const L1 = { lod: 1 };
   [[-2.1, "#E03131", ["#FFD43B", "#FA5252", "#69DB7C"]], [2.1, "#1C7ED6", ["#FF922B", "#B197FC", "#F783AC"]]].forEach(([dx, col, goods]) => { const x = cx + dx;
     box3(x, .5, cz, 2.6, 1, 1.1, "#C08552", "solid"); dbox(x, 1.04, cz, 2.8, .08, 1.3, "#8B5E3C", L1);
-    [-1.25, 1.25].forEach(px => dbox(x + px, 1.5, cz - .5, .1, 3, .1, "#5C3B1E"));
+    [-1.37, 1.37].forEach(px => dbox(x + px, 1.5, cz - .62, .1, 3, .1, "#5C3B1E"));
     for (let i = 0; i < 6; i++) dbox(x - 1.25 + i * .5 + .25, 3.02, cz + .1, .5, .14, 1.7, i % 2 ? "#FFFFFF" : col, { r: [.2, 0, 0] });
     for (let i = 0; i < 5; i++) { dbox(x - 1 + i * .5, 1.18, cz + .1, .42, .2, .5, "#A0723F", L1); shp("sph", x - 1 + i * .5, 1.36, cz + .1, .3, .22, .3, goods[i % 3], L1); } });
   [[0, 1.9], [.7, 2.5], [-3.9, 1.4]].forEach(([dx, dz]) => { shp("cyl", cx + dx, .5, cz + dz, .8, 1, .8, "#8B5E3C"); shp("cyl", cx + dx, .78, cz + dz, .84, .08, .84, "#495057", L1); shp("cyl", cx + dx, .24, cz + dz, .84, .08, .84, "#495057", L1); box3(cx + dx, .5, cz + dz, .7, 1, .7, null); });
@@ -7405,7 +7405,7 @@ function topicTex(id) {
     else { P("M30 62L64 32l34 30M40 58v38h48V58"); }
   });
 }
-function houseWin(x, y, z, lit) { const night = W.phase === "night"; dbox(x, y, z, 1.1, 1.2, .06, lit ? "#FFE9A8" : night ? "#27344F" : "#BFE3FF", { basic: true, fx: "" }); dbox(x, y, z - .03, 1.3, 1.4, .04, "#FFFFFF", { fx: "", cast: false, lod: 1 }); dbox(x, y, z - .05, .06, 1.2, .04, "#FFFFFF", { fx: "", cast: false, lod: 1 }); }
+function houseWin(x, y, z, lit, w = 1.1) { const night = W.phase === "night"; dbox(x, y, z, w + .2, 1.4, .05, "#FFFFFF", { fx: "", cast: false }); dbox(x, y, z - .04, w, 1.2, .04, lit ? "#FFE9A8" : night ? "#27344F" : "#BFE3FF", { basic: true, fx: "" }); dbox(x, y, z - .075, .06, 1.2, .03, "#FFFFFF", { fx: "", cast: false, lod: 1 }); dbox(x, y, z - .075, w, .06, .03, "#FFFFFF", { fx: "", cast: false, lod: 1 }); }
 /* будинок уроку: стіни за темою, дах, значок, вікна, прапор стану й риштування, якщо тема слабка */
 /* мешканці біомів: пінгвіни, сніговики, верблюди, пелюстки, кажани; одна геометрія з кольорами вершин = один виклик малювання на вид */
 function mergeC(list) {
@@ -7438,7 +7438,7 @@ function critters3(rng, nearRoad) {
 /* хвилі-кільця від островів на воді */
 function ripples3() {
   const g = new THREE.RingGeometry(.95, 1, 56).rotateX(-Math.PI / 2), n = W.isl.length, dm = new THREE.Object3D(), ms = [0, 1].map(() => new THREE.MeshBasicMaterial({ color: 0xFFFFFF, transparent: true, opacity: .4, depthWrite: false })), ims = ms.map(m => { const im = new THREE.InstancedMesh(g, m, n); im.frustumCulled = false; W.scene.add(im); W.deco.push(im); return im; });
-  W.anim.push((dt, now) => { ims.forEach((im, k) => { const u = (now * .16 + k * .5) % 1; ms[k].opacity = Math.sin(u * Math.PI) * .38; W.isl.forEach((I, i) => { const w = I.x1 - I.x0, d = I.z1 - I.z0; dm.position.set((I.x0 + I.x1) / 2 + 7, W.waterY + .09, (I.z0 + I.z1) / 2 + 9); dm.rotation.set(0, 0, 0); dm.scale.set(w * (.42 + u * .3), 1, d * (.42 + u * .3)); dm.updateMatrix(); im.setMatrixAt(i, dm.matrix); }); im.instanceMatrix.needsUpdate = true; }); });
+  W.anim.push((dt, now) => { ims.forEach((im, k) => { const u = (now * .16 + k * .5) % 1; ms[k].opacity = Math.sin(u * Math.PI) * .38; W.isl.forEach((I, i) => { const w = I.x1 - I.x0, d = I.z1 - I.z0; dm.position.set((I.x0 + I.x1) / 2 + 7, W.waterY + .48, (I.z0 + I.z1) / 2 + 9); dm.rotation.set(0, 0, 0); dm.scale.set(w * (.42 + u * .3), 1, d * (.42 + u * .3)); dm.updateMatrix(); im.setMatrixAt(i, dm.matrix); }); im.instanceMatrix.needsUpdate = true; }); });
 }
 function lessonHouse(px, pz, l, st, ch, flip) {
   const id = topicOf(l), T = HT[id], L1 = { lod: 1 }, played = st.done || st.lvl > 0;
@@ -7447,9 +7447,9 @@ function lessonHouse(px, pz, l, st, ch, flip) {
   W.xf = flip ? { cx: px, cz } : null;
   box3(px, .2, cz, 6.1, .4, 4.9, mix("#B8C0CC", CH_DEF[ch - 1].col, .5), "deco", { cast: false });
   box3(px, 2.2, cz, 5.6, 3.8, 4.1, wall, "solid", { fx: "b" });
-  [-1, 1].forEach(s => dbox(px + s * 2.0, 2.0, zf - .04, .22, 3.6, .1, mix(wall, "#000000", .12), { fx: "", cast: false })); dbox(px, 4.28, zf - .02, 5.7, .22, .16, "#FFFFFF", { fx: "", lod: 1 });
+  dbox(px, 4.28, zf - .02, 5.7, .22, .16, "#FFFFFF", { fx: "", lod: 1 });
   [-1, 1].forEach(s => dbox(px + s * 1.45, 1.7, zf - .1, .3, 3.4, .22, "#5C3B1E", { fx: "" })); dbox(px, 3.5, zf - .1, 3.2, .3, .22, "#5C3B1E", { fx: "" });
-  houseWin(px - 2.2, 2.7, zf - .03, st.done || st.lvl >= 3); houseWin(px + 2.2, 2.7, zf - .03, st.done || st.lvl >= 3);
+  houseWin(px - 2.12, 2.7, zf - .03, st.done || st.lvl >= 3, .72); houseWin(px + 2.12, 2.7, zf - .03, st.done || st.lvl >= 3, .72);
   { const iz = shape === "gable" ? pz - 1.56 : zf - .26; (W.hIcons = W.hIcons || {})[id] = (W.hIcons[id] || []).concat([[px, 4.9, flip ? 2 * cz - iz : iz, !!flip]]); }
   // дах
   if (shape === "gable") { shp("prism", px, 5.1, cz, 6.6, 2.0, 5.2, roof); shp("prism", px, 4.97, cz, 5.7, 1.75, 5.32, mix(wall, "#FFFFFF", .1)); const rl = mix(roof, "#FFFFFF", .16), rr = [Math.PI / 2, 0, 0];
@@ -7460,8 +7460,8 @@ function lessonHouse(px, pz, l, st, ch, flip) {
   else if (shape === "blossom") { const rl = mix(roof, "#FFFFFF", .2); shp("pyr", px, 4.75, cz, 7.4, 1.5, 6.0, roof); shp("pyr", px, 6.2, cz, 4.8, 1.9, 3.8, rl); shp("rod", px, 7.5, cz, .12, 1.4, .12, "#FFD43B"); shp("sph", px, 8.2, cz, .34, .34, .34, "#FFD43B");
     [[-1, -1], [1, -1], [-1, 1], [1, 1]].forEach(([a, b]) => shp("cone", px + a * 3.45, 4.5, cz + b * 2.8, .5, 1.0, .5, rl, { lod: 1 })); dbox(px, 4.22, zf - .06, 6.2, .24, .22, "#C0392B", { fx: "", cast: false });
     shp("rod", px + 3.35, 3.4, zf - .55, .06, 1.2, .06, "#7A4B2A", { lod: 1 }); shp("sph", px + 3.35, 2.55, zf - .55, .6, .75, .6, "#FF5A5F", { lod: 1 }); shp("sph", px - 3.7, .85, pz + .5, 1.7, 1.45, 1.7, "#F8A5C8", { lod: 1 }); shp("sph", px - 3.4, 1.6, pz + .2, 1.0, .9, 1.0, "#FFC2DC", { lod: 1 }); }
-  else if (shape === "desert") { dbox(px, 4.5, cz, 5.95, .4, 4.45, roof); [[0, -2.12, 5.95, .3], [0, 2.12, 5.95, .3]].forEach(([dx, dz, w, d]) => dbox(px + dx, 4.95, cz + dz, w, .6, d, mix(wall, "#000000", .06), { fx: "b" })); [-1, 1].forEach(sg => dbox(px + sg * 2.82, 4.95, cz, .3, .6, 4.45, mix(wall, "#000000", .06), { fx: "b" }));
-    shp("dome", px - 1.5, 4.7, cz + .5, 2.7, 2.7, 2.7, "#3FA7C9"); shp("rod", px - 1.5, 6.5, cz + .5, .1, 1.0, .1, "#FFD43B", { lod: 1 }); shp("cyl", px + 1.7, 5.25, cz + .6, 1.5, 1.1, 1.5, mix(wall, "#FFFFFF", .15), { lod: 1 });
+  else if (shape === "desert") { dbox(px, 4.35, cz, 5.95, .5, 4.45, roof); [[0, -2.12, 5.95, .3], [0, 2.12, 5.95, .3]].forEach(([dx, dz, w, d]) => dbox(px + dx, 4.88, cz + dz, w, .6, d, mix(wall, "#000000", .06), { fx: "b" })); [-1, 1].forEach(sg => dbox(px + sg * 2.82, 4.88, cz, .3, .6, 3.94, mix(wall, "#000000", .06), { fx: "b" }));
+    shp("dome", px - 1.5, 4.6, cz + .5, 2.7, 2.7, 2.7, "#3FA7C9"); shp("rod", px - 1.5, 6.5, cz + .5, .1, 1.0, .1, "#FFD43B", { lod: 1 }); shp("cyl", px + 1.7, 5.25, cz + .6, 1.5, 1.1, 1.5, mix(wall, "#FFFFFF", .15), { lod: 1 });
     [-1.8, -.6, .6, 1.8].forEach(dx => shp("rod", px + dx, 4.1, zf - .5, .24, 1.0, .24, "#8B5E3C", { r: [Math.PI / 2, 0, 0], lod: 1 }));
     shp("cyl", px + 3.5, .45, pz - .2, .9, .9, .9, "#C46A4A", { lod: 1 }); shp("cone", px + 3.5, 1.3, pz - .2, .5, 1.5, .5, "#4FA84A", { lod: 1 }); }
   else if (shape === "dark") { shp("pyr", px, 6.3, cz, 6.4, 4.7, 5.2, roof); shp("cone", px, 9.0, cz, .5, 1.6, .5, "#FF9A3C"); shp("cyl", px + 2.55, 4.0, cz + 1.1, 2.0, 8.0, 2.0, mix(wall, "#000000", .1)); shp("cone", px + 2.55, 9.2, cz + 1.1, 2.7, 2.5, 2.7, mix(roof, "#7C2D96", .35)); dbox(px + 2.55, 6.3, cz + .12, .5, .9, .1, "#FFB347", { basic: true, fx: "", cast: false, lod: 1 }); dbox(px + 2.55, 4.6, cz + .12, .5, .8, .1, "#FFB347", { basic: true, fx: "", cast: false, lod: 1 });
@@ -7472,7 +7472,7 @@ function lessonHouse(px, pz, l, st, ch, flip) {
   else { dbox(px, 4.55, cz, 6.0, .3, 4.5, roof); dbox(px, 4.9, zf - .1, 6.0, .4, .16, roof, L1); }
   /* оздоблення: цоколь, кутові колони, віконниці, ящики з квітами, навіс над дверима */
   dbox(px, .55, cz, 5.85, .5, 4.35, mix(wall, "#8A8F9C", .5), { fx: "bt" }); dbox(px, .16, zf - .85, 3.0, .3, .9, "#C9CED6", { fx: "b", cast: false }); dbox(px, .3, zf - .55, 2.5, .3, .6, "#D9DDE4", { fx: "b", cast: false, lod: 1 }); [-1, 1].forEach(sx => dbox(px + sx * 2.82, 2.2, zf - .02, .3, 3.8, .3, mix(wall, "#FFFFFF", .38), { fx: "", cast: false, lod: 1 }));
-  [-2.2, 2.2].forEach((wx, wi) => { [-1, 1].forEach(sx => dbox(px + wx + sx * .95, 2.7, zf - .12, .36, 1.4, .1, CH_DEF[ch - 1].col, { fx: "", cast: false, lod: 1 })); dbox(px + wx, 1.95, zf - .26, 1.5, .26, .34, "#8B5E3C", { fx: "", cast: false, lod: 1 }); [-.45, 0, .45].forEach((d, k) => dbox(px + wx + d, 2.2, zf - .26, .3, .26, .3, ({ ice: ["#FFFFFF", "#CFEFFF", "#EAF7FF", "#BDE6FF"], blossom: ["#F783AC", "#FFC2DC", "#F06595", "#FFFFFF"], desert: ["#5FAE4E", "#3F9E55", "#7CC36B", "#E8A33D"], dark: ["#8E44AD", "#5B2C83", "#2B1B3A", "#C0392B"] }[BS])[(wi + k) % 4], { fx: "", cast: false, lod: 1 })); });
+  [-2.12, 2.12].forEach((wx, wi) => { dbox(px + wx, 3.52, zf - .12, 1.06, .16, .2, CH_DEF[ch - 1].col, { fx: "", cast: false, lod: 1 }); dbox(px + wx, 1.9, zf - .24, .98, .22, .3, "#8B5E3C", { fx: "", cast: false, lod: 1 }); [-.3, 0, .3].forEach((d, k) => dbox(px + wx + d, 2.12, zf - .24, .24, .24, .24, ({ ice: ["#FFFFFF", "#CFEFFF", "#EAF7FF", "#BDE6FF"], blossom: ["#F783AC", "#FFC2DC", "#F06595", "#FFFFFF"], desert: ["#5FAE4E", "#3F9E55", "#7CC36B", "#E8A33D"], dark: ["#8E44AD", "#5B2C83", "#2B1B3A", "#C0392B"] }[BS])[(wi + k) % 4], { fx: "", cast: false, lod: 1 })); });
   { const ac = { ice: "#4DABF7", blossom: "#F06595", desert: "#E8590C", dark: "#7C2D96" }[BS]; dbox(px, 3.95, zf - .5, 3.5, .14, 1.15, ac, { fx: "", r: [.35, 0, 0], cast: false }); [-1.2, 0, 1.2].forEach(d => dbox(px + d, 3.95, zf - .5, .55, .16, 1.17, "#FFFFFF", { fx: "", r: [.35, 0, 0], cast: false, lod: 1 })); }
   if (BS === "ice") { [-2.2, -1.1, 0, 1.1, 2.2].forEach((dx, k) => shp("cone", px + dx, 3.75, cz - 2.62, .22, .55 + (k % 2) * .3, .22, "#BDE6FF", { r: [Math.PI, 0, 0], lod: 1 })); [-1.6, 0, 1.6].forEach(dz => [-1, 1].forEach(sg => shp("cone", px + sg * 3.32, 3.8, cz + dz, .22, .6, .22, "#CFEFFF", { r: [Math.PI, 0, 0], lod: 1 })));
     [-1, 1].forEach(sg => shp("sph", px + sg * 2.9, .4, zf - .7, 1.5, .75, 1.1, "#FFFFFF", { lod: 1 })); shp("cone", px + 3.7, .8, pz + .6, .6, 1.6, .6, "#A7DFFF", { lod: 1 }); shp("cone", px + 4.0, .5, pz + .1, .4, 1.0, .4, "#C9ECFF", { lod: 1 }); shp("sph", px + 1.9, 7.2, cz + .9, 1.1, .45, 1.1, "#FFFFFF", { lod: 1 }); }
@@ -7543,7 +7543,7 @@ function bridge3(x0, x1, z0, z1) {
   const cx = (x0 + x1) / 2, cz = (z0 + z1) / 2, w = x1 - x0, d = z1 - z0, alongX = w > d, L1 = { lod: 1 }, len = alongX ? w : d, H = Math.min(1.1, len * .03), ns = Math.max(4, Math.ceil(len / 1.6)), sl = len / ns, hAt = t => H * Math.sin(Math.PI * t);
   W.roads.push([x0, x1, z0, z1]);
   for (let i = 0; i < ns; i++) { const t = (i + .5) / ns, h = hAt(t), p = (alongX ? x0 : z0) + t * len, bx = alongX ? p : cx, bz = alongX ? cz : p, tilt = Math.atan2(H * Math.PI * Math.cos(Math.PI * t), len) * .0;
-    box3(bx, h - .2, bz, alongX ? sl + .08 : w, .4, alongX ? d : sl + .08, i % 2 ? "#A0723F" : "#B07E49", "solid", { fx: "nb", step: true }); void tilt;
+    box3(bx, h - .2, bz, alongX ? sl : w, .4, alongX ? d : sl, i % 2 ? "#A0723F" : "#B07E49", "solid", { fx: "nb", step: true }); void tilt;
     [-1, 1].forEach(sg => { const rx = alongX ? p : cx + sg * (w / 2 - .1), rz = alongX ? cz + sg * (d / 2 - .1) : p; dbox(rx, h + .95, rz, alongX ? sl + .06 : .12, .12, alongX ? .12 : sl + .06, "#7A4B2A"); dbox(rx, h + .55, rz, alongX ? sl + .06 : .1, .1, alongX ? .1 : sl + .06, "#7A4B2A", L1); if (i % 2 === 0) shp("cyl", rx, h + .5, rz, .16, 1, .16, "#5C3B1E", L1); }); }
   [-1, 1].forEach(sg => { if (alongX) box3(cx, .7, cz + sg * (d / 2 + .05), w, 1.4, .2, null); else box3(cx + sg * (w / 2 + .05), .7, cz, .2, 1.4, d, null); });
   /* підпірні арки під настилом */
@@ -7554,7 +7554,7 @@ function bridge3(x0, x1, z0, z1) {
 /* один острів-район: дороги, будинки, галявини з об'єктами, ворота боса */
 function blockBuild(bk, ctx) {
   const { SS, SX } = AR, { half, pad, C, fsd } = bk, D = CH_DEF[bk.ch - 1], rng = ctx.rng, ls = ctx.ls, L1 = { lod: 1 }, TF = W.treeFix;
-  const flat = (cx, cz, w, d) => { box3(cx, .03, cz, w, .06, d, "#DCCBA4", "deco", { fx: "t", cast: false }); W.roads.push([cx - w / 2, cx + w / 2, cz - d / 2, cz + d / 2]); };
+  const flat = (cx, cz, w, d) => { box3(cx, .04, cz, w, .06, d, "#DCCBA4", "deco", { fx: "t", cast: false }); W.roads.push([cx - w / 2, cx + w / 2, cz - d / 2, cz + d / 2]); };
   const ccx = (bk.x0 + bk.x1) / 2, ccz = (bk.z0i + bk.z1i) / 2;
   box3(ccx, .02, ccz, bk.x1 - bk.x0 - 4, .04, bk.z1i - bk.z0i - 4, mix(BIOME[bk.id].top || W.seas.grass, D.col, BIOME[bk.id].top ? .08 : .3), "deco", { fx: BIOME[bk.id].top ? "nb" : "n", cast: false });
   const feats = { W: [pond3, stones3, picnic3, stall3, hay3, camp3], S: [tower3, hay3, camp3, pond3, picnic3, stall3], E: [camp3, stall3, picnic3, hay3, pond3, tower3], N: [pond3, stones3, camp3, hay3, stall3, picnic3] }[bk.id];
@@ -7566,7 +7566,7 @@ function blockBuild(bk, ctx) {
     for (let x = bk.ox - half; x <= bk.ox + half; x += 3.5) if (rng() < .45) { const c = coin3(x + 1.75, 1.1, Rz); c.id = `${bk.id}${st}:${Math.round(x)}`; }
     for (let c = 0; c < C - 1; c++) { const x = bk.ox - half + c * SX + SX / 2; [-1.85, 1.85].forEach(dz => { if (Math.hypot(x - ctx.spawn.x, Rz + dz - ctx.spawn.z) >= 1.5) lamp(x, Rz + dz); }); }
     if (st < bk.streets - 1) { flat(bk.ox + fsd * pad, Rz + bk.zd * SS / 2, 2.8, SS + 2.8); const zc = Rz + bk.zd * SS / 2; feats[(st * 2) % feats.length](bk.ox - 13, zc, rng); feats[(st * 2 + 1) % feats.length](bk.ox + 13, zc, rng); }
-    if (a && b) { const px2 = bk.ox - fsd * (half + 3.9), pzz = Rz - bk.zd * 2.3; shp("cyl", px2, 1.3, pzz, .16, 2.6, .16, "#7A4B2A"); box3(px2, 1.3, pzz, .3, 2.6, .3, null); W.deco.push(sprite3(signTex(streetName(a, st), a.n === b.n ? "урок " + a.n : "уроки " + a.n + "–" + b.n, "#7A4B2A"), px2, 3.2, pzz, 2.6, 1.3)); }
+    if (a && b) { const px2 = bk.ox - fsd * (half + 7.9), pzz = Rz - bk.zd * 2.3; shp("cyl", px2, 1.3, pzz, .16, 2.6, .16, "#7A4B2A"); box3(px2, 1.3, pzz, .3, 2.6, .3, null); W.deco.push(sprite3(signTex(streetName(a, st), a.n === b.n ? "урок " + a.n : "уроки " + a.n + "–" + b.n, "#7A4B2A"), px2, 3.2, pzz, 2.6, 1.3)); }
     /* живопліт із дерев за будинками з внутрішнього боку */
     for (let c = -1; c < C; c++) { const x = bk.ox - half + c * SX + SX / 2, z = Rz - bk.zd * 10; if (!ctx.nearRoad(x, z, 2.4) && Math.abs(x - bk.ox) < half + 12) TF.push([x, z, .72, null]); }
   }
@@ -7578,10 +7578,10 @@ function blockBuild(bk, ctx) {
     order.forEach((fi, i) => { const x = bk.ox - fsd * (half - .5) + fsd * i * sp; list[fi](x, fz, rng); if (i < m - 1) { const mx = x + fsd * sp / 2; lamp(mx, pzP + zd * 1.5); blockProp(bk.ch, mx, fz + zd * 2.2, i, D); } }); }
   /* виїзд до площі: міст до центрального острова */
   const rz0 = bk.Rz0, P = AR.P;
-  if (bk.id === "W") { flat((bk.ox + pad + P.x0) / 2, rz0, P.x0 - (bk.ox + pad), 2.8); bridge3(bk.x1, P.x0, rz0 - 1.8, rz0 + 1.8); }
-  else if (bk.id === "E") { flat((bk.ox - pad + P.x1) / 2, rz0, (bk.ox - pad) - P.x1, 2.8); bridge3(P.x1, bk.x0, rz0 - 1.8, rz0 + 1.8); }
-  else if (bk.id === "S") { flat(0, (rz0 + P.z1) / 2, 2.8, rz0 - P.z1); bridge3(-1.8, 1.8, P.z1, bk.z0i); }
-  else { flat(0, (rz0 + P.z0) / 2, 2.8, P.z0 - rz0); bridge3(-1.8, 1.8, bk.z1i, P.z0); }
+  if (bk.id === "W") { flat((bk.ox + pad + bk.x1) / 2, rz0, bk.x1 - (bk.ox + pad), 2.8); bridge3(bk.x1, P.x0, rz0 - 1.8, rz0 + 1.8); }
+  else if (bk.id === "E") { flat((bk.ox - pad + bk.x0) / 2, rz0, (bk.ox - pad) - bk.x0, 2.8); bridge3(P.x1, bk.x0, rz0 - 1.8, rz0 + 1.8); }
+  else if (bk.id === "S") { flat(0, (rz0 + bk.z0i) / 2, 2.8, rz0 - bk.z0i); bridge3(-1.8, 1.8, P.z1, bk.z0i); }
+  else { flat(0, (rz0 + bk.z1i) / 2, 2.8, bk.z1i - rz0); bridge3(-1.8, 1.8, bk.z1i, P.z0); }
   { const nm = "ОСТРІВ: " + D.n.toUpperCase();
     if (bk.id === "W") { archway3(bk.x1 - 1.6, rz0, true, D.col, nm); archway3(P.x0 + 1.6, rz0, true, D.col, ""); }
     else if (bk.id === "E") { archway3(bk.x0 + 1.6, rz0, true, D.col, nm); archway3(P.x1 - 1.6, rz0, true, D.col, ""); }
@@ -7605,9 +7605,9 @@ function skyBeam3(x, z, col, h) {
 /* оглядова вежа зі спіральними сходами і монетою нагорі (вертикаль і нагорода) */
 function lookout3(x, z, col, id, H = 7.15) {
   const n = 11, rise = H / n, L1 = { lod: 1 };
-  W.noTree.push([x, z, 5.2]); box3(x, H / 2, z, 1.1, H, 1.1, "#EFE9DA", "solid", { fx: "b" });
-  for (let i = 0; i < n; i++) { const a = i * .7 + .4, sx = x + Math.cos(a) * 2.5, sz = z + Math.sin(a) * 2.5; box3(sx, (i + 1) * rise - .17, sz, 1.7, .34, 1.7, i % 2 ? "#D9C89C" : "#E9DDB8", "solid", { fx: "nb" }); }
-  const a = n * .7 + .4, tx = x + Math.cos(a) * 2.5, tz = z + Math.sin(a) * 2.5; box3(x, H - .2, z, 4.2, .4, 4.2, col, "solid", { fx: "b" }); void tx; void tz;
+  W.noTree.push([x, z, 5.2]); box3(x, (H - .5) / 2, z, 1.1, H - .5, 1.1, "#EFE9DA", "solid", { fx: "b" });
+  for (let i = 0; i < n; i++) { const a = i * .7 + .4, sx = x + Math.cos(a) * 2.5, sz = z + Math.sin(a) * 2.5; box3(sx, (i + 1) * rise - .2, sz, 1.7, .34, 1.7, i % 2 ? "#D9C89C" : "#E9DDB8", "solid", { fx: "nb" }); }
+  const a = n * .7 + .4, tx = x + Math.cos(a) * 2.5, tz = z + Math.sin(a) * 2.5; box3(x, H - .2, z, 4.2, .4, 4.2, col, "solid", { fx: "b", step: true }); void tx; void tz;
   [[-1, -1], [1, -1], [-1, 1], [1, 1]].forEach(([p, q]) => dbox(x + p * 1.95, H + .5, z + q * 1.95, .14, 1, .14, "#E8ECF2", L1)); dbox(x, H + 1.1, z, 4.2, .12, .12, "#E8ECF2", L1);
   dbox(x, H + 2.4, z, .1, 2.6, .1, "#E8ECF2"); dbox(x + .7, H + 3.2, z, 1.3, .8, .06, col, { fx: "" });
   const c = coin3(x, H + 1.3, z); c.id = "lk" + id;
@@ -7671,7 +7671,7 @@ function blockProp(ch, x, z, n, D) {
 function bossGate3(n, gx, gz) {
   const k = W.k, D = CH_DEF[n - 1], I = chInfo(k, n), col = I.state === "done" ? "#40C057" : I.state === "ready" ? D.col : "#868E96", L1 = { lod: 1 };
   [-2.7, 2.7].forEach(s => { box3(gx, 3, gz + s, 1.0, 6, 1.0, "#2B1459", "solid", { fx: "b" }); shp("sph", gx, 6.5, gz + s, 1.1, 1.1, 1.1, col, L1); });
-  dbox(gx, 6.2, gz, 1.0, .9, 6.8, "#3B1E8E", { fx: "b" }); dbox(gx, 6.8, gz, 1.3, .25, 7.2, col, L1);
+  dbox(gx, 6.2, gz, 1.14, .9, 6.8, "#3B1E8E", { fx: "b" }); dbox(gx, 6.8, gz, 1.3, .25, 7.2, col, L1);
   const m = new THREE.MeshBasicMaterial({ map: bossFaceTex(D, n) }); wallPlane(m, gx - .52, 6.2, gz, 1.4, 1.4, -Math.PI / 2); wallPlane(m, gx + .52, 6.2, gz, 1.4, 1.4, Math.PI / 2);
   const txt = I.state === "done" ? "переможено" : I.state === "ready" ? "Битва!" : I.state === "keys" ? `ключів ${I.have}/${I.need}` : `спершу розділ ${n - 1}`;
   sprite3(signTex("БОС: " + D.n.toUpperCase(), txt, D.col), gx, 8.8, gz, 3.8, 1.9);
@@ -7691,8 +7691,8 @@ function yardScene(k, rng) {
 }
 /* площа з фонтаном і покажчиками на райони */
 function plazaScene(k, ctx) {
-  const P = AR.P, cz = 18, flat = (x, z, w, d) => { box3(x, .03, z, w, .06, d, "#DCCBA4", "deco", { fx: "t", cast: false }); W.roads.push([x - w / 2, x + w / 2, z - d / 2, z + d / 2]); };
-  shp("cyl", 0, .02, cz, 34, .05, 34, "#E3D4AE", { cast: false }); shp("cyl", 0, .035, cz, 22, .05, 22, "#D4C49A", { cast: false, lod: 1 }); W.noTree.push([0, cz, 17]);
+  const P = AR.P, cz = 18, flat = (x, z, w, d) => { box3(x, .04, z, w, .06, d, "#DCCBA4", "deco", { fx: "t", cast: false }); W.roads.push([x - w / 2, x + w / 2, z - d / 2, z + d / 2]); };
+  shp("cyl", 0, .02, cz, 34, .05, 34, "#E3D4AE", { cast: false }); shp("cyl", 0, .055, cz, 22, .05, 22, "#D4C49A", { cast: false, lod: 1 }); W.noTree.push([0, cz, 17]);
   flat(0, (fz => (fz + 1) / 2)(-6.8) + .5, 2.8, 11); /* від воріт школи до площі */
   flat((P.x0 + (-17)) / 2, 16.6, -17 - P.x0, 2.8); flat((P.x1 + 17) / 2, 16.6, P.x1 - 17, 2.8); flat(0, (P.z1 + 35) / 2, 2.8, P.z1 - 35);
   fountain3(0, cz);
@@ -7702,8 +7702,8 @@ function plazaScene(k, ctx) {
   [[-13, cz - 11], [13, cz - 11], [-13, cz + 11], [13, cz + 11]].forEach(([x, z], i) => planter3(x, z, i % 2 ? ["#FF6B6B", "#FFD43B", "#F783AC"] : ["#B197FC", "#FFFFFF", "#FFA94D"]));
   for (let a = 0; a < 8; a++) { const ang = a / 8 * 6.283 + .39, x = Math.cos(ang) * 15.6, z = cz + Math.sin(ang) * 15.6; if (Math.abs(x) < 3 && z > cz + 12) continue; if (Math.abs(z - 16.6) < 3 && Math.abs(x) > 12) continue; box3(x, 1.2, z, .16, 2.4, .16, "#3D4A66", "deco"); box3(x, 2.62, z, .44, .5, .44, "#FFE08A", "deco", { basic: true, fx: "" }); (W.lamps = W.lamps || []).push([x, 2.62, z]); box3(x, 2.94, z, .6, .14, .6, "#2B3550", "deco"); box3(x, 1.2, z, .3, 2.4, .3, null); }
   /* візерунок бруківки: кільця й чотири кольорові «компаси» розділів */
-  shp("cyl", 0, .042, cz, 27, .05, 27, "#F4EAC8", { cast: false, lod: 1 }); shp("cyl", 0, .046, cz, 25.6, .05, 25.6, "#D9C89C", { cast: false, lod: 1 }); shp("cyl", 0, .05, cz, 13.4, .05, 13.4, "#E9DDB8", { cast: false, lod: 1 }); shp("cyl", 0, .054, cz, 12.2, .05, 12.2, "#D4C49A", { cast: false, lod: 1 });
-  [[-1, 0, 0], [1, 0, 2], [0, 1, 1], [0, -1, 3]].forEach(([dx, dz, c]) => { shp("cyl", dx * 10.4, .07, cz + dz * 10.4, 2.6, .05, 2.6, "#FFFFFF", { cast: false, lod: 1 }); shp("cyl", dx * 10.4, .09, cz + dz * 10.4, 2.1, .05, 2.1, CH_DEF[c].col, { cast: false, lod: 1 }); shp("cyl", dx * 10.4, .11, cz + dz * 10.4, .9, .05, .9, "#FFFFFF", { cast: false, lod: 1 }); });
+  shp("cyl", 0, .035, cz, 27, .05, 27, "#F4EAC8", { cast: false, lod: 1 }); shp("cyl", 0, .045, cz, 25.6, .05, 25.6, "#D9C89C", { cast: false, lod: 1 }); shp("cyl", 0, .065, cz, 13.4, .05, 13.4, "#E9DDB8", { cast: false, lod: 1 }); shp("cyl", 0, .075, cz, 12.2, .05, 12.2, "#D4C49A", { cast: false, lod: 1 });
+  [[-1, 0, 0], [1, 0, 2], [0, 1, 1], [0, -1, 3]].forEach(([dx, dz, c]) => { shp("cyl", dx * 10.4, .085, cz + dz * 10.4, 2.6, .05, 2.6, "#FFFFFF", { cast: false, lod: 1 }); shp("cyl", dx * 10.4, .105, cz + dz * 10.4, 2.1, .05, 2.1, CH_DEF[c].col, { cast: false, lod: 1 }); shp("cyl", dx * 10.4, .125, cz + dz * 10.4, .9, .05, .9, "#FFFFFF", { cast: false, lod: 1 }); });
   /* прапори розділів між ліхтарями */
   for (let a = 0; a < 8; a++) { const ang = a / 8 * 6.283 + .39 + .39, x = Math.cos(ang) * 14.6, z = cz + Math.sin(ang) * 14.6; if (ctx.nearRoad(x, z, 1.4) || Math.hypot(x, z - (cz - 12.5)) < 3.5 || (Math.abs(x) < 3 && z > cz + 11)) continue;
     const col = CH_DEF[a % 4].col, rot = -ang + Math.PI / 2; dbox(x, 2, z, .12, 4, .12, "#E8ECF2"); dbox(x, 4.1, z, .3, .3, .3, "#FFD43B"); dbox(x + Math.cos(rot) * .02, 3.15, z - Math.sin(rot) * .02, .06, 1.7, .9, col, { fx: "" }); dbox(x, 2.35, z, .08, .12, .96, "#FFFFFF", { fx: "" }); }
@@ -7768,8 +7768,8 @@ function buildHub() {
   W.waterY = -17; W.water = water3(icx, W.waterY, icz, 1500); W.gaps = []; W.seaMsg = "Ой! Біт упав з острова — повертаємо!";
   { const rocks = [], cones = [], ur = seeded("under-" + k), ids = ["P", "W", "S", "E", "N"];
     W.isl.forEach((I, ii) => { const w = I.x1 - I.x0, d = I.z1 - I.z0, cx = (I.x0 + I.x1) / 2, cz = (I.z0 + I.z1) / 2, B = BIOME[ids[ii]];
-      box3(cx, -1.6, cz, w, 3.2, d, B.top || W.seas.grass, "solid", { fx: B.fx }); box3(cx, -.14, cz, w + .8, .28, d + .8, B.lip, "deco", { fx: "b", cast: false }); underside3(I, B, ur, rocks, cones); });
-    { const sh = [], sh2 = []; W.isl.forEach(I => { const w = I.x1 - I.x0, d = I.z1 - I.z0, cx = (I.x0 + I.x1) / 2, cz = (I.z0 + I.z1) / 2; sh.push([cx + 7, W.waterY + .05, cz + 9, w * .62, 1, d * .62, 0]); sh2.push([cx + 7, W.waterY + .07, cz + 9, w * .4, 1, d * .4, 0]); });
+      box3(cx, -1.6, cz, w, 3.2, d, B.top || W.seas.grass, "solid", { fx: B.fx }); box3(cx, -.19, cz, w + .8, .28, d + .8, B.lip, "deco", { fx: "b", cast: false }); underside3(I, B, ur, rocks, cones); });
+    { const sh = [], sh2 = []; W.isl.forEach(I => { const w = I.x1 - I.x0, d = I.z1 - I.z0, cx = (I.x0 + I.x1) / 2, cz = (I.z0 + I.z1) / 2; sh.push([cx + 7, W.waterY + .3, cz + 9, w * .62, 1, d * .62, 0]); sh2.push([cx + 7, W.waterY + .38, cz + 9, w * .4, 1, d * .4, 0]); });
       const gm = new THREE.CircleGeometry(1, 28).rotateX(-Math.PI / 2); [[sh, .13], [sh2, .12]].forEach(([L, op]) => W.deco.push(inst3(gm, new THREE.MeshBasicMaterial({ color: 0x07506e, transparent: true, opacity: op, depthWrite: false }), L, null, ur, false))); }
     inst3(new THREE.IcosahedronGeometry(1, 0), flatMat(), rocks, null, ur, false); inst3(new THREE.ConeGeometry(1, 1, 9).rotateX(Math.PI), flatMat(), cones, null, ur, false); }
   goalHub(); W.phase = null; dayApply(); const KMA = kmAll(k), pads = [], swl = []; let spawn = null;
@@ -7786,7 +7786,7 @@ function buildHub() {
   });
   houseIconsFlush(); inst3(new THREE.CylinderGeometry(1.5, 1.5, .1, 28), M3("#FFFFFF"), pads, [], rng); swirls3(swl);
   if (!spawn) spawn = { x: 0, z: 30 };
-  W.camera.fov = 44; W.camera.updateProjectionMatrix(); W.cp = new THREE.Vector3(spawn.x, 0, spawn.z); W.p.pos.copy(W.cp); W.yaw = 0; W.pitch = .5; W.dist = 11.5;
+  W.camera.fov = 44; W.camera.near = .35; W.camera.updateProjectionMatrix(); W.cp = new THREE.Vector3(spawn.x, 0, spawn.z); W.p.pos.copy(W.cp); W.yaw = 0; W.pitch = .5; W.dist = 11.5;
   const nearRoad = (x, z, m = 1.7) => W.roads.some(r => x > r[0] - m && x < r[1] + m && z > r[2] - m && z < r[3] + m), ctx = { rng, ls, spawn, segs: [], nearRoad };
   W.treeFix = []; yardScene(k, rng); plazaScene(k, ctx); BK.forEach(b => blockBuild(b, ctx));
   W.isl.slice(0).forEach(I => edgeFence3(I, nearRoad)); critters3(seeded("crit-" + k), nearRoad); ripples3();
