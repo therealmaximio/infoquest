@@ -1,0 +1,33 @@
+{
+  "name": "infoquest",
+  "productName": "InfoQuest",
+  "version": "1.9.0",
+  "description": "ІнфоКвест — навчальна гра з інформатики",
+  "main": "main.js",
+  "author": "ІнфоКвест",
+  "license": "UNLICENSED",
+  "private": true,
+  "scripts": {
+    "dist": "electron-builder --win nsis --x64 --publish never"
+  },
+  "build": {
+    "appId": "ua.infoquest.app",
+    "productName": "InfoQuest",
+    "artifactName": "InfoQuest-Setup-${version}.exe",
+    "directories": { "output": "dist", "buildResources": "build" },
+    "files": ["main.js", "index.html", "three.min.js"],
+    "win": { "target": [{ "target": "nsis", "arch": ["x64"] }], "icon": "build/icon.png" },
+    "nsis": {
+      "oneClick": false,
+      "perMachine": false,
+      "allowToChangeInstallationDirectory": true,
+      "shortcutName": "ІнфоКвест",
+      "createDesktopShortcut": true,
+      "language": "1058"
+    }
+  },
+  "devDependencies": {
+    "electron": "22.3.27",
+    "electron-builder": "24.13.3"
+  }
+}

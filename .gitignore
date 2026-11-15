@@ -1,1 +1,6 @@
 .DS_Store
+desktop/node_modules/
+desktop/dist/
+desktop/index.html
+desktop/three.min.js
+/dist-local/

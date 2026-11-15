@@ -1,0 +1,34 @@
+name: Build Windows installer
+
+# Збирає інсталятор InfoQuest-Setup-<версія>.exe з index.html і кладе його у «Artifacts» запуску.
+# Запуск: вкладка Actions → «Build Windows installer» → Run workflow (або push тегу v*).
+on:
+  workflow_dispatch:
+  push:
+    tags: ["v*"]
+
+jobs:
+  build:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: Prepare app files
+        shell: bash
+        run: |
+          cp index.html desktop/index.html
+          curl -fsSL -o desktop/three.min.js https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js
+          test "$(wc -c < desktop/three.min.js)" -gt 500000
+      - name: Install dependencies
+        working-directory: desktop
+        run: npm install --no-audit --no-fund
+      - name: Build installer
+        working-directory: desktop
+        run: npx electron-builder --win nsis --x64 --publish never
+      - uses: actions/upload-artifact@v4
+        with:
+          name: InfoQuest-Setup
+          path: desktop/dist/*.exe
+          if-no-files-found: error

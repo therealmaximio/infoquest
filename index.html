@@ -4552,7 +4552,8 @@ function pyClick(a, el) {
 }
 
 /* ---------- Світ Біта: 3D-обби уроку й світ класу ---------- */
-const THREE_URLS = ["https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js", "https://cdn.jsdelivr.net/npm/three@0.128.0/build/three.min.js"];
+/* у програмі для Windows three.min.js лежить поруч з index.html — тоді 3D працює без інтернету */
+const THREE_URLS = (location.protocol === "file:" ? ["three.min.js"] : []).concat(["https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js", "https://cdn.jsdelivr.net/npm/three@0.128.0/build/three.min.js"]);
 let threeP = null, W = null;
 function loadThree() {
   if (window.THREE) return Promise.resolve(window.THREE);
