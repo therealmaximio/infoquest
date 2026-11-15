@@ -125,12 +125,20 @@ T("3D: битви з босами 1–4 (повний бій)", "3d", async () =
     __ok(B.ph === "dead" && W.done, "бій не завершився: фаза " + B.ph + ", життя " + B.lives); __ok(((store.get("story", {}) || {})[6] || {})[n], "перемогу не збережено"); return "ударів " + B.hits; }, n); }
   return "4 бої"; });
 T("3D: секрети двору (8 кристалів) і час доби", "3d", async () => { const info = [];
-  for (const h of ["", "19", "22"]) { await RA(h => { store.set("hour", h); store.set("secrets", {}); store.set("secdone", {}); }, h); await open3("#k6-dvir");
+  for (const h of ["13", "19", "22"]) { await RA(h => { store.set("hour", h); store.set("secrets", {}); store.set("secdone", {}); }, h); await open3("#k6-dvir");
     info.push(await RA(async h => { const want = h === "22" ? "night" : h === "19" ? "dusk" : "day"; __ok(W.phase === want, "фаза " + W.phase + " замість " + want); __ok(W.secrets.length === 8, "секретів " + W.secrets.length);
       for (const s of W.secrets.slice()) { W.p.pos.set(s.x, s.y - .95, s.z); W.p.vx = W.p.vy = W.p.vz = 0; secretsTick(1 / 60, 1); } __ok(secCount(6) === 8 && W.secrets.length === 0, "зібрано " + secCount(6)); __ok(store.get("secdone", {})[6], "нагороду не видано");
       for (let i = 0; i < 90; i++) { step3D(1 / 60); dayTick(1 / 60, i / 60); } W.renderer.render(W.scene, W.camera); return W.phase + ":" + W.renderer.info.render.calls; }, h)); }
   await RA(() => { store.set("hour", ""); }, 0); return info.join(" "); });
 T("Старі ПК: рівні графіки у дворі (ліміти викликів)", "3d", async () => { await open3("#k6-dvir"); return await R(function () { const out = []; for (const t of [2, 1, 0, -1]) { gfxApply(t); for (let i = 0; i < 3; i++) W.renderer.render(W.scene, W.camera); const r = W.renderer.info.render; __ok(r.calls < 260, `рівень ${t}: ${r.calls} викликів`); out.push(t + ":" + r.calls + "/" + Math.round(r.triangles / 1000) + "k"); } return out.join(" "); }); });
+
+T("3D: стиль «Fortnite» (піна, пальми, візитівки островів) і вимкнення на слабких ПК", "3d", async () => { await open3("#k7-dvir"); return await R(function () {
+  gfxApply(2); let foam = 0, palms = 0, mk = 0; W.scene.traverse(o => { if (o.geometry && o.geometry.attributes && o.geometry.attributes.aD) foam++; if (o.isInstancedMesh && o.geometry.attributes.position.count > 100 && o.count >= 3 && o.visible && o.geometry.boundingSphere === null) palms++; });
+  __ok(foam === 5, "піни: " + foam + " (треба 5 островів)"); __ok(W.noTree.filter(q => q[2] === 6.5).length === 4, "візитівок островів: " + W.noTree.filter(q => q[2] === 6.5).length);
+  const styled = Object.values(W.mats).filter(m => m.userData.fxD && m.userData.fxD.FX_STYLE !== undefined).length; __ok(styled > 5, "матеріалів зі стилем: " + styled);
+  W.renderer.render(W.scene, W.camera); const p = W.renderer.info.programs.filter(q => q.diagnostics && !q.diagnostics.runnable).length; __ok(p === 0, "шейдерів із помилкою: " + p);
+  gfxApply(0); const left = Object.values(W.mats).filter(m => m.defines && m.defines.FX_STYLE !== undefined).length; __ok(left === 0, "на слабкому рівні стиль не вимкнено: " + left);
+  const hid = W.deco.filter(o => o && o.visible).length; __ok(hid === 0, "декор лишився видимим: " + hid); gfxApply(2); return "піна " + foam + ", стильних матеріалів " + styled; }); });
 
 /* ---------- запуск ---------- */
 function row(cls, mark, name, info, err) { const li = document.createElement("li"); li.className = cls; li.innerHTML = `<b>${mark}</b><span>${name}${err ? `<pre>${String(err).replace(/</g, "&lt;")}</pre>` : ""}</span><small>${info || ""}</small>`; list.appendChild(li); return li; }
