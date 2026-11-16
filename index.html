@@ -5714,7 +5714,7 @@ function flash3D(kind) { const f = document.getElementById("w3flash"); if (!f) r
 function cam3D(dt, snap) {
   const p = W.p.pos, cp = Math.cos(W.pitch), t = W.tmpT.set(p.x, p.y + 1.6, p.z);
   const want = W.tmpV.set(p.x - Math.sin(W.yaw) * cp * W.dist, p.y + 1.6 + Math.sin(W.pitch) * W.dist, p.z - Math.cos(W.yaw) * cp * W.dist);
-  if (W.mode === "room") camClamp(t, want);
+  if (W.mode === "room") camClamp(t, want); else if (W.mode === "hub" && W.houses) camHub(t, want);
   if (snap) W.camera.position.copy(want); else W.camera.position.lerp(want, Math.min(1, dt * 9));
   W.camera.lookAt(t);
   if (W.shake > 0) { W.shake = Math.max(0, W.shake - dt); const s = W.shake * .5; W.camera.translateX((Math.random() - .5) * s); W.camera.translateY((Math.random() - .5) * s); }
@@ -7580,16 +7580,16 @@ function guideTick(dt, now) {
 }
 function houseState(k, l, best, km) { const b = best[`${k}-${l.n}`], s = km && km.s; return { done: !!b, lvl: s ? s.lvl : b ? (b.pct >= 88 ? 4 : b.pct >= 70 ? 3 : b.pct >= 45 ? 2 : 1) : 0 }; }
 /* ================= Архіпелаг: центральна площа + чотири острови-райони (по главах історії) ================= */
-const AR = { C: 8, SX: 7, SZ: 19, SS: 26, half: 24.5, pad: 29.1, P: { x0: -48, x1: 48, z0: -23, z1: 44, R: 11 } };
+const AR = { C: 8, SX: 7, SZ: 19, SS: 36, half: 24.5, pad: 29.1, P: { x0: -48, x1: 48, z0: -23, z1: 44, R: 11 } };
 function archLayout(L) {
   const q = Math.ceil(L / 4), defs = [{ id: "W", sr: true, zd: 1 }, { id: "S", sr: false, zd: 1 }, { id: "E", sr: false, zd: 1 }, { id: "N", sr: true, zd: -1 }];
   return defs.map((d, b) => { const i0 = b * q, i1 = Math.min(L, (b + 1) * q), n = Math.max(1, i1 - i0), streets = Math.ceil(n / 18), per = Math.ceil(n / streets), C = clamp(Math.ceil(per / 2), 5, 9), half = (C - 1) * AR.SX / 2, pad = half + 6, fsd = d.sr ? -1 : 1;
     const ox = d.id === "W" ? -(95 + half) : d.id === "E" ? 95 + half : d.id === "S" ? pad : -pad, z0 = d.id === "S" ? 85.4 : d.id === "N" ? -67 : 20, Rz0 = z0 - 3.4, lastR = Rz0 + d.zd * (streets - 1) * AR.SS;
-    return { ...d, ox, z0, b, ch: b + 1, i0, i1, n, streets, per, C, half, pad, fsd, Rz0, lastR, x0: ox - half - 17, x1: ox + half + 17, z0i: d.zd > 0 ? Rz0 - 12.1 : lastR - 19, z1i: d.zd > 0 ? lastR + 19 : Rz0 + 12.1 }; });
+    return { ...d, ox, z0, b, ch: b + 1, i0, i1, n, streets, per, C, half, pad, fsd, Rz0, lastR, x0: ox - half - 17, x1: ox + half + 17, z0i: d.zd > 0 ? Rz0 - 14.7 : lastR - 21.6, z1i: d.zd > 0 ? lastR + 21.6 : Rz0 + 14.7 }; });
 }
 /* вулиця: уроки йдуть від входу на острів до воріт боса, по черзі північний і південний бік дороги */
 function bkPos(bk, j) { const s = Math.floor(j / bk.per), k = j % bk.per, north = k % 2 === 0, col = Math.floor(k / 2), Rz = bk.Rz0 + bk.zd * s * AR.SS;
-  return { s, north, flip: north, Rz, px: bk.ox - bk.fsd * bk.half + bk.fsd * col * AR.SX, pz: north ? Rz - 5.9 : Rz + 3.4 }; }
+  return { s, north, flip: north, Rz, px: bk.ox - bk.fsd * bk.half + bk.fsd * col * AR.SX, pz: north ? Rz - 8.5 : Rz + 6.0 }; }
 function fountain3(x, z) {
   W.noTree.push([x, z, 7.5]); const WT = "#7FD6F7", ST = "#D3D9E3";
   shp("cyl", x, .36, z, 10.4, .72, 10.4, ST); shp("cyl", x, .78, z, 8.8, .1, 8.8, WT, { cast: false }); box3(x, .35, z, 8.8, .7, 8.8, null);
@@ -7619,17 +7619,17 @@ function blockBuild(bk, ctx) {
   const lamp = (x, z) => { box3(x, 1.2, z, .16, 2.4, .16, "#3D4A66", "deco"); box3(x, 2.62, z, .44, .5, .44, "#FFE08A", "deco", { basic: true, fx: "" }); (W.lamps = W.lamps || []).push([x, 2.62, z]); box3(x, 2.94, z, .6, .14, .6, "#2B3550", "deco"); box3(x, 1.2, z, .3, 2.4, .3, null); };
   for (let st = 0; st < bk.streets; st++) {
     const Rz = bk.Rz0 + bk.zd * st * SS, a = ls[bk.i0 + st * bk.per], b = ls[Math.min(bk.i1, bk.i0 + (st + 1) * bk.per) - 1];
-    flat(bk.ox, Rz, 2 * pad, 2.8); ctx.segs.push({ x0: bk.ox - half, x1: bk.ox + half, z: Rz });
-    [-1.48, 1.48].forEach(d => dbox(bk.ox, .04, Rz + d, 2 * pad, .08, .16, "#BFA77A", { lod: 1, fx: "", cast: false }));
-    for (let x = bk.ox - half; x <= bk.ox + half; x += 3.5) if (rng() < .45) { const c = coin3(x + 1.75, 1.1, Rz); c.id = `${bk.id}${st}:${Math.round(x)}`; }
-    for (let c = 0; c < C - 1; c++) { const x = bk.ox - half + c * SX + SX / 2; [-1.85, 1.85].forEach(dz => { if (Math.hypot(x - ctx.spawn.x, Rz + dz - ctx.spawn.z) >= 1.5) lamp(x, Rz + dz); }); }
+    flat(bk.ox, Rz, 2 * pad, 5.2); ctx.segs.push({ x0: bk.ox - half, x1: bk.ox + half, z: Rz });
+    [-2.68, 2.68].forEach(d => dbox(bk.ox, .05, Rz + d, 2 * pad, .1, .16, "#BFA77A", { lod: 1, fx: "", cast: false }));
+    for (let x = bk.ox - half; x <= bk.ox + half; x += 3.5) if (rng() < .45) { const c = coin3(x + 1.75, 1.1, Rz + (Math.round(x) % 2 ? .9 : -.9)); c.id = `${bk.id}${st}:${Math.round(x)}`; }
+    for (let c = 0; c < C - 1; c++) { const x = bk.ox - half + c * SX + SX / 2; [-3.05, 3.05].forEach(dz => { if (Math.hypot(x - ctx.spawn.x, Rz + dz - ctx.spawn.z) >= 1.5) lamp(x, Rz + dz); }); }
     if (st < bk.streets - 1) { flat(bk.ox + fsd * pad, Rz + bk.zd * SS / 2, 2.8, SS + 2.8); const zc = Rz + bk.zd * SS / 2; feats[(st * 2) % feats.length](bk.ox - 13, zc, rng); feats[(st * 2 + 1) % feats.length](bk.ox + 13, zc, rng); }
-    if (a && b) { const px2 = bk.ox - fsd * (half + 7.9), pzz = Rz - bk.zd * 2.3; shp("cyl", px2, 1.3, pzz, .16, 2.6, .16, "#7A4B2A"); box3(px2, 1.3, pzz, .3, 2.6, .3, null); W.deco.push(sprite3(signTex(streetName(a, st), a.n === b.n ? "урок " + a.n : "уроки " + a.n + "–" + b.n, "#7A4B2A"), px2, 3.2, pzz, 2.6, 1.3)); }
+    if (a && b) { const px2 = bk.ox - fsd * (half + 7.9), pzz = Rz - bk.zd * 3.7; shp("cyl", px2, 1.3, pzz, .16, 2.6, .16, "#7A4B2A"); box3(px2, 1.3, pzz, .3, 2.6, .3, null); W.deco.push(sprite3(signTex(streetName(a, st), a.n === b.n ? "урок " + a.n : "уроки " + a.n + "–" + b.n, "#7A4B2A"), px2, 3.2, pzz, 2.6, 1.3)); }
     /* живопліт із дерев за будинками з внутрішнього боку */
-    for (let c = -1; c < C; c++) { const x = bk.ox - half + c * SX + SX / 2, z = Rz - bk.zd * 10; if (!ctx.nearRoad(x, z, 2.4) && Math.abs(x - bk.ox) < half + 12) TF.push([x, z, .72, null]); }
+    for (let c = -1; c < C; c++) { const x = bk.ox - half + c * SX + SX / 2, z = Rz - bk.zd * 12.7; if (!ctx.nearRoad(x, z, 2.4) && Math.abs(x - bk.ox) < half + 12) TF.push([x, z, .72, null]); }
   }
   /* набережна за останньою вулицею: оглядова вежа біля входу, розваги вздовж стежки, візитівка острова біля воріт боса */
-  const zd = bk.zd, Rl = bk.lastR, pzP = Rl + zd * 9.3, fz = Rl + zd * 14.3, pth = (x, z, w, d) => { box3(x, .03, z, w, .06, d, "#E6D8B4", "deco", { fx: "t", cast: false }); W.roads.push([x - w / 2, x + w / 2, z - d / 2, z + d / 2]); };
+  const zd = bk.zd, Rl = bk.lastR, pzP = Rl + zd * 11.9, fz = Rl + zd * 16.9, pth = (x, z, w, d) => { box3(x, .03, z, w, .06, d, "#E6D8B4", "deco", { fx: "t", cast: false }); W.roads.push([x - w / 2, x + w / 2, z - d / 2, z + d / 2]); };
   pth(bk.ox, pzP, bk.x1 - bk.x0 - 7, 2); [-1, 1].forEach(sg => pth(bk.ox + sg * pad, (Rl + pzP) / 2, 2.2, Math.abs(pzP - Rl)));
   { const m = clamp(Math.floor((2 * half - 1) / 11) + 1, 2, 5), sp = (2 * half - 1) / (m - 1), list = { W: [stones3, (x, z) => treehouse3(x, z, BIOME.W.pal), pond3, picnic3, camp3], S: [tower3, (x, z) => mill3(x, z, 1), hay3, stall3, pond3], E: [(x, z) => mill3(x, z, -1), camp3, stall3, hay3, picnic3], N: [camp3, pond3, picnic3, hay3, stall3] }[bk.id].slice(0, m);
     const order = m === 5 ? [2, 0, 3, 1, 4] : m === 4 ? [2, 0, 1, 3] : m === 3 ? [1, 0, 2] : [0, 1];
@@ -7811,7 +7811,8 @@ function hubMapInit(best, KMA) {
   const sc = Math.min(110 / (x1 - x0), 130 / (z1 - z0)), w = Math.max(60, Math.round((x1 - x0) * sc)), h = Math.max(60, Math.round((z1 - z0) * sc));
   const cv = document.createElement("canvas"); cv.className = "w3map"; cv.width = w; cv.height = h; cv.style.width = w + "px"; cv.style.height = h + "px"; host.appendChild(cv);
   const bg = document.createElement("canvas"); bg.width = w; bg.height = h; const g = bg.getContext("2d"), X = x => (x - x0) * sc, Z = z => (z - z0) * sc;
-  g.fillStyle = "rgba(60,150,200,.4)"; g.fillRect(0, 0, w, h); I.forEach((r, i) => { g.fillStyle = i ? mix(W.seas.grass, CH_DEF[i - 1].col, .4) : W.seas.grass; g.fillRect(X(r.x0), Z(r.z0), (r.x1 - r.x0) * sc, (r.z1 - r.z0) * sc); });
+  g.fillStyle = "rgba(60,150,200,.4)"; g.fillRect(0, 0, w, h); I.forEach((r, i) => { const B = BIOME[["P", "W", "S", "E", "N"][i]] || {}, rx = X(r.x0), rz = Z(r.z0), rw = (r.x1 - r.x0) * sc, rh = (r.z1 - r.z0) * sc, rr = Math.min((r.R || 0) * sc, rw / 2, rh / 2); g.fillStyle = B.top || W.seas.grass;
+    g.beginPath(); g.moveTo(rx + rr, rz); g.arcTo(rx + rw, rz, rx + rw, rz + rh, rr); g.arcTo(rx + rw, rz + rh, rx, rz + rh, rr); g.arcTo(rx, rz + rh, rx, rz, rr); g.arcTo(rx, rz, rx + rw, rz, rr); g.closePath(); g.fill(); g.lineWidth = 1; g.strokeStyle = "rgba(255,255,255,.55)"; g.stroke(); });
   g.fillStyle = "#E3D4AE"; W.roads.forEach(r => g.fillRect(X(r[0]), Z(r[2]), Math.max(1.5, (r[1] - r[0]) * sc), Math.max(1.5, (r[3] - r[2]) * sc))); g.fillStyle = "#9C6B3F"; g.fillRect(X(-9), Z(-17), 18 * sc, 6 * sc);
   g.beginPath(); g.fillStyle = "#74C0FC"; g.arc(X(0), Z(18), 6 * sc, 0, 6.283); g.fill();
   (W.houses || []).forEach(h2 => { g.fillStyle = h2.st.lvl ? KM_COL[h2.st.lvl] : h2.st.done ? "#FFC21A" : "#E9ECEF"; g.fillRect(X(h2.x - 2.7), Z(h2.z - .8), Math.max(2, 5.4 * sc), Math.max(2, 4.4 * sc)); });
@@ -7840,11 +7841,11 @@ function buildHub() {
     const stars = done ? "★".repeat(starsFor(done.pct)) + "☆".repeat(3 - starsFor(done.pct)) : isNext ? (isToday(l.d) ? "СЬОГОДНІ" : "ДАЛІ") : l.r ? "ПОВТОРЕННЯ" : "";
     const sg = sprite3(signTex(String(l.n), stars, isNext ? "#0B7A55" : done ? "#B07419" : "#18203A"), px, 8.4, pz + 1.2, 2.4, 1.2);
     W.portals.push({ l, x: px, z: dz, hz: fl ? pz + 2.5 : pz, sg, games, isNext });
-    if (isNext) { spawn = { x: px, z: fl ? pz + 7.1 : pz - 4.6 }; W.beam = beam3(px, pz, "#62F2C6"); }
+    if (isNext) { const R = bkPos(bk, j).Rz; spawn = { x: px - bk.fsd * 4.5, z: R, yaw: bk.fsd * Math.PI / 2 }; W.beam = beam3(px, pz + 1.25, "#62F2C6"); }
   });
   houseIconsFlush(); inst3(new THREE.CylinderGeometry(1.5, 1.5, .1, 28), M3("#FFFFFF"), pads, [], rng); swirls3(swl);
   if (!spawn) spawn = { x: 0, z: 30 };
-  W.camera.fov = 44; W.camera.near = .35; W.camera.updateProjectionMatrix(); W.cp = new THREE.Vector3(spawn.x, 0, spawn.z); W.p.pos.copy(W.cp); W.yaw = 0; W.pitch = .5; W.dist = 11.5;
+  W.camera.fov = 44; W.camera.near = .35; W.camera.updateProjectionMatrix(); W.cp = new THREE.Vector3(spawn.x, 0, spawn.z); W.p.pos.copy(W.cp); W.yaw = spawn.yaw || 0; W.pitch = .34; W.dist = 12.5;
   const nearRoad = (x, z, m = 1.7) => W.roads.some(r => x > r[0] - m && x < r[1] + m && z > r[2] - m && z < r[3] + m), ctx = { rng, ls, spawn, segs: [], nearRoad };
   W.treeFix = []; yardScene(k, rng); plazaScene(k, ctx); BK.forEach(b => blockBuild(b, ctx));
   W.isl.slice(0).forEach(I => edgeFence3(I, nearRoad)); critters3(seeded("crit-" + k), nearRoad); ripples3();
@@ -9996,6 +9997,19 @@ function misHubAnim(dt, now) {
 const HALL = { x0: -26, x1: 26, z0: -14, z1: -4, h: 4.6 };
 function schZone(x, z) { return z > ROOM.z0 ? ROOM : HALL; }
 /* камера не виходить за стіни тієї частини школи, де стоїть Біт; у дверях класу — з будь-якого боку */
+/* у дворі камера не заходить у будинки: якщо між гравцем і камерою стоїть будинок, камера піднімається над дахами, а якщо й так не видно — підсувається ближче */
+function camHub(t, want) {
+  const hit = (wx, wy, wz) => { const dx = wx - t.x, dy = wy - t.y, dz = wz - t.z; let s = 1;
+    for (const h of W.houses) { const cz = h.z + 1.25; if (Math.abs(h.x - t.x) > 24 || Math.abs(cz - t.z) > 24) continue;
+      const B = [h.x - 3.7, h.x + 3.7, 0, 8.7, cz - 3.0, cz + 3.0]; let t0 = 0, t1 = 1, ok = true;
+      [[t.x, dx, 0], [t.y, dy, 2], [t.z, dz, 4]].forEach(([o, d, i]) => { if (!ok) return; if (Math.abs(d) < 1e-6) { if (o < B[i] || o > B[i + 1]) ok = false; return; } let a = (B[i] - o) / d, b = (B[i + 1] - o) / d; if (a > b) { const q = a; a = b; b = q; } t0 = Math.max(t0, a); t1 = Math.min(t1, b); if (t0 > t1) ok = false; });
+      if (ok && t0 < s) s = t0; }
+    return s; };
+  if (hit(want.x, want.y, want.z) >= 1) return;
+  const sy = Math.sin(W.yaw), cy = Math.cos(W.yaw);
+  for (let p = W.pitch + .14; p <= 1.3; p += .14) { const cp = Math.cos(p), x = t.x - sy * cp * W.dist, y = t.y + Math.sin(p) * W.dist, z = t.z - cy * cp * W.dist; if (hit(x, y, z) >= 1) { want.set(x, y, z); return; } }
+  const dx = want.x - t.x, dy = want.y - t.y, dz = want.z - t.z, k = Math.max(.16, hit(want.x, want.y, want.z) - .06); want.set(t.x + dx * k, t.y + dy * k + (1 - k) * 1.2, t.z + dz * k);
+}
 function camClamp(t, want) {
   const m = .35, dx = want.x - t.x, dy = want.y - t.y, dz = want.z - t.z;
   const kz = Z => { let k = 1; if (dx > 0) k = Math.min(k, (Z.x1 - m - t.x) / dx); else if (dx < 0) k = Math.min(k, (Z.x0 + m - t.x) / dx); if (dz > 0) k = Math.min(k, (Z.z1 - m - t.z) / dz); else if (dz < 0) k = Math.min(k, (Z.z0 + m - t.z) / dz); return k; };
