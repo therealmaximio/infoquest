@@ -6156,8 +6156,8 @@ function bossAnim(dt, now) {
 function bossFail(why) {
   if (W.done) return; W.done = true; W.paused = true; document.getElementById("w3q").hidden = true; beep("bad");
   const B = W.bs, n = B.n, D = B.D, k = W.k, hits = B.hits, left = B.hp, max = B.max, misses = W.misses; addXP(5 + hits * 3); stat("games", 1);
-  setTimeout(() => {
-    if (S.view !== "boss") return; stop3D(); app.className = "";
+  const ws0 = W; setTimeout(() => {
+    if (S.view !== "boss" || W !== ws0) return; stop3D(); app.className = "";
     app.innerHTML = `<div class="wrap stage" style="padding-bottom:40px"><div class="result">${bot("think")}<h2>${esc(D.n)} переміг цього разу</h2><div class="note">${k} клас · розділ ${n} · ${esc(why)}</div>
       <div class="bossbar" style="--c:${D.col}"><i style="width:${left / max * 100}%"></i></div><p class="note" style="margin-top:4px">У боса лишилось ${left} з ${max} ударів. Ти завдав ${hits}.</p>
       <p class="note">Не здавайся! Біт збереже питання з помилками — повтори їх і повертайся.</p>${missesHtml(misses)}
@@ -6171,8 +6171,8 @@ function bossWin(ms) {
   let items = []; if (first) { addXP(rw.xp); walletAdd(rw.coins); stat("chdone", 1); [rw.item, rw.item2].forEach(id => { if (id) { ownGive(id); items.push(itemName(id)); } }); } else { addXP(25); walletAdd(10); }
   stat("games", 1); sheetSend({ k, u: 0, topic: "Історія", game: `Бос «${D.n}»`, res: fmtMs(ms) + ` · життів ${lives}`, stars: first ? 3 : 0 });
   const all4 = [1, 2, 3, 4].every(i => mine[i]), name = store.get("name", ""), stars = lives >= 3 ? 3 : lives === 2 ? 2 : 1;
-  setTimeout(() => {
-    if (S.view !== "boss") return; stop3D(); app.className = "";
+  const ws0 = W; setTimeout(() => {
+    if (S.view !== "boss" || W !== ws0) return; stop3D(); app.className = "";
     app.innerHTML = `<div class="wrap stage" style="padding-bottom:40px"><div class="result">${bot("happy")}<h2>${esc(D.n)} переможено!</h2><div class="note">${k} клас · розділ ${n} · ${esc(D.t)}</div>${starsHtml(stars)}
       <p class="bubble" style="margin:10px auto;max-width:560px">${esc(D.win)}</p>
       <div class="rtiles"><div class="rtile" style="--c:${D.col}"><span>Час</span><b>${fmtMs(ms)}</b></div><div class="rtile" style="--c:var(--bad)"><span>Життів лишилось</span><b>${lives}</b></div><div class="rtile" style="--c:var(--gold-edge)"><span>Монети</span><b>+${first ? rw.coins : 10}</b></div><div class="rtile" style="--c:#8B5CF6"><span>Досвід</span><b>+${first ? rw.xp : 25}</b></div></div>
@@ -9306,8 +9306,8 @@ function makerFinish(ms) {
   const recs = store.get("mkrec", {}) || {}, rk = w.gid || hid(mkEnc(Object.assign({}, w, { mine: undefined, gid: undefined, author: undefined, likes: undefined, from: undefined }))), was = recs[rk], isRec = !was || ms < was;
   if (isRec) { recs[rk] = ms; store.set("mkrec", recs); }
   if (w.gid && !w.mine) sheetSend({ k, u: 0, topic: "Конструктор обби", game: `Світ «${w.t}» (${w.gid})${w.author ? " · автор " + w.author : ""}`, res: fmtMs(ms), stars: was ? 0 : 1 });
-  setTimeout(() => {
-    if (S.view !== "makerplay") return; stop3D(); app.className = "";
+  const ws0 = W; setTimeout(() => {
+    if (S.view !== "makerplay" || W !== ws0) return; stop3D(); app.className = "";
     const liked = w.gid && (store.get("mkliked", []) || []).includes(w.gid);
     app.innerHTML = `<div class="wrap stage" style="padding-bottom:40px"><div class="result">${bot("happy")}<h2>${wrong ? "Фініш!" : "Фініш без жодної помилки!"}</h2><div class="note">Світ «${esc(w.t)}»${w.author ? " · автор " + esc(w.author) : ""}</div>
       <div class="rtiles"><div class="rtile" style="--c:#7048E8"><span>Час</span><b>${fmtMs(ms)}</b></div><div class="rtile" style="--c:var(--gold-edge)"><span>Монети</span><b>${coins}</b></div><div class="rtile" style="--c:var(--bad)"><span>Хибні двері</span><b>${wrong}</b></div><div class="rtile" style="--c:#1FA7E0"><span>Падіння</span><b>${Math.max(0, falls - wrong)}</b></div></div>
@@ -9673,8 +9673,8 @@ function mapFinish(ms) {
   const rec = store.get("maprec", {}) || {}, key = mapRecKey(k, id, mode), was = rec[key], isRec = !was || ms < was;
   if (isRec) { rec[key] = ms; store.set("maprec", rec); }
   sheetSend({ k, u: 0, topic: "Пригоди 3D", game: `Мапа «${M.n}» · ${MD.n}`, res: fmtMs(ms) + (wrong ? ` · помилок ${wrong}` : ""), stars: was ? 0 : 2 });
-  setTimeout(() => {
-    if (S.view !== "map") return; stop3D(); app.className = ""; const st = wrong === 0 ? 3 : wrong <= 2 ? 2 : 1;
+  const ws0 = W; setTimeout(() => {
+    if (S.view !== "map" || W !== ws0) return; stop3D(); app.className = ""; const st = wrong === 0 ? 3 : wrong <= 2 ? 2 : 1;
     app.innerHTML = `<div class="wrap stage" style="padding-bottom:40px"><div class="result">${bot("happy")}<h2>${mode === "parkour" ? `Мапу «${esc(M.n)}» пройдено!` : `«${esc(MD.n)}» пройдено!`}</h2><div class="note">${k} клас · мапа «${esc(M.n)}» · ${esc(MD.n)}</div>${starsHtml(st)}
       <div class="rtiles"><div class="rtile" style="--c:${M.c}"><span>Час</span><b>${fmtMs(ms)}</b></div><div class="rtile" style="--c:var(--gold-edge)"><span>Монети</span><b>${coins}</b></div>${tiles.map(([t, v, c]) => `<div class="rtile" style="--c:${c}"><span>${esc(t)}</span><b>${v}</b></div>`).join("")}</div>
       ${isRec && was ? `<p class="grade"><b>Новий рекорд!</b> Було ${fmtMs(was)}</p>` : was ? `<p class="note">Твій рекорд: ${fmtMs(was)}</p>` : ""}
@@ -10530,8 +10530,8 @@ function modeFail(why) {
   if (W.done) return; W.done = true; W.paused = true; document.getElementById("w3q").hidden = true; beep("bad");
   const id = W.map, M = mapOf(id), MD = modeOf(W.mmode), k = W.k, coins = W.coinsN, right = W.right, misses = W.misses, tiles = W.mstats ? W.mstats() : [];
   walletAdd(coins); addXP(5 + right * 2); stat("games", 1);
-  setTimeout(() => {
-    if (S.view !== "map") return; stop3D(); app.className = "";
+  const ws0 = W; setTimeout(() => {
+    if (S.view !== "map" || W !== ws0) return; stop3D(); app.className = "";
     app.innerHTML = `<div class="wrap stage" style="padding-bottom:40px"><div class="result">${bot("think")}<h2>${esc(why)}</h2><div class="note">${k} клас · «${esc(MD.n)}» · мапа «${esc(M.n)}»</div>
       <div class="rtiles">${tiles.map(([t, v, c]) => `<div class="rtile" style="--c:${c}"><span>${esc(t)}</span><b>${v}</b></div>`).join("")}<div class="rtile" style="--c:var(--gold-edge)"><span>Монети</span><b>${coins}</b></div></div>
       <p class="note">Не здавайся: з кожною спробою питання стають знайомішими!</p>${missesHtml(misses)}

@@ -17,7 +17,8 @@ iframe{width:1100px;max-width:100%;height:640px;border:2px solid #2B3558;border-
 <p>Запусти з локального сервера (у папці репозиторію: <code>python3 -m http.server 8000</code>, потім відкрий <code>http://localhost:8000/tests/run.html</code>).
 Ваш прогрес у браузері на час перевірки зберігається й після неї відновлюється. Параметри: <code>?auto</code> — запустити відразу, <code>?skip3d</code> — без 3D, <code>?only=текст</code> — лише перевірки з цим словом у назві.</p>
 <button id="go">Запустити перевірку</button><div id="sum"></div><ol id="list"></ol>
-<iframe id="f" src="../index.html" title="гра"></iframe>
+<!-- гру завантажуємо з міткою часу, щоб браузер не підсунув стару копію index.html з кешу -->
+<script>document.write('<iframe id="f" src="../index.html?t=' + Date.now() + '" title="гра"></' + 'iframe>');</script>
 <script>
 const Q = new URLSearchParams(location.search), f = document.getElementById("f"), list = document.getElementById("list"), sum = document.getElementById("sum");
 const sl = ms => new Promise(r => setTimeout(r, ms)); let w, errs = [];
@@ -116,7 +117,7 @@ T("3D: станції обби (скляний міст, дропер, блок�
   const cpOf = k => W.solids.find(b => b.cp && Math.abs(b.cp.z - (S1(k).z0 + 1.7)) < .2).cp, put = (x, y, z) => { W.p.pos.set(x, y, z); W.p.vx = W.p.vy = W.p.vz = 0; };
   const g = S1("glass"), row = g.rows[0], ok = row.panels.find(p => p.i === row.cor); put(ok.b.x, cpOf("glass").y + .5, ok.b.z); for (let i = 0; i < 60; i++) step3D(1 / 60); __ok(row.cleared, "скло: правильна відповідь");
   const bad = g.rows[1].panels.find(p => p.i !== g.rows[1].cor); const w0 = W.wrong; put(bad.b.x, cpOf("glass").y + .5, bad.b.z); for (let i = 0; i < 200; i++) step3D(1 / 60); __ok(W.wrong === w0 + 1, "скло: хибна відповідь"); if (W.dlg) dlgClose();
-  const bt = S1("bits"), c = cpOf("bits"); bt.bits.forEach(b => { put(b.x, c.y + .1, b.z); for (let i = 0; i < 3; i++) step3D(1 / 60); }); for (let i = 0; i < 5; i++) step3D(1 / 60); __ok(bt.cleared, "байт: лазер не вимкнено");
+  const bt = S1("bits"), c = cpOf("bits"); /* вірус може саме проїжджати через біт — тоді чекаємо осторонь і пробуємо ще раз */ bt.bits.forEach(b => { for (let t = 0; t < 30 && !b.got; t++) { put(b.x, c.y + .1, b.z); for (let i = 0; i < 3; i++) step3D(1 / 60); if (!b.got) { put(c.x, c.y + .1, c.z); for (let i = 0; i < 25; i++) step3D(1 / 60); } } }); for (let i = 0; i < 5; i++) step3D(1 / 60); __ok(bt.cleared, "байт: лазер не вимкнено (зібрано " + bt.got + " з " + bt.bits.length + ", падінь " + W.falls + ", z гравця " + W.p.pos.z.toFixed(1) + ", межі станції " + bt.z0.toFixed(1) + ", діалог " + !!W.dlg + ", wrongGate " + !!W.wrongGate + ", done " + W.done + ")");
   const bl = S1("blocks"), c2 = cpOf("blocks"), cor = bl.pads[bl.Q.cor]; put(cor.b.x, c2.y + .3, cor.b.z); for (let i = 0; i < 40; i++) step3D(1 / 60); __ok(bl.ph === "ask" || bl.ph === "idle", "блоки: стан " + bl.ph);
   return "ок"; }); });
 T("3D: битви з босами 1–4 (повний бій)", "3d", async () => { for (const n of [1, 2, 3, 4]) { await R(function () { const b = {}; lessons(6).forEach(l => { b["6-" + l.n] = { pct: 90, at: Date.now() }; }); store.set("best", b); store.set("story", { 6: { 1: { at: 1, ms: 1, lives: 3 }, 2: { at: 1, ms: 1, lives: 3 }, 3: { at: 1, ms: 1, lives: 3 } } }); }); await open3("#k6-boss-" + n);
