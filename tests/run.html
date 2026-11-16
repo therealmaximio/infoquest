@@ -141,6 +141,25 @@ T("3D: стиль «Fortnite» (парящі острови, біоми, віз�
   gfxApply(0); const left = Object.values(W.mats).filter(m => m.defines && m.defines.FX_STYLE !== undefined).length; __ok(left === 0, "на слабкому рівні стиль не вимкнено: " + left);
   const hid = W.deco.filter(o => o && o.visible).length; __ok(hid === 0, "декор лишився видимим: " + hid); gfxApply(2); return "стильних матеріалів " + styled; }); });
 
+T("3D: розстановка двору (NPC без перешкод, ліхтарі не на мостах, усе досяжне пішки)", "3d", async () => { const info = [];
+  for (const k of [2, 7]) { await open3("#k" + k + "-dvir"); info.push(await RA(k => {
+    const R = .32, sol = W.solids.filter(b => !b.off && b.kind !== "lava" && !b.step && b.y1 > .45 && b.y0 < 1.6), G = new Map();
+    sol.forEach(b => { for (let gx = Math.floor((b.x0 - 1) / 8); gx <= Math.floor((b.x1 + 1) / 8); gx++) for (let gz = Math.floor((b.z0 - 1) / 8); gz <= Math.floor((b.z1 + 1) / 8); gz++) { const q = gx + "," + gz; (G.get(q) || G.set(q, []).get(q)).push(b); } });
+    const blocked = (x, z) => (G.get(Math.floor(x / 8) + "," + Math.floor(z / 8)) || []).some(b => x + R > b.x0 && x - R < b.x1 && z + R > b.z0 && z - R < b.z1);
+    const land = (x, z, m) => W.isl.some(I => islIn(I, x, z, m)), road = (x, z) => W.roads.some(r => x >= r[0] - .3 && x <= r[1] + .3 && z >= r[2] && z <= r[3]);
+    const segOk = (a, b) => { const n = Math.max(2, Math.ceil(Math.hypot(b[0] - a[0], b[1] - a[1]) / .25)); for (let i = 0; i <= n; i++) { const x = a[0] + (b[0] - a[0]) * i / n, z = a[1] + (b[1] - a[1]) * i / n; if (blocked(x, z) || !land(x, z, .6)) return [x.toFixed(1), z.toFixed(1)].join(","); } return null; };
+    (W.walkers || []).forEach(o => o.path.forEach((a, i) => { const bad = segOk(a, o.path[(i + 1) % o.path.length]); __ok(!bad, "учень " + o.n + " іде крізь перешкоду або над прірвою біля " + bad); }));
+    (W.npcs || []).forEach((o, i) => { const bad = o.pat ? segOk([o.pat.x0, o.z], [o.pat.x1, o.z]) : segOk([o.x, o.z], [o.x, o.z]); __ok(!bad, "NPC " + i + " стоїть або ходить крізь перешкоду біля " + bad); });
+    (W.lamps || []).forEach(l => { if (land(l[0], l[2], -.2)) return; const onDeck = W.roads.some(r => l[0] > r[0] + .5 && l[0] < r[1] - .5 && l[2] > r[2] + .5 && l[2] < r[3] - .5); __ok(!onDeck, "ліхтар посеред мосту " + l[0].toFixed(1) + "," + l[2].toFixed(1)); });
+    const S = .5, X0 = -240, Z0 = -180, NX = 1000, id = (x, z) => Math.round((z - Z0) / S) * NX + Math.round((x - X0) / S), walk = (x, z) => (land(x, z, .4) || road(x, z)) && !blocked(x, z);
+    const T = W.bgates.map(g => ({ n: "ворота боса " + g.n, x: g.x, z: g.z })).concat(W.portals.map(p => ({ n: "урок " + p.l.n, x: p.x, z: p.z }))).concat([{ n: "двері школи", x: 0, z: -11 }, { n: "північний міст", x: 0, z: AR.P.z0 + .5 }]);
+    const seen = new Map([[id(0, 10), 0]]), q = [[0, 10]], got = new Set(); let h = 0;
+    while (h < q.length && got.size < T.length) { const [x, z] = q[h++]; T.forEach((t, i) => { if (!got.has(i) && Math.hypot(t.x - x, t.z - z) < 1.6) got.add(i); });
+      [[S, 0], [-S, 0], [0, S], [0, -S]].forEach(([dx, dz]) => { const nx = x + dx, nz = z + dz, kk = id(nx, nz); if (seen.has(kk)) return; seen.set(kk, 1); if (walk(nx, nz)) q.push([nx, nz]); }); }
+    const miss = T.filter((t, i) => !got.has(i)).map(t => t.n); __ok(!miss.length, "недосяжно пішки: " + miss.slice(0, 6).join(", "));
+    return k + ": " + T.length + " цілей досяжні, учнів " + W.walkers.length + ", NPC " + W.npcs.length; }, k)); }
+  return info.join("; "); });
+
 /* ---------- запуск ---------- */
 function row(cls, mark, name, info, err) { const li = document.createElement("li"); li.className = cls; li.innerHTML = `<b>${mark}</b><span>${name}${err ? `<pre>${String(err).replace(/</g, "&lt;")}</pre>` : ""}</span><small>${info || ""}</small>`; list.appendChild(li); return li; }
 async function runAll() {
