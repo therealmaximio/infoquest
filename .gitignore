@@ -4,3 +4,4 @@ desktop/dist/
 desktop/index.html
 desktop/three.min.js
 /dist-local/
+/assets/build/
