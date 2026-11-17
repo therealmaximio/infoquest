@@ -1,7 +1,10 @@
 #!/bin/sh
 # Перезбирає 3D-ассети з Blender-скриптів і вшиває їх у index.html
+# Один пакет = один біом: assets/build/<біом>.json із assets/src/<префікс>_*.py
 set -e
 cd "$(dirname "$0")/.."
 BL="${BLENDER:-$HOME/Applications/Blender.app/Contents/MacOS/Blender}"
-"$BL" -b --factory-startup -P tools/iqa_export.py -- assets/build/nordic.json assets/src/nordic_house.py assets/src/nordic_props.py 2>&1 | grep -E "IQA|OVER|Error|Traceback"
+pack() { out="$1"; shift; "$BL" -b --factory-startup -P tools/iqa_export.py -- "assets/build/$out.json" "$@" 2>&1 | grep -E "IQA|OVER|Error|Traceback"; }
+pack nordic assets/src/nordic_house.py assets/src/nordic_props.py
+pack japan assets/src/japanese_tea_house.py assets/src/japanese_pagoda.py assets/src/japanese_props.py
 python3 tools/embed_assets.py
