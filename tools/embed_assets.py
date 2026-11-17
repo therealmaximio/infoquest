@@ -5,6 +5,8 @@ root = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 tex, models = {}, {}
 for p in sorted(glob.glob(os.path.join(root, "assets", "build", "*.json"))):
     d = json.load(open(p))
+    clash = set(models) & set(d["m"])
+    assert not clash, "однакові id моделей у різних пакетах: %s (задай IQA_PFX)" % sorted(clash)
     tex.update(d["tex"]); models.update(d["m"])
 blob = json.dumps({"tex": tex, "m": models}, separators=(",", ":"))
 f = os.path.join(root, "index.html")

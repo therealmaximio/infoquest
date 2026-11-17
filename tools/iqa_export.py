@@ -6,7 +6,7 @@
 # Кожен матеріал = своя група індексів. Текстури (Base Color і Emission з Image Texture
 # вузлів) зберігаються один раз у WebP і вшиваються як data URL.
 # Осі: Blender Z-вгору, фасад -Y  ->  гра Y-вгору, фасад -Z:  (x, y, z) -> (-x, z, y).
-# Змінні оточення: IQA_TEX (розмір текстури, 1024), IQA_Q (якість WebP, 82).
+# Змінні оточення: IQA_TEX (розмір текстури, 1024), IQA_Q (якість WebP, 82), IQA_PFX (префікс id, щоб імена біомів не збігались).
 import bpy, sys, os, runpy, json, base64, struct, tempfile, re
 
 argv = sys.argv[sys.argv.index("--") + 1:]
@@ -121,7 +121,7 @@ def export_mesh(ob, dg):
 dg = bpy.context.evaluated_depsgraph_get()
 models = {}
 for ob in sorted([o for o in bpy.data.objects if o.type == 'MESH'], key=lambda o: o.name):
-    mid = re.sub(r"^SM_(Nordic_|Japanese_|Japan_|Desert_|Ancient_|School_)?", "", ob.name)
+    mid = os.environ.get("IQA_PFX", "") + re.sub(r"^SM_(Nordic_|Japanese_|Japan_|Desert_|Ancient_|School_)?", "", ob.name)
     models[mid] = m = export_mesh(ob, dg)
     print("IQA %-16s %5d tris %5d verts box %s" % (mid, m["tris"], m["verts"], m["box"]))
 
