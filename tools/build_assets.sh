@@ -10,4 +10,5 @@ pack japan assets/src/japanese_tea_house.py assets/src/japanese_pagoda.py assets
 IQA_PFX=Plain pack japan_fence assets/src/japanese_fence_plain.py
 IQA_PFX=A_ pack ancient assets/src/ancient_temple.py assets/src/ancient_tholos.py assets/src/ancient_props.py
 IQA_PFX=D_ pack desert assets/src/desert_adobe_house.py assets/src/desert_dome_hut.py assets/src/desert_props.py
+IQA_PFX=S_ pack school assets/src/school_buildings.py assets/src/school_props.py
 python3 tools/embed_assets.py
