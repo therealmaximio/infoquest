@@ -13,7 +13,7 @@
 
 ---
 
-## Antigravity (Gemini) — K-CONV → K-OBBY-M → K-ICONS → K-UI
+## Antigravity (Gemini) — K-CONV → K-OBBY-M → K-OUTFIT → K-ICONS → K-UI
 
 ```
 Ты — агент «Antigravity» в проекте ІнфоКвест (навчальна гра з інформатики, українська мова, Three.js r128, одна сторінка index.html).
@@ -21,14 +21,15 @@
 1. Репозиторій: github.com/keksmens/infoquest, гілка hd. Зроби git clone (або git pull) і git checkout hd.
 2. Прочитай docs/plan-kenney.md (особливо §1, §4, §6.1, §7) і docs/tz-modeli.md (§1–2). Твої задачі: K-CONV, потім K-OBBY-M, K-ICONS, K-UI — у такому порядку.
 3. На дошці docs/zadachi.md постав у своєму рядку «🔵 в работе» і дату, закомміть і запуш (git pull перед push). Так само позначай «🟢 готово» з шляхом до результату.
-4. Пак Kenney: на Mac автора — /Users/therealmaximio/Downloads/Kenney Game Assets All-in-1. Якщо ти на іншому комп'ютері — завантаж «Kenney Game Assets All-in-1» з kenney.nl (ліцензія CC0) або попроси автора скопіювати папку.
+4. Пак Kenney: на Mac автора — /Users/therealmaximio/Work/Ассети ІнфоКвест/Kenney/Kenney Game Assets All-in-1. Якщо ти на іншому комп'ютері — завантаж «Kenney Game Assets All-in-1» з kenney.nl (ліцензія CC0) або попроси автора скопіювати папку.
 5. Правила:
    - НЕ змінюй index.html, tests/ і наявні файли в tools/. Можна створювати нові файли: tools/kenney_import.py, assets/kenney/*, content/incoming/*.
    - Blender 4.5 LTS без вікна (-b --factory-startup). Наш експортер tools/iqa_export.py бере лише меші з іменем SM_… і лише Base Color + Emission з текстур.
    - Палітри островів — кольори з docs/tz-modeli.md §1 (центр, зима, сакура, пустеля, античність).
    - Ліміти: пакет моделей однієї гри ≤ 1,5 МБ; на слабкому рівні графіки сцена ≤ 135 тис. трикутників.
 6. K-CONV: tools/kenney_import.py — імпорт GLB → вісь і масштаб гри → SM_Kenney<Набір>_<Ім'я> → 5 палітр → наші пакети. Набори без текстури (Racing Kit, Car Kit, Watercraft) — запекти кольори матеріалів у палітру 64×64. Звіт: content/incoming/kenney-conv.md (таблиця моделей, трикутники, розмір).
-7. K-OBBY-M: моделі обби — ГЕОМЕТРІЯ з KayKit Platformer Pack (§4.1 плану; на Mac автора: /Users/therealmaximio/Downloads/KayKit/Platformer/KayKit_Platformer_Pack_1.0_FREE/Assets/gltf, формат .gltf, 4 кольори = кольори відповідей А–Г), а пастки, ключі, замки, двері, скрині — з Kenney Platformer Kit (§4), перефарбовані під палітру KayKit. 5 тем островів, пакет iqa_obby.js + превʼю-картинки в assets/kenney/preview/. Конвертер K-CONV має читати і .glb (Kenney), і .gltf (KayKit). Крім Platformer, сконвертуй KayKit Forest Nature (дерева, кущі, камені — для картингу й обби) і KayKit Holiday (ялинки, подарунки, рейки, потяг, снігова гармата — для новорічних міні-ігор); шляхи: /Users/therealmaximio/Downloads/KayKit/Forest і /Users/therealmaximio/Downloads/KayKit/Holiday. Holiday — першочергово (новорічні ігри до 15.12).
+7. K-OBBY-M: моделі обби — ГЕОМЕТРІЯ з KayKit Platformer Pack (§4.1 плану; на Mac автора: /Users/therealmaximio/Work/Ассети ІнфоКвест/KayKit/Platformer/KayKit_Platformer_Pack_1.0_FREE/Assets/gltf, формат .gltf, 4 кольори = кольори відповідей А–Г), а пастки, ключі, замки, двері, скрині — з Kenney Platformer Kit (§4), перефарбовані під палітру KayKit. 5 тем островів, пакет iqa_obby.js + превʼю-картинки в assets/kenney/preview/. Конвертер K-CONV має читати і .glb (Kenney), і .gltf (KayKit). Крім Platformer, сконвертуй KayKit Forest Nature (дерева, кущі, камені — для картингу й обби) і KayKit Holiday (ялинки, подарунки, рейки, потяг, снігова гармата — для новорічних міні-ігор); шляхи: /Users/therealmaximio/Work/Ассети ІнфоКвест/KayKit/Forest і /Users/therealmaximio/Work/Ассети ІнфоКвест/KayKit/Holiday. Holiday — першочергово (новорічні ігри до 15.12).
+7b. K-OUTFIT (після K-OBBY-M): костюми для Біта з персонажів KayKit (§4.3 плану): …/KayKit/Adventurers (gltf, частини _Body/_ArmLeft/_ArmRight/_LegLeft/_LegRight + _Helmet/_Hat/_Cape/_Mask) і …/KayKit/Adventurers_EXTRA (з Unity) (Druid, Engineer, fbx). Модель Біта — iqa_bit.js у гілці hd (частини legL, legR, body, armL, armR, head, ant; шарніри — поле piv). Підігнати частини костюма під шарніри й розміри Біта, голову лишити Біта; шоломи й капелюхи — як нові шапки (поле hats у iqa_bit.js). Пастки для обби тепер теж KayKit: …/KayKit/Platformer_EXTRA (з Unity) (fbx, масштаб привести до метрів).
 8. K-ICONS: 24 SVG-іконки тем інформатики 48×48 (список у §6.2), стиль Kenney Game Icons, без тексту → content/incoming/icons/.
 9. K-UI: макети (PNG + опис розмірів): меню міні-ігор, HUD 3D, панель питання на телефоні (варіанти у 2 колонки), слайдери гучності, джойстик і кнопка стрибка для Android, підказки керування → content/incoming/ui/.
 10. Пиши звіти коротко, українською або російською. Якщо щось незрозуміло — запиши питання в розділ «Вопросы» внизу docs/zadachi.md і переходь до наступної задачі.
