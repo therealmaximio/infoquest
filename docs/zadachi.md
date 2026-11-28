@@ -117,7 +117,7 @@
 | K-KART-M | Карт с Бітом, ворота-ответы, турбо | Antigravity (Windows ПК) | 🟢 готово 29.11 | `iqa_kart.js` (922 КБ, 11 моделей × 3 LOD: карт із 4 колесами й кермом під Біта, шолом бота, стартові й відповідні ворота, арка `LANE_C`, турбо-шевлон, глітч-занос, шини, конус; 4 колірні теми + tint band `V[0.875;1.0]`), скрипт `assets/incoming/Kart/kart_models.py`, 4 Cycles-превʼю й звіт у `assets/incoming/Kart/REPORT.md` та `content/incoming/kenney-kart-m.md` |
 | K-GOLF-M | Біт-гольфист, мяч, флажки | Claude на основном ПК | ⏸ ждёт основной ПК (нет света) | |
 | K-KART | Картинг `mg_kart.js` | Claude-Mac | 🔵 в работе 28.11 | ветка `hd-kart` |
-| K-TD | Башенная оборона `mg_td.js` | Claude-Mac / Codex | ⚪ свободно | |
+| K-TD | Башенная оборона `mg_td.js` | Claude-Mac / Codex | 🟢 готово 28.11 · Codex | `hd-td` · `mg_td.js`, `iqa_td_field.js`: поле Kenney, 3 башти, 6/10 хвиль, 8/8 тестів, перемога й поразка перевірені у Chrome |
 | K-GOLF | Мінігольф `mg_golf.js` | ChatGPT / Codex | ⚪ свободно | |
 | K-MARBLE | Мраморная трасса `mg_marble.js` | ChatGPT / Codex | ⚪ свободно | |
 | K-TEXT | Тексты и задания для новых игр | ChatGPT | 🟢 готово 28.11 · Codex | `hd-text` · `content/incoming/{kart,td,golf,marble}.md`: 1098 питань, 1604 твердження, 30+2 лунки, 20 послідовностей |
