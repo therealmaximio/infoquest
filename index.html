@@ -5078,7 +5078,7 @@ function fmtMs(ms) { const s = ms / 1000, m = Math.floor(s / 60); return `${m}:$
 const R3 = .36, H3 = 2.0;
 
 function stop3D() {
-  if (!W) return; const w = W; W = null; w.dead = true;
+  ambStop(); if (!W) return; const w = W; W = null; w.dead = true;
   cancelAnimationFrame(w.raf); clearTimeout(w.msgT); clearTimeout(w.flT); w.off.forEach(f => { try { f(); } catch (e) {} });
   try {
     const seen = new Set(), kill = m => { if (!m || seen.has(m)) return; seen.add(m); if (m.map) m.map.dispose(); if (m.normalMap) m.normalMap.dispose(); m.dispose(); };
@@ -5547,7 +5547,8 @@ function iqaHQ() {
   document.head.appendChild(sc);
 }
 /* поставити копію моделі: s — число або [sx, sy, sz]; col — колір підфарбування теми */
-function iqaPut(id, x, y, z, ry, s, col) { if (!IQA.m[id]) return false; const L = W.iqaL = W.iqaL || {}; (L[id] = L[id] || []).push([x, y, z, ry || 0, s || 1, col]); return true; }
+const IQA_SPOT = new Set(["Snowman", "D_Campfire", "A_Bench", "S_Bench", "S_BasketballHoop"]);  /* де стоять — для сценок учнів (hubLife3) */
+function iqaPut(id, x, y, z, ry, s, col) { if (!IQA.m[id]) return false; if (IQA_SPOT.has(id)) { const S = W.spots = W.spots || {}; (S[id] = S[id] || []).push([x, z, ry || 0, s || 1]); } const L = W.iqaL = W.iqaL || {}; (L[id] = L[id] || []).push([x, y, z, ry || 0, s || 1, col]); return true; }
 /* статична склейка по чанках: копії моделей з одним атласом у квадраті IQA_CH×IQA_CH м — одна геометрія = один виклик малювання.
    Чанк поза кадром відкидає сам Three.js (frustum culling), а далі за дистанцію прорисовки — iqaCull (перед кожним кадром).
    Дистанція = туман; на слабких ПК туман ближчий, тож дальні чанки зникають у ньому без «вистрибування», а моделі лишаються повними.
@@ -7348,7 +7349,7 @@ function garden3(cx, cz, rng) {
 }
 /* ---- галявини між рядами порталів ---- */
 function pond3(cx, cz, rng) {
-  W.noTree.push([cx, cz, 4.6]); const L1 = { lod: 1 };
+  (W.ponds = W.ponds || []).push([cx, cz]); W.noTree.push([cx, cz, 4.6]); const L1 = { lod: 1 };
   shp("cyl", cx, .03, cz, 7.4, .06, 5.4, "#EBD5A2", { cast: false }); shp("cyl", cx, .05, cz, 6.5, .06, 4.5, "#3A9AD8", { cast: false }); shp("cyl", cx + .5, .06, cz - .2, 3.8, .06, 2.5, "#58B4E8", { cast: false, lod: 1 });
   for (let i = 0; i < 5; i++) { const a = rng() * 6.28, r = .5 + rng() * 1.1; shp("cyl", cx + Math.cos(a) * r * 1.9, .1, cz + Math.sin(a) * r, .5, .03, .5, "#2F9E44", { lod: 1, cast: false }); if (i < 2) shp("sph", cx + Math.cos(a) * r * 1.9, .16, cz + Math.sin(a) * r, .18, .14, .18, "#F783AC", L1); }
   for (let i = 0; i < 8; i++) { const a = rng() * 6.28, x = cx + Math.cos(a) * 3.4, z = cz + Math.sin(a) * 2.4, h = .9 + rng() * .6; if (Math.abs(x - cx) < 1.1) continue; shp("cyl", x, h / 2, z, .05, h, .05, "#5C940D", L1); shp("cyl", x, h + .1, z, .11, .3, .11, "#7A4B2A", L1); }
@@ -8090,7 +8091,7 @@ function buildHub() {
   const trees = W.treeFix.filter(([x, z]) => inIsl(x, z, 1) && !W.noTree.some(q => Math.hypot(q[0] - x, q[1] - z) < q[2] - .6)), nFix = trees.length;
   for (let t = 0; t < 900 && trees.length < nFix + 44; t++) { const [x, z] = rndPt(2.5);
     if (!inIsl(x, z, 2.5) || nearRoad(x, z, 2.6) || W.noTree.some(q => Math.hypot(q[0] - x, q[1] - z) < q[2]) || W.portals.some(p => Math.hypot(p.x - x, p.hz - z) < 3.6) || Math.hypot(x - spawn.x, z - spawn.z) < 4 || trees.some(q => Math.hypot(q[0] - x, q[1] - z) < 3.4)) continue; trees.push([x, z, .8 + rng() * .6, null]); }
-  trees.forEach(([x, z, s]) => box3(x, .9 * s, z, .5 * s, 1.8 * s, .5 * s, null)); { const BI = ["P", "W", "S", "E", "N"], bio = (x, z) => { const ii = W.isl.findIndex(I => x > I.x0 && x < I.x1 && z > I.z0 && z < I.z1); return ii > 0 ? BIOME[BI[ii]] : null; }; trees3(trees.map(([x, z, s, t]) => { const B = bio(x, z); return [x, 0, z, s, t != null ? t : rng() < (B && B.pp != null ? B.pp : .35) ? 1 : 0, B]; }), true, rng); } iqaFlush();
+  trees.forEach(([x, z, s]) => box3(x, .9 * s, z, .5 * s, 1.8 * s, .5 * s, null)); { const BI = ["P", "W", "S", "E", "N"], bio = (x, z) => { const ii = W.isl.findIndex(I => x > I.x0 && x < I.x1 && z > I.z0 && z < I.z1); return ii > 0 ? BIOME[BI[ii]] : null; }; trees3(trees.map(([x, z, s, t]) => { const B = bio(x, z); return [x, 0, z, s, t != null ? t : rng() < (B && B.pp != null ? B.pp : .35) ? 1 : 0, B]; }), true, rng); } iqaFlush(); hubLife3(seeded("life-" + k)); weather3(seeded("wx-" + k));
   const chX = 12, chZ = 27, shX = -12, shZ = 27; kiosk3(shX, shZ);
   const free = (x, z, rad) => inIsl(x, z, 1.2) && !nearRoad(x, z, 1) && !W.noTree.some(q => Math.hypot(q[0] - x, q[1] - z) < q[2] + rad) && !W.portals.some(p => Math.hypot(p.x - x, p.hz - z) < 3.2 + rad) && Math.hypot(x - chX, z - chZ) > 2 && Math.hypot(x - shX, z - shZ) > 2.4 && !trees.some(q => Math.hypot(q[0] - x, q[1] - z) < 1.2 + rad);
   const fl = [], FC = ["#FF6B6B", "#FFD43B", "#F783AC", "#FFFFFF", "#B197FC", "#FFA94D"];
@@ -8178,6 +8179,108 @@ function act3D() {
   else if (n.kind === "bossgate") { const I = chInfo(W.k, n.g.n); if (I.state === "ready" || I.state === "done") location.hash = `#k${W.k}-boss-${n.g.n}`; }
   else if (n.kind === "chest" && W.qpool.length) dlgOpen(rnd(W.qpool), { title: "Скриня дня", mood: "happy", okText: "Скриню відкрито! +25 XP і 15 монет", onClose: ok => { if (ok) { store.set("chest", dayStr(new Date())); addXP(25); walletAdd(15); misEvent("chest", 1); chestOpen3(); burst3D(W.chest.x, 1.5, W.chest.z, ["#FFD43B", "#FFC21A", "#FF922B"]); W.nearKey = ""; } else msg3D("Спробуй ще — буде нове питання", ""); } });
 }
+/* ---------- живий двір: сценки учнів, погода островів, фонові звуки ---------- */
+/* сценки: учні не ходять, а щось роблять біля тематичних речей (лава, кільце, сніговик, ставок, багаття, антична лава) */
+function hubLife3(rng) {
+  W.scenes = []; if (W.tier < 0) return; const SP = W.spots || {}, onI = (i, x, z) => W.isl[i] && islIn(W.isl[i], x, z, 0), pick = a => a.length ? a.splice(Math.floor(rng() * a.length), 1)[0] : null;
+  const COL = ["#E8590C", "#1C7ED6", "#2F9E44", "#AE3EC9", "#F08C00", "#0CA678", "#D6336C"], kid = (x, z, face) => { const av = makeAvatar(W.k, COL[W.scenes.length % COL.length], "", null); av.g.position.set(x, 0, z); av.g.rotation.y = face; W.scene.add(av.g); return av; };
+  const add = (x, z, tick, ...obs) => { W.scenes.push({ x, z, tick, obs }); };
+  const sit = (av, hipY, legA) => { av.rig.position.y = hipY - .82; av.legL.rotation.x = av.legR.rotation.x = legA; };
+  /* баскетбол: кидок у кільце, мʼяч відскакує назад */
+  const H = (SP.S_BasketballHoop || []).filter(h => onI(0, h[0], h[1]));
+  if (H.length >= 2) { const a = H[0], b = H.find(h => h !== a && Math.abs(h[1] - a[1]) < 2) || H[1], mx = (a[0] + b[0]) / 2, mz = (a[1] + b[1]) / 2, L = Math.hypot(mx - a[0], mz - a[1]) || 1, ux = (mx - a[0]) / L, uz = (mz - a[1]) / L;
+    const sx = a[0] + ux * 3.6, sz = a[1] + uz * 3.6, rx = a[0] + ux * .85, rz = a[1] + uz * .85, av = kid(sx, sz, Math.atan2(-ux, -uz));
+    const ball = new THREE.Mesh(new THREE.SphereGeometry(.17, 12, 8), M3("#E8590C")); W.scene.add(ball); let t = rng() * 3;
+    add(sx, sz, (dt, now) => { t = (t + dt) % 3.4; const hx = sx - ux * .35, hz = sz - uz * .35;
+      if (t < 1.6) { const k = Math.abs(Math.sin(t * 7.8)); ball.position.set(hx + uz * .3, .2 + k * .75, hz - ux * .3); av.armR.rotation.x = -.6 - k * .4; av.armL.rotation.x = 0; }
+      else if (t < 2.5) { const k = (t - 1.6) / .9; ball.position.set(hx + (rx - hx) * k, 1.9 + (3.15 - 1.9) * k + Math.sin(k * Math.PI) * 1.6, hz + (rz - hz) * k); av.armR.rotation.x = av.armL.rotation.x = -2.7; }
+      else { const k = (t - 2.5) / .9; ball.position.set(rx + (hx - rx) * k, Math.max(.17, 3.0 * (1 - k) - Math.sin(k * Math.PI) * .2 + Math.abs(Math.sin(k * 9)) * .5 * (1 - k)), rz + (hz - rz) * k); av.armR.rotation.x = av.armL.rotation.x = -.3; } }, av.g, ball); }
+  /* лава біля школи: один-два учні сидять і гомонять */
+  const B = (SP.S_Bench || []).filter(h => onI(0, h[0], h[1]));
+  for (let i = 0; i < 2 && B.length; i++) { const [x, z, ry] = pick(B), fx = -Math.sin(ry), fz = -Math.cos(ry), av = kid(x - fx * .12, z - fz * .12, Math.atan2(fx, fz)), ph = rng() * 6;
+    sit(av, .5, -1.45); av.armL.rotation.x = av.armR.rotation.x = -.5; add(x, z, (dt, now) => { av.head.rotation.y = Math.sin(now * .7 + ph) * .5; av.armR.rotation.x = -.5 - Math.max(0, Math.sin(now * 1.9 + ph)) * .9; }, av.g); }
+  /* зимовий острів: ліпимо сніговика */
+  const SN = (SP.Snowman || []).filter(h => onI(1, h[0], h[1]));
+  if (SN.length) { const [x, z] = pick(SN), a = rng() * 6.28, kx = x + Math.cos(a) * 1.35, kz = z + Math.sin(a) * 1.35, av = kid(kx, kz, Math.atan2(x - kx, z - kz)), ph = rng() * 6;
+    add(kx, kz, (dt, now) => { const k = Math.sin(now * 5 + ph); av.armL.rotation.x = -1.2 + k * .35; av.armR.rotation.x = -1.2 - k * .35; av.body.rotation.x = .12; }, av.g); }
+  /* годуємо коропів у ставку: на острові сакури, а якщо там ставка нема — у шкільному дворі */
+  const PD = (W.ponds || []).filter(h => onI(2, h[0], h[1])).concat((W.ponds || []).filter(h => onI(0, h[0], h[1])));
+  if (PD.length) { const [cx, cz] = PD[0], kx = cx - 4.05, kz = cz + .3, av = kid(kx, kz, Math.PI / 2), N = 4;  /* збоку від ставка: по центру через нього йде місток */
+    const fish = new THREE.InstancedMesh(new THREE.SphereGeometry(.2, 8, 6).scale(1, .45, 2.1), new THREE.MeshLambertMaterial({ color: 0xFFFFFF }), N), dm = new THREE.Object3D(), FC = ["#FF6B1A", "#FFFFFF", "#FFB01A", "#FF4D4D"];
+    FC.forEach((c, i) => fish.setColorAt(i, new THREE.Color(c))); fish.frustumCulled = false; W.scene.add(fish);
+    const rip = new THREE.Mesh(new THREE.RingGeometry(.25, .32, 24).rotateX(-Math.PI / 2), new THREE.MeshBasicMaterial({ color: 0xFFFFFF, transparent: true, opacity: 0, depthWrite: false })); rip.position.set(cx - 2.1, .1, cz + .3); W.scene.add(rip);
+    add(kx, kz, (dt, now) => { const T = now % 4, toss = T < .5, feed = T < 2.4;
+      av.armR.rotation.x = toss ? -1.9 + T * 2 : -.4; av.body.rotation.x = .18; rip.material.opacity = T > .45 && T < 2 ? .7 * (1 - (T - .45) / 1.55) : 0; rip.scale.setScalar(1 + (T - .45) * 3);
+      for (let i = 0; i < N; i++) { const a = now * (.35 + i * .07) + i * 1.6, r = feed && T > .5 ? .5 + i * .18 : 1.3 + (i % 2) * .5, x = (feed && T > .5 ? cx - 1.8 : cx) + Math.cos(a) * r * (feed && T > .5 ? .8 : 1.6), z = cz + Math.sin(a) * r * .8;
+        dm.position.set(x, .09, z); dm.rotation.set(0, -a + (i % 2 ? Math.PI : 0), 0); dm.updateMatrix(); fish.setMatrixAt(i, dm.matrix); } fish.instanceMatrix.needsUpdate = true; }, av.g, fish, rip); }
+  /* пустеля: гріємося біля багаття */
+  const CF = (SP.D_Campfire || []).filter(h => onI(3, h[0], h[1]));
+  if (CF.length) { const [x, z] = pick(CF), a = rng() * 6.28, kx = x + Math.cos(a) * 2.7, kz = z + Math.sin(a) * 2.7, av = kid(kx, kz, Math.atan2(x - kx, z - kz)), ph = rng() * 6;
+    sit(av, .2, -1.5); add(kx, kz, (dt, now) => { const k = Math.sin(now * 6 + ph) * .12; av.armL.rotation.x = -1.25 + k; av.armR.rotation.x = -1.25 - k; av.armL.rotation.z = .25; av.armR.rotation.z = -.25; }, av.g); }
+  /* античний острів: читаємо на лаві */
+  const AB = (SP.A_Bench || []).filter(h => onI(4, h[0], h[1]));
+  if (AB.length) { const [x, z, ry] = pick(AB), fx = -Math.sin(ry), fz = -Math.cos(ry), av = kid(x - fx * .15, z - fz * .15, Math.atan2(fx, fz)), book = new THREE.Mesh(new THREE.BoxGeometry(.5, .06, .36), M3("#C4673F"));
+    book.position.set(0, .2, .55); book.rotation.x = -.6; av.body.add(book); sit(av, .5, -1.45); av.armL.rotation.x = av.armR.rotation.x = -1.0; av.armL.rotation.z = .2; av.armR.rotation.z = -.2;
+    add(x, z, (dt, now) => { av.head.rotation.x = .28 + Math.sin(now * .5) * .04; }, av.g); }
+  /* на слабких ПК — не більше трьох сценок (кожен учень — кілька десятків викликів малювання) */
+  if (W.tier <= 0) while (W.scenes.length > 3) { const sc = W.scenes.splice(Math.floor(rng() * W.scenes.length), 1)[0]; sc.obs.forEach(o => W.scene.remove(o)); }
+}
+function scenesTick(dt, now) {
+  if (!W.scenes || !W.scenes.length) return; const p = W.p.pos, D = W.tier <= 0 ? 26 : 36;
+  W.scenes.forEach(sc => { const on = (p.x - sc.x) ** 2 + (p.z - sc.z) ** 2 < D * D; if (sc.on !== on) { sc.on = on; sc.obs.forEach(o => { o.visible = on; }); } if (on) sc.tick(dt, now); });
+}
+/* погода: сніг над зимовим островом, пориви піску над пустелею (на найслабших ПК — немає) */
+function weather3(rng) {
+  if (W.tier < 0) return; const many = W.tier >= 1;
+  const pts = (I, N, col, size, op) => { const pos = new Float32Array(N * 3), g = new THREE.BufferGeometry(); g.setAttribute("position", new THREE.BufferAttribute(pos, 3));
+    const m = new THREE.Points(g, new THREE.PointsMaterial({ map: W.dotTex, color: col, size, transparent: true, opacity: op, depthWrite: false })); m.frustumCulled = false; W.scene.add(m); W.deco.push(m); return { pos, g, m, cx: (I.x0 + I.x1) / 2, cz: (I.z0 + I.z1) / 2, w: I.x1 - I.x0 - 4, d: I.z1 - I.z0 - 4 }; };
+  const IW = W.isl[1], IE = W.isl[3];
+  if (IW) { const N = many ? 260 : 110, S = pts(IW, N, 0xFFFFFF, .32, .95), q = []; for (let i = 0; i < N; i++) q.push({ x: (rng() - .5) * S.w, z: (rng() - .5) * S.d, sp: .9 + rng() * .8, p: rng() * 14, sw: .4 + rng() * .9 });
+    W.anim.push((dt, now) => { for (let i = 0; i < N; i++) { const o = q[i], t = (now * o.sp + o.p) % 14; S.pos[i * 3] = S.cx + o.x + Math.sin(now * .9 + o.p) * o.sw; S.pos[i * 3 + 1] = 13 - t; S.pos[i * 3 + 2] = S.cz + o.z + Math.cos(now * .7 + o.p) * o.sw; } S.g.attributes.position.needsUpdate = true; }); }
+  if (IE) { const N = many ? 170 : 70, S = pts(IE, N, 0xE9C98A, .3, .5), q = []; for (let i = 0; i < N; i++) q.push({ x: rng() * S.w, y: .15 + rng() * 2, z: (rng() - .5) * S.d, sp: 4 + rng() * 4, p: rng() * 6 });
+    W.anim.push((dt, now) => { const gust = Math.max(0, Math.sin(now * .33)) ** 2; S.m.material.opacity = .08 + .55 * gust; for (let i = 0; i < N; i++) { const o = q[i], x = (o.x + now * o.sp * (.4 + gust)) % S.w;
+      S.pos[i * 3] = S.cx - S.w / 2 + x; S.pos[i * 3 + 1] = o.y + Math.sin(now * 3 + o.p) * .25; S.pos[i * 3 + 2] = S.cz + o.z + Math.sin(now * .8 + o.p) * .6; } S.g.attributes.position.needsUpdate = true; }); }
+}
+/* фонові звуки островів (синтез WebAudio, без файлів): море, вітер, пустеля, струмок/фонтан + події (дзвіночки, птахи, дзвоник верблюда, голуби)
+   і шкільний дзвоник за розкладом уроків. Вимикається разом зі звуком гри */
+const AMB = { on: false, chk: 0 }, BELLS = ["08:30", "09:15", "09:25", "10:10", "10:30", "11:15", "11:35", "12:20", "12:30", "13:15", "13:25", "14:10", "14:20", "15:05"];
+function ambLayer(type, f, q, lfoF, lfoD) {
+  const s = actx.createBufferSource(); s.buffer = AMB.nb; s.loop = true; s.playbackRate.value = .85 + Math.random() * .3;
+  const fl = actx.createBiquadFilter(); fl.type = type; fl.frequency.value = f; fl.Q.value = q; const g = actx.createGain(); g.gain.value = 0; s.connect(fl).connect(g).connect(AMB.out);
+  if (lfoF) { const o = actx.createOscillator(), og = actx.createGain(); o.frequency.value = lfoF; og.gain.value = lfoD; o.connect(og).connect(fl.frequency); o.start(); AMB.nodes.push(o); }
+  s.start(); AMB.nodes.push(s); return g;
+}
+function ambStart() {
+  if (AMB.on || !store.get("sound", true)) return;
+  try { actx = actx || new (window.AudioContext || window.webkitAudioContext)(); if (actx.state === "suspended") actx.resume();
+    if (!AMB.nb) { const n = actx.sampleRate * 2, b = actx.createBuffer(1, n, actx.sampleRate), d = b.getChannelData(0); for (let i = 0; i < n; i++) d[i] = Math.random() * 2 - 1; AMB.nb = b; }
+    AMB.on = true; AMB.nodes = []; AMB.out = actx.createGain(); AMB.out.gain.value = 0; AMB.out.connect(actx.destination); AMB.out.gain.setTargetAtTime(1, actx.currentTime, 1.2);
+    AMB.L = { sea: ambLayer("lowpass", 380, .7, .09, 140), wind: ambLayer("bandpass", 520, 1.2, .13, 260), sand: ambLayer("lowpass", 260, .9, .07, 90), water: ambLayer("bandpass", 1800, 1.6, 3.1, 500) };
+    AMB.ev = 2; AMB.isl = -2;
+  } catch (e) { AMB.on = false; }
+}
+function ambStop() { if (!AMB.on) return; AMB.on = false; try { const o = AMB.out, ns = AMB.nodes; o.gain.setTargetAtTime(0, actx.currentTime, .25); setTimeout(() => { ns.forEach(n => { try { n.stop(); } catch (e) {} }); o.disconnect(); }, 900); } catch (e) {} }
+/* короткий тон події: f — частота (або [від, до]), d — тривалість, v — гучність */
+function ambTone(f, d, v, type, t0) {
+  const t = actx.currentTime + (t0 || 0), o = actx.createOscillator(), g = actx.createGain(); o.type = type || "sine";
+  if (Array.isArray(f)) { o.frequency.setValueAtTime(f[0], t); o.frequency.exponentialRampToValueAtTime(f[1], t + d * .8); } else o.frequency.value = f;
+  g.gain.setValueAtTime(.0001, t); g.gain.exponentialRampToValueAtTime(v, t + .015); g.gain.exponentialRampToValueAtTime(.0001, t + d); o.connect(g).connect(AMB.out); o.start(t); o.stop(t + d + .05);
+}
+function ambBell(v) { for (let i = 0; i < 26; i++) { ambTone(980, .1, v, "square", i * .1); ambTone(1960, .08, v * .3, "sine", i * .1 + .02); } }
+function ambTick(dt) {
+  AMB.chk -= dt; if (AMB.chk <= 0) { AMB.chk = .5; if (!store.get("sound", true)) { ambStop(); return; } if (!AMB.on) ambStart(); }
+  if (!AMB.on || !W.isl) return; const p = W.p.pos, ii = W.isl.findIndex(I => islIn(I, p.x, p.z, 0));
+  if (ii !== AMB.isl) { AMB.isl = ii; const T = { sea: ii < 0 ? .35 : .16, wind: ii === 1 ? .42 : ii === 3 ? .12 : .04, sand: ii === 3 ? .38 : 0, water: ii === 2 ? .12 : ii === 4 ? .2 : 0 };
+    Object.keys(T).forEach(k => AMB.L[k].gain.setTargetAtTime(T[k], actx.currentTime, 1.4)); }
+  AMB.ev -= dt; if (AMB.ev <= 0) { AMB.ev = 1.8 + Math.random() * 3.2; const r = Math.random;
+    if (ii === 2) [523, 587, 659, 784, 880].sort(() => r() - .5).slice(0, 3).forEach((f, i) => ambTone(f * 2, 1.6, .018, "sine", i * .28));                 /* сакура: вітряні дзвіночки */
+    else if (ii === 3 && r() < .6) [0, .35].forEach(t => { ambTone(1180, .55, .022, "triangle", t); ambTone(1770, .4, .01, "sine", t); });                 /* пустеля: дзвоник верблюда */
+    else if (ii === 4 && r() < .7) [0, .45, .7].forEach(t => ambTone([420, 360], .35, .02, "sine", t));                                               /* античність: голуби туркочуть */
+    else if (ii === 0) for (let i = 0; i < 2 + Math.floor(r() * 3); i++) ambTone([2600 + r() * 900, 3600 + r() * 900], .09, .012, "sine", i * .13);    /* центр: пташки */
+    else if (ii === 1 && r() < .4) ambTone(2400 + r() * 800, .5, .008, "sine");                                                                     /* зима: бурульки дзенькають */ }
+  const d = new Date(), hm = String(d.getHours()).padStart(2, "0") + ":" + String(d.getMinutes()).padStart(2, "0");
+  if (BELLS.includes(hm) && AMB.bell !== hm && d.getDay() > 0 && d.getDay() < 6) { AMB.bell = hm; ambBell(ii === 0 ? .03 : .012); if (ii === 0) msg3D("Дзвоник! " + (BELLS.indexOf(hm) % 2 ? "Перерва" : "Урок починається"), "ok"); }
+}
 function hubAnim(dt, now) {
   animRun(dt, now);
   const p = W.p.pos;
@@ -8191,7 +8294,7 @@ function hubAnim(dt, now) {
     o.av.g.position.y = Math.abs(Math.sin(now * 2 + o.ph)) * .2; animAvatar(o.av, null, dt, now); o.sg.position.y = 3.4 + Math.sin(now * 2 + o.ph) * .15;
     if (d2 < 40) o.av.g.rotation.y += angDiff(Math.atan2(dx, dz), o.av.g.rotation.y) * Math.min(1, dt * 4);
   });
-  walkersTick(dt, now); secretsTick(dt, now); dayTick(dt, now); hubMapTick(dt, now); guideTick(dt, now);
+  walkersTick(dt, now); scenesTick(dt, now); ambTick(dt, now); secretsTick(dt, now); dayTick(dt, now); hubMapTick(dt, now); guideTick(dt, now);
   goalHubAnim(dt, now); misHubAnim(dt, now);
   const c = W.chest;
   if (c) {

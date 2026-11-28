@@ -143,6 +143,14 @@ T("3D: «Лава піднімається» — ліфт везе нагору,
   while (!W.done && L.round < L.rounds) { if (L.ph !== "ask") { L.t = 0; f(2); continue; } stand(L.Q.cor); L.t = 0; f(2); f(110); L.t = 0; f(2); }
   f(5); __ok(W.done, "вершина не завершила гру: поверх " + L.round + " з " + L.rounds); return `поверхів ${L.round}, правильних ${W.right}, життя ${L.lives}, висота ${L.F.toFixed(1)} м`;
 }); });
+T("3D: живий двір — сценки учнів, сніг і пісок, фонові звуки островів", "3d", async () => { await open3("#k7-dvir"); return await R(function () {
+  const S = W.scenes || []; __ok(W.tier < 0 || S.length >= 3, "сценок " + S.length); __ok(W.tier >= 0 || S.length === 0, "на найслабших ПК сценок не має бути");
+  const p = W.p.pos, far = S.filter(s => Math.hypot(s.x - p.x, s.z - p.z) > 40); scenesTick(1 / 60, 1); __ok(far.every(s => s.obs.every(o => !o.visible)), "далекі сценки мають ховатися");
+  const isl = new Set(S.map(s => W.isl.findIndex(I => islIn(I, s.x, s.z, 0)))); __ok(W.tier <= 0 || isl.size >= 4, "сценки лише на " + isl.size + " островах");
+  const pts = W.scene.children.filter(o => o.isPoints).length; __ok(W.tier < 0 || pts >= 3, "частинок погоди " + pts);
+  for (let i = 0; i < 30; i++) ambTick(1 / 30); const ok = typeof AMB === "object"; __ok(ok, "немає фонових звуків"); ambStop();
+  return `сценок ${S.length} на ${isl.size} островах, частинок ${pts}, звук ${AMB.nb ? "так" : "вимкнено"}`;
+}); });
 T("3D-моделі: рівні деталізації (LOD, HQ), текстури 512 на слабких ПК, колізії _COL", "3d", async () => { await open3("#k6-dvir"); return await R(function () {
   const g = id => { const A = IQA.m[id]; return { tris: A.tris, verts: A.verts, box: A.box, pos: A.pos, nrm: A.nrm, uv: A.uv, idx: A.idx, i32: A.i32, groups: A.groups, mats: A.mats }; };
   const S = IQA.m.Snowman, Rk = IQA.m.Rocks, Wl = IQA.m.Well; __ok(S && Rk && Wl, "немає моделей для перевірки");
