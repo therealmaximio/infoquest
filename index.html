@@ -1742,7 +1742,7 @@ function route() {
   else if ((m = h.match(/^k([2-9])-world-(.+)$/)) && DATA[+m[1]]) { S.view = "maker"; S.k = +m[1]; S.u = null; MK.tab = "mine"; renderMaker(); const kk = m[1]; mkOpenCode(decodeURIComponent(m[2])).then(ok => { if (!ok && S.view === "maker") location.replace(`#k${kk}-maker`); }); }
   else if ((m = h.match(/^k([2-9])-klub$/)) && DATA[+m[1]]) { S.view = "club"; S.k = +m[1]; S.u = null; open3D("obby"); }
   else if ((m = h.match(/^k([2-9])-klas$/)) && DATA[+m[1]]) { S.view = "room"; S.k = +m[1]; S.u = null; S.spawn = "class"; open3D("room"); }
-  else if ((m = h.match(/^k([2-9])-mapa-([a-z]+)(?:-(glass|zones|words|lava|kart))?$/)) && DATA[+m[1]] && mapOf(m[2])) { if (!mapOpen(+m[1], m[2])) { location.replace(`#k${m[1]}-klas`); return; } S.view = "map"; S.k = +m[1]; S.u = null; S.map = m[2]; S.mmode = m[3] || "parkour"; open3D("obby"); }
+  else if ((m = h.match(/^k([2-9])-mapa-([a-z]+)(?:-(glass|zones|words|lava|kart|train|snow))?$/)) && DATA[+m[1]] && mapOf(m[2])) { if (!mapOpen(+m[1], m[2])) { location.replace(`#k${m[1]}-klas`); return; } S.view = "map"; S.k = +m[1]; S.u = null; S.map = m[2]; S.mmode = m[3] || "parkour"; open3D("obby"); }
   else if (h === "live-host") { S.view = "livehost"; S.k = null; S.u = null; liveHostOpen(); }
   else if (h === "live-play") { S.view = "liveplay"; S.k = null; S.u = null; livePlayOpen(); }
   else if ((m = h.match(/^live(?:-(\d{5}))?$/))) { S.view = "live"; S.k = null; S.u = null; liveJoinRender(m[1]); }
@@ -5119,7 +5119,7 @@ function stop3D() {
   document.body.classList.remove("w3d-on");
 }
 const lin = c => new THREE.Color(c).convertSRGBToLinear();
-const MG_FILES = { kart: "mg_kart.js", train: "mg_train.js", snow: "mg_snow.js" };  /* режим мапи → файл міні-гри */
+const MG_FILES = { kart: [["mg_kart.js", "MG_KART"]], train: [["iqa_xmas.js", "XMAS_SRC"], ["mg_xmas_common.js", "XMAS"], ["mg_train.js", "MG_TRAIN"]], snow: [["iqa_xmas.js", "XMAS_SRC"], ["mg_xmas_common.js", "XMAS"], ["mg_snow.js", "MG_SNOW"]] };  /* режим мапи → файли міні-гри [файл, глобальна змінна] */
 async function open3D(mode) {
   const k = S.k, u = S.u, view = S.view;
   setClassColor(k); store.set("lastK", k); hush();
@@ -5127,7 +5127,7 @@ async function open3D(mode) {
   app.innerHTML = `<div class="w3d" id="w3d"><div class="w3load">${bot("think")}<b>Біт будує світ…</b></div></div>`;
   if (!webglOk()) return w3dFail(mode, "Цей пристрій не показує 3D: у браузері вимкнено WebGL або відеокарта застаріла.");
   try { await loadThree(); } catch (e) { return w3dFail(mode, "Не вдалося завантажити 3D-рушій. Перевір інтернет або відкрий ІнфоКвест на комп’ютері."); }
-  await Promise.all([iqaHiLoad(), bitLoad(), aniLoad(), nyLoad(), clubLoad(), bossLoad(), wldLoad(), kayLoad(), view === "map" && MG_FILES[S.mmode] ? iqaScript(MG_FILES[S.mmode], () => !!window["MG_" + S.mmode.toUpperCase()]) : null]);  /* міні-ігри окремими файлами mg_*.js — вантажаться лише для свого режиму */
+  await Promise.all([iqaHiLoad(), bitLoad(), aniLoad(), nyLoad(), clubLoad(), bossLoad(), wldLoad(), kayLoad(), ...(view === "map" && MG_FILES[S.mmode] ? MG_FILES[S.mmode].map(([f, g]) => iqaScript(f, () => !!window[g] || (g === "XMAS_SRC" && !!window.XMAS_OK))) : [])]);  /* міні-ігри окремими файлами mg_*.js — вантажаться лише для свого режиму */
   if (S.view !== view || S.k !== k || S.u !== u) return;
   try { start3D(mode); } catch (e) { console.error(e); stop3D(); w3dFail(mode, "3D не запустилося на цьому пристрої."); }
 }
@@ -11008,7 +11008,7 @@ function mapFinish(ms) {
       ${isRec && was ? `<p class="grade"><b>Новий рекорд!</b> Було ${fmtMs(was)}</p>` : was ? `<p class="note">Твій рекорд: ${fmtMs(was)}</p>` : ""}
       <p class="note walletn">${IC.coin}<span>+${coins + 15} монет у гаманець (разом ${wallet()}).</span></p>
       ${misHint(k)}${missesHtml(misses)}
-      <p class="note" style="margin-top:16px">Інші завдання на цій мапі:</p><div class="mapm" style="--mc:${M.c};max-width:640px;margin:6px auto 0">${MMODES.map(md => { const r = rec[mapRecKey(k, id, md.id)]; return md.id === mode ? `<button class="mm" data-act="mapagain">${IC.repeat}<b>${esc(md.n)}</b><small>ще раз</small></button>` : `<a class="mm" href="#k${k}-mapa-${id}${md.id === "parkour" ? "" : "-" + md.id}">${IC[md.ic]}<b>${esc(md.n)}</b><small>${r ? fmtMs(r) : "новий"}</small></a>`; }).join("")}</div>
+      <p class="note" style="margin-top:16px">Інші завдання на цій мапі:</p><div class="mapm" style="--mc:${M.c};max-width:640px;margin:6px auto 0">${mmodesNow().map(md => { const r = rec[mapRecKey(k, id, md.id)]; return md.id === mode ? `<button class="mm" data-act="mapagain">${IC.repeat}<b>${esc(md.n)}</b><small>ще раз</small></button>` : `<a class="mm" href="#k${k}-mapa-${id}${md.id === "parkour" ? "" : "-" + md.id}">${IC[md.ic]}<b>${esc(md.n)}</b><small>${r ? fmtMs(r) : "новий"}</small></a>`; }).join("")}</div>
       <div class="res-actions"><a class="btn g" href="#k${k}-klas">${IC.users} До класу</a><button class="btn" data-act="mapagain" style="--c:${M.c};--ce:${M.ce}">${IC.repeat} Ще раз</button><a class="btn ghost" href="#k${k}-svit">${IC.cube} Школа</a></div></div></div>`;
     if (st === 3) burst(); window.scrollTo(0, 0);
   }, 1300);
@@ -11662,12 +11662,15 @@ const MMODES = [
   { id: "zones", n: "Кольорові зони", d: "Встигни стати на колір правильної відповіді, поки підлога не зникла", ic: "target" },
   { id: "words", n: "Збери слово", d: "Знайди літери терміна й збери їх по порядку", ic: "cards" },
   { id: "lava", n: "Лава", d: "Стань на платформу з правильною відповіддю — вона підніме тебе над лавою, решта потоне", ic: "flame" },
-  { id: "kart", n: "Картинг", d: "Мчи трасою й проїжджай ворота з правильною відповіддю — отримаєш турбо!", ic: "bolt" }
+  { id: "kart", n: "Картинг", d: "Мчи трасою й проїжджай ворота з правильною відповіддю — отримаєш турбо!", ic: "bolt" },
+  { id: "train", n: "Новорічний потяг", d: "Переводь стрілку на колію з правильною відповіддю — там на станції чекають подарунки!", ic: "chest", ny: 1 },
+  { id: "snow", n: "Сніжки знань", d: "Влуч сніжком у сніговика з правильною відповіддю!", ic: "target", ny: 1 }
 ];
+const mmodesNow = () => MMODES.filter(m => !m.ny || xmasOn());  /* новорічні режими — лише в сезон (xmasOn) */
 const modeOf = id => MMODES.find(m => m.id === id) || MMODES[0];
 const mapRecKey = (k, id, mode) => k + ":" + id + (mode && mode !== "parkour" ? ":" + mode : "");
 const padCol = id => id === "winter" ? "#F8F9FA" : id === "volcano" ? "#5C4033" : id === "city" ? "#2B2F55" : id === "space" ? "#495057" : "#4DB85F";
-function buildMode() { const m = W.mmode; if (m === "glass") buildGlass(); else if (m === "zones") buildZones(); else if (m === "lava") buildLava(); else if (m === "kart" && window.MG_KART) MG_KART.build(); else buildWords(); hud3D(); }
+function buildMode() { const m = W.mmode; if (m === "glass") buildGlass(); else if (m === "zones") buildZones(); else if (m === "lava") buildLava(); else if (window["MG_" + m.toUpperCase()]) window["MG_" + m.toUpperCase()].build(); else buildWords(); hud3D(); }
 /* оформлення мап моделями біомів: острів — античний, зимова гора — північний, вулкан — пустельний */
 const MAPBIO = { island: { tall: ["A_Cypress", 1.1], lamp: ["A_Brazier", .9], small: [["A_Amphorae", 1], ["A_Ruins", .8], ["A_Bench", 1], ["A_Brazier", .8]] },
   winter: { tall: ["FirTree", 1.2], lamp: ["Snowman", 1.15], small: [["Snowman", 1.1], ["SledGifts", 1.1], ["Firewood", 1.1], ["Well", .9]] },
@@ -12039,7 +12042,7 @@ function mapsListHtml(k) {
   const rec = store.get("maprec", {}) || {};
   return `<div class="mapl">${MAPS.map(M => { const op = mapOpen(k, M.id), need = M.un ? MIS.find(m => m.id === M.un) : null;
     return `<div class="mapi ${op ? "" : "lock"}" style="--mc:${M.c}"><span class="mapic">${op ? IC.cube : IC.lock}</span><span><b>${esc(M.n)}</b><small>${op ? esc(M.d) : `Відкриється за місію «${esc(need.t)}»`}</small></span>
-      ${op ? `<div class="mapm">${MMODES.map(md => { const r = rec[mapRecKey(k, M.id, md.id)]; return `<button class="mm" data-w3="mapgo" data-id="${M.id}" data-m="${md.id}" title="${esc(md.d)}">${IC[md.ic]}<b>${esc(md.n)}</b><small>${r ? fmtMs(r) : "новий"}</small></button>`; }).join("")}</div>` : ""}</div>`; }).join("")}</div>`;
+      ${op ? `<div class="mapm">${mmodesNow().map(md => { const r = rec[mapRecKey(k, M.id, md.id)]; return `<button class="mm" data-w3="mapgo" data-id="${M.id}" data-m="${md.id}" title="${esc(md.d)}">${IC[md.ic]}<b>${esc(md.n)}</b><small>${r ? fmtMs(r) : "новий"}</small></button>`; }).join("")}</div>` : ""}</div>`; }).join("")}</div>`;
 }
 
 /* ---------- board setup ---------- */
