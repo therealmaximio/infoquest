@@ -1127,7 +1127,7 @@ h2.sec > svg{width:24px;height:24px;vertical-align:-4px;color:var(--gold-edge);m
 .achrow{display:flex;flex-wrap:wrap;gap:6px;margin:12px 0 4px}
 .achrow .badge{width:38px;height:38px}
 .mapi{flex-wrap:wrap}
-.mapm{flex-basis:100%;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px}
+.mapm{flex-basis:100%;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
 .mm{display:flex;flex-direction:column;align-items:center;gap:2px;padding:8px 4px;border-radius:12px;border:2px solid var(--line);background:var(--surface);color:var(--ink);font:inherit;cursor:pointer;box-shadow:0 3px 0 var(--line)}
 @media (hover:hover) and (pointer:fine){.mm:hover{border-color:var(--mc)}}
 .mm:active{transform:translateY(2px);box-shadow:none}
@@ -1742,7 +1742,7 @@ function route() {
   else if ((m = h.match(/^k([2-9])-world-(.+)$/)) && DATA[+m[1]]) { S.view = "maker"; S.k = +m[1]; S.u = null; MK.tab = "mine"; renderMaker(); const kk = m[1]; mkOpenCode(decodeURIComponent(m[2])).then(ok => { if (!ok && S.view === "maker") location.replace(`#k${kk}-maker`); }); }
   else if ((m = h.match(/^k([2-9])-klub$/)) && DATA[+m[1]]) { S.view = "club"; S.k = +m[1]; S.u = null; open3D("obby"); }
   else if ((m = h.match(/^k([2-9])-klas$/)) && DATA[+m[1]]) { S.view = "room"; S.k = +m[1]; S.u = null; S.spawn = "class"; open3D("room"); }
-  else if ((m = h.match(/^k([2-9])-mapa-([a-z]+)(?:-(glass|zones|words|lava))?$/)) && DATA[+m[1]] && mapOf(m[2])) { if (!mapOpen(+m[1], m[2])) { location.replace(`#k${m[1]}-klas`); return; } S.view = "map"; S.k = +m[1]; S.u = null; S.map = m[2]; S.mmode = m[3] || "parkour"; open3D("obby"); }
+  else if ((m = h.match(/^k([2-9])-mapa-([a-z]+)(?:-(glass|zones|words|lava|kart))?$/)) && DATA[+m[1]] && mapOf(m[2])) { if (!mapOpen(+m[1], m[2])) { location.replace(`#k${m[1]}-klas`); return; } S.view = "map"; S.k = +m[1]; S.u = null; S.map = m[2]; S.mmode = m[3] || "parkour"; open3D("obby"); }
   else if (h === "live-host") { S.view = "livehost"; S.k = null; S.u = null; liveHostOpen(); }
   else if (h === "live-play") { S.view = "liveplay"; S.k = null; S.u = null; livePlayOpen(); }
   else if ((m = h.match(/^live(?:-(\d{5}))?$/))) { S.view = "live"; S.k = null; S.u = null; liveJoinRender(m[1]); }
@@ -5126,7 +5126,7 @@ async function open3D(mode) {
   app.innerHTML = `<div class="w3d" id="w3d"><div class="w3load">${bot("think")}<b>Біт будує світ…</b></div></div>`;
   if (!webglOk()) return w3dFail(mode, "Цей пристрій не показує 3D: у браузері вимкнено WebGL або відеокарта застаріла.");
   try { await loadThree(); } catch (e) { return w3dFail(mode, "Не вдалося завантажити 3D-рушій. Перевір інтернет або відкрий ІнфоКвест на комп’ютері."); }
-  await Promise.all([iqaHiLoad(), bitLoad(), aniLoad(), nyLoad(), clubLoad(), bossLoad(), wldLoad()]);
+  await Promise.all([iqaHiLoad(), bitLoad(), aniLoad(), nyLoad(), clubLoad(), bossLoad(), wldLoad(), view === "map" && S.mmode === "kart" ? iqaScript("mg_kart.js", () => !!window.MG_KART) : null]);  /* міні-ігри окремими файлами mg_*.js — вантажаться лише для свого режиму */
   if (S.view !== view || S.k !== k || S.u !== u) return;
   try { start3D(mode); } catch (e) { console.error(e); stop3D(); w3dFail(mode, "3D не запустилося на цьому пристрої."); }
 }
@@ -11634,12 +11634,13 @@ const MMODES = [
   { id: "glass", n: "Скляний міст", d: "Стрибай лише на скло з правильною відповіддю — хибне розіб’ється!", ic: "diamond" },
   { id: "zones", n: "Кольорові зони", d: "Встигни стати на колір правильної відповіді, поки підлога не зникла", ic: "target" },
   { id: "words", n: "Збери слово", d: "Знайди літери терміна й збери їх по порядку", ic: "cards" },
-  { id: "lava", n: "Лава", d: "Стань на платформу з правильною відповіддю — вона підніме тебе над лавою, решта потоне", ic: "flame" }
+  { id: "lava", n: "Лава", d: "Стань на платформу з правильною відповіддю — вона підніме тебе над лавою, решта потоне", ic: "flame" },
+  { id: "kart", n: "Картинг", d: "Мчи трасою й проїжджай ворота з правильною відповіддю — отримаєш турбо!", ic: "bolt" }
 ];
 const modeOf = id => MMODES.find(m => m.id === id) || MMODES[0];
 const mapRecKey = (k, id, mode) => k + ":" + id + (mode && mode !== "parkour" ? ":" + mode : "");
 const padCol = id => id === "winter" ? "#F8F9FA" : id === "volcano" ? "#5C4033" : id === "city" ? "#2B2F55" : id === "space" ? "#495057" : "#4DB85F";
-function buildMode() { const m = W.mmode; if (m === "glass") buildGlass(); else if (m === "zones") buildZones(); else if (m === "lava") buildLava(); else buildWords(); hud3D(); }
+function buildMode() { const m = W.mmode; if (m === "glass") buildGlass(); else if (m === "zones") buildZones(); else if (m === "lava") buildLava(); else if (m === "kart" && window.MG_KART) MG_KART.build(); else buildWords(); hud3D(); }
 /* оформлення мап моделями біомів: острів — античний, зимова гора — північний, вулкан — пустельний */
 const MAPBIO = { island: { tall: ["A_Cypress", 1.1], lamp: ["A_Brazier", .9], small: [["A_Amphorae", 1], ["A_Ruins", .8], ["A_Bench", 1], ["A_Brazier", .8]] },
   winter: { tall: ["FirTree", 1.2], lamp: ["Snowman", 1.15], small: [["Snowman", 1.1], ["SledGifts", 1.1], ["Firewood", 1.1], ["Well", .9]] },
