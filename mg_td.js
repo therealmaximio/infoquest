@@ -267,7 +267,7 @@
   }
   function build(world = W) {
     const visuals = board(world);
-    world.bank = mapBank(world.k);
+    world.bank = mgBank(world.k, "td");
     world.p.pos.set(0,0,1.9);
     world.cp = world.p.pos.clone();
     world.speed = world.jumpV = 0;

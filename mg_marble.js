@@ -180,7 +180,7 @@
   }
 
   function build(world = W) {
-    let tasks = challenges(lessons(world.k));
+    let tasks = challenges([...((window.MG_DATA_MARBLE || {})[world.k] || []), ...lessons(world.k)]);
     if (!tasks.length) tasks = challenges([{ t: "Порядок дій", o: ORD_FB }]);
     const track = new THREE.Group();
     world.scene.add(track);

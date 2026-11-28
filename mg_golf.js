@@ -16,43 +16,66 @@
   };
   const headings = [[1, 0], [0, 1], [-1, 0], [0, -1]];
   const stride = { one: 1, two: 2, three: 3 };
-  function start(rows) {
+  // Лунки з content/incoming (K-TEXT): f1…f6 — вперед N, b1…b6 — назад N (м’яч не розвертається),
+  // rep2…rep9 — попередню команду виконати всього N разів («повторити N { … }»), dir 3 — старт обличчям на північ.
+  for (let n = 1; n <= 6; n++) { stride["f" + n] = n; stride["b" + n] = -n; }
+  for (let n = 1; n <= 6; n++) { labels["f" + n] = "Вперед " + n; labels["b" + n] = "Назад " + n; }
+  for (let n = 2; n <= 4; n++) labels["rep" + n] = "Повторити ×" + n;
+  function start(rows, dir = 0) {
     const y = rows.findIndex(row => row.includes("S"));
-    return { x: rows[y].indexOf("S"), y, dir: 0 };
+    return { x: rows[y].indexOf("S"), y, dir };
   }
-  function simulate(rows, commands) {
-    let { x, y, dir } = start(rows);
+  function simulate(rows, commands, startDir = 0) {
+    let { x, y, dir } = start(rows, startDir);
     const path = [{ x, y, dir }];
     let previous;
-    for (const entry of commands) {
-      const cmd = entry === "repeat" ? previous : entry;
-      if (!cmd) continue;
-      previous = cmd;
-      const [dx, dy] = headings[dir];
+    const run = cmd => {
+      const [hx, hy] = headings[dir], back = stride[cmd] < 0, dx = back ? -hx : hx, dy = back ? -hy : hy;
       const ahead = () => rows[y + dy]?.[x + dx] || "#";
       if (cmd === "left" || cmd === "right" || cmd === "wall") {
         if (cmd !== "wall" || ahead() === "#") dir = (dir + (cmd === "left" ? 3 : 1)) % 4;
         path.push({ x, y, dir });
-      } else {
-        for (let step = 0; step < stride[cmd]; step++) {
-          const tile = ahead();
-          if (tile === "#") return { path, result: "wall" };
-          x += dx;
-          y += dy;
-          path.push({ x, y, dir });
-          if (tile === "O" || tile === "~") return { path, result: tile === "O" ? "goal" : "water" };
-        }
+        return null;
       }
+      for (let step = 0; step < Math.abs(stride[cmd]); step++) {
+        const tile = ahead();
+        if (tile === "#") return "wall";
+        x += dx;
+        y += dy;
+        path.push({ x, y, dir });
+        if (tile === "O" || tile === "~") return tile === "O" ? "goal" : "water";
+      }
+      return null;
+    };
+    for (const entry of commands) {
+      const times = entry === "repeat" ? 1 : /^rep\d$/.test(entry) ? +entry.slice(3) - 1 : 1;
+      const cmd = entry === "repeat" || /^rep\d$/.test(entry) ? previous : entry;
+      if (!cmd) continue;
+      previous = cmd;
+      for (let i = 0; i < times; i++) { const result = run(cmd); if (result) return { path, result }; }
     }
     return { path, result: "short" };
   }
   if (typeof module !== "undefined" && module.exports) {
-    module.exports = { courses, simulate };
+    module.exports = { courses, simulate, labels };
     return;
   }
 
   const CELL = 1.45, STEP = 0.36, LIMIT = 12;
+  const LEGACY = ["one", "two", "three", "right", "left", "repeat", "wall"];
   let game;
+  // Кнопки лунки: старі пробні лунки — LEGACY; лунки K-TEXT — за їхнім списком команд (кроки до max(4, найбільший у розв’язку)).
+  function buttonsFor(hole) {
+    if (!hole.cmds) return LEGACY;
+    const most = p => Math.max(0, ...(hole.best || []).filter(c => c[0] === p && /^[fb]\d$/.test(c)).map(c => +c[1]));
+    const out = [], c = hole.cmds;
+    if (c.includes("fwd1")) out.push("f1"); else for (let n = 1; n <= Math.max(4, most("f")); n++) out.push("f" + n);
+    if (c.includes("back")) for (let n = 1; n <= Math.max(2, most("b")); n++) out.push("b" + n);
+    out.push("left"); if (c.includes("right")) out.push("right"); if (c.includes("wall")) out.push("wall");
+    if (c.includes("rep")) out.push("rep2", "rep3", "rep4");
+    return out;
+  }
+  const hole = () => game.list[game.index];
   function xyz(hole, x, y) {
     return [(x - (hole.rows[0].length - 1) / 2) * CELL, (y - (hole.rows.length - 1) / 2) * CELL];
   }
@@ -80,30 +103,32 @@
     return group;
   }
   function place(point) {
-    const [x, z] = xyz(courses[game.index], point.x, point.y);
+    const [x, z] = xyz(hole(), point.x, point.y);
     game.marker.position.set(x, .40, z);
     game.marker.rotation.y = -point.dir * Math.PI / 2;
   }
   function stats() {
-    return [["Лунки", game.world.right + " з " + courses.length, "#29754D"],
+    return [["Лунки", game.world.right + " з " + game.list.length, "#29754D"],
       ["Удари", game.shots, "#98671A"]];
   }
   function updatePanel() {
     const { panel, program, index, shot } = game;
-    panel.querySelector("small").textContent = "Лунка " + (index + 1) + " з " + courses.length + " · " + courses[index].name;
+    panel.querySelector("small").textContent = "Лунка " + (index + 1) + " з " + game.list.length + " · " + hole().name;
     panel.querySelector("[data-note]").textContent = game.note;
     panel.querySelector("output").textContent = program.map(cmd => labels[cmd]).join(" · ") || "Додай команди для удару.";
+    const allowed = new Set(buttonsFor(hole()));
     for (const button of panel.querySelectorAll("button")) {
       const id = button.value;
-      button.disabled = !!shot || (id === "undo" || id === "hit" || id === "repeat") && !program.length ||
+      button.hidden = id in labels && !allowed.has(id);
+      button.disabled = !!shot || (id === "undo" || id === "hit" || id === "repeat" || /^rep\d$/.test(id)) && !program.length ||
         id in labels && program.length >= LIMIT;
     }
   }
   function loadHole() {
     game.groups.forEach((group, i) => { group.visible = i === game.index; });
     game.program = [];
-    game.note = courses[game.index].hint;
-    place(start(courses[game.index].rows));
+    game.note = hole().hint;
+    place(start(hole().rows, hole().dir));
     updatePanel();
   }
   function input(event) {
@@ -113,7 +138,7 @@
     if (id === "hit") {
       game.world.started = true;
       game.shots++;
-      game.shot = simulate(courses[game.index].rows, game.program);
+      game.shot = simulate(hole().rows, game.program, hole().dir);
       game.elapsed = 0;
       game.note = "Стеж за м’ячем!";
       place(game.shot.path[0]);
@@ -123,7 +148,9 @@
     updatePanel();
   }
   function build(world = W) {
-    const groups = courses.map(makeCourse);
+    const own = window.MG_DATA_GOLF && MG_DATA_GOLF[world.k];
+    const list = own && own.length ? own.filter(h => !h.extra) : courses;
+    const groups = list.map(makeCourse);
     world.scene.add(...groups);
     box3(0, -.26, 0, 13, .5, 11, "#60965B");
     const marker = new THREE.Group();
@@ -159,12 +186,12 @@
     document.getElementById("w3help").textContent = "Склади програму, натисни «Удар» і перевір шлях м’яча.";
     panel.onkeydown = e => { if (e.key === "Enter" || e.key === " ") e.stopPropagation(); };
     panel.onclick = input;
-    game = { world, groups, panel, marker, index: 0, shots: 0, shot: null };
+    game = { world, list, groups, panel, marker, index: 0, shots: 0, shot: null };
     world.off.push(() => { panel.remove(); if (game?.world === world) game = null; });
     world.mtick = () => tick(1 / 60); // obbyTick передає попередню координату Z.
     world.manim = anim;
     world.mstats = stats;
-    world.msub = () => "Лунка " + (game.index + 1) + " з " + courses.length + " · ударів " + game.shots;
+    world.msub = () => "Лунка " + (game.index + 1) + " з " + game.list.length + " · ударів " + game.shots;
     loadHole();
   }
   function anim() {
@@ -186,7 +213,7 @@
       world.right++;
       world.coinsN++;
       beep("ok");
-      if (game.index + 1 === courses.length) {
+      if (game.index + 1 === game.list.length) {
         game.panel.hidden = true;
         obbyFinish();
       } else {

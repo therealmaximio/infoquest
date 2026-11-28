@@ -23,3 +23,21 @@ test("Лунка завершує програму одразу, наступн�
   play(1, ["right", "one"]);
   assert.equal(play(1, ["two", "right", "two"]).result, "goal");
 });
+test("Усі 32 лунки K-TEXT (content/incoming/golf.md) проходяться авторською програмою", () => {
+  require("../mg_golf_data.js");
+  const D = global.MG_DATA_GOLF, { labels } = require("../mg_golf.js");
+  let n = 0;
+  for (const k in D) for (const h of D[k]) {
+    assert.equal(simulate(h.rows, h.best, h.dir).result, "goal", k + " клас · " + h.name);
+    for (const id of h.best) assert.ok(id in labels, "невідома команда " + id);
+    n++;
+  }
+  assert.equal(n, 32);
+});
+test("Нові команди: назад N, повторити ×N, старт обличчям на північ", () => {
+  const rows = ["#O#", "#.#", "#S#", "###"];
+  assert.equal(simulate(rows, ["f2"], 3).result, "goal");
+  assert.equal(simulate(rows, ["f1", "rep2"], 3).result, "goal");
+  assert.equal(simulate(rows, ["right", "right", "b2"], 3).result, "goal");
+  assert.equal(simulate(rows, ["b1"], 3).result, "wall");
+});

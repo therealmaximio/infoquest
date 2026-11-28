@@ -1,0 +1,49 @@
+<!doctype html>
+<meta charset="utf-8">
+<title>Node-тести в браузері (без Node.js)</title>
+<style>body{font:14px system-ui;margin:16px}.ok{color:#2b8a3e}.bad{color:#c92a2a;font-weight:600}pre{white-space:pre-wrap}</style>
+<h1>tests/*.test.cjs у браузері</h1>
+<p>Запасний прогін, коли на ПК немає Node.js: <code>require</code>, <code>node:test</code> і <code>node:assert/strict</code> імітуються. Основний прогін — <code>node --test tests/</code>.</p>
+<pre id="out"></pre>
+<script>
+const FILES = ["mg_td.test.cjs", "mg_golf.test.cjs", "mg_marble.test.cjs"];
+const out = document.getElementById("out"), log = (t, c) => { const s = document.createElement("span"); s.className = c || ""; s.textContent = t + "\n"; out.append(s); };
+window.global = window;
+const same = (a, b) => JSON.stringify(a) === JSON.stringify(b);
+const fail = (m, d) => { throw new Error((m ? m + ": " : "") + d); };
+const assert = {
+  equal: (a, b, m) => { if (a !== b) fail(m, `${JSON.stringify(a)} !== ${JSON.stringify(b)}`); },
+  notEqual: (a, b, m) => { if (a === b) fail(m, `${JSON.stringify(a)} === ${JSON.stringify(b)}`); },
+  deepEqual: (a, b, m) => { if (!same(a, b)) fail(m, `${JSON.stringify(a)} ≠ ${JSON.stringify(b)}`); },
+  notDeepEqual: (a, b, m) => { if (same(a, b)) fail(m, "однакові"); },
+  ok: (v, m) => { if (!v) fail(m, "не true"); },
+  throws: (f, e, m) => { try { f(); } catch (x) { return; } fail(m, "не кинуло виняток"); },
+  match: (s, r, m) => { if (!r.test(s)) fail(m, `${s} !~ ${r}`); }
+};
+assert.strictEqual = assert.equal; assert.deepStrictEqual = assert.deepEqual;
+let tests = [];
+const test = (name, fn) => tests.push([name, fn]); test.test = test;
+const cache = {};
+function req(path, base) {
+  if (path === "node:test") return test;
+  if (path === "node:assert/strict" || path === "node:assert") return Object.assign((v, m) => assert.ok(v, m), assert);
+  const url = new URL(path, base).href;
+  if (cache[url]) return cache[url].exports;
+  const x = new XMLHttpRequest(); x.open("GET", url, false); x.send(); if (x.status !== 200) throw new Error("немає " + url);
+  const module = cache[url] = { exports: {} };
+  new Function("module", "exports", "require", x.responseText)(module, module.exports, p => req(p, url));
+  return module.exports;
+}
+(async () => {
+  let pass = 0, bad = 0;
+  for (const f of FILES) {
+    tests = []; log("▶ " + f);
+    try { req("./" + f, location.href); } catch (e) { log("  ✗ завантаження: " + e.message, "bad"); bad++; continue; }
+    for (const [name, fn] of tests) {
+      try { await fn(); log("  ✓ " + name, "ok"); pass++; } catch (e) { log("  ✗ " + name + " — " + e.message, "bad"); bad++; }
+    }
+  }
+  log(`\nРазом: ${pass} пройдено, ${bad} помилок`, bad ? "bad" : "ok");
+  window.RESULT = { pass, bad };
+})();
+</script>

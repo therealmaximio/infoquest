@@ -232,11 +232,12 @@ T("3D: розстановка двору (NPC без перешкод, ліхт�
 function row(cls, mark, name, info, err) { const li = document.createElement("li"); li.className = cls; li.innerHTML = `<b>${mark}</b><span>${name}${err ? `<pre>${String(err).replace(/</g, "&lt;")}</pre>` : ""}</span><small>${info || ""}</small>`; list.appendChild(li); return li; }
 async function runAll() {
   document.getElementById("go").disabled = true; list.innerHTML = ""; sum.textContent = "Виконується…"; window.__done = false; window.__results = [];
-  if (f.contentDocument.readyState !== "complete") await new Promise(r => f.addEventListener("load", r, { once: true })); w = f.contentWindow; await sl(500);
+  /* чекаємо саму гру (store), а не readyState: поки index.html (~5 МБ) вантажиться, у фреймі «complete» показує ще порожній about:blank */
+  for (let i = 0; i < 600 && f.contentWindow.eval("typeof store") !== "object"; i++) await sl(100); w = f.contentWindow; await sl(500);
   w.eval("store.set(\"gfx\", 0); store.set(\"hour\", \"13\");"); w.eval("window.__ok = (c, m) => { if (!c) throw new Error(m); }; window.__sl = ms => new Promise(r => setTimeout(r, ms));");
   w.addEventListener("error", e => errs.push(e.message + " @" + (e.lineno || "?"))); w.addEventListener("unhandledrejection", e => errs.push("promise: " + (e.reason && e.reason.message || e.reason)));
   const snap = {}; for (let i = 0; i < w.localStorage.length; i++) { const k = w.localStorage.key(i); if (k.indexOf("iq:") === 0) snap[k] = w.localStorage.getItem(k); }
-  Object.keys(snap).forEach(k => w.localStorage.removeItem(k)); w.eval('store.set("name","Перевірка");store.set("asked",1)');
+  Object.keys(snap).forEach(k => w.localStorage.removeItem(k)); w.eval('store.set("name","Перевірка");store.set("asked",1);store.set("gfx",0);store.set("hour","13")');  /* gfx і hour ставимо після очищення, інакше їх стирає знімок прогресу */
   const gl = w.eval("typeof webglOk === 'function' && webglOk()"); let pass = 0, fail = 0, skip = 0;
   for (const t of tests) {
     if (Q.get("only") && !t.n.toLowerCase().includes(Q.get("only").toLowerCase())) continue;
