@@ -112,7 +112,7 @@
 | # | Задача | Кто | Статус | Результат |
 |---|---|---|---|---|
 | K-CONV | Конвертер Kenney → наш формат + палитры островов | Antigravity | 🟢 готово 28.11 | `tools/kenney_import.py` (GLB/GLTF/FBX/OBJ + фолбек ASCII FBX, 5 палітр островів, автозапікання безтекстурних матеріалів у 64×64, дедуплікація текстур, превʼю й JS-пакування), превʼю й палітри в `assets/kenney/`, звіт у `content/incoming/kenney-conv.md` |
-| K-OBBY-M | Модели обби: KayKit Platformer + EXTRA-ловушки, Kenney — ключи и декор (5 тем) | Antigravity | 🔵 в работе 28.11 | |
+| K-OBBY-M | Модели обби: KayKit Platformer + EXTRA-ловушки, Kenney — ключи и декор (5 тем) | Antigravity | 🟢 готово 28.11 | `iqa_obby.js` (1 413 КБ, 86 моделей: 4-кольорові модулі KayKit Platformer + 19 FBX-пасток EXTRA + 13 пропів/дверей/ключів Kenney у 5 темах островів через `OBBY_SRC.themes`), `iqa_forest.js` (123 КБ, 18 моделей KayKit Forest у 5 темах), скрипт `tools/build_obby_pack.py`, превʼю `assets/kenney/preview/obby_*.png` і `forest_nature.png`, звіт `content/incoming/kenney-obby-m.md` |
 | K-TD-M | Модели вирусов, сервера и антивирусных башен | Claude на основном ПК | ⏸ ждёт основной ПК (нет света) | |
 | K-KART-M | Карт с Бітом, ворота-ответы, турбо | Claude на основном ПК | ⏸ ждёт основной ПК (нет света) | |
 | K-GOLF-M | Біт-гольфист, мяч, флажки | Claude на основном ПК | ⏸ ждёт основной ПК (нет света) | |
