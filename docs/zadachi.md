@@ -125,7 +125,7 @@
 | K-SND | Звуки интерфейса и музыка | Claude-Mac | ⚪ свободно | |
 | K-ICONS | 24 иконки тем информатики (SVG) | Antigravity | ⚪ свободно | |
 | K-ANIM | Анимации KayKit → части Біта (обби, двор) | Claude-Mac | 🟢 готово 29.11 | ветка `hd-anim`: 17 движений KayKit запечены в части Біта (`iqa_anim.js` 77 КБ, `tools/kaykit_anim_bake.py`), проигрыватель состояний в `animAvatar` (стоїть, йде, біжить, відрив, у повітрі, приземлення, «ура», махає, «ой» при падінні; для сценок — сидить, підняти, кинути, ухилитись); без файлу — старі формули; тест «анімації Біта». Работает и для учеников-NPC |
-| K-OUTFIT | Костюмы для Біта из персонажей KayKit → магазин | Antigravity | 🔵 в работе 28.11 | |
+| K-OUTFIT | Костюмы для Біта из персонажей KayKit → магазин | Antigravity | 🟢 готово 28.11 | `iqa_outfits.js` (1 381 КБ, 7 костюмів: `knight`, `mage`, `barbarian`, `rogue`, `ranger`, `druid`, `engineer` + 5 шапок `KnightHelmet`, `MageHat`, `BearHat`, `RogueMask`, `EngineerGoggles` з 3 рівнями LOD 0/1/2 у форматі `iqaDec`, точно під шарніри `piv` із `iqa_bit.js`), скрипт `tools/build_outfits_pack.py`, превʼю на Біті `assets/kenney/preview/outfits_bit_front.png` і `_back.png`, звіт `content/incoming/kenney-outfit.md` |
 | K-NY | «Новорічний потяг» + «Сніжки знань» на KayKit Holiday — к 15.12 | Claude-Mac | 🟢 готово 28.11 | ветка `hd-ny`: 22 моделі KayKit Holiday у `iqa_xmas.js`, спільна сцена `mg_xmas_common.js`, «Сніжки знань» (`mg_snow.js`, 56 викл./89k трик.) і «Новорічний потяг» (`mg_train.js`, 73 викл./116k трик.); сезонні режими (`xmasOn`); автотести в `tests/run.html` |
 | K-INT | Интеграция в HD, сборка APK и Windows | Claude на основном ПК | ⏸ ждёт основной ПК (нет света) | |
 
