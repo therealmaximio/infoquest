@@ -119,7 +119,7 @@
 | K-KART | Картинг `mg_kart.js` | Claude-Mac | 🔵 в работе 28.11 | ветка `hd-kart` |
 | K-TD | Башенная оборона `mg_td.js` | Claude-Mac / Codex | ⚪ свободно | |
 | K-GOLF | Мінігольф `mg_golf.js` | ChatGPT / Codex | ⚪ свободно | |
-| K-MARBLE | Мраморная трасса `mg_marble.js` | ChatGPT / Codex | 🔵 в работе 28.11 · Codex (hd-marble) | |
+| K-MARBLE | Мраморная трасса `mg_marble.js` | ChatGPT / Codex | 🟢 готово 28.11 · Codex | `hd-marble` · `mg_marble.js`, послідовності уроків 2–9 класів, 4/4 тести логіки та 24 траси в Chrome |
 | K-TEXT | Тексты и задания для новых игр | ChatGPT | ⚪ свободно | |
 | K-UI | UI: кнопки, слайдеры, джойстик, подсказки, медали | Antigravity → интегратор | ⚪ свободно | |
 | K-SND | Звуки интерфейса и музыка | Claude-Mac | ⚪ свободно | |
