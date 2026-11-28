@@ -118,7 +118,7 @@
 | K-GOLF-M | Біт-гольфист, мяч, флажки | Claude на основном ПК | ⏸ ждёт основной ПК (нет света) | |
 | K-KART | Картинг `mg_kart.js` | Claude-Mac | 🔵 в работе 28.11 | ветка `hd-kart` |
 | K-TD | Башенная оборона `mg_td.js` | Claude-Mac / Codex | ⚪ свободно | |
-| K-GOLF | Мінігольф `mg_golf.js` | ChatGPT / Codex | 🔵 в работе 28.11 · Codex (hd-golf) | |
+| K-GOLF | Мінігольф `mg_golf.js` | ChatGPT / Codex | 🟢 готово 28.11 · Codex | `hd-golf` · `mg_golf.js`, 3 пробні лунки до K-TEXT, `tests/mg_golf.test.cjs` (4/4), фініш перевірено в Chrome |
 | K-MARBLE | Мраморная трасса `mg_marble.js` | ChatGPT / Codex | ⚪ свободно | |
 | K-TEXT | Тексты и задания для новых игр | ChatGPT | ⚪ свободно | |
 | K-UI | UI: кнопки, слайдеры, джойстик, подсказки, медали | Antigravity → интегратор | ⚪ свободно | |
