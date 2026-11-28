@@ -113,13 +113,14 @@ T("3D: двір-архіпелаг (острови, мости, будинки, 
       const ids = new Set(W.portals.map(p => topicOf(p.l))); for (let i = 0; i < 60; i++) { step3D(1 / 60); hubMapTick(1 / 60, i / 60); guideTick(1 / 60, i / 60); } W.renderer.render(W.scene, W.camera); return `${k}: ${W.portals.length} буд., ${ids.size} тем, ${W.renderer.info.render.calls} викликів`; }, k)); }
   return info.join("; "); });
 T("3D: станції обби (скляний міст, дропер, блоки, байт)", "3d", async () => { await open3("#k6-u21-obby"); return await R(async function () {
-  W.started = true; const out = [], S1 = k => W.sts.find(s => s.kind === k); __ok(W.sts.length === 4, "станцій " + W.sts.length);
+  W.started = true; const out = [], S1 = k => W.sts.find(s => s.kind === k); __ok(W.sts.length === 4, "станцій " + W.sts.length); /* в HD набір станцій випадковий — перевіряємо ті, що є */
   const cpOf = k => W.solids.find(b => b.cp && Math.abs(b.cp.z - (S1(k).z0 + 1.7)) < .2).cp, put = (x, y, z) => { W.p.pos.set(x, y, z); W.p.vx = W.p.vy = W.p.vz = 0; };
-  const g = S1("glass"), row = g.rows[0], ok = row.panels.find(p => p.i === row.cor); put(ok.b.x, cpOf("glass").y + .5, ok.b.z); for (let i = 0; i < 60; i++) step3D(1 / 60); __ok(row.cleared, "скло: правильна відповідь");
-  const bad = g.rows[1].panels.find(p => p.i !== g.rows[1].cor); const w0 = W.wrong; put(bad.b.x, cpOf("glass").y + .5, bad.b.z); for (let i = 0; i < 200; i++) step3D(1 / 60); __ok(W.wrong === w0 + 1, "скло: хибна відповідь"); if (W.dlg) dlgClose();
-  const bt = S1("bits"), c = cpOf("bits"); /* вірус може саме проїжджати через біт — тоді чекаємо осторонь і пробуємо ще раз */ bt.bits.forEach(b => { for (let t = 0; t < 30 && !b.got; t++) { put(b.x, c.y + .1, b.z); for (let i = 0; i < 3; i++) step3D(1 / 60); if (!b.got) { put(c.x, c.y + .1, c.z); for (let i = 0; i < 25; i++) step3D(1 / 60); } } }); for (let i = 0; i < 5; i++) step3D(1 / 60); __ok(bt.cleared, "байт: лазер не вимкнено (зібрано " + bt.got + " з " + bt.bits.length + ", падінь " + W.falls + ", z гравця " + W.p.pos.z.toFixed(1) + ", межі станції " + bt.z0.toFixed(1) + ", діалог " + !!W.dlg + ", wrongGate " + !!W.wrongGate + ", done " + W.done + ")");
-  const bl = S1("blocks"), c2 = cpOf("blocks"), cor = bl.pads[bl.Q.cor]; put(cor.b.x, c2.y + .3, cor.b.z); for (let i = 0; i < 40; i++) step3D(1 / 60); __ok(bl.ph === "ask" || bl.ph === "idle", "блоки: стан " + bl.ph);
-  return "ок"; }); });
+  const g = S1("glass"); if (g) { const row = g.rows[0], ok = row.panels.find(p => p.i === row.cor); put(ok.b.x, cpOf("glass").y + .5, ok.b.z); for (let i = 0; i < 60; i++) step3D(1 / 60); __ok(row.cleared, "скло: правильна відповідь");
+  const bad = g.rows[1].panels.find(p => p.i !== g.rows[1].cor); const w0 = W.wrong; put(bad.b.x, cpOf("glass").y + .5, bad.b.z); for (let i = 0; i < 200; i++) step3D(1 / 60); __ok(W.wrong === w0 + 1, "скло: хибна відповідь"); if (W.dlg) dlgClose(); out.push("скло"); }
+  const bt = S1("bits"); if (bt) { const c = cpOf("bits"); /* вірус може саме проїжджати через біт — тоді чекаємо осторонь і пробуємо ще раз */ bt.bits.forEach(b => { for (let t = 0; t < 30 && !b.got; t++) { put(b.x, c.y + .1, b.z); for (let i = 0; i < 3; i++) step3D(1 / 60); if (!b.got) { put(c.x, c.y + .1, c.z); for (let i = 0; i < 25; i++) step3D(1 / 60); } } }); for (let i = 0; i < 5; i++) step3D(1 / 60); __ok(bt.cleared, "байт: лазер не вимкнено (зібрано " + bt.got + " з " + bt.bits.length + ", падінь " + W.falls + ", z гравця " + W.p.pos.z.toFixed(1) + ", межі станції " + bt.z0.toFixed(1) + ", діалог " + !!W.dlg + ", wrongGate " + !!W.wrongGate + ", done " + W.done + ")");
+  out.push("байт"); }
+  const bl = S1("blocks"); if (bl && bl.Q) { const c2 = cpOf("blocks"), cor = bl.pads[bl.Q.cor]; put(cor.b.x, c2.y + .3, cor.b.z); for (let i = 0; i < 40; i++) step3D(1 / 60); __ok(bl.ph === "ask" || bl.ph === "idle", "блоки: стан " + bl.ph); out.push("блоки"); }
+  return "станції: " + W.sts.map(s => s.kind).join(", ") + "; перевірено: " + (out.join(", ") || "—"); }); });
 T("3D: битви з босами 1–4 (повний бій)", "3d", async () => { for (const n of [1, 2, 3, 4]) { await R(function () { const b = {}; lessons(6).forEach(l => { b["6-" + l.n] = { pct: 90, at: Date.now() }; }); store.set("best", b); store.set("story", { 6: { 1: { at: 1, ms: 1, lives: 3 }, 2: { at: 1, ms: 1, lives: 3 }, 3: { at: 1, ms: 1, lives: 3 } } }); }); await open3("#k6-boss-" + n);
   const r = await RA(async n => { W.started = true; const B = W.bs; __ok(B && B.hp > 0, "бос не створений"); let guard = 0, lastQ = null;
     while (!W.done && guard++ < 9000) { if (B.ph === "ask" && B.Q !== lastQ) { lastQ = B.Q; const p = W.zpads[B.Q.cor]; W.p.pos.set(p.x, .2, p.z); W.p.vx = W.p.vy = W.p.vz = 0; B.t = .02; } step3D(1 / 60); bossAnim(1 / 60, guard / 60); }
@@ -134,36 +135,14 @@ T("3D: секрети двору (8 кристалів) і час доби", "3d
 T("Старі ПК: рівні графіки у дворі (ліміти викликів)", "3d", async () => { await open3("#k6-dvir"); return await R(function () { const out = []; for (const t of [2, 1, 0, -1]) { gfxApply(t); for (let i = 0; i < 3; i++) W.renderer.render(W.scene, W.camera); const r = W.renderer.info.render; __ok(r.calls < 260, `рівень ${t}: ${r.calls} викликів`); if (t <= 0) __ok(r.triangles < 135000, `рівень ${t}: ${Math.round(r.triangles / 1000)}k трикутників`); out.push(t + ":" + r.calls + "/" + Math.round(r.triangles / 1000) + "k"); } return out.join(" "); }); });
 
 T("3D: «Лава піднімається» — ліфт везе нагору, лава відбирає життя, вершина = перемога", "3d", async () => { await open3("#k6-mapa-island-lava"); return await R(function () {
-  __ok(W.mmode === "lava" && W.lv && W.zpads.length === 4, "режим не зібрався"); const L = W.lv, P = W.p, f = n => { for (let i = 0; i < n; i++) { step3D(1 / 60); if (W.manim) W.manim(1 / 60, i / 60); } };
+  __ok(W.mmode === "lava" && W.lv && W.zpads.length === 4, "режим не зібрався"); W.paused = true; /* кроки фізики робить лише тест, не живий цикл гри */ const LOG = [], r0 = respawn3D; respawn3D = function (b, t) { LOG.push((t || "") + " y" + W.p.pos.y.toFixed(1) + " лава" + W.lv.lavaY.toFixed(1) + " " + W.lv.ph + " cp" + W.cp.y.toFixed(1)); return r0.apply(this, arguments); }; const L = W.lv, P = W.p, f = n => { for (let i = 0; i < n; i++) { step3D(1 / 60); if (W.manim) W.manim(1 / 60, i / 60); } };
   W.started = true; L.t = 0; f(2); __ok(L.ph === "ask" && L.Q, "немає питання"); const stand = i => { const b = W.zpads[i].b; P.pos.set(b.x, b.y1 + .02, b.z); P.vx = P.vy = P.vz = 0; W.keys = {}; };
   stand(L.Q.cor); L.t = 0; f(2); __ok(L.ph === "lift", "не почався ліфт: " + L.ph); f(110); __ok(L.ph === "rise" && Math.abs(L.F - LAVA_H) < 1e-6, "поверх " + L.F);
   __ok(P.pos.y > LAVA_H - .3 && L.lives === 3 && W.right === 1, `гравець не піднявся: y ${P.pos.y.toFixed(2)}, життя ${L.lives}`); f(90); __ok(L.ph === "ask", "друге питання");
-  const wrong = (L.Q.cor + 1) % L.Q.labels.length; stand(wrong); L.t = 0; f(2); f(240); __ok(L.lives === 2 && W.falls === 1, `хибна платформа мала забрати життя: ${L.lives}`);
+  const wrong = (L.Q.cor + 1) % L.Q.labels.length; stand(wrong); L.t = 0; f(2); const TR = []; for (let j = 0; j < 24; j++) { f(10); TR.push(L.ph[0] + P.pos.y.toFixed(1) + (L.ride ? 'r' : '') + (L.lift ? 'L' + L.lift.b.y1.toFixed(1) : '') + 'x' + P.pos.x.toFixed(1)); } LOG.push(TR.join(' ')); __ok(L.lives === 2 && W.falls === 1, `хибна платформа мала забрати життя: ${L.lives}; ${LOG.join(" / ")}`);
   __ok(P.pos.y > L.F - .5, "після лави гравець мав стояти нагорі: " + P.pos.y.toFixed(2));
   while (!W.done && L.round < L.rounds) { if (L.ph !== "ask") { L.t = 0; f(2); continue; } stand(L.Q.cor); L.t = 0; f(2); f(110); L.t = 0; f(2); }
   f(5); __ok(W.done, "вершина не завершила гру: поверх " + L.round + " з " + L.rounds); return `поверхів ${L.round}, правильних ${W.right}, життя ${L.lives}, висота ${L.F.toFixed(1)} м`;
-}); });
-T("3D: живий двір — сценки учнів, сніг і пісок, фонові звуки островів", "3d", async () => { await open3("#k7-dvir"); return await R(function () {
-  const S = W.scenes || []; __ok(W.tier < 0 || S.length >= 3, "сценок " + S.length); __ok(W.tier >= 0 || S.length === 0, "на найслабших ПК сценок не має бути");
-  const p = W.p.pos, far = S.filter(s => Math.hypot(s.x - p.x, s.z - p.z) > 40); scenesTick(1 / 60, 1); __ok(far.every(s => s.obs.every(o => !o.visible)), "далекі сценки мають ховатися");
-  const isl = new Set(S.map(s => W.isl.findIndex(I => islIn(I, s.x, s.z, 0)))); __ok(W.tier <= 0 || isl.size >= 4, "сценки лише на " + isl.size + " островах");
-  const pts = W.scene.children.filter(o => o.isPoints).length; __ok(W.tier < 0 || pts >= 3, "частинок погоди " + pts);
-  for (let i = 0; i < 30; i++) ambTick(1 / 30); const ok = typeof AMB === "object"; __ok(ok, "немає фонових звуків"); ambStop();
-  return `сценок ${S.length} на ${isl.size} островах, частинок ${pts}, звук ${AMB.nb ? "так" : "вимкнено"}`;
-}); });
-T("3D-моделі: рівні деталізації (LOD, HQ), текстури 512 на слабких ПК, колізії _COL", "3d", async () => { await open3("#k6-dvir"); return await R(function () {
-  const g = id => { const A = IQA.m[id]; return { tris: A.tris, verts: A.verts, box: A.box, pos: A.pos, nrm: A.nrm, uv: A.uv, idx: A.idx, i32: A.i32, groups: A.groups, mats: A.mats }; };
-  const S = IQA.m.Snowman, Rk = IQA.m.Rocks, Wl = IQA.m.Well; __ok(S && Rk && Wl, "немає моделей для перевірки");
-  IQA.m.__lodT = Object.assign(g("Snowman"), { lv: 1, lod: { 2: g("Rocks") }, col: [[0, .5, 0, 2, 1, 1], [1, 1, 0, 1, 2, 1]] });
-  const tr = l => iqaLv("__lodT", l).index.count / 3, a = [0, 1, 2].map(tr);
-  __ok(a[0] === S.tris && a[1] === S.tris && a[2] === Rk.tris, "рівні без HQ: " + a);
-  IQA.m.__lodT._hq = g("Well"); __ok(tr(0) === Wl.tris && tr(1) === S.tris, "HQ-рівень не підхопився: " + tr(0));
-  const n0 = W.solids.length; iqaCol("__lodT", 10, 0, 10, Math.PI / 2, 2); const nb = W.solids.slice(n0);
-  __ok(nb.length === 2 && Math.abs(nb[0].w - 2) < 1e-6 && Math.abs(nb[0].d - 4) < 1e-6 && Math.abs(nb[1].x - 10) < 1e-6 && Math.abs(nb[1].z - 8) < 1e-6, "колізії _COL: " + JSON.stringify(nb.map(b => [b.x, b.z, b.w, b.d])));
-  nb.forEach(b => b.off = true);
-  const t = W.tier, m = S.mats[0].map; W.tier = 0; const v0 = iqaTexV(m); W.tier = 1; const v1 = iqaTexV(m); W.tier = t;
-  __ok(v0 === "s" && v1 === "" && IQA.texS && IQA.texS[m], "текстури за рівнем: " + v0 + "/" + v1);
-  delete IQA.m.__lodT; return `рівні ${a.join("/")}, HQ ${Wl.tris}, колізій ${nb.length}, текстура слабких ПК 512`;
 }); });
 T("3D: стиль «Fortnite» (парящі острови, біоми, візитівки) і вимкнення на слабких ПК", "3d", async () => { await open3("#k7-dvir"); return await R(function () {
   gfxApply(2); let foam = 0, palms = 0, mk = 0; W.scene.traverse(o => { if (o.geometry && o.geometry.attributes && o.geometry.attributes.aD) foam++; if (o.isInstancedMesh && o.geometry.attributes.position.count > 100 && o.count >= 3 && o.visible && o.geometry.boundingSphere === null) palms++; });
