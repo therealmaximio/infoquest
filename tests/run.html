@@ -105,7 +105,7 @@ const scene = (name, hash) => T("3D: " + name, "3d", async () => { await open3(h
 scene("обби уроку (2 клас)", "#k2-u5-obby"); scene("обби уроку (6 клас)", "#k6-u21-obby"); scene("обби уроку (9 клас)", "#k9-u10-obby");
 scene("двір (2 клас)", "#k2-dvir"); scene("двір (6 клас)", "#k6-dvir"); scene("двір (9 клас)", "#k9-dvir");
 scene("школа: коридор", "#k6-svit"); scene("школа: клас", "#k6-klas");
-["", "-glass", "-zones", "-words", "-lava"].forEach(m => scene("мапа «Острів»" + (m ? " " + m : " (паркур)"), "#k6-mapa-island" + m));
+["", "-glass", "-zones", "-words", "-lava", "-kart"].forEach(m => scene("мапа «Острів»" + (m ? " " + m : " (паркур)"), "#k6-mapa-island" + m));
 T("3D: двір-архіпелаг (острови, мости, будинки, ворота босів, мінікарта) для класів 2, 7, 9", "3d", async () => { const info = [];
   for (const k of [2, 7, 9]) { await open3("#k" + k + "-dvir"); info.push(await RA(k => { __ok(W.portals.length === lessons(k).length, "будинків " + W.portals.length + " з " + lessons(k).length); __ok(W.bgates.length >= 3, "воріт босів " + W.bgates.length); __ok(W.hmap && W.hmap.w > 30, "немає мінікарти");
       const walk = (sx, sz, yaw, tx, tz) => { W.p.pos.set(sx, 0, sz); W.p.vx = W.p.vy = W.p.vz = 0; W.yaw = yaw; W.keys = { f: true }; let minY = 9; for (let n = 0; n < 1000; n++) { step3D(1 / 60); minY = Math.min(minY, W.p.pos.y); if (Math.hypot(W.p.pos.x - tx, W.p.pos.z - tz) < 2.5) break; } W.keys = {}; __ok(Math.hypot(W.p.pos.x - tx, W.p.pos.z - tz) < 2.6 && minY > -1, "міст не пройдено: " + tx + "," + tz + " minY=" + minY.toFixed(1)); };
@@ -134,6 +134,37 @@ T("3D: секрети двору (8 кристалів) і час доби", "3d
   await RA(() => { store.set("hour", ""); }, 0); return info.join(" "); });
 T("Старі ПК: рівні графіки у дворі (ліміти викликів)", "3d", async () => { await open3("#k6-dvir"); return await R(function () { const out = []; for (const t of [2, 1, 0, -1]) { gfxApply(t); for (let i = 0; i < 3; i++) W.renderer.render(W.scene, W.camera); const r = W.renderer.info.render; __ok(r.calls < 260, `рівень ${t}: ${r.calls} викликів`); if (t <= 0) __ok(r.triangles < 135000, `рівень ${t}: ${Math.round(r.triangles / 1000)}k трикутників`); out.push(t + ":" + r.calls + "/" + Math.round(r.triangles / 1000) + "k"); } return out.join(" "); }); });
 
+T("3D: анімації Біта з KayKit (стоїть → йде → біжить → стрибок → приземлення, «ура», «ой»)", "3d", async () => { await open3("#k6-u21-obby"); return await R(function () {
+  const D = kayData(); __ok(D && D.clips && D.clips.walk && D.clips.run && D.clips.jumpAir, "немає файлу iqa_anim.js або кліпів"); W.paused = true;
+  const a = W.av, P = { vx: 0, vz: 0, vy: 0, ground: true }, seen = [], step = (n, f) => { for (let i = 0; i < n; i++) { if (f) f(i); animAvatar(a, P, 1 / 60, i / 60); } seen.push(a.ks.c); };
+  step(30); P.vz = 2; step(30); P.vz = 7; step(30); P.ground = false; P.vy = 8; step(10); P.vy = -6; step(40); P.ground = true; P.vy = 0; P.vz = 0; step(5); const landed = a.ks.c; step(40);
+  a.cheer = 1; step(10); a.cheer = 0; a.hitT = .4; step(5);
+  __ok(seen.join() === "idle,walk,run,jumpUp,jumpAir,land,idle,cheer,hit".replace(",land,idle", "," + landed + ",idle"), "стани: " + seen.join(" → "));
+  __ok(landed === "land", "після стрибка має бути приземлення, а не " + landed);
+  P.vz = 2; P.ground = true; step(20); const q1 = a.legL.quaternion.clone(); let mx = 0; for (let i = 0; i < 80; i++) { animAvatar(a, P, 1 / 60, i / 60); mx = Math.max(mx, q1.angleTo(a.legL.quaternion)); } __ok(mx > .35, "нога під час ходьби майже не рухається: " + mx.toFixed(2) + " рад");
+  return seen.join(" → "); }); });
+T("3D: костюми й шапки Біта з KayKit у Шафі (K-OUTFIT)", "3d", async () => { await open3("#k6-dvir"); return await R(function () {
+  const D = outfitsData(); __ok(D && Object.keys(D.outfits).length === 7 && Object.keys(D.hats).length === 5, "немає iqa_outfits.js");
+  const prev = look3d();
+  store.set("look3d", Object.assign({}, prev, { o: "knight", h: "knight_helm" })); avatarRefresh();
+  __ok(W.av && W.av.lids && W.av.lids.length > 0, "голова й моргання Біта мають лишатися");
+  __ok(W.av.ant && !W.av.ant.visible, "шолом лицаря має ховати антену");
+  store.set("look3d", Object.assign({}, prev, { o: "engineer", h: "eng_goggles" })); avatarRefresh();
+  __ok(W.av.ant && W.av.ant.visible, "окуляри інженера мають залишати антену");
+  store.set("look3d", prev); avatarRefresh();
+  return "7 костюмів, 5 шапок, моргання й антена ок"; }); });
+T("3D: картинг «Гонка знань» (K-KART + K-KART-M) — 3 кола, 3D-моделі, ворота, боти, фініш", "3d", async () => { const res = [];
+  for (const good of [true, false]) { await open3("#k6-mapa-island-kart"); res.push(await RA(good => {
+    __ok(W.mmode === "kart" && window.MG_KART && W.kt, "модуль mg_kart.js не завантажився");
+    const KD = kartData(); __ok(KD && KD.m && KD.m.Kart_Chassis && KD.m.Kart_Wheel && KD.m.Kart_StartGate, "моделі iqa_kart.js не завантажились");
+    __ok(W.kt.pk.userData && W.kt.pk.userData.wheels && W.kt.pk.userData.wheels.length === 4, "4 колеса 3D-карта не зібрались");
+    W.paused = true; const T = W.kt; T.auto = MG_KART.autopilot(good);
+    let f = 0; while (!W.done && f < 12000) { step3D(1 / 60); MG_KART.anim(1 / 60, f / 60); f++; }
+    const n = MG_KART.LAPS * MG_KART.GATES; __ok(W.done, "гонка не завершилась за " + (f / 60).toFixed(0) + " с, коло " + T.lap);
+    if (good) __ok(W.right === n && W.wrong === 0 && T.place === 1, `усі ворота правильно: ${W.right}/${n}, місце ${T.place}`);
+    else __ok(W.wrong === n && W.misses.length === n && T.place > 1, `усі ворота хибно: ${W.wrong}/${n}, місце ${T.place} (з помилками не мав перемогти)`);
+    return `${good ? "правильно" : "хибно"}: ${(f / 60).toFixed(0)} с, місце ${T.place}`; }, good)); }
+  return res.join("; "); });
 T("3D: «Лава піднімається» — ліфт везе нагору, лава відбирає життя, вершина = перемога", "3d", async () => { await open3("#k6-mapa-island-lava"); return await R(function () {
   __ok(W.mmode === "lava" && W.lv && W.zpads.length === 4, "режим не зібрався"); W.paused = true; /* кроки фізики робить лише тест, не живий цикл гри */ const LOG = [], r0 = respawn3D; respawn3D = function (b, t) { LOG.push((t || "") + " y" + W.p.pos.y.toFixed(1) + " лава" + W.lv.lavaY.toFixed(1) + " " + W.lv.ph + " cp" + W.cp.y.toFixed(1)); return r0.apply(this, arguments); }; const L = W.lv, P = W.p, f = n => { for (let i = 0; i < n; i++) { step3D(1 / 60); if (W.manim) W.manim(1 / 60, i / 60); } };
   W.started = true; L.t = 0; f(2); __ok(L.ph === "ask" && L.Q, "немає питання"); const stand = i => { const b = W.zpads[i].b; P.pos.set(b.x, b.y1 + .02, b.z); P.vx = P.vy = P.vz = 0; W.keys = {}; };

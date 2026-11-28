@@ -1127,7 +1127,7 @@ h2.sec > svg{width:24px;height:24px;vertical-align:-4px;color:var(--gold-edge);m
 .achrow{display:flex;flex-wrap:wrap;gap:6px;margin:12px 0 4px}
 .achrow .badge{width:38px;height:38px}
 .mapi{flex-wrap:wrap}
-.mapm{flex-basis:100%;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px}
+.mapm{flex-basis:100%;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
 .mm{display:flex;flex-direction:column;align-items:center;gap:2px;padding:8px 4px;border-radius:12px;border:2px solid var(--line);background:var(--surface);color:var(--ink);font:inherit;cursor:pointer;box-shadow:0 3px 0 var(--line)}
 @media (hover:hover) and (pointer:fine){.mm:hover{border-color:var(--mc)}}
 .mm:active{transform:translateY(2px);box-shadow:none}
@@ -1742,7 +1742,7 @@ function route() {
   else if ((m = h.match(/^k([2-9])-world-(.+)$/)) && DATA[+m[1]]) { S.view = "maker"; S.k = +m[1]; S.u = null; MK.tab = "mine"; renderMaker(); const kk = m[1]; mkOpenCode(decodeURIComponent(m[2])).then(ok => { if (!ok && S.view === "maker") location.replace(`#k${kk}-maker`); }); }
   else if ((m = h.match(/^k([2-9])-klub$/)) && DATA[+m[1]]) { S.view = "club"; S.k = +m[1]; S.u = null; open3D("obby"); }
   else if ((m = h.match(/^k([2-9])-klas$/)) && DATA[+m[1]]) { S.view = "room"; S.k = +m[1]; S.u = null; S.spawn = "class"; open3D("room"); }
-  else if ((m = h.match(/^k([2-9])-mapa-([a-z]+)(?:-(glass|zones|words|lava))?$/)) && DATA[+m[1]] && mapOf(m[2])) { if (!mapOpen(+m[1], m[2])) { location.replace(`#k${m[1]}-klas`); return; } S.view = "map"; S.k = +m[1]; S.u = null; S.map = m[2]; S.mmode = m[3] || "parkour"; open3D("obby"); }
+  else if ((m = h.match(/^k([2-9])-mapa-([a-z]+)(?:-(glass|zones|words|lava|kart))?$/)) && DATA[+m[1]] && mapOf(m[2])) { if (!mapOpen(+m[1], m[2])) { location.replace(`#k${m[1]}-klas`); return; } S.view = "map"; S.k = +m[1]; S.u = null; S.map = m[2]; S.mmode = m[3] || "parkour"; open3D("obby"); }
   else if (h === "live-host") { S.view = "livehost"; S.k = null; S.u = null; liveHostOpen(); }
   else if (h === "live-play") { S.view = "liveplay"; S.k = null; S.u = null; livePlayOpen(); }
   else if ((m = h.match(/^live(?:-(\d{5}))?$/))) { S.view = "live"; S.k = null; S.u = null; liveJoinRender(m[1]); }
@@ -5126,7 +5126,7 @@ async function open3D(mode) {
   app.innerHTML = `<div class="w3d" id="w3d"><div class="w3load">${bot("think")}<b>Біт будує світ…</b></div></div>`;
   if (!webglOk()) return w3dFail(mode, "Цей пристрій не показує 3D: у браузері вимкнено WebGL або відеокарта застаріла.");
   try { await loadThree(); } catch (e) { return w3dFail(mode, "Не вдалося завантажити 3D-рушій. Перевір інтернет або відкрий ІнфоКвест на комп’ютері."); }
-  await Promise.all([iqaHiLoad(), bitLoad(), aniLoad(), nyLoad(), clubLoad(), bossLoad(), wldLoad()]);
+  await Promise.all([iqaHiLoad(), bitLoad(), outfitsLoad(), aniLoad(), nyLoad(), clubLoad(), bossLoad(), wldLoad(), kayLoad(), view === "map" && S.mmode === "kart" ? iqaScript("mg_kart.js", () => !!window.MG_KART) : null, view === "map" && S.mmode === "kart" ? kartLoad() : null]);
   if (S.view !== view || S.k !== k || S.u !== u) return;
   try { start3D(mode); } catch (e) { console.error(e); stop3D(); w3dFail(mode, "3D не запустилося на цьому пристрої."); }
 }
@@ -5286,7 +5286,9 @@ function makeAvatar(k, colOverride, skinId, look) {
     legL = rel(pv.legL, [0, 0, 0], fit); legR = rel(pv.legR, [0, 0, 0], fit); body = rel(bd, [0, 0, 0], fit);
     armL = rel(pv.armL, bd, body); armR = rel(pv.armR, bd, body); head = rel(pv.head, bd, body); if (!sk || sk.ant !== 0) ant = rel(pv.ant, pv.head, head);
     const par = { legL, legR, body, armL, armR, head, ant };
-    BL.forEach(q => { const P = par[q.p]; if (!P) return; const col = q.s === 1 ? (q.p === "head" ? light : c) : q.s === 2 ? dark : shoe, m = new THREE.Mesh(iqaDec(q.g), q.s ? M3(col, null, "b") : bitMat()); if (q.s) m.userData.col = col; m.castShadow = true; P.add(m); });
+    const lv = W.tier >= 2 ? 0 : W.tier === 1 ? 1 : 2, OD = outfitsData(), OF = look && look.o && OD && OD.outfits && OD.outfits[look.o] ? OD.outfits[look.o] : null;
+    BL.forEach(q => { const P = par[q.p]; if (!P) return; if (OF && OF.parts && OF.parts[q.p]) return; const col = q.s === 1 ? (q.p === "head" ? light : c) : q.s === 2 ? dark : shoe, m = new THREE.Mesh(iqaDec(q.g), q.s ? M3(col, null, "b") : bitMat()); if (q.s) m.userData.col = col; m.castShadow = true; P.add(m); });
+    if (OF && OF.parts) { const om = outfitsMat(OF.tex); Object.keys(OF.parts).forEach(pk => { const P = par[pk], arr = OF.parts[pk]; if (!P || !arr) return; const m = new THREE.Mesh(iqaDec(arr[lv] || arr[0]), om); m.castShadow = true; P.add(m); }); }
     lids = BT.lids.map(l => { const m = part(l[3], l[4], .012, l[0], l[1], l[2], "#11141C", head, true); m.visible = false; return m; });
   } else {
     legL = pivot(-.2, .82, 0, rig), legR = pivot(.2, .82, 0, rig), body = pivot(0, .82, 0, rig);
@@ -5311,6 +5313,27 @@ function makeAvatar(k, colOverride, skinId, look) {
   return av;
 }
 /* біг, стрибок, приземлення, кліпання, антена на пружині */
+/* ---- K-ANIM: анімації Біта, запечені з KayKit Character Animations (CC0, Kay Lousberg) → частини Біта. ---- */
+let KANIM = null, KA_Q = null; const KA_PARTS = ["body", "head", "armL", "armR", "legL", "legR"];
+function kayLoad() { return iqaScript("iqa_anim.js", () => !!window.ANIM_SRC || KANIM !== null); }
+function kayData() { if (KANIM === null) { try { KANIM = window.ANIM_SRC ? JSON.parse(window.ANIM_SRC) : false; } catch (e) { KANIM = false; } window.ANIM_SRC = null; } return KANIM || null; }
+function kayAnim(a, P, dt, now, gr, sp) {
+  const D = kayData(); if (!D || a.kay === false) return false; KA_Q = KA_Q || new THREE.Quaternion();
+  const st = a.ks || (a.ks = { c: "", t: 0, air: 0, land: 0 }); let want = null;
+  if (a.sitK) want = a.sitK;
+  else if (a.hitT > 0) { a.hitT -= dt; want = "hit"; }
+  else if (!gr) { st.air += dt; want = P && P.vy > 0 && st.air < .5 ? "jumpUp" : "jumpAir"; }
+  else { if (st.air > .3) st.land = .32; st.air = 0; if (st.land > 0) { st.land -= dt; if (sp < 3) want = "land"; }
+    if (!want) want = a.cheer > 0 ? "cheer" : a.wave ? "wave" : sp > 4.2 ? "run" : sp > .35 ? "walk" : a.idle2 ? "idle2" : "idle"; }
+  const c0 = D.clips[want] ? want : "idle"; if (c0 !== st.c) { st.c = c0; st.t = c0 === "land" ? .12 : 0; }
+  const c = D.clips[st.c], rate = st.c === "walk" ? clamp(sp / 2.4, .6, 1.7) : st.c === "run" ? clamp(sp / 6.5, .75, 1.5) : 1; st.t += dt * rate;
+  if (st.c === "idle" && st.t > c.dur * 3 && Math.random() < dt * .15) a.idle2 = 1; else if (st.c === "idle2" && st.t >= c.dur) a.idle2 = 0;
+  const F = c.f, n = F.length, x = st.t * D.fps, i0 = c.loop ? Math.floor(x) % n : Math.min(n - 1, Math.floor(x)), i1 = c.loop ? (i0 + 1) % n : Math.min(n - 1, i0 + 1), u = x - Math.floor(x), f0 = F[i0], f1 = F[i1], k = Math.min(1, dt * 15);
+  for (let j = 0; j < 6; j++) { const o = a[KA_PARTS[j]]; if (!o) continue; const b = j * 4; KA_Q.set(f0[b] + (f1[b] - f0[b]) * u, f0[b + 1] + (f1[b + 1] - f0[b + 1]) * u, f0[b + 2] + (f1[b + 2] - f0[b + 2]) * u, f0[b + 3] + (f1[b + 3] - f0[b + 3]) * u).normalize(); o.quaternion.slerp(KA_Q, k); }
+  const lh = a.legH || (a.legH = a.legL.position.y * (a.legL.parent && a.legL.parent !== a.rig ? a.legL.parent.scale.y : 1)), dy = (f0[24] + (f1[24] - f0[24]) * u) * lh;
+  a.rig.position.y += ((st.c.startsWith("sit") ? 0 : dy) - a.rig.position.y) * k; a.rig.rotation.z += ((a.bank || 0) - a.rig.rotation.z) * k;
+  return true;
+}
 function animAvatar(a, P, dt, now) {
   const sp = P ? Math.hypot(P.vx, P.vz) : 0, run = Math.min(1, sp / 6), gr = !P || P.ground, k = Math.min(1, dt * 14);
   const R = (o, ax, v) => { o.rotation[ax] += (v - o.rotation[ax]) * k; };
@@ -5322,6 +5345,7 @@ function animAvatar(a, P, dt, now) {
     if (!mv && gr && !(a.cheer > 0) && !a.wave && a.holdR === undefined) { a.fidT = (a.fidT == null ? 3 + (sd % 6) : a.fidT) - dt; if (a.fidT < 0) { if (a.fidOn) { a.fidOn = 0; a.fidT = 5 + Math.random() * 6; } else { a.fidOn = 1; a.fidK = Math.floor(Math.random() * 3); a.fidT = 1.5; } } } else { a.fidOn = 0; a.fidT = 4 + (sd % 5); }
     a.fidE = a.fidOn ? Math.sin(Math.PI * clamp(1 - a.fidT / 1.5, 0, 1)) : 0; }
   if (a.cheer > 0) a.cheer -= dt;
+  if (!kayAnim(a, P, dt, now, gr, sp)) {
   if (gr) {
     R(a.legL, "x", s * A); R(a.legR, "x", -s * A); R(a.body, "x", .13 * run + a.lean); R(a.head, "x", a.fidK === 0 ? .26 * a.fidE : -a.lean * .5); a.rig.position.y = Math.abs(Math.cos(a.ph)) * .095 * A;
     R(a.body, "y", s * .12 * A); R(a.rig, "z", s * .05 * A * (1 - run * .5) + a.bank + (a.fidK === 2 ? .08 * a.fidE : 0)); R(a.head, "y", -s * .08 * A + (1 - mv) * Math.sin(now * .55 + sd) * .32 * (Math.sin(now * .21 + sd * 2) > 0 ? 1 : .25)); R(a.head, "z", (1 - mv) * Math.sin(now * .9 + sd) * .045);
@@ -5334,6 +5358,7 @@ function animAvatar(a, P, dt, now) {
     const up = P.vy > 0, fall = clamp(-P.vy / 14, 0, 1), fl = Math.sin(now * 13 + sd) * .18 * fall;
     R(a.legL, "x", up ? .7 : .35 + fall * .3); R(a.legR, "x", up ? -.45 : -.2 - fall * .35); R(a.body, "x", up ? .1 : .06 - fall * .15); a.rig.position.y = 0; R(a.rig, "z", a.bank * .6); R(a.head, "x", up ? -.12 : .18 * fall);
     R(a.armL, "x", up ? -2.6 : -2.9 + fl); R(a.armR, "x", up ? -2.6 : -2.9 - fl); R(a.armL, "z", -.35 - fall * .4); R(a.armR, "z", .35 + fall * .4);
+  }
   }
   a.head.position.y = 1.12 + (run < .05 ? Math.sin(now * 2.2) * .018 : 0);
   a.land += (0 - a.land) * Math.min(1, dt * 9); const q = a.land; a.rig.scale.set(1 + q * .2, 1 - q * .28, 1 + q * .2);
@@ -6414,6 +6439,26 @@ function bitHat(name, head) {
   const hp = head.userData.real || head, B = bitData(), H = name && B && B.hats && B.hats[name]; if (!H || !hp.userData.bit) return false;
   const m = new THREE.Mesh(iqaDec(H[W.tier >= 2 ? 0 : W.tier === 1 ? 1 : 2]), bitMat()); m.castShadow = true; (name === "BowTie" ? hp.parent : hp).add(m); return true;
 }
+/* ---- K-OUTFIT: 7 костюмів і 5 шапок для Біта з KayKit Adventurers (iqa_outfits.js) ---- */
+let OUTFITS = null, KARTD = null;
+function outfitsLoad() { return iqaScript("iqa_outfits.js", () => !!window.OUTFITS_SRC || OUTFITS !== null); }
+function outfitsData() { if (OUTFITS === null) { try { OUTFITS = window.OUTFITS_SRC ? JSON.parse(window.OUTFITS_SRC) : false; } catch (e) { OUTFITS = false; } window.OUTFITS_SRC = null; } return OUTFITS || null; }
+function outfitsMat(texId) {
+  const key = "outfit|" + texId + "|" + (W.tier <= 0 ? "s" : "h"); if (W.mats[key]) return W.mats[key];
+  const D = outfitsData(); if (!D) return M3("#FFFFFF");
+  const src = (W.tier <= 0 && D.texS && D.texS[texId]) ? D.texS[texId] : (D.tex && D.tex[texId]);
+  const m = M3("#FFFFFF", { name: key });
+  if (src) { D._t = D._t || {}; const tk = texId + (W.tier <= 0 ? "_s" : ""); if (!D._t[tk]) { const t = new THREE.TextureLoader().load(src); t.encoding = THREE.sRGBEncoding; t.wrapS = t.wrapT = THREE.RepeatWrapping; t.anisotropy = 4; D._t[tk] = t; } m.map = D._t[tk]; }
+  return W.mats[key] = m;
+}
+const OUTFIT_HAT = { knight_helm: "KnightHelmet", mage_hat: "MageHat", bear_hat: "BearHat", rogue_mask: "RogueMask", eng_goggles: "EngineerGoggles" };
+function outfitsHat(name, head, a) {
+  const hp = head.userData.real || head, D = outfitsData(), H = name && D && D.hats && D.hats[name]; if (!H || !hp.userData.bit) return false;
+  if (a && a.ant) a.ant.visible = !H.hideAnt;
+  const lv = W.tier >= 2 ? 0 : W.tier === 1 ? 1 : 2, m = new THREE.Mesh(iqaDec(H.lod[lv] || H.lod[0]), outfitsMat(H.tex)); m.castShadow = true; hp.add(m); return true;
+}
+function kartLoad() { return iqaScript("iqa_kart.js", () => !!window.KART_SRC || KARTD !== null); }
+function kartData() { if (KARTD === null) { try { KARTD = window.KART_SRC ? JSON.parse(window.KART_SRC) : false; } catch (e) { KARTD = false; } window.KART_SRC = null; } return KARTD || null; }
 function iqaGeo(id) {
   if (!IQA.m[id]) return null; const A = iqaSrc(id); if (A._g) return A._g;
   const n = A.verts, q = iqaArr(A.pos, Int16Array), nb = iqaArr(A.nrm, Int8Array), B = A.box, P = new Float32Array(n * 3), N = new Float32Array(n * 3);
@@ -6833,7 +6878,7 @@ function step3D(dt) {
   if (W.mode === "obby") obbyTick(prevZ); else if (W.mode === "room") roomTick(); else hubTick();
 }
 function respawn3D(burn, text) {
-  const P = W.p; P.vx = P.vy = P.vz = 0; P.inv = .5; W.falls++;
+  const P = W.p; P.vx = P.vy = P.vz = 0; P.inv = .5; W.falls++; if (W.av) W.av.hitT = .55;
   if (W.wrongGate) { const g = W.wrongGate; W.wrongGate = null; P.pos.copy(g.cp); W.yaw = 0; gateWrong(g); return; }
   P.pos.copy(W.cp); beep("bad"); flash3D(burn ? "burn" : "fall"); if (burn) W.shake = .3;
   msg3D(text || (burn ? "Гаряче! Назад до чекпоінта" : "Ой! Ще раз"), "bad");
@@ -7694,7 +7739,7 @@ const SHOP_IC = {
 };
 const wallet = () => +store.get("coins3d", 0) || 0;
 function walletAdd(n) { if (!n) return; if (W && (W.mode === "hub" || W.mode === "room")) hudGain((n > 0 ? "+" : "−") + Math.abs(n), n > 0 ? "" : "bad"); store.set("coins3d", wallet() + n); if (n > 0) questEvent("coins", n); if (W && W.mode === "hub") hud3D(); }
-function look3d() { return Object.assign({ c: "", t: "", a: "", h: "" }, store.get("look3d", {}) || {}); }
+function look3d() { return Object.assign({ c: "", o: "", t: "", a: "", h: "" }, store.get("look3d", {}) || {}); }
 function shopOwned(id) { const it = SHOP3.find(x => x.id === id); return !it || (!it.p && !it.mis) || (store.get("own3d", []) || []).includes(id); }
 function shopIcon(it) {
   const v = it.id.slice(2);
@@ -7704,7 +7749,7 @@ function shopIcon(it) {
 function shopHtml() {
   const L = look3d(), w = wallet();
   return `<div class="shopw"><span class="shopcoins">${IC.coin}<b>${w}</b></span><span class="note">Монети дають обби, Світ Біта, роботи-вартові й скриня дня.</span></div>
-    ${["c", "h", "t", "a"].map(cat => `<h3 class="shoph">${SHOP_CAT[cat]}</h3><div class="shopg">${SHOP3.filter(x => x.cat === cat).map(it => { const v = it.id.slice(2), on = L[cat] === v, own = shopOwned(it.id);
+    ${["c", "o", "h", "t", "a"].map(cat => `<h3 class="shoph">${SHOP_CAT[cat]}</h3><div class="shopg">${SHOP3.filter(x => x.cat === cat).map(it => { const v = it.id.slice(2), on = L[cat] === v, own = shopOwned(it.id);
       return `<div class="shopi ${on ? "on" : ""}">${shopIcon(it)}<b>${esc(it.n)}</b>${on ? `<span class="chip today">Обрано</span>` : own ? `<button class="btn small ghost" data-act="shopeq" data-id="${it.id}">Обрати</button>` : it.mis ? `<span class="chip shmis" title="Нагорода за місію в Класі 3D">${IC.lock}місія</span>` : `<button class="btn small y" data-act="shopbuy" data-id="${it.id}" ${w < it.p ? "disabled" : ""}>${IC.coin}${it.p}</button>`}</div>`; }).join("")}</div>`).join("")}`;
 }
 function shopClick(a, el) {
@@ -7725,7 +7770,7 @@ function avatarRefresh() {
 function shopOpen3D() {
   W.paused = true; W.keys = {}; W.joy.x = W.joy.y = 0; W.dlg = { done: true, shop: true };
   const d = document.getElementById("w3dlg"); d.dataset.say = "";
-  d.innerHTML = `<div class="w3card shop3"><div class="talk">${bot("happy")}<div class="bubble"><small>Магазин Біта</small><b>Обирай колір, слід і аксесуар!</b></div></div><div class="shopbox">${shopHtml()}</div><div class="row-actions"><button class="btn g" data-w3="dlgok">Готово</button></div></div>`;
+  d.innerHTML = `<div class="w3card shop3"><div class="talk">${bot("happy")}<div class="bubble"><small>Магазин Біта</small><b>Обирай колір, костюм, шапку, слід і аксесуар!</b></div></div><div class="shopbox">${shopHtml()}</div><div class="row-actions"><button class="btn g" data-w3="dlgok">Готово</button></div></div>`;
   d.hidden = false;
 }
 /* аксесуари з магазину на 3D-Біті */
@@ -7764,13 +7809,29 @@ function look3DAnim(a, P, dt, now) {
   { id: "h:pirate", n: "Піратський капелюх", p: 70 }, { id: "h:prop", n: "Кепка з пропелером", p: 80 }, { id: "h:viking", n: "Шолом вікінга", p: 90 },
   { id: "h:ushanka", n: "Шапка-вушанка", mis: "m3" }, { id: "h:cyber", n: "Кібер-окуляри", mis: "m8" }, { id: "h:astro", n: "Шолом космонавта", mis: "m11" }, { id: "h:king", n: "Королівська корона", mis: "m12" },
   { id: "t:bubbles", n: "Бульбашки", p: 45 }, { id: "t:pixels", n: "Пікселі", p: 55 }, { id: "t:stars", n: "Зорепад", mis: "m4" }, { id: "t:confetti", n: "Конфеті", mis: "m9" },
-  { id: "a:balloon", n: "Повітряна кулька", p: 60 }, { id: "a:guitar", n: "Гітара", p: 100 }, { id: "a:cat", n: "Котик-робот", p: 180 }, { id: "a:backpack", n: "Шкільний рюкзак", mis: "m1" }
+  { id: "a:balloon", n: "Повітряна кулька", p: 60 }, { id: "a:guitar", n: "Гітара", p: 100 }, { id: "a:cat", n: "Котик-робот", p: 180 }, { id: "a:backpack", n: "Шкільний рюкзак", mis: "m1" },
+  { id: "o:", n: "Стандартний Біт", p: 0 }, { id: "o:knight", n: "Костюм лицаря", p: 0 }, { id: "o:mage", n: "Костюм мага", p: 0 }, { id: "o:barbarian", n: "Костюм варвара", p: 0 },
+  { id: "o:rogue", n: "Костюм розбійника", p: 0 }, { id: "o:ranger", n: "Костюм слідопита", p: 0 }, { id: "o:druid", n: "Костюм друїда", p: 0 }, { id: "o:engineer", n: "Костюм інженера", p: 0 },
+  { id: "h:knight_helm", n: "Шолом лицаря", p: 0 }, { id: "h:mage_hat", n: "Капелюх мага", p: 0 }, { id: "h:bear_hat", n: "Ведмежа шапка", p: 0 }, { id: "h:rogue_mask", n: "Маска розбійника", p: 0 }, { id: "h:eng_goggles", n: "Окуляри інженера", p: 0 }
 ].forEach(it => { it.cat = it.id[0]; if (it.p == null) it.p = 0; SHOP3.push(it); });
 SHOP_CAT.h = "Шапки й окуляри";
+SHOP_CAT.o = "Костюми Біта";
 const SKIN_COL = { ice: "#A5D8FF", neon: "#2BE87A", galaxy: "#5F3DC4", chroma: "#FF4D6D", lava: "#E8590C", gold: "#F5B000" };
 const SKIN_SW = { ice: "linear-gradient(135deg,#E7F5FF,#74C0FC)", neon: "linear-gradient(135deg,#B2F2BB,#2BE87A 60%,#00E5FF)", galaxy: "radial-gradient(circle at 30% 30%,#B197FC,#3B1E8E 60%,#120A33)", chroma: "conic-gradient(#FF4D6D,#FFD43B,#69DB7C,#4DABF7,#9775FA,#FF4D6D)", lava: "linear-gradient(135deg,#FFD43B,#FF6B00 50%,#C92A2A)", gold: "linear-gradient(135deg,#FFF3BF,#F59F00 55%,#FFD43B)" };
 const svgI = d => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">${d}</svg>`;
 Object.assign(SHOP_IC, {
+  knight: svgI('<path d="M12 3l7 3v6c0 4.5-3 7.5-7 9-4-1.5-7-4.5-7-9V6l7-3z"/><path d="M12 8v8M9 11h6"/>'),
+  mage: svgI('<path d="M12 3l2.2 5.2L20 10l-5.8 1.8L12 17l-2.2-5.2L4 10l5.8-1.8z"/><path d="M5 20l14-4"/>'),
+  barbarian: svgI('<path d="M6 19L18 5M14 5l5 5-3 3-5-5zM5 14l5 5"/>'),
+  rogue: svgI('<path d="M4 13c2-5 14-5 16 0-3 3-13 3-16 0z"/><circle cx="9" cy="13" r="1.3"/><circle cx="15" cy="13" r="1.3"/>'),
+  ranger: svgI('<path d="M6 19L19 6M13 6h6v6M4 11c0 5 4 9 9 9"/>'),
+  druid: svgI('<path d="M12 20V8M12 8C7 8 4 5 5 3c4 0 7 2 7 5zm0 3c5 0 8-3 7-5-4 0-7 2-7 5z"/>'),
+  engineer: svgI('<path d="M14.7 6.3a4 4 0 0 0-5.4 5.4L4 17l3 3 5.3-5.3a4 4 0 0 0 5.4-5.4l-2.2 2.2-3-3 2.2-2.2z"/>'),
+  knight_helm: svgI('<path d="M6 18v-6a6 6 0 0 1 12 0v6z"/><path d="M8 13h8M12 6V3"/>'),
+  mage_hat: svgI('<path d="M4 19h16M7 19l5-15 5 15"/><circle cx="12" cy="13" r="1.2"/>'),
+  bear_hat: svgI('<circle cx="7" cy="7" r="2.5"/><circle cx="17" cy="7" r="2.5"/><path d="M5 18a7 7 0 0 1 14 0z"/>'),
+  rogue_mask: svgI('<path d="M3 10h18v5c-3 2-6 1-9-1-3 2-6 3-9 1z"/><circle cx="8" cy="12.5" r="1"/><circle cx="16" cy="12.5" r="1"/>'),
+  eng_goggles: svgI('<circle cx="8" cy="12" r="3.5"/><circle cx="16" cy="12" r="3.5"/><path d="M11.5 12h1M3 12h1.5M19.5 12H21"/>'),
   party: svgI('<path d="M12 2l6 18H6z"/><path d="M9 11h6M8 15h8"/>'), chef: svgI('<path d="M7 20h10v-6H7z"/><path d="M7 14a4 4 0 1 1 2-7.5A4 4 0 0 1 15 6a4 4 0 1 1 2 8"/>'),
   shades: svgI('<rect x="2" y="9" width="8" height="6" rx="2"/><rect x="14" y="9" width="8" height="6" rx="2"/><path d="M10 11h4"/>'), cowboy: svgI('<path d="M2 15c4 3 16 3 20 0"/><path d="M7 15V8c0-2 2-3 5-3s5 1 5 3v7"/>'),
   pirate: svgI('<path d="M2 14l10-8 10 8c-6 3-14 3-20 0z"/><circle cx="12" cy="12" r="1.5"/>'), prop: svgI('<path d="M5 17a7 7 0 0 1 14 0z"/><path d="M12 10V6M6 5h12"/>'),
@@ -7786,7 +7847,8 @@ Object.assign(SHOP_IC, {
 function hat3D(a, id, head) {
   const add = (geo, col, x, y, z, opts, rx = 0, ry = 0, rz = 0) => { const m = new THREE.Mesh(geo, M3(col, opts)); m.position.set(x, y, z); m.rotation.set(rx, ry, rz); m.castShadow = true; head.add(m); return m; };
   const B = (w, h, d) => new THREE.BoxGeometry(w, h, d), Cy = (a1, b, h, n = 16) => new THREE.CylinderGeometry(a1, b, h, n);
-  if (a.ant && !/shades|cyber/.test(id)) a.ant.visible = false;
+  if (a.ant && !/shades|cyber|rogue_mask|eng_goggles/.test(id)) a.ant.visible = false;
+  if (outfitsHat(OUTFIT_HAT[id], head, a)) return;
   if (bitHat(BIT_HAT[id], head)) return;
   if (id === "cowboy") { add(Cy(.88, .88, .06, 22), "#8D5A2B", 0, .44, 0); add(Cy(.44, .5, .44), "#A0612F", 0, .68, 0); add(Cy(.51, .51, .08), "#5C3B1E", 0, .5, 0); }
   if (id === "pirate") { add(Cy(.74, .74, .1, 3), "#1F2430", 0, .47, 0, null, 0, Math.PI, 0); add(Cy(.42, .48, .36, 12), "#1F2430", 0, .66, 0); add(B(.16, .14, .04), "#FFFFFF", 0, .66, .46); add(B(.04, .12, .04), "#FFFFFF", 0, .56, .46, null, 0, 0, .7); }
@@ -11634,12 +11696,13 @@ const MMODES = [
   { id: "glass", n: "Скляний міст", d: "Стрибай лише на скло з правильною відповіддю — хибне розіб’ється!", ic: "diamond" },
   { id: "zones", n: "Кольорові зони", d: "Встигни стати на колір правильної відповіді, поки підлога не зникла", ic: "target" },
   { id: "words", n: "Збери слово", d: "Знайди літери терміна й збери їх по порядку", ic: "cards" },
-  { id: "lava", n: "Лава", d: "Стань на платформу з правильною відповіддю — вона підніме тебе над лавою, решта потоне", ic: "flame" }
+  { id: "lava", n: "Лава", d: "Стань на платформу з правильною відповіддю — вона підніме тебе над лавою, решта потоне", ic: "flame" },
+  { id: "kart", n: "Картинг", d: "Мчи трасою й проїжджай ворота з правильною відповіддю — отримаєш турбо!", ic: "bolt" }
 ];
 const modeOf = id => MMODES.find(m => m.id === id) || MMODES[0];
 const mapRecKey = (k, id, mode) => k + ":" + id + (mode && mode !== "parkour" ? ":" + mode : "");
 const padCol = id => id === "winter" ? "#F8F9FA" : id === "volcano" ? "#5C4033" : id === "city" ? "#2B2F55" : id === "space" ? "#495057" : "#4DB85F";
-function buildMode() { const m = W.mmode; if (m === "glass") buildGlass(); else if (m === "zones") buildZones(); else if (m === "lava") buildLava(); else buildWords(); hud3D(); }
+function buildMode() { const m = W.mmode; if (m === "glass") buildGlass(); else if (m === "zones") buildZones(); else if (m === "lava") buildLava(); else if (m === "kart" && window.MG_KART) MG_KART.build(); else buildWords(); hud3D(); }
 /* оформлення мап моделями біомів: острів — античний, зимова гора — північний, вулкан — пустельний */
 const MAPBIO = { island: { tall: ["A_Cypress", 1.1], lamp: ["A_Brazier", .9], small: [["A_Amphorae", 1], ["A_Ruins", .8], ["A_Bench", 1], ["A_Brazier", .8]] },
   winter: { tall: ["FirTree", 1.2], lamp: ["Snowman", 1.15], small: [["Snowman", 1.1], ["SledGifts", 1.1], ["Firewood", 1.1], ["Well", .9]] },
