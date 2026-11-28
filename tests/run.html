@@ -105,7 +105,7 @@ const scene = (name, hash) => T("3D: " + name, "3d", async () => { await open3(h
 scene("обби уроку (2 клас)", "#k2-u5-obby"); scene("обби уроку (6 клас)", "#k6-u21-obby"); scene("обби уроку (9 клас)", "#k9-u10-obby");
 scene("двір (2 клас)", "#k2-dvir"); scene("двір (6 клас)", "#k6-dvir"); scene("двір (9 клас)", "#k9-dvir");
 scene("школа: коридор", "#k6-svit"); scene("школа: клас", "#k6-klas");
-["", "-glass", "-zones", "-words", "-lava", "-kart"].forEach(m => scene("мапа «Острів»" + (m ? " " + m : " (паркур)"), "#k6-mapa-island" + m));
+["", "-glass", "-zones", "-words", "-lava", "-kart", "-snow", "-train"].forEach(m => scene("мапа «Острів»" + (m ? " " + m : " (паркур)"), "#k6-mapa-island" + m));
 T("3D: двір-архіпелаг (острови, мости, будинки, ворота босів, мінікарта) для класів 2, 7, 9", "3d", async () => { const info = [];
   for (const k of [2, 7, 9]) { await open3("#k" + k + "-dvir"); info.push(await RA(k => { __ok(W.portals.length === lessons(k).length, "будинків " + W.portals.length + " з " + lessons(k).length); __ok(W.bgates.length >= 3, "воріт босів " + W.bgates.length); __ok(W.hmap && W.hmap.w > 30, "немає мінікарти");
       const walk = (sx, sz, yaw, tx, tz) => { W.p.pos.set(sx, 0, sz); W.p.vx = W.p.vy = W.p.vz = 0; W.yaw = yaw; W.keys = { f: true }; let minY = 9; for (let n = 0; n < 1000; n++) { step3D(1 / 60); minY = Math.min(minY, W.p.pos.y); if (Math.hypot(W.p.pos.x - tx, W.p.pos.z - tz) < 2.5) break; } W.keys = {}; __ok(Math.hypot(W.p.pos.x - tx, W.p.pos.z - tz) < 2.6 && minY > -1, "міст не пройдено: " + tx + "," + tz + " minY=" + minY.toFixed(1)); };
@@ -151,6 +151,32 @@ T("3D: картинг «Гонка знань» — 3 кола, ворота-в�
     if (good) __ok(W.right === n && W.wrong === 0 && T.place === 1, `усі ворота правильно: ${W.right}/${n}, місце ${T.place}`);
     else __ok(W.wrong === n && W.misses.length === n && T.place > 1, `усі ворота хибно: ${W.wrong}/${n}, місце ${T.place} (з помилками не мав перемогти)`);
     return `${good ? "правильно" : "хибно"}: ${(f / 60).toFixed(0)} с, місце ${T.place}`; }, good)); }
+  return res.join("; "); });
+T("3D: «Сніжки знань» — сніговики, кидки (правильно / хибно), фініш, ліміти графіки", "3d", async () => { const res = [];
+  for (const good of [true, false]) { await open3("#k6-mapa-island-snow"); res.push(await RA(good => {
+    __ok(W.mmode === "snow" && window.MG_SNOW && W.sn && W.sn.men.length === 4, "модуль mg_snow.js не завантажився");
+    __ok(W.sn.men[0].x > W.sn.men[1].x, "сніговики мають стояти зліва направо (А → Г)");
+    W.paused = true; gfxApply(0); W.renderer.render(W.scene, W.camera); const r = W.renderer.info.render;
+    __ok(r.calls < 260 && r.triangles < 135000, `ліміти слабкої графіки: ${r.calls} викл., ${Math.round(r.triangles / 1000)}k трик.`);
+    const S = W.sn; S.auto = MG_SNOW.autopilot(good); let f = 0;
+    while (!W.done && f < 6000) { step3D(1 / 60); MG_SNOW.anim(1 / 60, f / 60); f++; }
+    __ok(W.done, "гра не завершилась за " + (f / 60).toFixed(0) + " с, раунд " + S.round);
+    if (good) __ok(W.right === S.rounds && W.wrong === 0, `правильно: ${W.right}/${S.rounds}, помилок ${W.wrong}`);
+    else __ok(W.wrong === S.rounds && W.misses.length === S.rounds, `хибно: ${W.wrong}/${S.rounds}, повторення ${W.misses.length}`);
+    return `${good ? "правильно" : "хибно"}: ${W.right}/${S.rounds}, ${r.calls} викл./${Math.round(r.triangles / 1000)}k`; }, good)); }
+  return res.join("; "); });
+T("3D: «Новорічний потяг» — розвилки, подарунки / об'їзд, фініш, ліміти графіки", "3d", async () => { const res = [];
+  await R(function () { const had = store.get("xmas", ""); store.set("xmas", 1); __ok(mmodesNow().some(m => m.id === "train") && mmodesNow().some(m => m.id === "snow"), "новорічні режими мають з'являтися в сезон (xmasOn)"); store.set("xmas", had); });
+  for (const good of [true, false]) { await open3("#k6-mapa-island-train"); res.push(await RA(good => {
+    __ok(W.mmode === "train" && window.MG_TRAIN && W.tr && W.tr.juncs.length === 10, "модуль mg_train.js не завантажився");
+    W.paused = true; gfxApply(0); W.renderer.render(W.scene, W.camera); const r = W.renderer.info.render;
+    __ok(r.calls < 260 && r.triangles < 135000, `ліміти слабкої графіки: ${r.calls} викл., ${Math.round(r.triangles / 1000)}k трик.`);
+    const T = W.tr; T.auto = MG_TRAIN.autopilot(good); let f = 0;
+    while (!W.done && f < 9000) { step3D(1 / 60); MG_TRAIN.anim(1 / 60, f / 60); f++; }
+    __ok(W.done, "потяг не доїхав до фінішу за " + (f / 60).toFixed(0) + " с, станція " + T.cur + ", s=" + T.s.toFixed(1));
+    if (good) __ok(W.right === T.rounds && W.wrong === 0, `правильно: ${W.right}/${T.rounds}, об'їздів ${W.wrong}`);
+    else __ok(W.wrong === T.rounds && W.misses.length === T.rounds, `хибно: ${W.wrong}/${T.rounds}, повторення ${W.misses.length}`);
+    return `${good ? "правильно" : "хибно"}: ${W.right}/${T.rounds}, ${r.calls} викл./${Math.round(r.triangles / 1000)}k`; }, good)); }
   return res.join("; "); });
 T("3D: «Лава піднімається» — ліфт везе нагору, лава відбирає життя, вершина = перемога", "3d", async () => { await open3("#k6-mapa-island-lava"); return await R(function () {
   __ok(W.mmode === "lava" && W.lv && W.zpads.length === 4, "режим не зібрався"); W.paused = true; /* кроки фізики робить лише тест, не живий цикл гри */ const LOG = [], r0 = respawn3D; respawn3D = function (b, t) { LOG.push((t || "") + " y" + W.p.pos.y.toFixed(1) + " лава" + W.lv.lavaY.toFixed(1) + " " + W.lv.ph + " cp" + W.cp.y.toFixed(1)); return r0.apply(this, arguments); }; const L = W.lv, P = W.p, f = n => { for (let i = 0; i < n; i++) { step3D(1 / 60); if (W.manim) W.manim(1 / 60, i / 60); } };

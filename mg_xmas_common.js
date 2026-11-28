@@ -7,7 +7,7 @@
     window.XMAS_SRC = null; return true;
   }
   function xmMesh(id, x, y, z, ry, s) {
-    const A = IQA.m["XM_" + id]; if (!A) return null; const m = new THREE.Mesh(iqaGeo("XM_" + id), iqaMat(A.mats[0])); m.castShadow = true; m.receiveShadow = true;
+    const A = IQA.m["XM_" + id]; if (!A) return null; const mat = A.mats.length > 1 ? A.mats.map(q => iqaMat(q)) : iqaMat(A.mats[0]); const m = new THREE.Mesh(iqaGeo("XM_" + id), mat); m.castShadow = true; m.receiveShadow = true;
     m.position.set(x || 0, y || 0, z || 0); m.rotation.y = ry || 0; m.scale.setScalar(s || 1); W.scene.add(m); return m;
   }
   /* зимова поляна: тема «зимова гора», сніг, ялинки HD і KayKit, ліхтарі; seed — для розстановки */
