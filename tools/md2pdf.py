@@ -3,6 +3,7 @@
 import sys, re, html
 
 src, out, title = sys.argv[1], sys.argv[2], sys.argv[3] if len(sys.argv) > 3 else "ІнфоКвест"
+sub = sys.argv[4] if len(sys.argv) > 4 else "ІнфоКвест · мир, модели, новые 3D-игры · 17.11.2026"
 lines = open(src, encoding="utf-8").read().split("\n")
 
 
@@ -42,17 +43,41 @@ while i < len(lines):
         body.append("<table><thead><tr>" + "".join(f"<th>{inl(c)}</th>" for c in hdr) + "</tr></thead><tbody>"
                     + "".join("<tr>" + "".join(f"<td>{inl(c)}</td>" for c in r) + "</tr>" for r in rest) + "</tbody></table>")
         continue
+    if s.startswith("```"):
+        flush(); i += 1; code = []
+        while i < len(lines) and not lines[i].strip().startswith("```"):
+            code.append(lines[i]); i += 1
+        i += 1; ind = min((len(c) - len(c.lstrip()) for c in code if c.strip()), default=0)
+        body.append("<pre>" + html.escape("\n".join(c[ind:] for c in code)) + "</pre>"); continue
     if re.match(r"^(\s*)([-*]|\d+\.)\s+", ln):
         flush(); stack = []
-        while i < len(lines) and re.match(r"^(\s*)([-*]|\d+\.)\s+", lines[i]):
-            mm = re.match(r"^(\s*)([-*]|\d+\.)\s+(.*)", lines[i]); ind = len(mm.group(1)); tag = "ol" if mm.group(2)[0].isdigit() else "ul"
+        LI = r"^(\s*)([-*]|\d+\.)\s+(.*)"
+        while i < len(lines):
+            cur = lines[i]; mm = re.match(LI, cur)
+            if not mm:
+                st = cur.strip()
+                if st and cur.startswith(" ") and stack:          # продовження пункту або вкладений код
+                    if st.startswith("```"):
+                        i += 1; code = []
+                        while i < len(lines) and not lines[i].strip().startswith("```"):
+                            code.append(lines[i]); i += 1
+                        i += 1; ind = min((len(c) - len(c.lstrip()) for c in code if c.strip()), default=0)
+                        body.append("<pre>" + html.escape("\n".join(c[ind:] for c in code)) + "</pre>")
+                    else:
+                        body.append("<br>" + inl(st)); i += 1
+                    continue
+                if not st and i + 1 < len(lines) and re.match(LI, lines[i + 1]):
+                    i += 1; continue
+                break
+            ind = len(mm.group(1)); tag = "ol" if mm.group(2)[0].isdigit() else "ul"
             while stack and stack[-1][0] > ind:
                 body.append(f"</li></{stack.pop()[1]}>")
             if not stack or stack[-1][0] < ind:
-                body.append(f"<{tag}><li>"); stack.append((ind, tag))
+                start = f' start="{mm.group(2)[:-1]}"' if tag == "ol" else ""
+                body.append(f"<{tag}{start}><li>"); stack.append((ind, tag))
             else:
                 body.append("</li><li>")
-            body.append(inl(mm.group(3))); i += 1
+            body.append(inl(re.sub(r"^\[ \] ", "☐ ", mm.group(3)))); i += 1
         while stack:
             body.append(f"</li></{stack.pop()[1]}>")
         continue
@@ -79,9 +104,10 @@ code { font-family: Menlo, monospace; font-size: 8.8pt; background: #F1EEFA; pad
 ul, ol { margin: 4px 0 8px; padding-left: 20px; }
 li { margin: 2px 0; }
 p { margin: 5px 0 7px; }
+pre { font-family: Menlo, monospace; font-size: 7.6pt; background: #F6F4FC; border: 1px solid #E3DDF5; border-radius: 6px; padding: 7px 9px; white-space: pre-wrap; break-inside: avoid; }
 """
 first_h1 = next((k for k, b in enumerate(body) if b.startswith("<h1>")), None)
 if first_h1 is not None:
-    body[first_h1] = f'<div class="cover"><h1>{inl(title)}</h1><p>ІнфоКвест · мир, модели, новые 3D-игры · 17.11.2026</p></div>'
+    body[first_h1] = f'<div class="cover"><h1>{inl(title)}</h1><p>{html.escape(sub)}</p></div>'
 open(out, "w", encoding="utf-8").write(f'<!doctype html><html lang="ru"><head><meta charset="utf-8"><title>{html.escape(title)}</title><style>{CSS}</style></head><body>{"".join(body)}</body></html>')
 print("ok", out)

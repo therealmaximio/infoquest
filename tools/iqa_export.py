@@ -120,7 +120,7 @@ def export_mesh(ob, dg):
 
 dg = bpy.context.evaluated_depsgraph_get()
 models = {}
-for ob in sorted([o for o in bpy.data.objects if o.type == 'MESH'], key=lambda o: o.name):
+for ob in sorted([o for o in bpy.data.objects if o.type == 'MESH' and o.name.startswith("SM_")], key=lambda o: o.name):  # допоміжні меші (підлога превʼю тощо) пропускаємо
     mid = os.environ.get("IQA_PFX", "") + re.sub(r"^SM_(Nordic_|Japanese_|Japan_|Desert_|Ancient_|School_)?", "", ob.name)
     models[mid] = m = export_mesh(ob, dg)
     print("IQA %-16s %5d tris %5d verts box %s" % (mid, m["tris"], m["verts"], m["box"]))
