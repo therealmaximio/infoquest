@@ -19,6 +19,8 @@ jobs:
         shell: bash
         run: |
           cp index.html desktop/index.html
+          # HQ-рівні моделей (якщо є): гра вантажить їх лише на потужних ПК
+          if [ -d assets/hq ]; then mkdir -p desktop/assets && cp -r assets/hq desktop/assets/; fi
           curl -fsSL -o desktop/three.min.js https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js
           test "$(wc -c < desktop/three.min.js)" -gt 500000
       - name: Install dependencies
