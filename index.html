@@ -11901,7 +11901,7 @@ function lavaTick() {
 function lavaAsk() {
   const L = W.lv, yg = W.k <= 4, Q = itemSet(takeItem(null, L.round % 3 === 2)), n = Q.labels.length;
   Object.assign(L, { ph: "ask", Q, T: Math.max(yg ? 8 : 6, (yg ? 13 : 11) - L.round * .5), sec: -1, falls0: W.falls }); L.t = L.T; W.qItem = Q;
-  W.zpads.forEach(p => { const on = p.i < n; p.b.m.material = M3(on ? LANE_C[p.i] : "#868E96", null, "b"); p.lab.visible = on; if (!on) { p.b.off = true; p.ty = L.F - 9; p.sp = 4; } });
+  W.zpads.forEach(p => { const on = p.i < n; p.b.m.material = M3(on ? LANE_C[p.i] : "#868E96", null, "b"); p.lab.visible = on; });  /* зайві платформи сірі, але тримають до кінця відліку: хто на них стоїть після підйому, встигає перейти */
   qPanel(`Поверх ${L.round + 1} з ${L.rounds} · ${"♥".repeat(Math.max(0, L.lives))} · стань на платформу з правильною відповіддю`, Q, `<div class="ztime"><i style="width:100%"></i><b>${Math.ceil(L.T)}</b></div>`);
   const r = Math.random; W.zcoins.forEach((c, i) => { if (i < 2) { const p = W.zpads[Math.floor(r() * n)]; c.x = p.x + (r() - .5) * 2.6; c.z = p.z + (r() - .5) * 2.6; c.y = L.F + 1.1; c.got = c.gone = false; c.pop = 0; } });
   hud3D();
