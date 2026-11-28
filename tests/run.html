@@ -134,6 +134,15 @@ T("3D: секрети двору (8 кристалів) і час доби", "3d
   await RA(() => { store.set("hour", ""); }, 0); return info.join(" "); });
 T("Старі ПК: рівні графіки у дворі (ліміти викликів)", "3d", async () => { await open3("#k6-dvir"); return await R(function () { const out = []; for (const t of [2, 1, 0, -1]) { gfxApply(t); for (let i = 0; i < 3; i++) W.renderer.render(W.scene, W.camera); const r = W.renderer.info.render; __ok(r.calls < 260, `рівень ${t}: ${r.calls} викликів`); if (t <= 0) __ok(r.triangles < 135000, `рівень ${t}: ${Math.round(r.triangles / 1000)}k трикутників`); out.push(t + ":" + r.calls + "/" + Math.round(r.triangles / 1000) + "k"); } return out.join(" "); }); });
 
+T("3D: анімації Біта з KayKit (стоїть → йде → біжить → стрибок → приземлення, «ура», «ой»)", "3d", async () => { await open3("#k6-u21-obby"); return await R(function () {
+  const D = kayData(); __ok(D && D.clips && D.clips.walk && D.clips.run && D.clips.jumpAir, "немає файлу iqa_anim.js або кліпів"); W.paused = true;
+  const a = W.av, P = { vx: 0, vz: 0, vy: 0, ground: true }, seen = [], step = (n, f) => { for (let i = 0; i < n; i++) { if (f) f(i); animAvatar(a, P, 1 / 60, i / 60); } seen.push(a.ks.c); };
+  step(30); P.vz = 2; step(30); P.vz = 7; step(30); P.ground = false; P.vy = 8; step(10); P.vy = -6; step(40); P.ground = true; P.vy = 0; P.vz = 0; step(5); const landed = a.ks.c; step(40);
+  a.cheer = 1; step(10); a.cheer = 0; a.hitT = .4; step(5);
+  __ok(seen.join() === "idle,walk,run,jumpUp,jumpAir,land,idle,cheer,hit".replace(",land,idle", "," + landed + ",idle"), "стани: " + seen.join(" → "));
+  __ok(landed === "land", "після стрибка має бути приземлення, а не " + landed);
+  P.vz = 2; P.ground = true; step(20); const q1 = a.legL.quaternion.clone(); let mx = 0; for (let i = 0; i < 80; i++) { animAvatar(a, P, 1 / 60, i / 60); mx = Math.max(mx, q1.angleTo(a.legL.quaternion)); } __ok(mx > .35, "нога під час ходьби майже не рухається: " + mx.toFixed(2) + " рад");
+  return seen.join(" → "); }); });
 T("3D: «Лава піднімається» — ліфт везе нагору, лава відбирає життя, вершина = перемога", "3d", async () => { await open3("#k6-mapa-island-lava"); return await R(function () {
   __ok(W.mmode === "lava" && W.lv && W.zpads.length === 4, "режим не зібрався"); W.paused = true; /* кроки фізики робить лише тест, не живий цикл гри */ const LOG = [], r0 = respawn3D; respawn3D = function (b, t) { LOG.push((t || "") + " y" + W.p.pos.y.toFixed(1) + " лава" + W.lv.lavaY.toFixed(1) + " " + W.lv.ph + " cp" + W.cp.y.toFixed(1)); return r0.apply(this, arguments); }; const L = W.lv, P = W.p, f = n => { for (let i = 0; i < n; i++) { step3D(1 / 60); if (W.manim) W.manim(1 / 60, i / 60); } };
   W.started = true; L.t = 0; f(2); __ok(L.ph === "ask" && L.Q, "немає питання"); const stand = i => { const b = W.zpads[i].b; P.pos.set(b.x, b.y1 + .02, b.z); P.vx = P.vy = P.vz = 0; W.keys = {}; };

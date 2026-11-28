@@ -5126,7 +5126,7 @@ async function open3D(mode) {
   app.innerHTML = `<div class="w3d" id="w3d"><div class="w3load">${bot("think")}<b>Біт будує світ…</b></div></div>`;
   if (!webglOk()) return w3dFail(mode, "Цей пристрій не показує 3D: у браузері вимкнено WebGL або відеокарта застаріла.");
   try { await loadThree(); } catch (e) { return w3dFail(mode, "Не вдалося завантажити 3D-рушій. Перевір інтернет або відкрий ІнфоКвест на комп’ютері."); }
-  await Promise.all([iqaHiLoad(), bitLoad(), aniLoad(), nyLoad(), clubLoad(), bossLoad(), wldLoad()]);
+  await Promise.all([iqaHiLoad(), bitLoad(), aniLoad(), nyLoad(), clubLoad(), bossLoad(), wldLoad(), kayLoad()]);
   if (S.view !== view || S.k !== k || S.u !== u) return;
   try { start3D(mode); } catch (e) { console.error(e); stop3D(); w3dFail(mode, "3D не запустилося на цьому пристрої."); }
 }
@@ -5311,6 +5311,30 @@ function makeAvatar(k, colOverride, skinId, look) {
   return av;
 }
 /* біг, стрибок, приземлення, кліпання, антена на пружині */
+/* ---- K-ANIM: анімації Біта, запечені з KayKit Character Animations (CC0, Kay Lousberg) → частини Біта.
+   Файл iqa_anim.js (tools/kaykit_anim_bake.py): кліпи з кадрами [body, head, armL, armR, legL, legR — кватерніони; підскок таза].
+   Стан обираємо за рухом (стоїть / йде / біжить / злітає / у повітрі / приземлення) і за прапорцями аватара (cheer, wave, hitT, sitK).
+   Немає файлу — лишаються старі формули анімації. ---- */
+let KANIM = null, KA_Q = null; const KA_PARTS = ["body", "head", "armL", "armR", "legL", "legR"];  /* THREE вантажиться пізніше — кватерніон створюємо при першому кадрі */
+function kayLoad() { return iqaScript("iqa_anim.js", () => !!window.ANIM_SRC || KANIM !== null); }
+function kayData() { if (KANIM === null) { try { KANIM = window.ANIM_SRC ? JSON.parse(window.ANIM_SRC) : false; } catch (e) { KANIM = false; } window.ANIM_SRC = null; } return KANIM || null; }
+function kayAnim(a, P, dt, now, gr, sp) {
+  const D = kayData(); if (!D || a.kay === false) return false; KA_Q = KA_Q || new THREE.Quaternion();
+  const st = a.ks || (a.ks = { c: "", t: 0, air: 0, land: 0 }); let want = null;
+  if (a.sitK) want = a.sitK;
+  else if (a.hitT > 0) { a.hitT -= dt; want = "hit"; }
+  else if (!gr) { st.air += dt; want = P && P.vy > 0 && st.air < .5 ? "jumpUp" : "jumpAir"; }
+  else { if (st.air > .3) st.land = .32; st.air = 0; if (st.land > 0) { st.land -= dt; if (sp < 3) want = "land"; }
+    if (!want) want = a.cheer > 0 ? "cheer" : a.wave ? "wave" : sp > 4.2 ? "run" : sp > .35 ? "walk" : a.idle2 ? "idle2" : "idle"; }
+  const c0 = D.clips[want] ? want : "idle"; if (c0 !== st.c) { st.c = c0; st.t = c0 === "land" ? .12 : 0; }
+  const c = D.clips[st.c], rate = st.c === "walk" ? clamp(sp / 2.4, .6, 1.7) : st.c === "run" ? clamp(sp / 6.5, .75, 1.5) : 1; st.t += dt * rate;
+  if (st.c === "idle" && st.t > c.dur * 3 && Math.random() < dt * .15) a.idle2 = 1; else if (st.c === "idle2" && st.t >= c.dur) a.idle2 = 0;
+  const F = c.f, n = F.length, x = st.t * D.fps, i0 = c.loop ? Math.floor(x) % n : Math.min(n - 1, Math.floor(x)), i1 = c.loop ? (i0 + 1) % n : Math.min(n - 1, i0 + 1), u = x - Math.floor(x), f0 = F[i0], f1 = F[i1], k = Math.min(1, dt * 15);
+  for (let j = 0; j < 6; j++) { const o = a[KA_PARTS[j]]; if (!o) continue; const b = j * 4; KA_Q.set(f0[b] + (f1[b] - f0[b]) * u, f0[b + 1] + (f1[b + 1] - f0[b + 1]) * u, f0[b + 2] + (f1[b + 2] - f0[b + 2]) * u, f0[b + 3] + (f1[b + 3] - f0[b + 3]) * u).normalize(); o.quaternion.slerp(KA_Q, k); }
+  const lh = a.legH || (a.legH = a.legL.position.y * (a.legL.parent && a.legL.parent !== a.rig ? a.legL.parent.scale.y : 1)), dy = (f0[24] + (f1[24] - f0[24]) * u) * lh;
+  a.rig.position.y += ((st.c.startsWith("sit") ? 0 : dy) - a.rig.position.y) * k;  /* висоту сидіння задає сама сценка */ a.rig.rotation.z += ((a.bank || 0) - a.rig.rotation.z) * k;
+  return true;
+}
 function animAvatar(a, P, dt, now) {
   const sp = P ? Math.hypot(P.vx, P.vz) : 0, run = Math.min(1, sp / 6), gr = !P || P.ground, k = Math.min(1, dt * 14);
   const R = (o, ax, v) => { o.rotation[ax] += (v - o.rotation[ax]) * k; };
@@ -5322,6 +5346,7 @@ function animAvatar(a, P, dt, now) {
     if (!mv && gr && !(a.cheer > 0) && !a.wave && a.holdR === undefined) { a.fidT = (a.fidT == null ? 3 + (sd % 6) : a.fidT) - dt; if (a.fidT < 0) { if (a.fidOn) { a.fidOn = 0; a.fidT = 5 + Math.random() * 6; } else { a.fidOn = 1; a.fidK = Math.floor(Math.random() * 3); a.fidT = 1.5; } } } else { a.fidOn = 0; a.fidT = 4 + (sd % 5); }
     a.fidE = a.fidOn ? Math.sin(Math.PI * clamp(1 - a.fidT / 1.5, 0, 1)) : 0; }
   if (a.cheer > 0) a.cheer -= dt;
+  if (!kayAnim(a, P, dt, now, gr, sp)) {
   if (gr) {
     R(a.legL, "x", s * A); R(a.legR, "x", -s * A); R(a.body, "x", .13 * run + a.lean); R(a.head, "x", a.fidK === 0 ? .26 * a.fidE : -a.lean * .5); a.rig.position.y = Math.abs(Math.cos(a.ph)) * .095 * A;
     R(a.body, "y", s * .12 * A); R(a.rig, "z", s * .05 * A * (1 - run * .5) + a.bank + (a.fidK === 2 ? .08 * a.fidE : 0)); R(a.head, "y", -s * .08 * A + (1 - mv) * Math.sin(now * .55 + sd) * .32 * (Math.sin(now * .21 + sd * 2) > 0 ? 1 : .25)); R(a.head, "z", (1 - mv) * Math.sin(now * .9 + sd) * .045);
@@ -5334,6 +5359,7 @@ function animAvatar(a, P, dt, now) {
     const up = P.vy > 0, fall = clamp(-P.vy / 14, 0, 1), fl = Math.sin(now * 13 + sd) * .18 * fall;
     R(a.legL, "x", up ? .7 : .35 + fall * .3); R(a.legR, "x", up ? -.45 : -.2 - fall * .35); R(a.body, "x", up ? .1 : .06 - fall * .15); a.rig.position.y = 0; R(a.rig, "z", a.bank * .6); R(a.head, "x", up ? -.12 : .18 * fall);
     R(a.armL, "x", up ? -2.6 : -2.9 + fl); R(a.armR, "x", up ? -2.6 : -2.9 - fl); R(a.armL, "z", -.35 - fall * .4); R(a.armR, "z", .35 + fall * .4);
+  }
   }
   a.head.position.y = 1.12 + (run < .05 ? Math.sin(now * 2.2) * .018 : 0);
   a.land += (0 - a.land) * Math.min(1, dt * 9); const q = a.land; a.rig.scale.set(1 + q * .2, 1 - q * .28, 1 + q * .2);
@@ -6833,7 +6859,7 @@ function step3D(dt) {
   if (W.mode === "obby") obbyTick(prevZ); else if (W.mode === "room") roomTick(); else hubTick();
 }
 function respawn3D(burn, text) {
-  const P = W.p; P.vx = P.vy = P.vz = 0; P.inv = .5; W.falls++;
+  const P = W.p; P.vx = P.vy = P.vz = 0; P.inv = .5; W.falls++; if (W.av) W.av.hitT = .55;
   if (W.wrongGate) { const g = W.wrongGate; W.wrongGate = null; P.pos.copy(g.cp); W.yaw = 0; gateWrong(g); return; }
   P.pos.copy(W.cp); beep("bad"); flash3D(burn ? "burn" : "fall"); if (burn) W.shake = .3;
   msg3D(text || (burn ? "Гаряче! Назад до чекпоінта" : "Ой! Ще раз"), "bad");
