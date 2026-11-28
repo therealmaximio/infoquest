@@ -4,9 +4,9 @@
 
 ## 1. Підсумок
 
-- **Пакет:** [`iqa_outfits.js`](../../iqa_outfits.js) (`window.OUTFITS_SRC`), розмір **1 381 КБ** (ліміт ≤ 1 536 КБ ✓).
+- **Пакет:** [`iqa_outfits.js`](../../iqa_outfits.js) (`window.OUTFITS_SRC`), розмір **1 378 КБ** (ліміт ≤ 1 536 КБ ✓).
 - **Склад:** **7 повних костюмів** (`body` + плащ/колчан/рюкзак, `legL`, `legR`, `armL`, `armR`), **5 нових шапок/аксесуарів на голову**, **7 текстур WebP** (`256px` у `tex`, `128px` у `texS`), **3 рівні LOD (0 / 1 / 2)** у стандартному форматі `iqaDec()` як у `iqa_bit.js`.
-- **Голова й обличчя Біта не змінюються:** кожен костюм підігнано точно під шарніри `piv` із `iqa_bit.js` (`body`, `legL`, `legR`, `armL`, `armR`, `head`), а руки KayKit переведено з T-пози у природну позу Біта (опущені донизу під кутом 64°), тому всі 17 анімацій із `K-ANIM` (`iqa_anim.js`) працюють без правок.
+- **Голова й обличчя Біта не змінюються, колізії перевірені автоматично:** кожну шапку підігнано непропорційно під широку TV-голову Біта (`1,32 × 0,86 × 0,925 м`) і перевірено через точне BVH-дерево реальної HD-голови (`remaining_inside = 0` для всіх 5 шапок, зазор `≥ 0,038 м`, з обрізкою нижнього коміра шолома лицаря). Повні головні убори (`KnightHelmet`, `MageHat`, `BearHat`) мають прапорець `hideAnt: true`, а `RogueMask` і `EngineerGoggles` сидять нижче кореня антени (`hideAnt: false`). Руки KayKit переведено з T-пози у природну позу Біта (опущені донизу під кутом 64°), тому всі 17 анімацій із `K-ANIM` (`iqa_anim.js`) працюють без правок.
 
 ## 2. Таблиця костюмів і шапок
 
@@ -25,9 +25,10 @@
 Структура `JSON.parse(window.OUTFITS_SRC)`:
 - `tex[id]` / `texS[id]` — WebP-атлас персонажа (256 / 128 px).
 - `outfits[id]` — `{ n, tex, hat, parts: { body, legL, legR, armL, armR } }`, де кожна частина — масив `[LOD0, LOD1, LOD2]` для `iqaDec()`.
-- `hats[hatId]` — `{ n, tex, lod: [LOD0, LOD1, LOD2] }`, координати вже у локальному просторі `head` Біта (підключається так само, як `bitHat()`).
+- `hats[hatId]` — `{ n, tex, hideAnt, lod: [LOD0, LOD1, LOD2] }`, координати вже у локальному просторі `head` Біта (підключається так само, як `bitHat()`; при `hideAnt: true` ховати антену як у `sk.ant === 0`).
 
-## 4. Превʼю (на реальній HD-голові Біта)
+## 4. Превʼю (на реальній HD-голові Біта — 3 ракурси, 0 перетинів)
 
 - Вид спереду: [`assets/kenney/preview/outfits_bit_front.png`](../../assets/kenney/preview/outfits_bit_front.png)
+- Вид 3/4 збоку: [`assets/kenney/preview/outfits_bit_side.png`](../../assets/kenney/preview/outfits_bit_side.png)
 - Вид ззаду (плащі, колчан, рюкзаки): [`assets/kenney/preview/outfits_bit_back.png`](../../assets/kenney/preview/outfits_bit_back.png)

@@ -52,10 +52,13 @@ OUTFITS = [
             "id": "KnightHelmet",
             "name": "Шолом лицаря",
             "meshes": ["Knight_Helmet", "Knight_HelmetVisor"],
-            "mode": "top",
-            "width": 1.54,
-            "y_base": -0.24,
-            "z_off": 0.02,
+            "clip_y_min": 1.56,  # прибираємо нижній комір шолома, щоб не перекривав екран Біта
+            "width": 1.44,
+            "height": 0.80,
+            "depth": 1.12,
+            "y_base": 0.24,
+            "z_off": 0.03,
+            "hideAnt": True,
         },
     },
     {
@@ -72,10 +75,12 @@ OUTFITS = [
             "id": "MageHat",
             "name": "Капелюх мага",
             "meshes": ["Mage_Hat"],
-            "mode": "top",
             "width": 1.92,
-            "y_base": 0.10,
+            "height": 1.08,
+            "depth": 1.54,
+            "y_base": 0.28,
             "z_off": -0.02,
+            "hideAnt": True,
         },
     },
     {
@@ -92,10 +97,12 @@ OUTFITS = [
             "id": "BearHat",
             "name": "Ведмежа шапка",
             "meshes": ["Barbarian_BearHat"],
-            "mode": "top",
-            "width": 1.48,
-            "y_base": -0.02,
-            "z_off": 0.05,
+            "width": 1.44,
+            "height": 0.78,
+            "depth": 1.10,
+            "y_base": 0.22,
+            "z_off": 0.04,
+            "hideAnt": True,
         },
     },
     {
@@ -112,10 +119,12 @@ OUTFITS = [
             "id": "RogueMask",
             "name": "Маска розбійника",
             "meshes": ["RogueHooded_Mask"],
-            "mode": "front",
-            "width": 1.38,
-            "y_base": -0.54,
-            "z_off": 0.09,
+            "width": 1.46,
+            "height": 0.34,
+            "depth": 1.08,
+            "y_base": -0.45,
+            "z_off": 0.02,
+            "hideAnt": False,
         },
     },
     {
@@ -156,10 +165,12 @@ OUTFITS = [
             "id": "EngineerGoggles",
             "name": "Окуляри інженера",
             "meshes": ["Engineer_Goggles"],
-            "mode": "brow",
-            "width": 1.44,
-            "y_base": -0.16,
-            "z_off": 0.04,
+            "width": 1.46,
+            "height": 0.36,
+            "depth": 1.06,
+            "y_base": 0.14,
+            "z_off": 0.03,
+            "hideAnt": False,
         },
     },
 ]
@@ -287,19 +298,98 @@ def run_in_blender():
             v.co = Vector((rx + (-0.04 if side == "L" else 0.04), ry + 0.02, lz))
         obj.data.update()
 
+    def build_bit_head_bvh():
+        """Будує точне BVH-дерево реальної HD-голови Біта в локальному просторі head (Game Y-up) для контролю колізій."""
+        from mathutils.bvhtree import BVHTree
+        verts, tris = [], []
+        for q in bit_data["lod"]["0"]:
+            if q["p"] != "head":
+                continue
+            e = q["g"]
+            n = e["verts"]
+            B = e["box"]
+            arr = struct.unpack(f"<{n * 3}h", base64.b64decode(e["pos"]))
+            idx_raw = base64.b64decode(e["idx"])
+            fmt = "I" if e.get("i32") else "H"
+            idx = struct.unpack(f"<{len(idx_raw) // (4 if e.get('i32') else 2)}{fmt}", idx_raw)
+            off = len(verts)
+            for i in range(n):
+                verts.append(Vector((
+                    B[0] + (arr[i * 3] + 32767) / 65534 * (B[3] - B[0]),
+                    B[1] + (arr[i * 3 + 1] + 32767) / 65534 * (B[4] - B[1]),
+                    B[2] + (arr[i * 3 + 2] + 32767) / 65534 * (B[5] - B[2]),
+                )))
+            for i in range(0, len(idx), 3):
+                tris.append((idx[i] + off, idx[i + 1] + off, idx[i + 2] + off))
+        return BVHTree.FromPolygons(verts, tris)
+
+    bit_head_bvh = build_bit_head_bvh()
+
+    def push_outside_head(obj, margin=0.036, ant_clear=False):
+        """Виштовхує всі вершини шапки, що потрапили всередину голови Біта (або ближче ніж margin), плавно назовні."""
+        pushed = 0
+        # Коробка антени Біта в локальному просторі head
+        ant_x0, ant_x1 = 0.16, 0.44
+        ant_y0, ant_y1 = 0.36, 0.83
+        ant_z0, ant_z1 = -0.13, 0.11
+        for v in obj.data.vertices:
+            p = v.co
+            loc, nrm, _, dist = bit_head_bvh.find_nearest(p)
+            if loc is not None:
+                # Перевіряємо бік поверхні (нормаль голови спрямована назовні)
+                rel = p - loc
+                signed = rel.dot(nrm)
+                # Додатково перевіряємо еліпсоїд-оболонку TV-голови Біта (x±0.66, y±0.43, z±0.463)
+                inside_box = (abs(p.x) < 0.66 + margin and abs(p.y) < 0.43 + margin and abs(p.z) < 0.463 + margin)
+                if signed < margin and inside_box:
+                    out_dir = nrm if nrm.length > 1e-4 else p.normalized()
+                    v.co = loc + out_dir * margin
+                    pushed += 1
+            if ant_clear:
+                p = v.co
+                if ant_x0 <= p.x <= ant_x1 and ant_y0 <= p.y <= ant_y1 and ant_z0 <= p.z <= ant_z1:
+                    # Опускаємо ремінець окулярів трохи нижче кореня антени
+                    v.co = Vector((p.x, min(p.y, ant_y0 - 0.025), p.z))
+                    pushed += 1
+        obj.data.update()
+        return pushed
+
     def fit_hat(obj, spec):
-        # Голова Біта в локальних координатах head: x [-0.66..0.66] (w=1.32), y [-0.43..0.43], z [-0.463..0.463]
+        # Якщо потрібно, обрізаємо нижній комір шолома, щоб відкрити обличчя Біта
+        if "clip_y_min" in spec:
+            y_cut = spec["clip_y_min"]
+            bm = bmesh.new()
+            bm.from_mesh(obj.data)
+            del_faces = [f for f in bm.faces if sum(v.co.y for v in f.verts) / len(f.verts) < y_cut]
+            if del_faces:
+                bmesh.ops.delete(bm, geom=del_faces, context='FACES')
+            bm.to_mesh(obj.data)
+            bm.free()
+            obj.data.update()
+        # Непропорційна підгонка під широку й неглибоку TV-голову Біта (1.32 × 0.86 × 0.925)
         lo, hi = bbox_of(obj)
         w = max(hi[0] - lo[0], 0.1)
+        h = max(hi[1] - lo[1], 0.1)
+        d = max(hi[2] - lo[2], 0.1)
         cx = (lo[0] + hi[0]) / 2.0
         cz = (lo[2] + hi[2]) / 2.0
-        s = spec["width"] / w
+        sx = spec["width"] / w
+        sy = spec.get("height", h * sx) / h
+        sz = spec.get("depth", d * sx) / d
         for v in obj.data.vertices:
-            nx = (v.co.x - cx) * s
-            ny = (v.co.y - lo[1]) * s + spec["y_base"]
-            nz = (v.co.z - cz) * s + spec["z_off"]
+            nx = (v.co.x - cx) * sx
+            ny = (v.co.y - lo[1]) * sy + spec["y_base"]
+            nz = (v.co.z - cz) * sz + spec["z_off"]
             v.co = Vector((nx, ny, nz))
         obj.data.update()
+        pushed = push_outside_head(obj, margin=0.038, ant_clear=not spec.get("hideAnt", False))
+        # Перевіряємо залишкові проникнення після корекції
+        rem = 0
+        for v in obj.data.vertices:
+            loc, nrm, _, _ = bit_head_bvh.find_nearest(v.co)
+            if loc is not None and (v.co - loc).dot(nrm) < 0.005 and abs(v.co.x) < 0.66 and abs(v.co.y) < 0.43 and abs(v.co.z) < 0.463:
+                rem += 1
+        print(f"  HAT {spec['id']:16s}: pushed={pushed:3d} verts, remaining_inside={rem}, hideAnt={spec.get('hideAnt', False)}")
 
     def encode_game_mesh(obj):
         """Кодує меш, що вже у Game space (Y-up, front +Z), у формат iqaDec() з iqa_bit.js."""
@@ -402,9 +492,10 @@ def run_in_blender():
             transform_to_game_space(hob)
             fit_hat(hob, hs)
             hlods = export_3lods(hob)
-            hats_out[hat_id] = {"n": hs["name"], "tex": oid, "lod": hlods}
+            hats_out[hat_id] = {"n": hs["name"], "tex": oid, "hideAnt": bool(hs.get("hideAnt", False)), "lod": hlods}
             part_tris[hat_id] = [l["tris"] for l in hlods]
             pv_parts["hat"] = hlods[0]
+            pv_parts["hideAnt"] = bool(hs.get("hideAnt", False))
 
         outfits_out[oid] = {"n": spec["name"], "tex": oid, "hat": hat_id, "parts": parts_lods}
         preview_pack.append((oid, spec["tex_hint"], pv_parts))
@@ -488,8 +579,10 @@ def run_in_blender():
     for idx_c, (oid, tex_p, pv_parts) in enumerate(preview_pack):
         x0 = (idx_c - (len(preview_pack) - 1) / 2.0) * 2.25
         m_char = make_tex_mat(f"PV_{oid}", tex_p)
-        # 1) Голова + антена Біта
+        # 1) Голова + антена Біта (як у makeAvatar: повні шапки/шоломи з hideAnt ховають антену)
         for qi, q in enumerate(bit_head_entries):
+            if q["p"] == "ant" and pv_parts.get("hideAnt"):
+                continue
             p = piv[q["p"]]
             mat = m_bit_head if q["s"] == 1 else (m_bit_dark if q["s"] == 2 else m_bit_atlas)
             decode_to_blender(q["g"], f"PV_{oid}_bit_{qi}", (x0 + p[0], p[1], p[2]), mat)
@@ -522,8 +615,12 @@ def run_in_blender():
     sc.collection.objects.link(cam)
     sc.camera = cam
 
-    for tag, cy, cz in (("front", -12.0, 2.2), ("back", 12.0, 2.8)):
-        cam.location = (0.0, cy, cz)
+    for tag, cx_cam, cy_cam, cz_cam in (
+        ("front", 0.0, -12.0, 2.2),
+        ("back", 0.0, 12.0, 2.8),
+        ("side", -6.5, -10.5, 2.4),
+    ):
+        cam.location = (cx_cam, cy_cam, cz_cam)
         cam.rotation_euler = (Vector((0.0, 0.0, 1.15)) - cam.location).to_track_quat('-Z', 'Y').to_euler()
         out_png = os.path.join(PREV_DIR, f"outfits_bit_{tag}.png")
         sc.render.filepath = out_png
