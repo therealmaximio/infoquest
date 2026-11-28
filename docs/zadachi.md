@@ -117,7 +117,7 @@
 | K-KART-M | Карт с Бітом, ворота-ответы, турбо | Claude на основном ПК | ⏸ ждёт основной ПК (нет света) | |
 | K-GOLF-M | Біт-гольфист, мяч, флажки | Claude на основном ПК | ⏸ ждёт основной ПК (нет света) | |
 | K-KART | Картинг `mg_kart.js` | Claude-Mac | 🔵 в работе 28.11 | ветка `hd-kart` |
-| K-TD | Башенная оборона `mg_td.js` | Claude-Mac / Codex | ⚪ свободно | |
+| K-TD | Башенная оборона `mg_td.js` | Claude-Mac / Codex | 🔵 в работе 28.11 · Codex (hd-td) | |
 | K-GOLF | Мінігольф `mg_golf.js` | ChatGPT / Codex | ⚪ свободно | |
 | K-MARBLE | Мраморная трасса `mg_marble.js` | ChatGPT / Codex | ⚪ свободно | |
 | K-TEXT | Тексты и задания для новых игр | ChatGPT | ⚪ свободно | |
