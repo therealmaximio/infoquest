@@ -120,7 +120,7 @@
 | K-TD | Башенная оборона `mg_td.js` | Claude-Mac / Codex | ⚪ свободно | |
 | K-GOLF | Мінігольф `mg_golf.js` | ChatGPT / Codex | ⚪ свободно | |
 | K-MARBLE | Мраморная трасса `mg_marble.js` | ChatGPT / Codex | ⚪ свободно | |
-| K-TEXT | Тексты и задания для новых игр | ChatGPT | ⚪ свободно | |
+| K-TEXT | Тексты и задания для новых игр | ChatGPT | 🟢 готово 28.11 · Codex | `hd-text` · `content/incoming/{kart,td,golf,marble}.md`: 1098 питань, 1604 твердження, 30+2 лунки, 20 послідовностей |
 | K-UI | UI: кнопки, слайдеры, джойстик, подсказки, медали | Antigravity → интегратор | ⚪ свободно | |
 | K-SND | Звуки интерфейса и музыка | Claude-Mac | ⚪ свободно | |
 | K-ICONS | 24 иконки тем информатики (SVG) | Antigravity | ⚪ свободно | |
