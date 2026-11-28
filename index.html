@@ -1127,7 +1127,7 @@ h2.sec > svg{width:24px;height:24px;vertical-align:-4px;color:var(--gold-edge);m
 .achrow{display:flex;flex-wrap:wrap;gap:6px;margin:12px 0 4px}
 .achrow .badge{width:38px;height:38px}
 .mapi{flex-wrap:wrap}
-.mapm{flex-basis:100%;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}
+.mapm{flex-basis:100%;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px}
 .mm{display:flex;flex-direction:column;align-items:center;gap:2px;padding:8px 4px;border-radius:12px;border:2px solid var(--line);background:var(--surface);color:var(--ink);font:inherit;cursor:pointer;box-shadow:0 3px 0 var(--line)}
 .mm:hover{border-color:var(--mc)}
 .mm:active{transform:translateY(2px);box-shadow:none}
@@ -1712,7 +1712,7 @@ function route() {
   else if ((m = h.match(/^k([2-9])-maker-play$/)) && DATA[+m[1]]) { if (!S.world) { location.replace(`#k${m[1]}-maker`); return; } S.view = "makerplay"; S.k = +m[1]; S.u = null; open3D("obby"); }
   else if ((m = h.match(/^k([2-9])-world-(.+)$/)) && DATA[+m[1]]) { S.view = "maker"; S.k = +m[1]; S.u = null; MK.tab = "mine"; renderMaker(); const kk = m[1]; mkOpenCode(decodeURIComponent(m[2])).then(ok => { if (!ok && S.view === "maker") location.replace(`#k${kk}-maker`); }); }
   else if ((m = h.match(/^k([2-9])-klas$/)) && DATA[+m[1]]) { S.view = "room"; S.k = +m[1]; S.u = null; S.spawn = "class"; open3D("room"); }
-  else if ((m = h.match(/^k([2-9])-mapa-([a-z]+)(?:-(glass|zones|words))?$/)) && DATA[+m[1]] && mapOf(m[2])) { if (!mapOpen(+m[1], m[2])) { location.replace(`#k${m[1]}-klas`); return; } S.view = "map"; S.k = +m[1]; S.u = null; S.map = m[2]; S.mmode = m[3] || "parkour"; open3D("obby"); }
+  else if ((m = h.match(/^k([2-9])-mapa-([a-z]+)(?:-(glass|zones|words|lava))?$/)) && DATA[+m[1]] && mapOf(m[2])) { if (!mapOpen(+m[1], m[2])) { location.replace(`#k${m[1]}-klas`); return; } S.view = "map"; S.k = +m[1]; S.u = null; S.map = m[2]; S.mmode = m[3] || "parkour"; open3D("obby"); }
   else if (h === "live-host") { S.view = "livehost"; S.k = null; S.u = null; liveHostOpen(); }
   else if (h === "live-play") { S.view = "liveplay"; S.k = null; S.u = null; livePlayOpen(); }
   else if ((m = h.match(/^live(?:-(\d{5}))?$/))) { S.view = "live"; S.k = null; S.u = null; liveJoinRender(m[1]); }
@@ -9936,7 +9936,7 @@ const MIS = [
 const MIS_DAILY = [
   { t: "Розминка біля дошки", g: { type: "board", n: 3 } }, { t: "Знайди флешки", g: { type: "collect", n: 3 } }, { t: "Питання вартових", g: { type: "npc", n: 2 } },
   { t: "Обби уроку", g: { type: "obby", n: 1 } }, { t: "Мапа дня", g: { type: "map" } },
-  { t: "Скляний міст", g: { type: "mode", mode: "glass" } }, { t: "Кольорові зони", g: { type: "mode", mode: "zones" } }, { t: "Збери слово", g: { type: "mode", mode: "words" } }, { t: "Доручення в школі", g: { type: "errand", n: 2 } }
+  { t: "Скляний міст", g: { type: "mode", mode: "glass" } }, { t: "Кольорові зони", g: { type: "mode", mode: "zones" } }, { t: "Збери слово", g: { type: "mode", mode: "words" } }, { t: "Лава піднімається", g: { type: "mode", mode: "lava" } }, { t: "Доручення в школі", g: { type: "errand", n: 2 } }
 ];
 function misAll() { return store.get("mis", {}) || {}; }
 function misState(k) { const a = misAll(); return Object.assign({ i: 0, st: "new", p: 0, got: [] }, a[k] || {}); }
@@ -10546,12 +10546,13 @@ const MMODES = [
   { id: "parkour", n: "Паркур", d: "Перешкоди й ворота з питаннями", ic: "cube" },
   { id: "glass", n: "Скляний міст", d: "Стрибай лише на скло з правильною відповіддю — хибне розіб’ється!", ic: "diamond" },
   { id: "zones", n: "Кольорові зони", d: "Встигни стати на колір правильної відповіді, поки підлога не зникла", ic: "target" },
-  { id: "words", n: "Збери слово", d: "Знайди літери терміна й збери їх по порядку", ic: "cards" }
+  { id: "words", n: "Збери слово", d: "Знайди літери терміна й збери їх по порядку", ic: "cards" },
+  { id: "lava", n: "Лава", d: "Стань на платформу з правильною відповіддю — вона підніме тебе над лавою, решта потоне", ic: "flame" }
 ];
 const modeOf = id => MMODES.find(m => m.id === id) || MMODES[0];
 const mapRecKey = (k, id, mode) => k + ":" + id + (mode && mode !== "parkour" ? ":" + mode : "");
 const padCol = id => id === "winter" ? "#F8F9FA" : id === "volcano" ? "#5C4033" : id === "city" ? "#2B2F55" : id === "space" ? "#495057" : "#4DB85F";
-function buildMode() { const m = W.mmode; if (m === "glass") buildGlass(); else if (m === "zones") buildZones(); else buildWords(); hud3D(); }
+function buildMode() { const m = W.mmode; if (m === "glass") buildGlass(); else if (m === "zones") buildZones(); else if (m === "lava") buildLava(); else buildWords(); hud3D(); }
 function mapStartPad(id, M, k) {
   box3(0, -.5, 0, 8, 1, 8, padCol(id)); W.cp = new THREE.Vector3(0, 0, -1.5); W.p.pos.copy(W.cp);
   sprite3(signTex(M.n.toUpperCase(), `${modeOf(W.mmode).n} · ${k} клас`, M.c), -3.4, 2.4, 2.4, 3.2, 1.6); flag3(3.2, 0, 3.6, .95, .6, M.c, 2.7);
@@ -10693,6 +10694,98 @@ function zonesRise() {
 function zonesAnim(dt) {
   if (!W.zpads) return;
   W.zpads.forEach(p => { const m = p.b.m, ty = p.drop ? -9 : p.y; if (p.drop) m.position.y = Math.max(ty, m.position.y - dt * 10); else m.position.y += (ty - m.position.y) * Math.min(1, dt * 7); p.lab.position.y = m.position.y + .42; });
+}
+/* ---- Лава піднімається: правильна платформа стає ліфтом і везе нагору, решта тоне; знизу підступає лава (вода, потік даних…) ---- */
+const LAVA_TH = { volcano: ["#FF6A1A", "#FFD08A", "Лава", "Ай! Лава дуже гаряча"], island: ["#2F8CFF", "#BFE6FF", "Вода", "Плюх! Потоп наздогнав"], winter: ["#5EC8F2", "#E8FAFF", "Крижана вода", "Брр! Крижана вода"],
+  city: ["#B04DFF", "#F3C9FF", "Потік даних", "Тебе змив потік даних"], space: ["#FF4FD8", "#FFD6F6", "Плазма", "Плазма! Назад нагору"] };
+const LAVA_H = 3.2, LAVA_PS = 4.2;  /* висота поверху; розмір платформи */
+function lavaTex(c1, c2) {
+  const cv = document.createElement("canvas"); cv.width = cv.height = 128; const g = cv.getContext("2d"); g.fillStyle = c1; g.fillRect(0, 0, 128, 128);
+  const r = seeded("lava-tex"); for (let i = 0; i < 26; i++) { const x = r() * 128, y = r() * 128, R = 6 + r() * 18, gr = g.createRadialGradient(x, y, 0, x, y, R); gr.addColorStop(0, c2); gr.addColorStop(1, "rgba(0,0,0,0)"); g.globalAlpha = .35 + r() * .4; g.fillStyle = gr;
+    [-128, 0, 128].forEach(ox => [-128, 0, 128].forEach(oy => { g.save(); g.translate(ox, oy); g.beginPath(); g.arc(x, y, R, 0, 6.3); g.fill(); g.restore(); })); }
+  const t = new THREE.CanvasTexture(cv); t.wrapS = t.wrapT = THREE.RepeatWrapping; t.repeat.set(14, 14); t.encoding = THREE.sRGBEncoding; return t;
+}
+function buildLava() {
+  const id = W.map, M = mapOf(id), k = W.k, yg = k <= 4, LT = LAVA_TH[id] || LAVA_TH.volcano;
+  themeApply(id); W.speed = yg ? 6 : 6.6; W.bank = mapBank(k);
+  const rounds = yg ? 6 : 8, off = LAVA_PS / 2 + .15, top = rounds * LAVA_H;
+  W.zpads = [[off, off], [-off, off], [off, -off], [-off, -off]].map(([x, z], i) => {
+    const b = box3(x, -.4, z, LAVA_PS, .8, LAVA_PS, "#ADB5BD", "solid", { dyn: true, fx: "b" }); b.dx = b.dz = 0;
+    const lab = new THREE.Mesh(new THREE.PlaneGeometry(3, 3), new THREE.MeshBasicMaterial({ map: bigLetterTex(i), transparent: true, depthWrite: false })); lab.rotation.set(-Math.PI / 2, 0, Math.PI); lab.position.set(x, .02, z); lab.visible = false; W.scene.add(lab);
+    return { b, lab, i, x, z, ty: -.4, sp: 7 };
+  });
+  /* колони-риштування з вогниками на всю висоту вежі */
+  const R = LAVA_PS * 2 + 1.6; [[-R, -R], [R, -R], [-R, R], [R, R]].forEach(([x, z]) => { box3(x, top / 2 - 2, z, .55, top + 4, .55, M.c, "deco"); for (let f = 0; f <= rounds; f++) { const s = fxSprite(W.dotTex, LT[1], true, .7); s.position.set(x, f * LAVA_H + 1.2, z); s.scale.setScalar(1.2); W.scene.add(s); } });
+  /* вершина: корона над останнім поверхом */
+  const cr = new THREE.Mesh(new THREE.TorusGeometry(1.1, .22, 8, 20), M3("#FFD43B", { basic: true })); cr.position.set(0, top + 4.2, 0); cr.rotation.x = Math.PI / 2; W.scene.add(cr); W.lavaCrown = cr;
+  sprite3(signTex(M.n.toUpperCase(), `Лава піднімається · ${k} клас`, M.c), 0, 6.8, R + 2, 4.4, 2.2);
+  /* лава */
+  const lm = new THREE.Mesh(new THREE.PlaneGeometry(220, 220), new THREE.MeshBasicMaterial({ map: lavaTex(LT[0], LT[1]), color: 0xFFFFFF, fog: true }));
+  lm.rotation.x = -Math.PI / 2; lm.position.y = -3; W.scene.add(lm);
+  W.cp = new THREE.Vector3(0, 0, 0); W.p.pos.copy(W.cp); W.yaw = 0; W.pitch = .72; W.dist = 11;
+  W.zcoins = []; for (let i = 0; i < 6; i++) { const c = coin3(0, 1.1, 0); c.got = c.gone = true; W.zcoins.push(c); }
+  W.lv = { ph: "wait", t: 2.5, round: 0, rounds, lives: 3, fallsSeen: 0, sec: -1, F: 0, lavaY: -3, lavaT: -2.4, lm, LT, lift: null };
+  W.mtick = lavaTick; W.manim = lavaAnim;
+  W.msub = () => `Поверх ${Math.min(W.lv.round + 1, W.lv.rounds)} з ${W.lv.rounds} · ${"♥".repeat(Math.max(0, W.lv.lives))}${"♡".repeat(3 - Math.max(0, W.lv.lives))}`;
+  W.mstats = () => [["Поверхів", `${W.right} з ${W.lv.rounds}`, M.c], ["Життя", `${Math.max(0, W.lv.lives)} з 3`, "var(--bad)"]];
+  const path = [{ x: -9, y: 0, z: -9 }, { x: 9, y: top, z: 9 }, { x: 0, y: 0, z: -12 }, { x: 0, y: top, z: 12 }];
+  mapEnv(path, { x: 0, y: 0, z: 8 }, id, k);
+  W.killY = -40; if (W.waterY != null && W.waterY > -8) W.waterY = null;
+}
+function lavaTick() {
+  const L = W.lv, dt = 1 / 60, qp = document.getElementById("w3q"), pos = W.p.pos;
+  /* лава наздогнала — мінус життя, назад на безпечну платформу */
+  if (!W.done && pos.y < L.lavaY + .05 && W.p.inv <= 0) respawn3D(true, L.LT[3]);
+  if (W.falls > L.fallsSeen) { L.fallsSeen = W.falls; L.lives--; hud3D(); if (L.lives <= 0) return modeFail(L.LT[2] + " перемогла — життя закінчилися"); msg3D(`Мінус життя! Залишилось ${L.lives}`, "bad"); }
+  if (!W.started) { if (L.ph === "wait" && qp.hidden) { qp.innerHTML = `<small>Лава піднімається · ${L.rounds} поверхів · 3 життя</small><b>Рухайся, щоб почати! Стань на платформу з правильною відповіддю — вона підніме тебе нагору, а решта потоне в ${L.LT[2] === "Лава" ? "лаві" : "глибині"}.</b>`; qp.hidden = false; } return; }
+  L.t -= dt;
+  if (L.ph === "wait") { if (L.t <= 0) lavaAsk(); }
+  else if (L.ph === "ask") { L.lavaT = L.F - 2.4 + 1.5 * (1 - Math.max(0, L.t) / L.T);
+    const s = Math.ceil(L.t * 4); if (s !== L.sec) { L.sec = s; const bar = qp.querySelector(".ztime i"), num = qp.querySelector(".ztime b"); if (bar) bar.style.width = Math.max(0, L.t / L.T * 100) + "%"; if (num) num.textContent = Math.max(0, Math.ceil(L.t)); if (s % 4 === 0 && L.t < 3.2 && L.t > 0) beep("tick"); }
+    if (L.t <= 0) lavaDecide(); }
+  else if (L.ph === "lift") { lavaLift(dt); if (L.t <= 0) lavaArrive(); }
+  else if (L.ph === "rise") { if (L.t <= 0) { if (L.round >= L.rounds) { qp.hidden = true; burst3D(pos.x, pos.y + 2, pos.z, ["#FFD43B", "#FF6B6B", "#4DABF7", "#20C997"]); obbyFinish(); } else lavaAsk(); } }
+}
+function lavaAsk() {
+  const L = W.lv, yg = W.k <= 4, Q = itemSet(takeItem(null, L.round % 3 === 2)), n = Q.labels.length;
+  Object.assign(L, { ph: "ask", Q, T: Math.max(yg ? 8 : 6, (yg ? 13 : 11) - L.round * .5), sec: -1, falls0: W.falls }); L.t = L.T; W.qItem = Q;
+  W.zpads.forEach(p => { const on = p.i < n; p.b.m.material = M3(on ? LANE_C[p.i] : "#868E96", null, "b"); p.lab.visible = on; if (!on) { p.b.off = true; p.ty = L.F - 9; p.sp = 4; } });
+  qPanel(`Поверх ${L.round + 1} з ${L.rounds} · ${"♥".repeat(Math.max(0, L.lives))} · стань на платформу з правильною відповіддю`, Q, `<div class="ztime"><i style="width:100%"></i><b>${Math.ceil(L.T)}</b></div>`);
+  const r = Math.random; W.zcoins.forEach((c, i) => { if (i < 2) { const p = W.zpads[Math.floor(r() * n)]; c.x = p.x + (r() - .5) * 2.6; c.z = p.z + (r() - .5) * 2.6; c.y = L.F + 1.1; c.got = c.gone = false; c.pop = 0; } });
+  hud3D();
+}
+function lavaDecide() {
+  const L = W.lv, Q = L.Q, cp = W.zpads[Q.cor]; L.ph = "lift"; L.t = 1.6; L.lift = cp; L.lift.y0 = cp.b.y;
+  W.zpads.forEach(p => { if (p !== cp) { p.b.off = true; p.ty = L.F - 9; p.sp = 10; } });
+  cp.b.m.material = M3("#40C057", null, "b"); beep("pop"); W.shake = .25;
+  const qp = document.getElementById("w3q"), t = qp.querySelector(".ztime"); if (t) t.outerHTML = `<p class="zans">Правильна відповідь — <span style="background:${LANE_C[Q.cor]}">${LETTERS[Q.cor]}</span> ${esc(Q.labels[Q.cor])}</p>`;
+  L.lavaT = L.F + .9;
+}
+/* ліфт: правильна платформа їде на поверх вище й везе гравця (і точку відродження) */
+function lavaLift(dt) {
+  const L = W.lv, b = L.lift.b, P = W.p, pos = P.pos, goal = L.lift.y0 + LAVA_H, dy = Math.min(goal - b.y, dt * LAVA_H / 1.2);
+  if (dy > 0) { const on = (P.on === b || (pos.x > b.x0 - .3 && pos.x < b.x1 + .3 && pos.z > b.z0 - .3 && pos.z < b.z1 + .3)) && Math.abs(pos.y - b.y1) < .35; b.y += dy; setB(b); b.m.position.y = b.y; L.lift.ty = b.y; if (on) { pos.y = b.y1; P.vy = Math.max(P.vy, 0); } }
+  W.cp.set(b.x, b.y1, b.z);
+}
+function lavaArrive() {
+  const L = W.lv, Q = L.Q, ok = W.falls === L.falls0; L.ph = "rise"; L.t = 1.3; L.round++; L.F += LAVA_H;
+  if (ok) { W.right++; addXP(3); beep("combo"); msg3D(rnd(["Нагору!", "Вище за лаву!", "Так тримати!"]), "ok"); W.av.cheer = .8; } else { W.wrong++; missAdd(Q); }
+  /* інші платформи виринають на новому поверсі */
+  W.zpads.forEach(p => { if (p !== L.lift) { p.b.y = L.F - 3.4; setB(p.b); p.b.m.position.y = p.b.y; } p.ty = L.F - .4; p.sp = 7; p.b.off = false; p.b.m.material = M3("#ADB5BD", null, "b"); p.lab.visible = false; });
+  L.lift = null; W.cp = new THREE.Vector3(0, L.F, 0); L.lavaT = L.F - 2.4;
+  W.zcoins.forEach(c => { if (!c.got) { c.got = c.gone = true; } });
+  document.getElementById("w3q").hidden = true; W.qItem = null; hud3D();
+}
+function lavaAnim(dt, now) {
+  const L = W.lv; if (!L) return;
+  W.zpads.forEach(p => { if (p === L.lift) return; const b = p.b, m = b.m;
+    if (Math.abs(m.position.y - p.ty) > .005) { const y = p.ty < m.position.y ? Math.max(p.ty, m.position.y - dt * p.sp) : m.position.y + (p.ty - m.position.y) * Math.min(1, dt * p.sp * .6 + .02); m.position.y = y; if (!b.off) { b.y = y; setB(b); } }
+    m.visible = m.position.y > L.lavaY - 1; });
+  W.zpads.forEach(p => { p.lab.position.y = p.b.m.position.y + .42; });
+  /* лава повзе до цілі й «дихає» */
+  L.lavaY += Math.max(-dt * 3, Math.min(dt * 1.6, L.lavaT - L.lavaY)); L.lm.position.y = L.lavaY + Math.sin(now * 1.3) * .05;
+  const mp = L.lm.material.map; if (mp) { mp.offset.x = now * .018; mp.offset.y = now * .011; }
+  if (W.lavaCrown) W.lavaCrown.rotation.z = now * .8;
 }
 /* ---- Збери слово ---- */
 const WORDS_FB = [["МИША", "пристрій для керування курсором"], ["БАЙТ", "8 бітів"], ["ПАРОЛЬ", "секретне слово для входу"], ["ФАЙЛ", "іменований набір даних"], ["ПАПКА", "місце для зберігання файлів"], ["АЛГОРИТМ", "послідовність кроків до мети"], ["ПРИНТЕР", "друкує документи"], ["МОНІТОР", "показує зображення"], ["КЛАВІАТУРА", "пристрій для введення тексту"]];

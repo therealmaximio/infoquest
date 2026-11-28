@@ -105,7 +105,7 @@ const scene = (name, hash) => T("3D: " + name, "3d", async () => { await open3(h
 scene("обби уроку (2 клас)", "#k2-u5-obby"); scene("обби уроку (6 клас)", "#k6-u21-obby"); scene("обби уроку (9 клас)", "#k9-u10-obby");
 scene("двір (2 клас)", "#k2-dvir"); scene("двір (6 клас)", "#k6-dvir"); scene("двір (9 клас)", "#k9-dvir");
 scene("школа: коридор", "#k6-svit"); scene("школа: клас", "#k6-klas");
-["", "-glass", "-zones", "-words"].forEach(m => scene("мапа «Острів»" + (m ? " " + m : " (паркур)"), "#k6-mapa-island" + m));
+["", "-glass", "-zones", "-words", "-lava"].forEach(m => scene("мапа «Острів»" + (m ? " " + m : " (паркур)"), "#k6-mapa-island" + m));
 T("3D: двір-архіпелаг (острови, мости, будинки, ворота босів, мінікарта) для класів 2, 7, 9", "3d", async () => { const info = [];
   for (const k of [2, 7, 9]) { await open3("#k" + k + "-dvir"); info.push(await RA(k => { __ok(W.portals.length === lessons(k).length, "будинків " + W.portals.length + " з " + lessons(k).length); __ok(W.bgates.length >= 3, "воріт босів " + W.bgates.length); __ok(W.hmap && W.hmap.w > 30, "немає мінікарти");
       const walk = (sx, sz, yaw, tx, tz) => { W.p.pos.set(sx, 0, sz); W.p.vx = W.p.vy = W.p.vz = 0; W.yaw = yaw; W.keys = { f: true }; let minY = 9; for (let n = 0; n < 1000; n++) { step3D(1 / 60); minY = Math.min(minY, W.p.pos.y); if (Math.hypot(W.p.pos.x - tx, W.p.pos.z - tz) < 2.5) break; } W.keys = {}; __ok(Math.hypot(W.p.pos.x - tx, W.p.pos.z - tz) < 2.6 && minY > -1, "міст не пройдено: " + tx + "," + tz + " minY=" + minY.toFixed(1)); };
@@ -133,6 +133,16 @@ T("3D: секрети двору (8 кристалів) і час доби", "3d
   await RA(() => { store.set("hour", ""); }, 0); return info.join(" "); });
 T("Старі ПК: рівні графіки у дворі (ліміти викликів)", "3d", async () => { await open3("#k6-dvir"); return await R(function () { const out = []; for (const t of [2, 1, 0, -1]) { gfxApply(t); for (let i = 0; i < 3; i++) W.renderer.render(W.scene, W.camera); const r = W.renderer.info.render; __ok(r.calls < 260, `рівень ${t}: ${r.calls} викликів`); if (t <= 0) __ok(r.triangles < 135000, `рівень ${t}: ${Math.round(r.triangles / 1000)}k трикутників`); out.push(t + ":" + r.calls + "/" + Math.round(r.triangles / 1000) + "k"); } return out.join(" "); }); });
 
+T("3D: «Лава піднімається» — ліфт везе нагору, лава відбирає життя, вершина = перемога", "3d", async () => { await open3("#k6-mapa-island-lava"); return await R(function () {
+  __ok(W.mmode === "lava" && W.lv && W.zpads.length === 4, "режим не зібрався"); const L = W.lv, P = W.p, f = n => { for (let i = 0; i < n; i++) { step3D(1 / 60); if (W.manim) W.manim(1 / 60, i / 60); } };
+  W.started = true; L.t = 0; f(2); __ok(L.ph === "ask" && L.Q, "немає питання"); const stand = i => { const b = W.zpads[i].b; P.pos.set(b.x, b.y1 + .02, b.z); P.vx = P.vy = P.vz = 0; W.keys = {}; };
+  stand(L.Q.cor); L.t = 0; f(2); __ok(L.ph === "lift", "не почався ліфт: " + L.ph); f(110); __ok(L.ph === "rise" && Math.abs(L.F - LAVA_H) < 1e-6, "поверх " + L.F);
+  __ok(P.pos.y > LAVA_H - .3 && L.lives === 3 && W.right === 1, `гравець не піднявся: y ${P.pos.y.toFixed(2)}, життя ${L.lives}`); f(90); __ok(L.ph === "ask", "друге питання");
+  const wrong = (L.Q.cor + 1) % L.Q.labels.length; stand(wrong); L.t = 0; f(2); f(240); __ok(L.lives === 2 && W.falls === 1, `хибна платформа мала забрати життя: ${L.lives}`);
+  __ok(P.pos.y > L.F - .5, "після лави гравець мав стояти нагорі: " + P.pos.y.toFixed(2));
+  while (!W.done && L.round < L.rounds) { if (L.ph !== "ask") { L.t = 0; f(2); continue; } stand(L.Q.cor); L.t = 0; f(2); f(110); L.t = 0; f(2); }
+  f(5); __ok(W.done, "вершина не завершила гру: поверх " + L.round + " з " + L.rounds); return `поверхів ${L.round}, правильних ${W.right}, життя ${L.lives}, висота ${L.F.toFixed(1)} м`;
+}); });
 T("3D-моделі: рівні деталізації (LOD, HQ), текстури 512 на слабких ПК, колізії _COL", "3d", async () => { await open3("#k6-dvir"); return await R(function () {
   const g = id => { const A = IQA.m[id]; return { tris: A.tris, verts: A.verts, box: A.box, pos: A.pos, nrm: A.nrm, uv: A.uv, idx: A.idx, i32: A.i32, groups: A.groups, mats: A.mats }; };
   const S = IQA.m.Snowman, Rk = IQA.m.Rocks, Wl = IQA.m.Well; __ok(S && Rk && Wl, "немає моделей для перевірки");
