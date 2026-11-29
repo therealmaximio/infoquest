@@ -15,10 +15,18 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 20
+      - name: Logic tests (mini-games)
+        run: node --test tests/
       - name: Prepare app files
         shell: bash
         run: |
           cp index.html desktop/index.html
+          cp iqa_*.js mg_*.js desktop/
+          # усі пакети, які вантажить гра (K-INT): бракує хоч одного — збірка зупиняється
+          for f in iqa_bit iqa_outfits iqa_anim iqa_kart iqa_obby iqa_forest iqa_xmas iqa_td_field iqa_animals iqa_bosses iqa_club iqa_newyear iqa_world iqa_lod0 iqa_lod1 \
+                   mg_kart mg_kart_data mg_snow mg_train mg_xmas_common mg_td mg_td_data mg_golf mg_golf_data mg_marble mg_marble_data; do
+            test -s "desktop/$f.js" || { echo "немає $f.js"; exit 1; }
+          done
           # HQ-рівні моделей (якщо є): гра вантажить їх лише на потужних ПК
           if [ -d assets/hq ]; then mkdir -p desktop/assets && cp -r assets/hq desktop/assets/; fi
           curl -fsSL -o desktop/three.min.js https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js

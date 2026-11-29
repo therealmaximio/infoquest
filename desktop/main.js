@@ -2,6 +2,7 @@
    Electron 22 — остання версія, що працює на Windows 7/8/8.1, тому програма запускається і на старих шкільних ПК. */
 const { app, BrowserWindow, Menu, shell } = require("electron");
 const path = require("path");
+const fs = require("fs");
 
 app.setName("ІнфоКвест");
 const lock = app.requestSingleInstanceLock();
@@ -12,7 +13,14 @@ function create() {
     width: 1280, height: 800, minWidth: 900, minHeight: 600, show: false,
     title: "ІнфоКвест", backgroundColor: "#131927", autoHideMenuBar: true,
     icon: path.join(__dirname, "build", "icon.png"),
-    webPreferences: { contextIsolation: true, nodeIntegration: false, sandbox: true, spellcheck: false }
+    webPreferences: { contextIsolation: true, nodeIntegration: false, sandbox: true, spellcheck: false, preload: path.join(__dirname, "preload.js") }
+  });
+  /* saveFile() у грі завантажує файл; кладемо його в Документи\ІнфоКвест і відкриваємо (крім .py/.zip — про них гра каже «збережено»).
+     shortcut: файл з тим самим ім'ям перезаписується, upgrade — якщо учні скаржитимуться на втрачені копії */
+  win.webContents.session.on("will-download", (e, item) => {
+    const dir = path.join(app.getPath("documents"), "ІнфоКвест"), file = path.join(dir, item.getFilename());
+    fs.mkdirSync(dir, { recursive: true }); item.setSavePath(file);
+    item.once("done", (ev, state) => { if (state === "completed" && !/\.(py|zip)$/i.test(file)) shell.openPath(file); });
   });
   Menu.setApplicationMenu(null);
   win.once("ready-to-show", () => win.show());

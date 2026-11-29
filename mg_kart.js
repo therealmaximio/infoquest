@@ -82,7 +82,7 @@
 
   function build() {
     const id = W.map, M = mapOf(id), k = W.k, yg = k <= 4, rng = seeded(`kart-${id}-${k}`);
-    themeApply(id); W.bank = mapBank(k); W.speed = 0; W.jumpV = 0;  /* машинкою керує цей модуль, а не ходьба */
+    themeApply(id); W.bank = mgBank(k, "kart"); W.speed = 0; W.jumpV = 0;  /* машинкою керує цей модуль, а не ходьба */
     if (W.av) W.av.kay = false;  /* у карті Біт тримає посадку водія, зберігаючи моргання й антену */
     const K = trackLine(rng), ground = padCol(id);
     box3(0, -.5, 0, 420, 1, 420, null, "solid");
@@ -100,9 +100,17 @@
       const tm = new THREE.InstancedMesh(new THREE.CylinderGeometry(.55, .55, .5, 10), new THREE.MeshLambertMaterial({ color: 0xFFFFFF }), tires.length), c1 = new THREE.Color(lin("#2B2F3A")), c2 = new THREE.Color(lin("#E03131"));
       tires.forEach(([x, z, a], i) => { dm.position.set(x, .25, z); dm.updateMatrix(); tm.setMatrixAt(i, dm.matrix); tm.setColorAt(i, a ? c2 : c1); }); tm.receiveShadow = true; W.scene.add(tm);
     }
-    const tr = []; for (let t = 0; t < 400 && tr.length < (W.tier < 0 ? 40 : 110); t++) { const a = rng() * tau, r = 30 + rng() * 140, x = Math.cos(a) * r, z = Math.sin(a) * r; let near = 1e9; for (let i = 0; i < N; i += 8) near = Math.min(near, Math.hypot(K.P[i][0] - x, K.P[i][1] - z)); if (near > TW / 2 + 6) tr.push([x, z, .8 + rng() * .8]); }
-    const cone = new THREE.InstancedMesh(new THREE.ConeGeometry(1.4, 4, 7), new THREE.MeshLambertMaterial({ color: lin("#2F9E44") }), tr.length);
-    tr.forEach(([x, z, s], i) => { dm.position.set(x, 2 * s, z); dm.rotation.set(0, 0, 0); dm.scale.setScalar(s); dm.updateMatrix(); cone.setMatrixAt(i, dm.matrix); }); cone.castShadow = true; W.scene.add(cone); dm.scale.setScalar(1);
+    const tr = []; for (let t = 0; t < 400 && tr.length < (W.tier < 0 ? 40 : W.tier === 0 ? 70 : 110); t++) { const a = rng() * tau, r = 30 + rng() * 140, x = Math.cos(a) * r, z = Math.sin(a) * r; let near = 1e9; for (let i = 0; i < N; i += 8) near = Math.min(near, Math.hypot(K.P[i][0] - x, K.P[i][1] - z)); if (near > TW / 2 + 6) tr.push([x, z, .8 + rng() * .8]); }
+    if (kitUse("forest", id)) {  /* K-OBBY-M: дерева, кущі й камені KayKit Forest у кольорах біому мапи; на зимі й вулкані — голі дерева */
+      const bare = id === "winter" || id === "volcano", TR = bare ? ["FR_Tree_Bare_1_A_Color1", "FR_Tree_Bare_2_A_Color1", "FR_Tree_2_A_Color1"] : ["FR_Tree_2_A_Color1", "FR_Tree_4_A_Color1", "FR_Tree_1_A_Color1", ...(W.tier >= 1 ? ["FR_Tree_3_A_Color1"] : [])];
+      tr.forEach(([x, z, s], i) => iqaPut(TR[i % TR.length], x, 0, z, rng() * tau, s * 1.1));
+      const SM = ["FR_Bush_3_A_Color1", "FR_Rock_3_F_Color1", "FR_Bush_2_A_Color1", "FR_Rock_2_D_Color1"];
+      for (let i = 10, j = 0; i < N; i += Math.round(N / 28), j++) { const [x, z] = K.P[i], [rx, rz] = K.R[i], o = (j % 2 ? 1 : -1) * (TW / 2 + 4.5 + rng() * 3); iqaPut(SM[j % SM.length], x + rx * o, 0, z + rz * o, rng() * tau, 1.6 + rng() * .6); }
+      iqaFlush();
+    } else {
+      const cone = new THREE.InstancedMesh(new THREE.ConeGeometry(1.4, 4, 7), new THREE.MeshLambertMaterial({ color: lin("#2F9E44") }), tr.length);
+      tr.forEach(([x, z, s], i) => { dm.position.set(x, 2 * s, z); dm.rotation.set(0, 0, 0); dm.scale.setScalar(s); dm.updateMatrix(); cone.setMatrixAt(i, dm.matrix); }); cone.castShadow = true; W.scene.add(cone); dm.scale.setScalar(1);
+    }
     /* старт: 3D-арка Kart_StartGate й табло */
     const [sx, sz] = K.P[0], [srx, srz] = K.R[0], [stx, stz] = K.T[0], sh = Math.atan2(stx, stz);
     const sgGeo = kGeo("Kart_StartGate");
