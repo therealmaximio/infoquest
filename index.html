@@ -1663,6 +1663,17 @@ button.w3chip{border:1px solid rgba(255,255,255,.16);box-shadow:0 6px 18px rgba(
 .w3pt b{color:#fff}
 .w3pa .btn{background:linear-gradient(180deg,#3BE892 0%,#1FC772 100%);color:#052615;--ce:#148C4E;box-shadow:0 4px 0 #148C4E,0 6px 16px rgba(46,229,139,.3);text-transform:none;letter-spacing:0;padding:10px 18px;border-radius:14px;font-size:14.5px;margin-bottom:3px}
 .w3pa .btn.ghost{background:rgba(255,255,255,.1);color:#fff;border:1px solid rgba(255,255,255,.18);box-shadow:0 3px 0 rgba(0,0,0,.35)}
+.w3cfg{background:rgba(16,18,36,.92)!important;-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px);color:#F4F6FF!important;border:1px solid rgba(255,255,255,.16)!important;max-width:460px!important;box-shadow:0 24px 60px rgba(0,0,0,.55)}
+.w3cfg-h{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.w3cfg-h b{font-family:var(--display);font-size:19px}
+.w3cfg-sec{display:grid;gap:8px}
+.w3cfg-sec small{font-size:11.5px;font-weight:900;letter-spacing:.1em;text-transform:uppercase;color:#9BA8D6}
+.w3cfg-pills{display:flex;flex-wrap:wrap;gap:7px}
+.w3cfg-p{display:inline-flex;align-items:center;gap:6px;padding:8px 13px;border-radius:12px;border:1px solid rgba(255,255,255,.14);background:rgba(255,255,255,.06);color:#E6ECFF;font:inherit;font-size:13.5px;font-weight:800;cursor:pointer;transition:background .12s,border-color .12s,transform .08s}
+.w3cfg-p:hover{background:rgba(255,255,255,.12);border-color:rgba(167,139,250,.5)}
+.w3cfg-p.on{background:linear-gradient(180deg,#8B5CF6,#6D47DB);border-color:#C4B5FD;color:#fff;box-shadow:0 3px 0 #4828A8}
+.w3cfg-p svg{width:16px;height:16px}
+.w3cfg-keys{padding:11px 13px;border-radius:14px;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.1);font-size:13px;color:#C8D1F0;line-height:1.5;font-weight:700}
 </style>
 
 <div id="app"></div>
@@ -1801,7 +1812,8 @@ const IC = {
   ttt: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"><path d="M9 3v18M15 3v18M3 9h18M3 15h18"/></svg>',
   pad: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"><rect x="2" y="7" width="20" height="11" rx="5.5"/><path d="M7 11v3M5.5 12.5h3"/><circle cx="15.5" cy="11.5" r="1" fill="currentColor"/><circle cx="18" cy="13.5" r="1" fill="currentColor"/></svg>',
   sun: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2.2M12 19.3v2.2M4.9 4.9l1.6 1.6M17.5 17.5l1.6 1.6M2.5 12h2.2M19.3 12h2.2M4.9 19.1l1.6-1.6M17.5 6.5l1.6-1.6"/></svg>',
-  moon: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M20.5 14.5A8.5 8.5 0 1 1 9.5 3.5a6.8 6.8 0 0 0 11 11z"/></svg>'
+  moon: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M20.5 14.5A8.5 8.5 0 1 1 9.5 3.5a6.8 6.8 0 0 0 11 11z"/></svg>',
+  gear: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3.2"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09a1.65 1.65 0 0 0-1-1.51 1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09a1.65 1.65 0 0 0 1.51-1 1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33h.08a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82v.08a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>'
 };
 const GNAME = { q: "Вікторина", tf: "Правда чи міф", p: "Знайди пару", s: "Розклади по групах", o: "Встанови порядок" };
 const STAR = "0001000|0011100|1111111|0111110|0011100|0110110|1100011";
@@ -5573,10 +5585,11 @@ const FX_BODY = `
 const FX_STYLE = `
 #ifdef FX_STYLE
 { float fl = dot(outgoingLight, vec3(.299, .587, .114));
-  outgoingLight = mix(vec3(fl), outgoingLight, 1.22);
-  float band = floor(fl * 5. + .5) / 5.; outgoingLight *= mix(1., band / max(fl, .02), .22);
-  outgoingLight += vFxRim * vec3(.11, .09, .06);
-  float side = 1. - abs(vFxN.y), ao = mix(.74, 1., smoothstep(0., 1.5, vFxW.y)); outgoingLight *= mix(1., ao, side); }
+  outgoingLight = mix(vec3(fl), outgoingLight, 1.26);
+  float band = floor(fl * 5. + .5) / 5.; outgoingLight *= mix(1., band / max(fl, .02), .18);
+  outgoingLight += vec3(.018, .032, .062) * (1. - smoothstep(0., .38, fl));
+  outgoingLight += vFxRim * vec3(.16, .13, .08);
+  float side = 1. - abs(vFxN.y), ao = mix(.78, 1., smoothstep(0., 1.4, vFxW.y)); outgoingLight *= mix(1., ao, side); }
 #endif
 gl_FragColor = vec4(outgoingLight, diffuseColor.a);
 `;
@@ -5646,13 +5659,20 @@ function signTex(title, sub, bg = "#18203A") {
 }
 
 /* blocky Біт for 3D */
+function bitShieldGeo() {
+  if (W._shGeo) return W._shGeo;
+  const s = new THREE.Shape(); s.moveTo(0, -.12); s.lineTo(.105, -.03); s.lineTo(.095, .095); s.lineTo(0, .12); s.lineTo(-.095, .095); s.lineTo(-.105, -.03); s.closePath();
+  return W._shGeo = new THREE.ExtrudeGeometry(s, { depth: .03, bevelEnabled: true, bevelThickness: .012, bevelSize: .01, bevelSegments: 1 });
+}
 function makeAvatar(k, colOverride, skinId, look) {
-  const c = colOverride || (look && look.c ? (SKIN_COL[look.c] || look.c) : "") || COLORS[k] || "#3F5EA8", dark = mix(c, "#000000", .3), shoe = mix(c, "#000000", .55), light = mix(c, "#FFFFFF", .2), g = new THREE.Group(), rig = new THREE.Group(); g.add(rig);
+  const isMe = skinId === undefined, heroDefault = isMe && !colOverride && !(look && look.c);
+  const c = colOverride || (look && look.c ? (SKIN_COL[look.c] || look.c) : "") || (heroDefault ? "#8AE028" : COLORS[k] || "#3F5EA8");
+  const dark = heroDefault ? "#434A58" : mix(c, "#000000", .3), shoe = heroDefault ? "#2A303C" : mix(c, "#000000", .55), light = heroDefault ? "#9CEF38" : mix(c, "#FFFFFF", .2), g = new THREE.Group(), rig = new THREE.Group(); g.add(rig);
   const part = (w, h, d, x, y, z, col, parent, basic) => { const m = new THREE.Mesh(W.gbox, basic ? M3(col, { basic: true }) : M3(col, null, "b")); m.scale.set(w, h, d); m.position.set(x, y, z); m.castShadow = !basic; m.userData.col = col; parent.add(m); return m; };
   const pivot = (x, y, z, parent) => { const p = new THREE.Group(); p.position.set(x, y, z); parent.add(p); return p; };
   const sk = skinOf(skinId === undefined ? store.get("skin", "") : skinId, skinId !== undefined);
   let legL, legR, body, armL, armR, head, eyes = [], lids = null, ant = null;
-  const isMe = skinId === undefined, blv = isMe ? (W.tier >= 1 ? 0 : W.tier === 0 ? 1 : 2) : (W.tier >= 2 ? 0 : W.tier === 1 ? 1 : 2);
+  const blv = isMe ? (W.tier >= 1 ? 0 : W.tier === 0 ? 1 : 2) : (W.tier >= 2 ? 0 : W.tier === 1 ? 1 : 2);
   const BT = bitData(), BL = BT && BT.lod[blv];
   if (BL) {
     const fit = new THREE.Group(); fit.scale.setScalar(BIT_FIT); rig.add(fit); const pv = BT.piv, bd = pv.body, rel = (a, b, par) => pivot(a[0] - b[0], a[1] - b[1], a[2] - b[2], par);
@@ -5660,22 +5680,24 @@ function makeAvatar(k, colOverride, skinId, look) {
     armL = rel(pv.armL, bd, body); armR = rel(pv.armR, bd, body); head = rel(pv.head, bd, body); if (!sk || sk.ant !== 0) ant = rel(pv.ant, pv.head, head);
     const par = { legL, legR, body, armL, armR, head, ant };
     const lv = blv, OD = outfitsData(), OALT = look && look.o && OD && OD.alts && OD.alts[look.o], OF = OALT ? (OD.outfits[OALT.base] ? { tex: OALT.tex, parts: OD.outfits[OALT.base].parts } : null) : (look && look.o && OD && OD.outfits && OD.outfits[look.o] ? OD.outfits[look.o] : null);
-    BL.forEach(q => { const P = par[q.p]; if (!P) return; if (OF && OF.parts && OF.parts[q.p]) return; const col = q.s === 1 ? (q.p === "head" ? light : c) : q.s === 2 ? dark : shoe, m = new THREE.Mesh(iqaDec(q.g), q.s ? M3(col, null, "b") : bitMat()); if (q.s) m.userData.col = col; m.castShadow = true; P.add(m); });
+    BL.forEach(q => { const P = par[q.p]; if (!P) return; if (OF && OF.parts && OF.parts[q.p]) return; const col = q.s === 1 ? (q.p === "ant" ? "#FFD13B" : q.p === "head" ? light : c) : q.s === 2 ? dark : shoe, m = new THREE.Mesh(iqaDec(q.g), q.s ? M3(col, q.p === "ant" ? { emissive: 0x8A5500, flat: 1 } : null, "b") : bitMat()); if (q.s) m.userData.col = col; m.castShadow = true; P.add(m); });
     if (OF && OF.parts) { const om = outfitsMat(OF.tex); Object.keys(OF.parts).forEach(pk => { const P = par[pk], arr = OF.parts[pk]; if (!P || !arr) return; const m = new THREE.Mesh(iqaDec(arr[lv] || arr[0]), om); m.castShadow = true; P.add(m); }); }
+    if (!OF) { const bb = new THREE.Box3(); body.children.forEach(ch => { if (ch.isMesh) { ch.geometry.computeBoundingBox(); bb.union(ch.geometry.boundingBox); } }); if (!bb.isEmpty()) { const sh = new THREE.Mesh(bitShieldGeo(), M3("#FFBE24", { emissive: 0x7A4E00, flat: 1 })); sh.scale.setScalar(.86); sh.position.set(0, (bb.min.y + bb.max.y) * .56, bb.max.z + .006); body.add(sh); } }
     lids = BT.lids.map(l => { const m = part(l[3], l[4], .012, l[0], l[1], l[2], "#11141C", head, true); m.visible = false; return m; });
   } else {
     legL = pivot(-.2, .82, 0, rig), legR = pivot(.2, .82, 0, rig), body = pivot(0, .82, 0, rig);
-    [legL, legR].forEach(L => { part(.32, .68, .34, 0, -.34, 0, dark, L); part(.36, .18, .44, 0, -.73, .04, shoe, L); });
-    part(.92, .74, .58, 0, .36, 0, c, body); part(.96, .1, .62, 0, .04, 0, dark, body); part(.3, .16, .02, 0, .38, .3, "#FFBF1F", body);
+    [legL, legR].forEach(L => { part(.32, .68, .34, 0, -.34, 0, dark, L); part(.38, .22, .48, 0, -.71, .04, c, L); part(.39, .08, .49, 0, -.79, .04, shoe, L); });
+    part(.92, .74, .58, 0, .36, 0, c, body); part(.96, .1, .62, 0, .04, 0, dark, body);
+    const sh = new THREE.Mesh(bitShieldGeo(), M3("#FFBE24", { emissive: 0x7A4E00, flat: 1 })); sh.scale.setScalar(1.3); sh.position.set(0, .42, .29); body.add(sh);
     part(.56, .52, .18, 0, .4, -.37, "#FFBF1F", body); part(.42, .08, .04, 0, .5, -.47, dark, body); part(.42, .08, .04, 0, .32, -.47, dark, body);
     armL = pivot(-.6, .66, 0, body), armR = pivot(.6, .66, 0, body);
-    [armL, armR].forEach(A => { part(.24, .58, .26, 0, -.27, 0, c, A); part(.27, .18, .29, 0, -.62, 0, light, A); });
+    [armL, armR].forEach(A => { part(.24, .56, .26, 0, -.26, 0, dark, A); part(.3, .22, .32, 0, -.61, 0, "#FFF2D8", A); });
     head = pivot(0, 1.12, 0, body);
-    part(1.02, .8, .82, 0, 0, 0, light, head); part(.82, .54, .04, 0, 0, .42, "#141A2C", head);
-    eyes = [part(.14, .2, .03, -.17, .05, .45, "#62F2C6", head, true), part(.14, .2, .03, .17, .05, .45, "#62F2C6", head, true)];
-    part(.24, .05, .03, 0, -.12, .45, "#62F2C6", head, true);
-    part(.12, .3, .3, -.57, 0, 0, dark, head); part(.12, .3, .3, .57, 0, 0, dark, head);
-    if (!sk || sk.ant !== 0) { ant = pivot(0, .4, 0, head); const st = new THREE.Mesh(new THREE.CylinderGeometry(.04, .04, .34, 6), M3(dark)); st.position.y = .17; ant.add(st); const ball = new THREE.Mesh(new THREE.SphereGeometry(.11, 12, 8), M3("#FFBF1F", { emissive: 0x7A5200 })); ball.position.y = .38; ant.add(ball); }
+    part(1.04, .82, .82, 0, 0, 0, light, head); part(.84, .56, .04, 0, 0, .42, "#111524", head);
+    eyes = [part(.15, .2, .03, -.17, .05, .45, "#42F5FF", head, true), part(.15, .2, .03, .17, .05, .45, "#42F5FF", head, true)];
+    part(.24, .06, .03, 0, -.12, .45, "#42F5FF", head, true);
+    part(.14, .32, .32, -.57, 0, 0, "#FFF2D8", head); part(.14, .32, .32, .57, 0, 0, "#FFF2D8", head);
+    if (!sk || sk.ant !== 0) { ant = pivot(0, .4, 0, head); const st = new THREE.Mesh(new THREE.CylinderGeometry(.045, .045, .34, 6), M3(light, { flat: 1 })); st.position.y = .17; ant.add(st); const ball = new THREE.Mesh(new THREE.IcosahedronGeometry(.125, 0), M3("#FFD13B", { emissive: 0x996200, flat: 1 })); ball.position.y = .39; ant.add(ball); }
   }
   let hdP = head, bdP = body;   /* Біт-модель: примітивні шапки трохи більші (голова ширша), аксесуари на тілі менші (тулуб коротший) */
   if (BL) { head.userData.bit = true; hdP = new THREE.Group(); hdP.scale.setScalar(1.1); hdP.userData.bit = true; hdP.userData.real = head; head.add(hdP); bdP = new THREE.Group(); bdP.scale.setScalar(.75); bdP.position.z = -.06; body.add(bdP); }
@@ -5797,7 +5819,7 @@ function start3D(mode) {
   host.innerHTML = `<canvas id="w3c"></canvas><div class="w3vig"></div><div class="w3flash" id="w3flash"></div>
     <div class="w3hud"><button class="w3b" data-w3="menu" aria-label="Меню" title="Меню">${IC.menu}</button><button class="w3b w3back" data-w3="exit" aria-label="Назад" title="Назад">${IC.back}<span>Назад</span></button><div class="w3t"><b>${mode === "room" ? "Школа Біта" : S.view === "map" && mapOf(S.map) ? esc(mapOf(S.map).n) + (S.mmode && S.mmode !== "parkour" ? " · " + esc(modeOf(S.mmode).n) : "") : S.view === "club" ? "Комп’ютерний клуб" : S.view === "boss" ? "Бос: " + esc(CH_DEF[S.ch - 1].n) : S.view === "makerplay" && S.world ? esc(S.world.t) : mode === "obby" ? `<i class="w3long">Обби · у</i><i class="w3short">У</i>рок ${S.u}` : "Світ " + k + " класу"}</b><span id="w3sub"></span></div>
       <span class="spacer"></span>${mode === "hub" || mode === "room" ? `<button class="w3chip w3diary" data-w3="diary" aria-label="Щоденник пригод">${IC.book}<b>0/10</b></button>` : ""}<span class="w3chip" id="w3coins">${IC.coin}<b>0</b></span>${mode === "obby" ? `<span class="w3chip" id="w3time">${IC.clock}<b>0:00.0</b></span>` : ""}
-      ${VOICE ? `<button class="w3b" data-w3="say" aria-label="Прочитати">${IC.sound}</button>` : ""}<button class="w3b" data-w3="snd" aria-label="Звук">${IC.sound}</button><button class="w3b" data-w3="help" aria-label="Керування">${IC.q}</button><button class="w3b" data-w3="gfx" aria-label="Якість графіки" title="Якість графіки">${IC.gfx}</button><button class="w3b" data-w3="full" aria-label="На весь екран">${IC.full}</button></div>
+      <button class="w3b" data-w3="snd" aria-label="Звук" title="Звук">${IC.sound}</button><button class="w3b" data-w3="cfg" aria-label="Налаштування" title="Налаштування 3D">${IC.gear}</button></div>
     <div class="w3q" id="w3q" hidden></div><div class="w3mis" id="w3mis" hidden></div><div class="w3prompt" id="w3prompt" hidden></div><div class="w3msg" id="w3msg"></div><div class="w3dlg" id="w3dlg" hidden></div>
     <div class="w3help" id="w3help">${coarse ? "Джойстик — рух · зелена кнопка — стрибок · синя — присід і підкат · проведи пальцем по екрану — камера" : "WASD або стрілки — рух · пробіл — стрибок · C або Shift — присід і підкат · тягни мишею — камера · E — дія"}</div>
     ${coarse ? `<div class="joy" id="joy"><i></i></div><button class="jumpb" id="jumpb" aria-label="Стрибок">${IC.up}</button><button class="crb" id="crb" aria-label="Присід і підкат">${IC.up}</button>` : ""}`;
@@ -5805,12 +5827,15 @@ function start3D(mode) {
   const pref0 = store.get("gfx", "a"), mem0 = pref0 === "a" ? gfxMem() : null, guess0 = pref0 === "a" ? Math.min(gpuGuess(GPU_NAME, coarse), mem0 ? mem0.t : 2) : clamp(+pref0 || 0, -1, 2);
   const renderer = new THREE.WebGLRenderer({ canvas, antialias: (devicePixelRatio || 1) < 2 && !GPU_SOFT && guess0 >= (pref0 === "a" ? 2 : 1), powerPreference: "high-performance", stencil: false });
   renderer.outputEncoding = THREE.sRGBEncoding;
+  renderer.toneMapping = THREE.ACESFilmicToneMapping;
+  renderer.toneMappingExposure = 1.06;
   const pref = store.get("gfx", "a"), tier = pref === "a" ? gfxAuto(renderer, coarse) : clamp(+pref || 0, -1, 2);
-  const HZ = "#CFE9FF", scene = new THREE.Scene(); scene.background = new THREE.Color(HZ); scene.fog = new THREE.Fog(HZ, 55, 190);
+  const HZ = "#9EDBFF", scene = new THREE.Scene(); scene.background = new THREE.Color(HZ); scene.fog = new THREE.Fog(HZ, 62, 210);
   const camera = new THREE.PerspectiveCamera(60, 1, .1, 260);
-  const hemi = new THREE.HemisphereLight(lin("#EAF4FF"), lin("#8FA667"), .56); scene.add(hemi);
-  const sun = new THREE.DirectionalLight(lin("#FFEBC4"), .8), sunDir = new THREE.Vector3(.5, .82, -.32).normalize();
+  const hemi = new THREE.HemisphereLight(lin("#8ED6FF"), lin("#76A856"), .72); scene.add(hemi);
+  const sun = new THREE.DirectionalLight(lin("#FFF2C8"), .96), sunDir = new THREE.Vector3(.5, .82, -.32).normalize();
   sun.position.copy(sunDir).multiplyScalar(70); sun.shadow.bias = -.0005; sun.shadow.normalBias = .035; sun.shadow.camera.near = 5; sun.shadow.camera.far = 170; scene.add(sun, sun.target);
+  const rim = new THREE.DirectionalLight(lin("#78C6FF"), .26); rim.position.set(-48, 34, 52); scene.add(rim);
   W = { mode, k, u: S.u, scene, camera, renderer, canvas, off: [], mats: {}, solids: [], movers: [], coins: [], keys: {}, joy: { x: 0, y: 0 },
     yaw: 0, pitch: .4, dist: 8.5, acc: 0, last: 0, time: 0, started: false, paused: false, coinsN: 0, falls: 0, wrong: 0, right: 0, misses: [], coarse,
     speed: 6.4, jumpV: 10.2, jumpBuf: 0, killY: -20, tmpV: new THREE.Vector3(), tmpT: new THREE.Vector3(), portals: [], npcs: [], walkers: [], gates: [], gi: 0,
@@ -5884,8 +5909,7 @@ function gfxApply(t) {
   if (W.sky) W.sky.visible = t >= 0; W.camera.far = t < 0 ? 150 : 260; W.camera.updateProjectionMatrix(); W.scene.fog.far = t < 0 ? Math.min(W.fogFar || 190, 120) : (W.fogFar || 190);
   resize3D();
 }
-function gfxCycle() {
-  const order = ["a", 2, 1, 0, -1], nx = order[(order.indexOf(W.gfx) + 1) % 5];
+function gfxSet(nx) {
   W.gfx = nx; store.set("gfx", nx); W.fN = 0; W.fWarm = 0; W.fBad = 0;
   if (nx === "a") store.set("gfxA", null);
   const nt = nx === "a" ? gfxAuto(W.renderer, W.coarse) : nx, needReload = Math.max(0, nt) !== Math.max(0, W.lodTier || 0) || (nt >= 2 && !iqaHi(0)) || (nt >= 1 && !iqaHi(1));
@@ -5895,31 +5919,73 @@ function gfxCycle() {
     S._restore3d = { p: W.p.pos.clone(), f: W.p.face, yaw: W.yaw, pitch: W.pitch, dist: W.dist, msg: "Графіка: " + GFX_NAMES[nx] };
     msg3D("Графіка: " + GFX_NAMES[nx] + "…");
     iqaHiLoad(nt).then(() => { if (!W) return; stop3D(); open3D(mode); });
-    return;
+    return true;
   }
   if (W.av) avatarRefresh();
   msg3D("Графіка: " + GFX_NAMES[nx]);
+  return false;
+}
+function gfxCycle() { const order = ["a", 2, 1, 0, -1]; gfxSet(order[(order.indexOf(W.gfx) + 1) % 5]); }
+function cfgDlg() {
+  if (!W) return;
+  W.dlg = { type: "cfg" }; W.keys = {}; W.joy.x = W.joy.y = 0;
+  const d = document.getElementById("w3dlg"), g = String(W.gfx), hr = String(store.get("hour", "") ?? ""), snd = store.get("sound", true), fs = !!document.fullscreenElement;
+  const gOpts = [["a", "Авто"], ["2", "Висока"], ["1", "Середня"], ["0", "Низька"], ["-1", "Мін."]];
+  const dOpts = [["", "Авто"], ["12", "☀️ День"], ["19", "🌅 Захід"], ["22", "🌙 Ніч"]];
+  d.innerHTML = `<div class="w3card w3cfg">
+    <div class="w3cfg-h"><b>Налаштування 3D</b><button class="w3b" data-w3="dlgok" aria-label="Закрити">${IC.x}</button></div>
+    <div class="w3cfg-sec"><small>Якість графіки (зараз: ${esc(GFX_NAMES[W.gfx] || "авто")})</small>
+      <div class="w3cfg-pills">${gOpts.map(([v, t]) => `<button class="w3cfg-p ${g === v ? "on" : ""}" data-w3="gfxset" data-v="${v}">${t}</button>`).join("")}</div></div>
+    ${W.mode === "hub" ? `<div class="w3cfg-sec"><small>Час доби у Світі Біта</small>
+      <div class="w3cfg-pills">${dOpts.map(([v, t]) => `<button class="w3cfg-p ${hr === v ? "on" : ""}" data-w3="dayset" data-v="${v}">${t}</button>`).join("")}</div></div>` : ""}
+    <div class="w3cfg-sec"><small>Екран і звук</small>
+      <div class="w3cfg-pills">
+        <button class="w3cfg-p ${fs ? "on" : ""}" data-w3="full">${IC.full}${fs ? "Вийти з повного екрана" : "На весь екран"}</button>
+        <button class="w3cfg-p ${snd ? "on" : ""}" data-w3="snd">${snd ? IC.sound : IC.mute}${snd ? "Звук увімкнено" : "Звук вимкнено"}</button>
+        ${VOICE ? `<button class="w3cfg-p" data-w3="say">${IC.sound}Озвучити</button>` : ""}
+      </div></div>
+    <div class="w3cfg-sec"><small>Керування</small>
+      <div class="w3cfg-keys">${W.coarse ? "Джойстик — рух · зелена кнопка — стрибок · синя — присід і підкат · проведи пальцем по екрану — камера" : "WASD / Стрілки — рух · Пробіл — стрибок · C / Shift — присід і підкат · Миша — камера · E — дія"}</div></div>
+    <div style="display:flex;justify-content:flex-end"><button class="btn g small" data-w3="dlgok">Готово</button></div>
+  </div>`;
+  d.hidden = false;
 }
 function radTex(stops) { return texText(64, 64, (g, w, h) => { const gr = g.createRadialGradient(32, 32, 0, 32, 32, 32); stops.forEach(([o, c]) => gr.addColorStop(o, c)); g.fillStyle = gr; g.fillRect(0, 0, w, h); }); }
 function skyDome() {
   const m = new THREE.Mesh(new THREE.SphereGeometry(200, 32, 16), new THREE.ShaderMaterial({ side: THREE.BackSide, depthWrite: false,
-    uniforms: { top: { value: new THREE.Color("#3D8DE3") }, hz: { value: new THREE.Color("#CFE9FF") }, sun: { value: W.sunDir } },
+    uniforms: { top: { value: new THREE.Color("#1B82F6") }, hz: { value: new THREE.Color("#9AD9FF") }, sun: { value: W.sunDir } },
     vertexShader: `varying vec3 vD; void main() { vD = position; gl_Position = (projectionMatrix * modelViewMatrix * vec4(position, 1.)).xyww; }`,
     fragmentShader: `uniform vec3 top; uniform vec3 hz; uniform vec3 sun; varying vec3 vD;
-      void main() { vec3 d = normalize(vD); float h = d.y; vec3 c = mix(hz, top, pow(smoothstep(-.02, .6, h), .75));
-        float s = max(dot(d, sun), 0.); c += vec3(1., .93, .75) * (pow(s, 900.) * 1.5 + pow(s, 14.) * .16);
-        if (h < 0.) c = mix(hz, hz * vec3(.9, .95, 1.), smoothstep(0., -.4, h));
+      void main() { vec3 d = normalize(vD); float h = d.y; vec3 c = mix(hz, top, pow(smoothstep(-.02, .56, h), .72));
+        float s = max(dot(d, sun), 0.); c += vec3(1., .94, .7) * (pow(s, 650.) * 1.6 + pow(s, 12.) * .22);
+        if (h < 0.) c = mix(hz, hz * vec3(.86, .95, 1.), smoothstep(0., -.4, h));
         gl_FragColor = vec4(c, 1.); }` }));
   m.renderOrder = 1; m.frustumCulled = false; W.scene.add(m); W.sky = m;
+  const sunOrb = new THREE.Mesh(new THREE.IcosahedronGeometry(7.5, 0), new THREE.MeshPhongMaterial({ color: lin("#FFE659"), emissive: lin("#FFB800"), flatShading: true, fog: false }));
+  sunOrb.position.copy(W.sunDir).multiplyScalar(155); W.scene.add(sunOrb); W.sunOrb = sunOrb; W.deco.push(sunOrb);
 }
 function clouds3(cx, cz, R, heights, rng) {
   const puffs = [];
   for (let c = 0; c < 18; c++) {
-    const a = rng() * Math.PI * 2, r = 25 + rng() * R, x = cx + Math.cos(a) * r, z = cz + Math.sin(a) * r, y = heights[c % heights.length] + rng() * 14, s = 2.4 + rng() * 3.2, n = 3 + Math.floor(rng() * 4);
-    for (let i = 0; i < n; i++) { const sc = s * (.65 + rng() * .6) * (1 - Math.abs(i - (n - 1) / 2) / n * .6); puffs.push([x + (i - (n - 1) / 2) * s * .95, y + rng() * s * .3, z + (rng() - .5) * s, sc, sc * .72, sc, rng() * 6]); }
+    const a = rng() * Math.PI * 2, r = 25 + rng() * R, x = cx + Math.cos(a) * r, z = cz + Math.sin(a) * r, y = heights[c % heights.length] + rng() * 14, s = 2.6 + rng() * 3.4, n = 3 + Math.floor(rng() * 4);
+    for (let i = 0; i < n; i++) { const sc = s * (.65 + rng() * .6) * (1 - Math.abs(i - (n - 1) / 2) / n * .6); puffs.push([x + (i - (n - 1) / 2) * s * .92, y + rng() * s * .28, z + (rng() - .5) * s, sc, sc * .7, sc, rng() * 6]); }
   }
-  W.clouds = inst3(new THREE.IcosahedronGeometry(1, 1), new THREE.MeshLambertMaterial({ color: 0xFFFFFF, emissive: lin("#9DB0C8") }), puffs, null, rng, false);
+  W.clouds = inst3(new THREE.IcosahedronGeometry(1, 0), new THREE.MeshPhongMaterial({ color: 0xFFFFFF, emissive: lin("#A8CEF8"), flatShading: true, shininess: 4 }), puffs, null, rng, false);
   W.clouds.receiveShadow = false; W.deco.push(W.clouds);
+}
+function miniIslets3(cx, cz, R, rng) {
+  const rocks = [], tops = [], trunks = [], crowns = [];
+  for (let i = 0; i < 10; i++) {
+    const a = (i + rng() * .55) / 10 * Math.PI * 2, r = R + 22 + rng() * 36, x = cx + Math.cos(a) * r, z = cz + Math.sin(a) * r, y = 4 + rng() * 18, s = 3.2 + rng() * 3.6, ry = rng() * 6;
+    rocks.push([x, y - s * .72, z, s, s * 1.15, s, ry]);
+    tops.push([x, y + s * .02, z, s * 1.06, s * .28, s * 1.06, ry]);
+    trunks.push([x + s * .15, y + s * .55, z - s * .1, s * .12, s * .55, s * .12, ry]);
+    crowns.push([x + s * .15, y + s * 1.05, z - s * .1, s * .42, s * .42, s * .42, ry]);
+  }
+  W.deco.push(inst3(new THREE.ConeGeometry(1, 1, 6).rotateX(Math.PI), flatMat(), rocks, ["#B57C52", "#9F6A46", "#C48A5C"], rng, false));
+  W.deco.push(inst3(new THREE.CylinderGeometry(1, .86, 1, 6), flatMat(), tops, ["#78E03C", "#65CE32", "#8AE848"], rng, false));
+  W.deco.push(inst3(new THREE.CylinderGeometry(.6, 1, 1, 5), flatMat("#8B5A34"), trunks, null, rng, false));
+  W.deco.push(inst3(new THREE.IcosahedronGeometry(1, 0), flatMat(), crowns, ["#58C93A", "#6EDB44", "#F9A8D4", "#86E64C"], rng, false));
 }
 function mountains3(cx, cz, R, y0, n, rng, hs = 1) {
   const m = [], caps = [];
@@ -7201,11 +7267,11 @@ function nordicGate3(x, z, col, label) {
   if (label) sprite3(signTex(label, "", col), x, 7.8, z, 3.6, 1.8); W.noTree.push([x, z, 5.5]);
 }
 const BIOME = {
-  P: { top: null, fx: "gb", lip: "#8BE05A", rock: ["#9A6B43", "#8B5E3C", "#A87A52", "#7D5636"], pal: null },
-  W: { top: "#DDF1FB", fx: "nb", lip: "#F4FBFF", rock: ["#8FC3E4", "#7FB5DA", "#A9D6F0", "#6FA3CC"], pal: ["#CDEBFA", "#9AD8F5", "#B9E6FF"], pine: ["#5FA8C8", "#7DBBD8", "#4C94B8"], snow: 1, pp: .75 },
-  S: { top: "#A6E39B", fx: "gb", lip: "#C9F29E", rock: ["#A9715B", "#98634E", "#B98068", "#8A5642"], pal: ["#F8A5C8", "#FFC2DC", "#F58FB8", "#FFD3E4"] },
-  E: { top: "#EDCB8A", fx: "nb", lip: "#F6DFA8", rock: ["#C98B4B", "#B87A3E", "#D99A5B", "#A8692F"], pal: null, palm: 1 },
-  N: { top: "#C8DD8E", fx: "gb", lip: "#EBDDB8", rock: ["#D8B98C", "#C9A274", "#E2C7A0", "#B98F62"], pal: ["#7DB35A", "#8CC063", "#6FA04E", "#9BC86E"], pine: ["#2F6B3A", "#3A7A45", "#2A5E35"], pp: .5 }
+  P: { top: null, fx: "gb", lip: "#92EA52", rock: ["#B0774B", "#9A663F", "#BF875A", "#8B5A36"], pal: null },
+  W: { top: "#E4F5FF", fx: "nb", lip: "#FFFFFF", rock: ["#8FC3E4", "#7FB5DA", "#A9D6F0", "#6FA3CC"], pal: ["#CDEBFA", "#9AD8F5", "#B9E6FF"], pine: ["#4298B8", "#5BB0CF", "#3282A4"], snow: 1, pp: .75 },
+  S: { top: "#8AE05A", fx: "gb", lip: "#B6F46E", rock: ["#B6795E", "#A16850", "#C4896E", "#8F5A44"], pal: ["#FF9EC7", "#FFC2DF", "#FF85B8", "#FFD6EA"] },
+  E: { top: "#F6D47E", fx: "nb", lip: "#FFE6A3", rock: ["#D8944C", "#C4823E", "#E5A45D", "#B2702F"], pal: null, palm: 1 },
+  N: { top: "#B4E066", fx: "gb", lip: "#F2E5C2", rock: ["#DFC194", "#CFA87A", "#EAD0A8", "#BD9365"], pal: ["#74C446", "#88D452", "#62B23A", "#9CE05E"], pine: ["#2D7B3E", "#388C49", "#246A34"], pp: .5 }
 };
 /* контур острова: прямокутник із заокругленими кутами (I.R) */
 function rrShape(hw, hd, R) { const s = new THREE.Shape(), H = Math.PI / 2; s.moveTo(-hw + R, -hd); s.lineTo(hw - R, -hd); s.absarc(hw - R, -hd + R, R, -H, 0, false); s.lineTo(hw, hd - R); s.absarc(hw - R, hd - R, R, 0, H, false); s.lineTo(-hw + R, hd); s.absarc(-hw + R, hd - R, R, H, 2 * H, false); s.lineTo(-hw, -hd + R); s.absarc(-hw + R, -hd + R, R, 2 * H, 3 * H, false); return s; }
@@ -7239,7 +7305,7 @@ function cloudSea3(cx, cz, R, rng, isl) {
   (isl || []).forEach(I => { for (let c = 0; c < 7; c++) { const side = Math.floor(rng() * 4), t = rng(), o = 3 + rng() * 5, w = I.x1 - I.x0, d = I.z1 - I.z0; let x, z; if (side === 0) { x = I.x0 + t * w; z = I.z0 - o; } else if (side === 1) { x = I.x0 + t * w; z = I.z1 + o; } else if (side === 2) { x = I.x0 - o; z = I.z0 + t * d; } else { x = I.x1 + o; z = I.z0 + t * d; } const y = -8 - rng() * 6, s = 3.5 + rng() * 3, n = 3 + Math.floor(rng() * 3); for (let i = 0; i < n; i++) { const sc = s * (.7 + rng() * .5); puffs.push([x + (i - n / 2) * s * .8, y + rng() * s * .3, z + (rng() - .5) * s, sc, sc * .62, sc, rng() * 6]); } } });
   for (let c = 0; c < 46; c++) { const a = rng() * Math.PI * 2, r = 20 + Math.sqrt(rng()) * R, x = cx + Math.cos(a) * r, z = cz + Math.sin(a) * r, y = -15 + rng() * 7, s = 5 + rng() * 5, n = 4 + Math.floor(rng() * 4);
     for (let i = 0; i < n; i++) { const sc = s * (.7 + rng() * .5) * (1 - Math.abs(i - (n - 1) / 2) / n * .5); puffs.push([x + (i - (n - 1) / 2) * s * .9, y + rng() * s * .25, z + (rng() - .5) * s * .9, sc, sc * .6, sc, rng() * 6]); } }
-  const m = inst3(new THREE.IcosahedronGeometry(1, 1), new THREE.MeshLambertMaterial({ color: 0xFFFFFF, emissive: lin("#A9B8D8") }), puffs, null, rng, false); m.receiveShadow = false; W.deco.push(m);
+  const m = inst3(new THREE.IcosahedronGeometry(1, 0), new THREE.MeshPhongMaterial({ color: 0xFFFFFF, emissive: lin("#AED0FA"), flatShading: true, shininess: 4 }), puffs, null, rng, false); m.receiveShadow = false; W.deco.push(m);
 }
 /* огорожа по заокругленому краю острова з проїздами біля мостів і пірсів */
 function edgeFence3(I, nearRoad) {
@@ -7289,11 +7355,11 @@ function palms3(list, rng) {
 }
 function waterMat(ns = .5) {
   if (!W.waterTex) { W.waterTex = normalTex(); W.waterTex.wrapS = W.waterTex.wrapT = THREE.RepeatWrapping; W.waterTex.repeat.set(80, 80); }
-  return new THREE.MeshPhongMaterial({ color: lin("#2E93D4"), specular: lin("#A8D8F5"), shininess: 50, normalMap: W.waterTex, normalScale: new THREE.Vector2(ns, ns) });
+  return new THREE.MeshPhongMaterial({ color: lin("#16BBE0"), specular: lin("#D8FAFF"), shininess: 72, normalMap: W.waterTex, normalScale: new THREE.Vector2(ns, ns) });
 }
 function water3(x, y, z, size, ns, recv = true) {
   const m = new THREE.Mesh(new THREE.PlaneGeometry(size, size), waterMat(ns)); m.rotation.x = -Math.PI / 2; m.position.set(x, y, z); m.receiveShadow = recv;
-  m.userData = { full: m.material, lite: new THREE.MeshLambertMaterial({ color: lin("#3A9AD8") }) }; W.scene.add(m); return m;
+  m.userData = { full: m.material, lite: new THREE.MeshLambertMaterial({ color: lin("#2CCAE8") }) }; W.scene.add(m); return m;
 }
 /* портали світу класу: вихор усередині арки (один виклик малювання на всі) */
 function swirls3(list) {
@@ -7363,11 +7429,14 @@ function bind3D() {
     const b = e.target.closest("[data-w3]"); if (!b || !W) return; const a = b.dataset.w3;
     if (a === "menu") { openMenu(); return; }
     if (a === "exit" && W.mode === "obby" && W.started && !W.done && !W.club && !(W.exitT > performance.now())) { W.exitT = performance.now() + 3000; msg3D("Вийти? Прогрес траси зникне. Натисни «Назад» ще раз", "bad"); return; }
-    if (a === "snd") { store.set("sound", !store.get("sound", true)); sndBtn(); if (!store.get("sound", true)) { try { if (typeof ambStop === "function") ambStop(); } catch (er) {} } else beep("pop"); return; }
+    if (a === "snd") { store.set("sound", !store.get("sound", true)); sndBtn(); if (!store.get("sound", true)) { try { if (typeof ambStop === "function") ambStop(); } catch (er) {} } else beep("pop"); if (W.dlg && W.dlg.type === "cfg") cfgDlg(); return; }
+    if (a === "cfg") { if (W.dlg && W.dlg.type === "cfg") dlgClose(); else cfgDlg(); return; }
+    if (a === "gfxset") { const v = b.dataset.v === "a" ? "a" : +b.dataset.v; if (!gfxSet(v) && W.dlg && W.dlg.type === "cfg") cfgDlg(); return; }
+    if (a === "dayset") { const v = b.dataset.v; store.set("hour", v); if (W.p) { const mode = W.mode; S._restore3d = { p: W.p.pos.clone(), f: W.p.face, yaw: W.yaw, pitch: W.pitch, dist: W.dist }; stop3D(); open3D(mode); } return; }
     if (a === "help") { const hp = document.getElementById("w3help"); if (hp) { hp.classList.remove("fade"); clearTimeout(W.helpT); W.helpT = setTimeout(() => hp.classList.add("fade"), 7000); } return; }
     if (a === "diary") { diaryDlg(); return; }
     if (a === "exit") location.hash = W.club ? `#k${W.k}-dvir` : W.boss ? `#k${W.k}-istoriya` : W.map ? `#k${W.k}-klas` : W.mode === "room" ? `#k${W.k}` : W.custom ? `#k${W.k}-maker` : W.mode === "obby" ? `#k${W.k}-u${W.u}` : `#k${W.k}`;
-    else if (a === "full") { try { if (document.fullscreenElement) document.exitFullscreen(); else document.documentElement.requestFullscreen(); } catch (er) {} }
+    else if (a === "full") { try { if (document.fullscreenElement) document.exitFullscreen(); else document.documentElement.requestFullscreen(); } catch (er) {} if (W.dlg && W.dlg.type === "cfg") setTimeout(() => { if (W && W.dlg && W.dlg.type === "cfg") cfgDlg(); }, 180); }
     else if (a === "say") { const q = document.getElementById("w3q"); const d = document.getElementById("w3dlg"); speak((!d.hidden ? d : q).dataset.say || ""); }
     else if (a === "obby" || a === "lesson") { const p = W.near && W.near.l; if (p) location.hash = `#k${W.k}-u${p.n}${a === "obby" ? "-obby" : ""}`; }
     else if (a === "gfx") gfxCycle();
@@ -8498,10 +8567,10 @@ function catTick(dt, now) {
 /* ---------- пори року ---------- */
 function season3() { if (store.get("xmas", "")) return "winter"; const o = store.get("season", ""); if (o) return o; const m = new Date().getMonth(); return m >= 8 && m <= 10 ? "autumn" : (m === 11 || m <= 1) ? "winter" : m <= 4 ? "spring" : "summer"; }
 const SEAS = {
-  summer: { grass: "#69BD58", crowns: ["#3FA34D", "#4CB25A", "#2F8F45", "#5DBB63", "#7BC35A"], pines: ["#2E8B57", "#2A7F50", "#358F5E"], caps: ["#6CC25A", "#5DB54E", "#7BCB61"], bush: ["#3E9E4A", "#4FAE55", "#5DBB63"], flowers: true },
-  autumn: { grass: "#8DB056", crowns: ["#E8590C", "#F08C00", "#FAB005", "#D9480F", "#C92A2A", "#94B33D"], pines: ["#2E7B50", "#2A6F48"], caps: ["#9DB352", "#A7B04C", "#8FAA4C"], bush: ["#C2410C", "#D9480F", "#B5651D"], flowers: false, fall: "leaves", pumpkins: true },
-  winter: { grass: "#EDF3F9", crowns: ["#E7EFF6", "#D9E5EF", "#F3F7FB"], pines: ["#2E6B57", "#2A5F4E"], caps: ["#EEF4F9", "#E3ECF4"], bush: ["#DCE7F0", "#E9F0F6"], flowers: false, fall: "snow", snowy: true },
-  spring: { grass: "#74C365", crowns: ["#F7B8D0", "#FFDEEB", "#FCC2D7", "#B2F2BB", "#8CE99A", "#FFFFFF"], pines: ["#2E8B57", "#2A7F50"], caps: ["#6CC25A", "#7BCB61"], bush: ["#4FAE55", "#F7B8D0"], flowers: true, fall: "petals" }
+  summer: { grass: "#76D938", crowns: ["#52C936", "#6ADB42", "#3FB52D", "#82E64A", "#36A430"], pines: ["#2D9658", "#26864E", "#38A662"], caps: ["#76D938", "#64CA30", "#8AE648"], bush: ["#4AC236", "#64D440", "#7EE04C"], flowers: true },
+  autumn: { grass: "#92C944", crowns: ["#FF7315", "#FFA21A", "#FFD026", "#F05A18", "#E03838", "#96CC38"], pines: ["#2E8654", "#267648"], caps: ["#9ED148", "#B2CE46", "#8DC242"], bush: ["#E05814", "#F27018", "#CC7824"], flowers: false, fall: "leaves", pumpkins: true },
+  winter: { grass: "#EFF6FC", crowns: ["#EAF2FA", "#DCE9F4", "#F7FAFD"], pines: ["#2D7B62", "#266D56"], caps: ["#F0F6FC", "#E4EEF8"], bush: ["#DCE9F4", "#EEF4FA"], flowers: false, fall: "snow", snowy: true },
+  spring: { grass: "#7EE046", crowns: ["#FF9EC7", "#FFD6EA", "#FFB5D6", "#9CE868", "#74D952", "#FFFFFF"], pines: ["#2D9658", "#26864E"], caps: ["#76D938", "#8AE648"], bush: ["#56CA40", "#FF9EC7"], flowers: true, fall: "petals" }
 };
 function fall3(kind) {
   const n = W.tier < 0 ? 40 : W.tier === 0 ? 90 : 220;
@@ -8963,6 +9032,7 @@ function dayApply() {
   const ph = W.phase = dayPhase(); if (ph === "day") return;
   const night = ph === "night", C = night ? { top: "#050B22", hz: "#1B2A5C", fog: "#0F1A3D", near: 38, far: 150, hemi: ["#7F94E8", "#1A2140", .42], sun: ["#8FA8FF", .34], water: .42 } : { top: "#3C4A9A", hz: "#FFB07A", fog: "#E8A585", near: 50, far: 190, hemi: ["#FFD0B0", "#5C4A66", .5], sun: ["#FFB36B", .55], water: .7 };
   if (W.sky) { W.sky.material.uniforms.top.value.set(C.top); W.sky.material.uniforms.hz.value.set(C.hz); W.sky.material.uniforms.sun = { value: night ? new THREE.Vector3(0, -1, 0) : new THREE.Vector3(.7, .1, -.3).normalize() }; }
+  if (W.sunOrb) { W.sunOrb.visible = !night; if (!night) W.sunOrb.position.set(110, 18, -48); }
   W.scene.background.set(C.fog); W.scene.fog.color.set(C.fog); W.scene.fog.near = C.near; W.scene.fog.far = C.far; W.fogFar = C.far;
   if (W.hemi) { W.hemi.color.copy(lin(C.hemi[0])); W.hemi.groundColor.copy(lin(C.hemi[1])); W.hemi.intensity = C.hemi[2]; } W.sun.color.copy(lin(C.sun[0])); W.sun.intensity = C.sun[1]; W.dayWater = C.water;
 }
@@ -9905,7 +9975,7 @@ function buildHub() {
       const gm = new THREE.CircleGeometry(1, 28).rotateX(-Math.PI / 2); [[sh, .13], [sh2, .12]].forEach(([L, op]) => W.deco.push(inst3(gm, new THREE.MeshBasicMaterial({ color: 0x07506e, transparent: true, opacity: op, depthWrite: false }), L, null, ur, false))); }
     wldFlush(); inst3(new THREE.IcosahedronGeometry(1, 0), flatMat(), rocks, null, ur, false); inst3(new THREE.ConeGeometry(1, 1, 9).rotateX(Math.PI), flatMat(), cones, null, ur, false); }
   goalHub(); W.phase = null; dayApply(); const KMA = kmAll(k), pads = [], swl = []; let spawn = null;
-  if (W.phase === "day") { const HZP = "#E9DDF8"; if (W.sky) { W.sky.material.uniforms.top.value.set("#78A6EE"); W.sky.material.uniforms.hz.value.set(HZP); } W.scene.background.set(HZP); W.scene.fog.color.set(HZP); W.scene.fog.near = 70; W.scene.fog.far = 240; W.fogFar = 240; W.water.userData.full.color.copy(lin("#2DB3CC")); W.water.userData.lite.color.copy(lin("#45C4D8")); }
+  if (W.phase === "day") { const HZP = "#9CE0FF"; if (W.sky) { W.sky.material.uniforms.top.value.set("#1B82F6"); W.sky.material.uniforms.hz.value.set(HZP); } W.scene.background.set(HZP); W.scene.fog.color.set(HZP); W.scene.fog.near = 74; W.scene.fog.far = 250; W.fogFar = 250; W.water.userData.full.color.copy(lin("#16BBE0")); W.water.userData.lite.color.copy(lin("#30CEEE")); }
   ls.forEach((l, i) => {
     const bk = BK.find(b => b.ch === 1 + Math.min(3, Math.floor(i / Math.ceil(L / 4)))), j = i - bk.i0, { px, pz } = bkPos(bk, j), done = best[`${k}-${l.n}`], games = hasGames(k, l), isNext = nl && nl.n === l.n, st = houseState(k, l, best, KMA[i]);
     const fl = bkPos(bk, j).flip, dz = fl ? pz + 4.2 : pz - 1.7; lessonHouse(px, pz, l, st, bk.ch, fl, bk.b + 1); W.houses.push({ x: px, z: pz, st });
@@ -9960,7 +10030,7 @@ function buildHub() {
   const chestOpen = store.get("chest", "") === today, ch = chest3(chX, chZ, chestOpen); box3(chX, .5, chZ, 1.3, 1, .9, null);
   W.chest = { x: chX, z: chZ, open: chestOpen, lid: ch.lid, glow: ch.glow, sg: chestOpen ? null : sprite3(signTex("СКРИНЯ", "дня", "#B07419"), chX, 2.4, chZ, 1.8, .9) };
   const er = seeded("hub-env-" + k), R0 = Math.max(gx1 - gx0, gz1 - gz0) / 2;
-  cloudSea3(icx, icz, R0 + 90, er, W.isl); clouds3(icx, icz, R0 + 40, [24, 30], er); sky3(icx, icz, R0);
+  cloudSea3(icx, icz, R0 + 90, er, W.isl); clouds3(icx, icz, R0 + 40, [24, 30], er); miniIslets3(icx, icz, R0 + 8, er); sky3(icx, icz, R0);
   secret3("back", 0, 1.0, P.z0 + 2.6); dayExtras(); butterflies3(seeded("bf-" + k), W.isl); W.killY = -40; hud3D(); secChip(); hubMapInit(best, KMA); guideInit();
 }
 function chest3(x, z, open) {
