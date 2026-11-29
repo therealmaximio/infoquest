@@ -934,6 +934,166 @@ def build_stylized_school():
             add_sphere(P, 6, 4, 0.14, (sg * fx, -3.55, fz), fsw)
     return merge_parts(P, "StylizedSchool")
 
+def build_pink_postbox():
+    """Cute stylized Japanese round pink postbox from island_sakura art (~1.72m tall, white envelope badge on front -Y)."""
+    P = []
+    # Stone octagonal plinth base
+    add_cyl(P, 8, 0.52, 0.46, 0.24, (0, 0, 0.12), "stone_light")
+    # Cylindrical glossy pink pillar body + waist trim rings
+    add_cyl(P, 12, 0.38, 0.38, 1.06, (0, 0, 0.77), "fl_pink")
+    add_cyl(P, 12, 0.43, 0.43, 0.08, (0, 0, 0.28), "pink_glow")
+    add_cyl(P, 12, 0.44, 0.44, 0.10, (0, 0, 1.32), "fl_pink")
+    # Domed top cap & round finial button
+    add_cyl(P, 12, 0.44, 0.24, 0.22, (0, 0, 1.48), "fl_pink")
+    add_sphere(P, 10, 6, 0.12, (0, 0, 1.64), "pink_glow")
+    # Dark mail slot visor & opening on front (-Y)
+    add_box(P, (0.42, 0.12, 0.10), (0, -0.37, 1.12), "eye_dark", bevel=0.015)
+    add_box(P, (0.46, 0.10, 0.06), (0, -0.39, 1.19), "pink_glow", bevel=0.01)
+    # Crisp white envelope emblem on front (-Y)
+    add_box(P, (0.44, 0.05, 0.30), (0, -0.39, 0.72), "cream", bevel=0.01)
+    add_box(P, (0.28, 0.06, 0.04), (-0.09, -0.41, 0.76), "fl_pink", rot=(0, math.radians(32), 0))
+    add_box(P, (0.28, 0.06, 0.04), (0.09, -0.41, 0.76), "fl_pink", rot=(0, math.radians(-32), 0))
+    return merge_parts(P, "PinkPostbox")
+
+def build_koi_fish():
+    """Stylized low-poly orange-and-white Koi fish (~0.82m long along +Y, swimming in Sakura pond)."""
+    P = []
+    # Tapered sleek white body segments
+    add_sphere(P, 8, 6, 0.16, (0, 0.12, 0.08), "snow", scale=(0.82, 1.75, 0.85))
+    add_cyl(P, 6, 0.11, 0.04, 0.34, (0, -0.22, 0.08), "snow", rot=(math.pi / 2, 0, 0))
+    # Vibrant orange Koi dorsal markings
+    add_sphere(P, 6, 5, 0.12, (0, 0.20, 0.12), "tent_orange", scale=(0.76, 1.1, 0.65))
+    add_sphere(P, 6, 5, 0.10, (0.02, -0.04, 0.12), "tent_orange", scale=(0.75, 0.95, 0.6))
+    # Cute dark eyes
+    for sg in (-1, 1):
+        add_sphere(P, 6, 4, 0.032, (sg * 0.095, 0.28, 0.11), "eye_dark")
+        # Fanned pectoral side fins
+        add_box(P, (0.18, 0.14, 0.025), (sg * 0.16, 0.10, 0.06), "snow", rot=(0, sg * math.radians(14), sg * math.radians(-28)), bevel=0.006)
+    # Flowing dorsal crest & forked tail fin
+    add_box(P, (0.03, 0.24, 0.12), (0, 0.02, 0.19), "tent_orange", bevel=0.006)
+    for sg in (-1, 1):
+        add_box(P, (0.12, 0.20, 0.025), (sg * 0.06, -0.44, 0.08), "tent_orange", rot=(0, 0, sg * math.radians(24)), bevel=0.006)
+    return merge_parts(P, "KoiFish")
+
+def build_desert_crystal():
+    """Dramatic glowing faceted purple crystal cluster rising from desert sandstone rocks (~3.2m tall)."""
+    P = []
+    # Warm sandstone base boulder cluster
+    for rx, ry, rz, rad in ((-0.75, 0.35, 0.32, 0.52), (0.80, -0.25, 0.28, 0.48), (0.0, -0.78, 0.24, 0.44), (0.15, 0.72, 0.26, 0.46)):
+        add_sphere(P, 6, 4, rad, (rx, ry, rz), "sand_dark", scale=(1.15, 1.0, 0.72))
+    # 6 angled hexagonal glowing purple crystal spires
+    spires = [
+        (0.0,  0.0,  1.60, 0.56, 3.15, (0.04, -0.06, 0.2), "purple_crystal"),
+        (-0.68, 0.22, 1.15, 0.38, 2.25, (0.24, -0.22, 0.6), "violet_glow"),
+        (0.66,  0.28, 1.08, 0.36, 2.10, (-0.18, 0.26, -0.4), "purple_crystal"),
+        (0.42, -0.58, 0.88, 0.32, 1.75, (-0.30, -0.18, 0.9), "violet_glow"),
+        (-0.48,-0.52, 0.78, 0.28, 1.55, (0.28, 0.24, -0.8), "purple_crystal"),
+        (0.08,  0.66, 0.72, 0.26, 1.42, (-0.26, 0.08, 0.3), "violet_glow"),
+    ]
+    for sx, sy, sz, rad, h, rot, sw in spires:
+        add_cyl(P, 6, rad, rad * 0.78, h * 0.74, (sx, sy, sz - h * 0.12), sw, rot=rot)
+        add_cyl(P, 6, rad * 0.78, 0.02, h * 0.28, (sx, sy, sz + h * 0.38), "violet_glow", rot=rot)
+    return merge_parts(P, "DesertCrystal")
+
+def build_fennec_fox():
+    """Adorable stylized low-poly desert Fennec Fox from island_desert art (~1.05m tall, huge ears & fluffy tail)."""
+    P = []
+    # Sitting warm sand-cream torso & chest fluff
+    add_sphere(P, 8, 6, 0.26, (0, 0.08, 0.28), "sand_base", scale=(0.95, 1.12, 1.18))
+    add_sphere(P, 7, 5, 0.20, (0, -0.10, 0.30), "cream", scale=(0.88, 0.72, 1.0))
+    # Front sitting legs & paws
+    for sg in (-1, 1):
+        add_cyl(P, 6, 0.065, 0.055, 0.30, (sg * 0.11, -0.14, 0.16), "sand_base")
+        add_sphere(P, 6, 4, 0.065, (sg * 0.11, -0.18, 0.05), "cream", scale=(1.0, 1.3, 0.7))
+        # Folded hind haunches
+        add_sphere(P, 6, 5, 0.15, (sg * 0.18, 0.14, 0.15), "sand_base", scale=(0.8, 1.15, 0.9))
+    # Cute oversized head & pointed snout facing -Y
+    add_sphere(P, 8, 6, 0.26, (0, -0.06, 0.62), "sand_base", scale=(1.12, 1.0, 0.95))
+    add_cyl(P, 6, 0.14, 0.05, 0.22, (0, -0.28, 0.56), "cream", rot=(math.radians(82), 0, 0))
+    add_sphere(P, 6, 4, 0.042, (0, -0.39, 0.58), "eye_dark")
+    # Big expressive dark eyes with white glint
+    for sg in (-1, 1):
+        add_sphere(P, 8, 6, 0.065, (sg * 0.13, -0.26, 0.64), "eye_dark")
+        add_sphere(P, 6, 4, 0.022, (sg * 0.11, -0.31, 0.67), "snow")
+        # Iconic HUGE Fennec Fox upright ears (sand outer + soft pink inner!)
+        add_cyl(P, 5, 0.16, 0.02, 0.56, (sg * 0.28, -0.02, 0.96), "sand_base", rot=(math.radians(-10), sg * math.radians(32), 0))
+        add_cyl(P, 5, 0.11, 0.015, 0.44, (sg * 0.27, -0.06, 0.94), "fl_pink", rot=(math.radians(-10), sg * math.radians(32), 0))
+    # Giant fluffy faceted tail curled to the side
+    add_sphere(P, 7, 5, 0.22, (-0.34, 0.24, 0.24), "sand_base", scale=(1.05, 1.15, 0.95))
+    add_sphere(P, 6, 4, 0.16, (-0.42, 0.14, 0.26), "cream")
+    return merge_parts(P, "FennecFox")
+
+def build_winter_ice_tower():
+    """Stylized glowing frost castle tower from island_winter art (~6.2m tall, ice spire & cyan doorway)."""
+    P = []
+    # Snow-covered rocky cliff plinth
+    add_cyl(P, 8, 2.55, 2.25, 0.72, (0, 0, 0.36), "stone_mid")
+    add_cyl(P, 8, 2.30, 2.18, 0.18, (0, 0, 0.78), "snow")
+    # Tapered octagonal frost-stone tower shaft
+    add_cyl(P, 8, 1.78, 1.48, 3.20, (0, 0, 2.38), "ice_trim")
+    # Decorative corner ice-stone buttresses
+    for i in range(4):
+        a = i * math.pi / 2.0 + math.pi / 4.0
+        add_box(P, (0.42, 0.42, 2.95), (math.cos(a) * 1.56, math.sin(a) * 1.56, 2.28), "snow", rot=(0, 0, a), bevel=0.04)
+    # Glowing cyan arched portal doorway on front (-Y)
+    add_box(P, (1.16, 0.32, 1.62), (0, -1.58, 1.62), "snow", bevel=0.05)
+    add_box(P, (0.86, 0.38, 1.40), (0, -1.62, 1.52), "cyan_glow", bevel=0.04)
+    # Glowing cyan lancet windows on upper story (4 sides)
+    for i in range(4):
+        a = i * math.pi / 2.0
+        add_box(P, (0.46, 0.24, 0.92), (math.sin(a) * 1.46, -math.cos(a) * 1.46, 3.18), "cyan_glow", rot=(0, 0, a), bevel=0.03)
+    # Flared battlement crown & crenellations
+    add_cyl(P, 8, 1.56, 1.88, 0.56, (0, 0, 4.18), "snow")
+    for i in range(8):
+        a = i / 8.0 * math.tau
+        add_box(P, (0.58, 0.42, 0.54), (math.cos(a) * 1.64, math.sin(a) * 1.64, 4.66), "ice_trim", rot=(0, 0, a), bevel=0.03)
+    # Flanking crystal shards at base
+    for a, r, h in ((0.6, 2.1, 1.55), (-0.7, 2.05, 1.35), (2.4, 2.15, 1.45), (-2.3, 2.0, 1.25)):
+        add_cyl(P, 6, 0.34, 0.04, h, (math.cos(a) * r, math.sin(a) * r, 0.65 + h * 0.42), "ice_crystal", rot=(math.sin(a) * 0.2, -math.cos(a) * 0.2, 0))
+    # Giant glowing central ice crystal spire atop the tower
+    add_cyl(P, 6, 0.68, 0.52, 1.42, (0, 0, 5.12), "ice_crystal")
+    add_cyl(P, 6, 0.52, 0.03, 0.72, (0, 0, 6.18), "cyan_glow")
+    return merge_parts(P, "WinterIceTower")
+
+def build_trojan_horse():
+    """Iconic stylized wooden Trojan Horse from island_antique art (~3.85m tall, rolling wheels & giant orange bow!)."""
+    P = []
+    # Rolling timber platform chassis & 4 wooden wheels with gold hubs
+    add_box(P, (1.56, 2.74, 0.22), (0, 0, 0.56), "wood_dark", bevel=0.03)
+    for sg in (-1, 1):
+        for wy in (-0.98, 0.98):
+            add_cyl(P, 12, 0.46, 0.46, 0.22, (sg * 0.88, wy, 0.46), "wood_warm", rot=(0, math.pi / 2, 0))
+            add_cyl(P, 8, 0.18, 0.18, 0.28, (sg * 0.88, wy, 0.46), "gold", rot=(0, math.pi / 2, 0))
+    # 4 sturdy faceted wooden horse legs
+    for sg in (-1, 1):
+        for ly in (-0.86, 0.86):
+            add_box(P, (0.36, 0.40, 1.36), (sg * 0.48, ly, 1.30), "wood_warm", bevel=0.03)
+            add_box(P, (0.40, 0.44, 0.22), (sg * 0.48, ly, 0.74), "wood_dark", bevel=0.02)
+    # Planked wooden horse barrel body (facing -Y)
+    add_box(P, (1.36, 2.38, 1.18), (0, 0.04, 2.28), "wood_warm", bevel=0.10)
+    add_box(P, (1.42, 2.42, 0.14), (0, 0.04, 2.02), "wood_light", bevel=0.02)
+    add_box(P, (1.42, 2.42, 0.14), (0, 0.04, 2.52), "wood_light", bevel=0.02)
+    # Sculpted upright wooden neck, proud head, snout & notched mane
+    add_box(P, (0.72, 0.86, 1.24), (0, -0.98, 3.06), "wood_warm", rot=(math.radians(18), 0, 0), bevel=0.06)
+    add_box(P, (0.64, 1.16, 0.62), (0, -1.42, 3.52), "wood_light", rot=(math.radians(-18), 0, 0), bevel=0.06)
+    # Ears & wooden eyes
+    for sg in (-1, 1):
+        add_box(P, (0.14, 0.16, 0.34), (sg * 0.22, -1.04, 3.92), "wood_warm", rot=(math.radians(-10), sg * math.radians(12), 0), bevel=0.02)
+        add_sphere(P, 6, 4, 0.07, (sg * 0.32, -1.44, 3.60), "eye_dark")
+    # Stylized notched timber mane crest along back of neck
+    for k in range(5):
+        add_box(P, (0.18, 0.24, 0.26), (0, -0.58 - k * 0.10, 2.86 + k * 0.24), "wood_dark", bevel=0.02)
+    # Faceted wooden tail at rear (+Y)
+    add_box(P, (0.28, 0.36, 0.92), (0, 1.38, 2.12), "wood_dark", rot=(math.radians(24), 0, 0), bevel=0.04)
+    # ICONIC GIANT VIBRANT ORANGE GIFT RIBBON & BOW tied around belly!
+    add_box(P, (1.50, 0.34, 1.32), (0, 0.05, 2.28), "tent_orange", bevel=0.04)
+    # Giant bow loops & flowing ribbon tails on top/sides
+    add_sphere(P, 8, 5, 0.24, (0, 0.05, 2.98), "tent_orange")
+    for sg in (-1, 1):
+        add_box(P, (0.58, 0.28, 0.44), (sg * 0.42, 0.05, 3.16), "tent_orange", rot=(0, sg * math.radians(-26), 0), bevel=0.06)
+        add_box(P, (0.22, 0.12, 0.72), (sg * 0.78, 0.14, 2.48), "tent_orange", rot=(math.radians(16), sg * math.radians(14), 0), bevel=0.02)
+    return merge_parts(P, "TrojanHorse")
+
 def transform_to_game_space(obj):
     # Apply modifiers first so Edge Split normals are baked cleanly!
     dg = bpy.context.evaluated_depsgraph_get()
@@ -1028,6 +1188,12 @@ CUSTOM_MODELS = [
     ("StylizedSchoolBus", build_stylized_school_bus),
     ("StylizedBalloon",   build_stylized_balloon),
     ("StylizedSchool",    build_stylized_school),
+    ("PinkPostbox",       build_pink_postbox),
+    ("KoiFish",           build_koi_fish),
+    ("DesertCrystal",     build_desert_crystal),
+    ("FennecFox",         build_fennec_fox),
+    ("WinterIceTower",    build_winter_ice_tower),
+    ("TrojanHorse",       build_trojan_horse),
 ]
 for name, fn in CUSTOM_MODELS:
     clear_scene()
