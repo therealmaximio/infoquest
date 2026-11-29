@@ -134,6 +134,8 @@ PAL = {
     "bus_glass":   (2, 7, (0.28, 0.74, 0.96), (0.05, 0.16, 0.28)),
     "purple_crystal":(3, 7, (0.68, 0.22, 0.98), (0.48, 0.14, 0.86)),
     "lime_bright": (4, 7, (0.48, 0.88, 0.22), (0.0, 0.0, 0.0)),
+    "teal_roof":   (5, 7, (0.14, 0.44, 0.50), (0.0, 0.0, 0.0)),
+    "olive_leaf":  (6, 7, (0.36, 0.64, 0.20), (0.0, 0.0, 0.0)),
 }
 
 def make_palette_textures():
@@ -195,7 +197,15 @@ def add_sphere(parts, segs, rings, r, pos, swatch, scale=(1, 1, 1)):
     paint_bm(bm, swatch)
     parts.append(bm)
 
-def merge_parts(parts, name):
+def add_ico(parts, subdiv, r, pos, swatch, scale=(1, 1, 1), rot=(0, 0, 0)):
+    bm = bmesh.new()
+    bmesh.ops.create_icosphere(bm, subdivisions=subdiv, radius=r)
+    m = Matrix.Translation(pos) @ Matrix.Rotation(rot[0], 4, 'X') @ Matrix.Rotation(rot[1], 4, 'Y') @ Matrix.Rotation(rot[2], 4, 'Z') @ Matrix.Diagonal((scale[0], scale[1], scale[2], 1.0))
+    bmesh.ops.transform(bm, matrix=m, verts=bm.verts)
+    paint_bm(bm, swatch)
+    parts.append(bm)
+
+def merge_parts(parts, name, flat=False):
     bm = bmesh.new()
     for p in parts:
         me = bpy.data.meshes.new("_tmp")
@@ -206,14 +216,13 @@ def merge_parts(parts, name):
     me_out = bpy.data.meshes.new(name)
     bm.to_mesh(me_out)
     bm.free()
-    # Clean smooth/flat normals
     for poly in me_out.polygons:
-        poly.use_smooth = True
+        poly.use_smooth = not flat
     obj = bpy.data.objects.new(name, me_out)
     bpy.context.scene.collection.objects.link(obj)
-    # Add weighted normal / edge split feel via auto-smooth angle equivalent in Blender 4.5 (Edge Split 38 deg)
-    es = obj.modifiers.new("es", "EDGE_SPLIT")
-    es.split_angle = math.radians(38)
+    if not flat:
+        es = obj.modifiers.new("es", "EDGE_SPLIT")
+        es.split_angle = math.radians(38)
     return obj
 
 def build_desert_lamp():
@@ -1094,6 +1103,327 @@ def build_trojan_horse():
         add_box(P, (0.22, 0.12, 0.72), (sg * 0.78, 0.14, 2.48), "tent_orange", rot=(math.radians(16), sg * math.radians(14), 0), bevel=0.02)
     return merge_parts(P, "TrojanHorse")
 
+# ---- Unified Faceted Low-Poly Trees & 4 Biome Lesson Houses (matching all 14 concept illustrations!) ----
+def build_stylized_tree_lush():
+    """Chunky faceted Nintendo/Supercell sunlit lime-green tree from island_school & mode_golf (~4.4m tall)."""
+    P = []
+    # Flared warm brown trunk + two angled stylized branches
+    add_cyl(P, 6, 0.44, 0.24, 0.45, (0, 0, 0.22), "wood_warm")
+    add_cyl(P, 6, 0.26, 0.16, 1.95, (0, 0, 1.35), "wood_warm")
+    add_cyl(P, 5, 0.12, 0.07, 0.95, (-0.36, 0.12, 2.15), "wood_warm", rot=(0.15, math.radians(-38), 0))
+    add_cyl(P, 5, 0.12, 0.07, 0.90, (0.38, -0.14, 2.25), "wood_warm", rot=(-0.15, math.radians(36), 0))
+    # 5 chunky faceted icosahedron foliage puffs catching crisp sunlit highlights!
+    add_ico(P, 1, 1.12, (0.0, 0.0, 3.15), "lime_bright", scale=(1.12, 1.12, 0.92), rot=(0.2, 0.4, 0.1))
+    add_ico(P, 1, 0.84, (-0.82, 0.22, 2.68), "leaf_bright", scale=(1.05, 1.0, 0.88), rot=(0.5, -0.3, 0.4))
+    add_ico(P, 1, 0.82, (0.84, -0.24, 2.74), "lime_bright", scale=(1.05, 1.0, 0.88), rot=(-0.3, 0.6, 0.2))
+    add_ico(P, 1, 0.76, (0.14, 0.78, 2.64), "leaf_deep", scale=(1.0, 0.96, 0.86), rot=(0.3, 0.1, 0.7))
+    add_ico(P, 1, 0.72, (-0.16, -0.74, 2.72), "lime_bright", scale=(1.0, 0.96, 0.86), rot=(-0.2, -0.5, 0.3))
+    return merge_parts(P, "StylizedTree_Lush", flat=True)
+
+def build_stylized_tree_sakura():
+    """Chunky faceted pink cherry blossom tree from island_sakura (~4.5m tall)."""
+    P = []
+    add_cyl(P, 6, 0.42, 0.24, 0.45, (0, 0, 0.22), "wood_dark")
+    add_cyl(P, 6, 0.25, 0.16, 1.95, (0.05, 0, 1.35), "wood_dark", rot=(0, math.radians(5), 0))
+    add_cyl(P, 5, 0.13, 0.07, 1.15, (-0.42, 0.14, 2.20), "wood_dark", rot=(0.12, math.radians(-42), 0))
+    add_cyl(P, 5, 0.12, 0.07, 1.05, (0.48, -0.16, 2.30), "wood_dark", rot=(-0.14, math.radians(38), 0))
+    add_ico(P, 1, 1.15, (0.06, 0.0, 3.22), "sakura_blm", scale=(1.18, 1.14, 0.84), rot=(0.1, 0.3, 0.2))
+    add_ico(P, 1, 0.88, (-0.88, 0.24, 2.74), "fl_pink", scale=(1.1, 1.02, 0.82), rot=(0.4, -0.2, 0.6))
+    add_ico(P, 1, 0.86, (0.92, -0.24, 2.82), "sakura_blm", scale=(1.1, 1.02, 0.82), rot=(-0.2, 0.5, 0.1))
+    add_ico(P, 1, 0.76, (0.12, 0.80, 2.68), "cream", scale=(1.02, 0.96, 0.80), rot=(0.3, 0.2, 0.8))
+    add_ico(P, 1, 0.74, (-0.18, -0.78, 2.78), "fl_pink", scale=(1.02, 0.96, 0.80), rot=(-0.3, -0.4, 0.4))
+    return merge_parts(P, "StylizedTree_Sakura", flat=True)
+
+def build_stylized_tree_pine_snow():
+    """Chunky faceted snow-capped pine tree from island_winter (~4.8m tall)."""
+    P = []
+    add_cyl(P, 6, 0.32, 0.20, 1.25, (0, 0, 0.62), "wood_dark")
+    # 3 tiered hexagonal pine cones topped with thick faceted snow caps!
+    for zc, r, h, rotz in ((1.75, 1.55, 1.65, 0.0), (2.78, 1.22, 1.50, 0.52), (3.72, 0.86, 1.32, 0.26)):
+        add_cyl(P, 6, r, 0.14, h, (0, 0, zc), "leaf_deep", rot=(0, 0, rotz))
+        add_cyl(P, 6, r * 0.74, 0.04, h * 0.68, (0, 0, zc + h * 0.24), "snow", rot=(0, 0, rotz))
+    return merge_parts(P, "StylizedTree_PineSnow", flat=True)
+
+def build_stylized_tree_palm():
+    """Chunky faceted curving desert palm tree from island_desert & mode_kart (~4.6m tall)."""
+    P = []
+    # 5 segmented leaning trunk blocks
+    segs = [(0.0, 0.0, 0.42, 0.30, 0.25, 0.08), (0.08, 0.0, 1.15, 0.25, 0.21, 0.14),
+            (0.22, 0.0, 1.88, 0.21, 0.18, 0.18), (0.40, 0.0, 2.58, 0.18, 0.15, 0.22),
+            (0.62, 0.0, 3.24, 0.15, 0.13, 0.24)]
+    for idx, (x, y, z, r1, r2, tilt) in enumerate(segs):
+        add_cyl(P, 6, r1, r2, 0.80, (x, y, z), "wood_light" if idx % 2 else "wood_warm", rot=(0, tilt, 0))
+    # 3 coconuts under the crown
+    tx, ty, tz = 0.76, 0.0, 3.58
+    for a in (0.4, 2.5, 4.6):
+        add_ico(P, 0, 0.17, (tx + math.cos(a) * 0.22, ty + math.sin(a) * 0.22, tz - 0.12), "wood_dark")
+    # 7 arching faceted lime palm fronds
+    for i in range(7):
+        a = i / 7.0 * math.tau + 0.2
+        sw = "lime_bright" if i % 2 == 0 else "leaf_bright"
+        for step, dist, dz, pitch, lscale in ((0, 0.58, 0.22, 0.42, 0.85), (1, 1.28, 0.02, 0.98, 0.95), (2, 1.82, -0.42, 1.48, 0.65)):
+            px, py = tx + math.cos(a) * dist, ty + math.sin(a) * dist
+            add_box(P, (0.78 * lscale, 0.42 * lscale, 0.10), (px, py, tz + dz), sw, rot=(0, pitch, a))
+    return merge_parts(P, "StylizedTree_Palm", flat=True)
+
+def build_stylized_tree_cypress():
+    """Tall sculptural faceted Mediterranean cypress from island_antique (~5.2m tall)."""
+    P = []
+    add_cyl(P, 6, 0.26, 0.18, 1.05, (0, 0, 0.52), "wood_dark")
+    add_cyl(P, 6, 0.72, 0.86, 1.45, (0, 0, 1.55), "olive_leaf")
+    add_cyl(P, 6, 0.86, 0.62, 1.65, (0, 0, 3.00), "leaf_deep", rot=(0, 0, 0.52))
+    add_cyl(P, 6, 0.62, 0.04, 1.45, (0, 0, 4.50), "olive_leaf")
+    return merge_parts(P, "StylizedTree_Cypress", flat=True)
+
+def build_stylized_house_winter():
+    """Cozy snow-capped timber log cabin from island_winter (~5.2w x 4.0d x 5.2h, front door -Y)."""
+    P = []
+    # Stone hearth foundation
+    add_box(P, (5.2, 4.2, 0.48), (0, 0, 0.24), "stone_mid", bevel=0.04)
+    # Warm timber log walls + protruding corner log ends
+    add_box(P, (4.8, 3.8, 2.75), (0, 0, 1.82), "wood_warm", bevel=0.06)
+    for sx in (-2.42, 2.42):
+        for sy in (-1.92, 1.92):
+            add_box(P, (0.38, 0.38, 2.80), (sx, sy, 1.82), "wood_dark", bevel=0.03)
+    # Gable triangle walls under roof
+    for sy in (-1.82, 1.82):
+        add_box(P, (3.2, 0.28, 1.10), (0, sy, 3.65), "wood_warm", bevel=0.03)
+    # Thick cozy sculpted white snow gable roof + eaves overhang
+    for side in (-1, 1):
+        add_box(P, (3.45, 4.65, 0.34), (side * 1.42, 0, 3.88), "wood_dark", rot=(0, side * math.radians(34), 0), bevel=0.04)
+        add_box(P, (3.52, 4.78, 0.34), (side * 1.44, 0, 4.18), "snow", rot=(0, side * math.radians(34), 0), bevel=0.07)
+    add_box(P, (0.52, 4.82, 0.32), (0, 0, 4.86), "snow", bevel=0.06)
+    # Cozy stone chimney with snow cap
+    add_box(P, (0.76, 0.76, 1.75), (1.35, 0.75, 4.45), "stone_mid", bevel=0.04)
+    add_box(P, (0.90, 0.90, 0.24), (1.35, 0.75, 5.38), "snow", bevel=0.05)
+    # Front timber entrance door (-Y) + cozy snow-topped porch awning
+    add_box(P, (1.42, 0.22, 2.28), (0, -1.90, 1.56), "wood_dark", bevel=0.03)
+    add_box(P, (1.16, 0.26, 2.08), (0, -1.92, 1.50), "amber_glow", bevel=0.02)
+    add_box(P, (1.16, 0.28, 1.05), (0, -1.94, 0.98), "wood_warm", bevel=0.01)
+    add_box(P, (2.10, 0.95, 0.22), (0, -2.26, 2.86), "snow", rot=(math.radians(16), 0, 0), bevel=0.05)
+    # Warm glowing yellow paned windows (front + sides + attic!)
+    for wx in (-1.58, 1.58):
+        add_box(P, (0.96, 0.16, 0.96), (wx, -1.90, 1.92), "wood_dark", bevel=0.02)
+        add_box(P, (0.76, 0.20, 0.76), (wx, -1.92, 1.92), "amber_glow")
+        add_box(P, (0.06, 0.24, 0.76), (wx, -1.93, 1.92), "wood_dark")
+        add_box(P, (0.76, 0.24, 0.06), (wx, -1.93, 1.92), "wood_dark")
+    add_box(P, (0.76, 0.18, 0.76), (0, -1.94, 3.68), "amber_glow", bevel=0.02)
+    return merge_parts(P, "StylizedHouse_Winter", flat=True)
+
+def build_stylized_house_sakura():
+    """Stylized Japanese townhouse from island_sakura (~5.4w x 4.2d x 5.4h, curved teal pagoda roof, front -Y)."""
+    P = []
+    # Stone terrace foundation
+    add_box(P, (5.4, 4.4, 0.46), (0, 0, 0.23), "stone_light", bevel=0.04)
+    # Crisp cream plaster lower & upper stories with warm wood timber frames
+    add_box(P, (4.9, 3.9, 2.65), (0, 0, 1.74), "cream", bevel=0.04)
+    for sx in (-2.42, 0.0, 2.42):
+        add_box(P, (0.22, 4.02, 2.68), (sx, 0, 1.74), "wood_dark")
+    add_box(P, (5.05, 4.05, 0.20), (0, 0, 3.04), "lacquer_red", bevel=0.02)
+    # Curved tiered deep-teal pagoda lower eave roof
+    add_box(P, (6.2, 5.1, 0.28), (0, 0, 3.24), "teal_roof", bevel=0.05)
+    add_box(P, (5.4, 4.3, 0.36), (0, 0, 3.52), "teal_roof", bevel=0.06)
+    # Upper pavilion lantern story
+    add_box(P, (3.4, 2.7, 1.18), (0, 0, 4.22), "cream", bevel=0.03)
+    add_box(P, (2.2, 2.82, 0.64), (0, 0, 4.22), "amber_glow")
+    # Upper upturned teal roof + golden ridge finial
+    add_box(P, (4.5, 3.7, 0.26), (0, 0, 4.90), "teal_roof", bevel=0.05)
+    add_box(P, (3.4, 2.5, 0.42), (0, 0, 5.20), "teal_roof", bevel=0.06)
+    add_box(P, (2.6, 0.24, 0.22), (0, 0, 5.48), "gold", bevel=0.03)
+    add_cyl(P, 6, 0.08, 0.03, 0.62, (0, 0, 5.84), "gold")
+    # Red lacquer doorway & warm glowing shoji windows on front (-Y)
+    add_box(P, (1.56, 0.20, 2.26), (0, -1.94, 1.56), "lacquer_red", bevel=0.02)
+    add_box(P, (1.26, 0.24, 2.02), (0, -1.96, 1.48), "wood_warm", bevel=0.01)
+    for wx in (-1.58, 1.58):
+        add_box(P, (0.98, 0.16, 1.04), (wx, -1.94, 1.88), "wood_dark", bevel=0.02)
+        add_box(P, (0.78, 0.20, 0.84), (wx, -1.96, 1.88), "amber_glow")
+    return merge_parts(P, "StylizedHouse_Sakura", flat=True)
+
+def build_stylized_house_desert():
+    """Sunny sandstone adobe bazaar house from island_desert (~5.2w x 4.2d x 5.2h, striped awning & terracotta dome, front -Y)."""
+    P = []
+    # Warm golden sandstone base & stepped adobe main mass
+    add_box(P, (5.2, 4.2, 0.42), (0, 0, 0.21), "sand_dark", bevel=0.04)
+    add_box(P, (4.9, 3.9, 3.25), (0, 0, 2.02), "school_yellow", bevel=0.10)
+    # Stepped parapet rim & rooftop terracotta dome + corner tower
+    add_box(P, (5.1, 4.1, 0.34), (0, 0, 3.74), "sand_base", bevel=0.05)
+    add_box(P, (1.85, 1.85, 1.15), (1.35, 0.65, 4.35), "school_yellow", bevel=0.06)
+    add_sphere(P, 10, 6, 1.08, (1.35, 0.65, 4.92), "terracotta", scale=(1.0, 1.0, 0.78))
+    add_sphere(P, 8, 5, 0.16, (1.35, 0.65, 5.76), "gold")
+    # Arched dark-wood doorway on front (-Y)
+    add_box(P, (1.52, 0.22, 2.38), (0, -1.94, 1.58), "sand_dark", bevel=0.04)
+    add_box(P, (1.20, 0.26, 2.12), (0, -1.96, 1.48), "wood_dark", bevel=0.03)
+    # ICONIC red-and-white striped storefront awning over front entrance (-Y)!
+    for k in range(7):
+        ax = -1.68 + k * 0.56
+        add_box(P, (0.56, 1.25, 0.14), (ax, -2.42, 2.98), "picnic_red" if k % 2 == 0 else "cream", rot=(math.radians(24), 0, 0), bevel=0.02)
+    # Flanking warm glowing hanging lanterns & arched windows
+    for sg in (-1, 1):
+        add_box(P, (0.86, 0.18, 0.96), (sg * 1.66, -1.94, 2.02), "sand_dark", bevel=0.03)
+        add_box(P, (0.66, 0.22, 0.76), (sg * 1.66, -1.96, 2.02), "amber_glow")
+        add_box(P, (0.28, 0.28, 0.38), (sg * 1.10, -2.26, 2.48), "amber_glow", bevel=0.03)
+    return merge_parts(P, "StylizedHouse_Desert", flat=True)
+
+def build_stylized_house_antique():
+    """Crisp white-marble Greek temple pavilion from island_antique (~5.4w x 4.4d x 5.2h, 4 fluted columns & terracotta roof, front -Y)."""
+    P = []
+    # 2-step ivory marble temple stylobate plinth
+    add_box(P, (5.5, 4.6, 0.26), (0, 0, 0.13), "stone_light", bevel=0.03)
+    add_box(P, (5.1, 4.2, 0.26), (0, 0, 0.39), "cream", bevel=0.03)
+    # Recessed sanctuary cella walls
+    add_box(P, (4.3, 3.1, 3.15), (0, 0.45, 2.08), "cream", bevel=0.04)
+    # 4 stately marble portico columns across front (-Y)
+    for cx in (-2.05, -0.78, 0.78, 2.05):
+        add_box(P, (0.48, 0.48, 0.16), (cx, -1.68, 0.60), "stone_light", bevel=0.02)
+        add_cyl(P, 8, 0.20, 0.18, 2.86, (cx, -1.68, 2.08), "cream")
+        add_box(P, (0.50, 0.50, 0.18), (cx, -1.68, 3.56), "stone_light", bevel=0.02)
+    # Entablature frieze & terracotta pitched gable roof with golden pediment medallion
+    add_box(P, (5.4, 4.4, 0.38), (0, 0, 3.82), "cream", bevel=0.03)
+    add_box(P, (5.5, 4.5, 0.14), (0, 0, 4.06), "gold", bevel=0.02)
+    for side in (-1, 1):
+        add_box(P, (3.25, 4.65, 0.26), (side * 1.42, 0, 4.64), "terracotta", rot=(0, side * math.radians(24), 0), bevel=0.04)
+    add_box(P, (3.6, 4.1, 0.78), (0, 0, 4.48), "cream", bevel=0.02)
+    add_cyl(P, 8, 0.38, 0.38, 0.12, (0, -2.08, 4.58), "gold", rot=(math.pi / 2, 0, 0))
+    # Royal-blue arched entrance door on cella front
+    add_box(P, (1.46, 0.18, 2.38), (0, -1.08, 1.68), "gold", bevel=0.02)
+    add_box(P, (1.22, 0.22, 2.18), (0, -1.10, 1.60), "tent_blue", bevel=0.02)
+    return merge_parts(P, "StylizedHouse_Antique", flat=True)
+
+# ---- Variant B Trees & 4 Biome Lesson Houses (for rich handcrafted variety!) ----
+def build_stylized_tree_lush_b():
+    """Tall sculptural twin-tier sunlit faceted oak (~4.9m tall)."""
+    P = []
+    add_cyl(P, 6, 0.40, 0.22, 0.48, (0, 0, 0.24), "wood_dark")
+    add_cyl(P, 6, 0.24, 0.14, 2.35, (0, 0, 1.55), "wood_warm")
+    add_cyl(P, 5, 0.11, 0.06, 0.95, (0.34, 0.16, 2.45), "wood_warm", rot=(-0.18, math.radians(34), 0))
+    add_ico(P, 1, 1.05, (0.0, 0.0, 3.85), "lime_bright", scale=(1.02, 1.02, 1.05), rot=(0.4, 0.2, 0.5))
+    add_ico(P, 1, 0.88, (-0.68, -0.32, 3.05), "olive_leaf", scale=(1.08, 1.0, 0.86), rot=(0.2, -0.5, 0.3))
+    add_ico(P, 1, 0.86, (0.72, 0.28, 3.15), "leaf_bright", scale=(1.08, 1.0, 0.86), rot=(-0.3, 0.4, 0.6))
+    add_ico(P, 1, 0.72, (0.08, -0.68, 2.95), "lime_bright", scale=(1.0, 0.95, 0.85), rot=(0.5, 0.1, 0.2))
+    return merge_parts(P, "StylizedTree_LushB", flat=True)
+
+def build_stylized_tree_sakura_b():
+    """Wide spreading faceted cherry blossom tree with blush & white clusters (~4.2m tall)."""
+    P = []
+    add_cyl(P, 6, 0.42, 0.22, 0.42, (0, 0, 0.21), "wood_dark")
+    add_cyl(P, 6, 0.24, 0.15, 1.75, (-0.06, 0, 1.22), "wood_dark", rot=(0, math.radians(-8), 0))
+    add_cyl(P, 5, 0.13, 0.07, 1.25, (0.48, 0.10, 2.02), "wood_dark", rot=(0.1, math.radians(46), 0))
+    add_ico(P, 1, 1.06, (-0.38, 0.10, 2.95), "fl_pink", scale=(1.22, 1.15, 0.78), rot=(0.2, 0.5, 0.3))
+    add_ico(P, 1, 0.96, (0.86, 0.16, 2.68), "sakura_blm", scale=(1.18, 1.10, 0.76), rot=(-0.2, 0.3, 0.7))
+    add_ico(P, 1, 0.80, (0.18, -0.78, 2.74), "cream", scale=(1.08, 1.0, 0.78), rot=(0.4, -0.3, 0.2))
+    add_ico(P, 1, 0.78, (0.20, 0.84, 2.78), "sakura_blm", scale=(1.08, 1.0, 0.78), rot=(-0.3, 0.2, 0.5))
+    return merge_parts(P, "StylizedTree_SakuraB", flat=True)
+
+def build_stylized_tree_pine_snow_b():
+    """Tall slender 4-tier alpine snow spruce (~5.3m tall)."""
+    P = []
+    add_cyl(P, 6, 0.28, 0.16, 1.35, (0, 0, 0.68), "wood_dark")
+    for zc, r, h, rotz in ((1.75, 1.28, 1.45, 0.2), (2.68, 1.06, 1.35, 0.72), (3.55, 0.82, 1.25, 0.45), (4.35, 0.58, 1.15, 0.1)):
+        add_cyl(P, 6, r, 0.10, h, (0, 0, zc), "leaf_deep", rot=(0, 0, rotz))
+        add_cyl(P, 6, r * 0.72, 0.03, h * 0.65, (0, 0, zc + h * 0.24), "snow", rot=(0, 0, rotz))
+    return merge_parts(P, "StylizedTree_PineSnowB", flat=True)
+
+def build_stylized_house_winter_b():
+    """Cozy stone-and-timber winter chalet with plaster gable, brick chimney, firewood stack & warm windows."""
+    P = []
+    add_box(P, (5.2, 4.2, 0.50), (0, 0, 0.25), "stone_mid", bevel=0.04)
+    add_box(P, (4.8, 3.8, 1.65), (0, 0, 1.30), "stone_light", bevel=0.05)
+    add_box(P, (4.9, 3.9, 1.25), (0, 0, 2.72), "cream", bevel=0.05)
+    # Dark half-timber framing beams
+    for sx in (-2.44, 0.0, 2.44):
+        add_box(P, (0.20, 4.00, 1.28), (sx, 0, 2.72), "wood_dark")
+    add_box(P, (5.00, 4.02, 0.18), (0, 0, 2.12), "wood_dark")
+    # Cozy snow-draped steep roof + side dormer window
+    for side in (-1, 1):
+        add_box(P, (3.45, 4.65, 0.32), (side * 1.40, 0, 4.18), "wood_dark", rot=(0, side * math.radians(36), 0), bevel=0.04)
+        add_box(P, (3.54, 4.80, 0.34), (side * 1.42, 0, 4.48), "snow", rot=(0, side * math.radians(36), 0), bevel=0.07)
+    add_box(P, (0.50, 4.82, 0.30), (0, 0, 5.18), "snow", bevel=0.06)
+    add_box(P, (0.74, 0.74, 1.70), (-1.45, 0.72, 4.65), "brick_warm", bevel=0.04)
+    add_box(P, (0.88, 0.88, 0.24), (-1.45, 0.72, 5.55), "snow", bevel=0.05)
+    # Warm glowing windows & timber front door (-Y)
+    add_box(P, (1.38, 0.22, 2.24), (0, -1.92, 1.54), "wood_dark", bevel=0.03)
+    add_box(P, (1.12, 0.26, 2.02), (0, -1.94, 1.46), "wood_warm", bevel=0.02)
+    add_box(P, (0.48, 0.28, 0.56), (0, -1.95, 1.88), "amber_glow")
+    for wx in (-1.52, 1.52):
+        add_box(P, (0.94, 0.16, 0.92), (wx, -1.96, 2.74), "wood_dark", bevel=0.02)
+        add_box(P, (0.74, 0.20, 0.72), (wx, -1.98, 2.74), "amber_glow")
+    # Cozy stacked firewood logs beside the door
+    for lz in (0.62, 0.84):
+        for lx in (1.35, 1.62, 1.89):
+            add_cyl(P, 6, 0.11, 0.11, 0.52, (lx, -2.08, lz), "wood_warm", rot=(math.pi / 2, 0, 0))
+    return merge_parts(P, "StylizedHouse_WinterB", flat=True)
+
+def build_stylized_house_sakura_b():
+    """Japanese veranda townhouse with curved teal hipped roof, wooden porch & hanging red lanterns."""
+    P = []
+    add_box(P, (5.4, 4.4, 0.44), (0, 0, 0.22), "stone_mid", bevel=0.04)
+    add_box(P, (4.8, 3.6, 2.85), (0, 0.25, 1.84), "cream", bevel=0.04)
+    # Front wooden veranda deck & red-lacquer porch columns (-Y)
+    add_box(P, (5.1, 1.05, 0.22), (0, -1.95, 0.46), "wood_warm", bevel=0.02)
+    for px in (-2.20, -1.05, 1.05, 2.20):
+        add_cyl(P, 8, 0.12, 0.12, 2.65, (px, -2.28, 1.86), "lacquer_red")
+    # Wide curving tiered teal gable roof
+    add_box(P, (6.1, 5.2, 0.30), (0, -0.10, 3.42), "teal_roof", bevel=0.06)
+    add_box(P, (5.2, 4.2, 0.48), (0, 0.0, 3.84), "teal_roof", bevel=0.07)
+    add_box(P, (4.1, 3.0, 0.56), (0, 0.10, 4.38), "teal_roof", bevel=0.07)
+    add_box(P, (3.4, 0.28, 0.24), (0, 0.10, 4.76), "gold", bevel=0.03)
+    # Glowing shoji sliding doors & flanking hanging red lanterns
+    add_box(P, (2.20, 0.18, 2.20), (0, -1.56, 1.56), "wood_dark", bevel=0.02)
+    add_box(P, (1.92, 0.22, 1.96), (0, -1.58, 1.52), "amber_glow")
+    add_box(P, (0.08, 0.26, 1.96), (0, -1.59, 1.52), "wood_dark")
+    for sg in (-1, 1):
+        add_sphere(P, 8, 6, 0.22, (sg * 1.62, -2.26, 2.68), "fl_coral", scale=(0.88, 0.88, 1.25))
+        add_sphere(P, 6, 4, 0.12, (sg * 1.62, -2.26, 2.68), "amber_glow")
+    return merge_parts(P, "StylizedHouse_SakuraB", flat=True)
+
+def build_stylized_house_desert_b():
+    """Golden desert sandstone house with blue-and-white striped awning, terracotta jars & parapet terrace."""
+    P = []
+    add_box(P, (5.2, 4.2, 0.42), (0, 0, 0.21), "sand_dark", bevel=0.04)
+    add_box(P, (4.9, 3.9, 3.35), (0, 0, 2.08), "sand_base", bevel=0.10)
+    # Decorative crenelated rooftop parapet blocks
+    for sx in (-2.1, -0.7, 0.7, 2.1):
+        add_box(P, (0.85, 0.36, 0.42), (sx, -1.85, 3.96), "school_yellow", bevel=0.03)
+        add_box(P, (0.85, 0.36, 0.42), (sx, 1.85, 3.96), "school_yellow", bevel=0.03)
+    # Rooftop wooden pergola trellis & turquoise dome
+    add_box(P, (2.4, 2.1, 0.92), (-1.15, 0.45, 4.20), "school_yellow", bevel=0.05)
+    add_sphere(P, 10, 6, 0.92, (-1.15, 0.45, 4.72), "water_cyan", scale=(1.0, 1.0, 0.78))
+    # Arched timber entrance door (-Y)
+    add_box(P, (1.50, 0.22, 2.34), (0, -1.94, 1.56), "sand_dark", bevel=0.04)
+    add_box(P, (1.18, 0.26, 2.08), (0, -1.96, 1.46), "wood_warm", bevel=0.03)
+    # Blue-and-white striped bazaar awning!
+    for k in range(7):
+        ax = -1.68 + k * 0.56
+        add_box(P, (0.56, 1.24, 0.14), (ax, -2.42, 2.98), "tent_blue" if k % 2 == 0 else "cream", rot=(math.radians(24), 0, 0), bevel=0.02)
+    # Warm windows & terracotta amphora jars beside doorway
+    for sg in (-1, 1):
+        add_box(P, (0.82, 0.18, 0.92), (sg * 1.68, -1.94, 2.08), "sand_dark", bevel=0.03)
+        add_box(P, (0.62, 0.22, 0.72), (sg * 1.68, -1.96, 2.08), "amber_glow")
+        add_sphere(P, 8, 6, 0.28, (sg * 1.48, -2.26, 0.68), "terracotta", scale=(0.9, 0.9, 1.25))
+    return merge_parts(P, "StylizedHouse_DesertB", flat=True)
+
+def build_stylized_house_antique_b():
+    """Ivory marble Greek villa with terracotta hipped roof, golden cornice & twin portico columns."""
+    P = []
+    add_box(P, (5.4, 4.4, 0.34), (0, 0, 0.17), "stone_light", bevel=0.03)
+    add_box(P, (4.8, 3.8, 3.25), (0, 0.15, 1.96), "cream", bevel=0.05)
+    # Warm terracotta hipped roof (2 stepped faceted tiers) + golden crown strip
+    add_box(P, (5.5, 4.5, 0.22), (0, 0.15, 3.66), "gold", bevel=0.02)
+    add_box(P, (5.4, 4.4, 0.46), (0, 0.15, 3.98), "terracotta", bevel=0.06)
+    add_box(P, (4.2, 3.2, 0.56), (0, 0.15, 4.46), "terracotta", bevel=0.07)
+    add_box(P, (2.9, 1.9, 0.42), (0, 0.15, 4.92), "roof_red", bevel=0.06)
+    # Projecting twin-column entrance portico (-Y)
+    add_box(P, (2.6, 1.1, 0.26), (0, -2.02, 0.44), "stone_light", bevel=0.02)
+    for sg in (-1, 1):
+        add_cyl(P, 8, 0.20, 0.18, 2.80, (sg * 1.05, -2.25, 1.96), "cream")
+        add_box(P, (0.46, 0.46, 0.18), (sg * 1.05, -2.25, 3.42), "gold", bevel=0.02)
+        add_box(P, (0.88, 0.18, 1.12), (sg * 1.66, -1.76, 2.08), "stone_light", bevel=0.02)
+        add_box(P, (0.68, 0.22, 0.92), (sg * 1.66, -1.78, 2.08), "bus_glass")
+    add_box(P, (2.8, 1.15, 0.26), (0, -2.05, 3.62), "cream", bevel=0.03)
+    add_box(P, (1.42, 0.20, 2.32), (0, -1.74, 1.62), "gold", bevel=0.02)
+    add_box(P, (1.18, 0.24, 2.12), (0, -1.76, 1.54), "tent_blue", bevel=0.02)
+    return merge_parts(P, "StylizedHouse_AntiqueB", flat=True)
+
 def transform_to_game_space(obj):
     # Apply modifiers first so Edge Split normals are baked cleanly!
     dg = bpy.context.evaluated_depsgraph_get()
@@ -1194,6 +1524,22 @@ CUSTOM_MODELS = [
     ("FennecFox",         build_fennec_fox),
     ("WinterIceTower",    build_winter_ice_tower),
     ("TrojanHorse",       build_trojan_horse),
+    ("StylizedTree_Lush",     build_stylized_tree_lush),
+    ("StylizedTree_Sakura",   build_stylized_tree_sakura),
+    ("StylizedTree_PineSnow", build_stylized_tree_pine_snow),
+    ("StylizedTree_Palm",     build_stylized_tree_palm),
+    ("StylizedTree_Cypress",  build_stylized_tree_cypress),
+    ("StylizedHouse_Winter",  build_stylized_house_winter),
+    ("StylizedHouse_Sakura",  build_stylized_house_sakura),
+    ("StylizedHouse_Desert",  build_stylized_house_desert),
+    ("StylizedHouse_Antique", build_stylized_house_antique),
+    ("StylizedTree_LushB",    build_stylized_tree_lush_b),
+    ("StylizedTree_SakuraB",  build_stylized_tree_sakura_b),
+    ("StylizedTree_PineSnowB",build_stylized_tree_pine_snow_b),
+    ("StylizedHouse_WinterB", build_stylized_house_winter_b),
+    ("StylizedHouse_SakuraB", build_stylized_house_sakura_b),
+    ("StylizedHouse_DesertB", build_stylized_house_desert_b),
+    ("StylizedHouse_AntiqueB",build_stylized_house_antique_b),
 ]
 for name, fn in CUSTOM_MODELS:
     clear_scene()
