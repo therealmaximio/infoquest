@@ -5507,7 +5507,7 @@ function animAvatar(a, P, dt, now) {
       }
       a.body.scale.y = 1;
     } else {
-      R(a.legL, "x", s * A); R(a.legR, "x", -s * A); R(a.legL, "z", 0); R(a.legR, "z", 0); R(a.body, "x", .13 * run + a.lean); R(a.head, "x", a.fidK === 0 ? .26 * a.fidE : -a.lean * .5); a.baseY = (a.baseY || 0) + (Math.abs(Math.cos(a.ph)) * .095 * A - (a.baseY || 0)) * k;
+      R(a.legL, "x", s * A); R(a.legR, "x", -s * A); R(a.legL, "z", 0); R(a.legR, "z", 0); R(a.body, "x", .13 * run + a.lean + Math.max(0, a.land) * .28); R(a.head, "x", (a.fidK === 0 ? .26 * a.fidE : -a.lean * .5) - Math.max(0, a.land) * .16); a.baseY = (a.baseY || 0) + (Math.abs(Math.cos(a.ph)) * .095 * A - (a.baseY || 0)) * k;
       R(a.body, "y", s * .12 * A); R(a.rig, "z", s * .05 * A * (1 - run * .5) + a.bank + (a.fidK === 2 ? .08 * a.fidE : 0)); R(a.head, "y", -s * .08 * A + (1 - mv) * Math.sin(now * .55 + sd) * .32 * (Math.sin(now * .21 + sd * 2) > 0 ? 1 : .25)); R(a.head, "z", (1 - mv) * Math.sin(now * .9 + sd) * .045);
       a.body.scale.y = 1 + (1 - mv) * Math.sin(now * 2.1 + sd) * .012;
       if (a.cheer > 0) { R(a.armL, "x", -2.9); R(a.armR, "x", -2.9); a.armL.rotation.z = -.25 + Math.sin(now * 18) * .2; a.armR.rotation.z = .25 - Math.sin(now * 18) * .2; }
@@ -5528,8 +5528,7 @@ function animAvatar(a, P, dt, now) {
     const lDip = (usedKay && a.ks && a.ks.c === "land") ? 0 : q * (1 - a.slk);
     a.rig.position.y = (a.baseY || 0) - lDip * .18 * lh - a.slk * .24;
     a.rig.rotation.x = -.95 * a.slk;
-    if (lDip > .02 && !usedKay) { a.body.rotation.x += lDip * .22; a.head.rotation.x -= lDip * .12; }
-    if (a.slk > .05) { a.legL.rotation.x = -1.25 * a.slk; a.legR.rotation.x = -1.05 * a.slk; a.armL.rotation.x = .9 * a.slk; a.armR.rotation.x = .9 * a.slk; a.head.rotation.x += .55 * a.slk; } }
+    if (a.slk > .05) { a.body.rotation.x = 0; a.legL.rotation.x = -1.25 * a.slk; a.legR.rotation.x = -1.05 * a.slk; a.armL.rotation.x = .9 * a.slk; a.armR.rotation.x = .9 * a.slk; a.head.rotation.x = .55 * a.slk; } }
   if (a.holdR !== undefined) { a.armR.rotation.x = a.holdR; a.armR.rotation.z = .07; }
   a.blink -= dt; const bl = a.blink < .11; a.eyes.forEach(e => { e.scale.y = bl ? .03 : .2; }); if (a.lids) a.lids.forEach(e => { e.visible = bl; }); if (a.blink < 0) a.blink = 1.8 + Math.random() * 3.5;
   if (a.ant) { const tg = clamp((P ? -P.vy * .028 : 0) + run * .32, -.6, .6); a.antV += ((tg - a.antA) * 90 - a.antV * 7) * dt; a.antA += a.antV * dt; a.ant.rotation.x = a.antA; }
