@@ -79,14 +79,45 @@ PAL = {
     "bronze_dark": (3, 0, (0.36, 0.24, 0.16), (0.0, 0.0, 0.0)),
     "gold":        (4, 0, (0.96, 0.78, 0.26), (0.0, 0.0, 0.0)),
     "amber_glow":  (5, 0, (1.00, 0.90, 0.56), (1.00, 0.84, 0.36)),
-    "wood_warm":   (0, 1, (0.52, 0.33, 0.19), (0.0, 0.0, 0.0)),
+    "ember_glow":  (6, 0, (1.00, 0.46, 0.14), (0.96, 0.36, 0.06)),
+    "ice_glow":    (7, 0, (0.58, 0.90, 1.00), (0.36, 0.74, 0.98)),
+    "wood_warm":   (0, 1, (0.56, 0.35, 0.20), (0.0, 0.0, 0.0)),
     "wood_dark":   (1, 1, (0.34, 0.21, 0.12), (0.0, 0.0, 0.0)),
     "iron":        (2, 1, (0.24, 0.28, 0.36), (0.0, 0.0, 0.0)),
     "snow":        (3, 1, (0.94, 0.98, 1.00), (0.0, 0.0, 0.0)),
     "ice_trim":    (4, 1, (0.72, 0.89, 0.99), (0.0, 0.0, 0.0)),
-    "stone_light": (0, 2, (0.84, 0.86, 0.90), (0.0, 0.0, 0.0)),
+    "wood_light":  (5, 1, (0.76, 0.56, 0.34), (0.0, 0.0, 0.0)),
+    "wicker":      (6, 1, (0.82, 0.64, 0.38), (0.0, 0.0, 0.0)),
+    "straw":       (7, 1, (0.93, 0.80, 0.42), (0.0, 0.0, 0.0)),
+    "stone_light": (0, 2, (0.86, 0.88, 0.91), (0.0, 0.0, 0.0)),
     "stone_mid":   (1, 2, (0.64, 0.68, 0.74), (0.0, 0.0, 0.0)),
     "stone_dark":  (2, 2, (0.42, 0.46, 0.54), (0.0, 0.0, 0.0)),
+    "terracotta":  (3, 2, (0.78, 0.39, 0.27), (0.0, 0.0, 0.0)),
+    "roof_red":    (4, 2, (0.74, 0.22, 0.18), (0.0, 0.0, 0.0)),
+    "soil":        (5, 2, (0.30, 0.20, 0.13), (0.0, 0.0, 0.0)),
+    "charcoal":    (6, 2, (0.16, 0.16, 0.20), (0.0, 0.0, 0.0)),
+    "lacquer_red": (7, 2, (0.76, 0.16, 0.18), (0.0, 0.0, 0.0)),
+    "leaf_bright": (0, 3, (0.30, 0.70, 0.30), (0.0, 0.0, 0.0)),
+    "leaf_deep":   (1, 3, (0.18, 0.50, 0.24), (0.0, 0.0, 0.0)),
+    "fl_coral":    (2, 3, (0.98, 0.38, 0.38), (0.0, 0.0, 0.0)),
+    "fl_gold":     (3, 3, (1.00, 0.82, 0.22), (0.0, 0.0, 0.0)),
+    "fl_pink":     (4, 3, (0.98, 0.54, 0.72), (0.0, 0.0, 0.0)),
+    "fl_violet":   (5, 3, (0.68, 0.56, 0.98), (0.0, 0.0, 0.0)),
+    "cream":       (6, 3, (0.97, 0.94, 0.86), (0.0, 0.0, 0.0)),
+    "sakura_blm":  (7, 3, (1.00, 0.74, 0.84), (0.0, 0.0, 0.0)),
+    "tent_orange": (0, 4, (0.92, 0.40, 0.14), (0.0, 0.0, 0.0)),
+    "tent_blue":   (1, 4, (0.18, 0.52, 0.86), (0.0, 0.0, 0.0)),
+    "tent_dark":   (2, 4, (0.18, 0.14, 0.14), (0.0, 0.0, 0.0)),
+    "picnic_red":  (3, 4, (0.86, 0.22, 0.24), (0.0, 0.0, 0.0)),
+    "duck_head":   (4, 4, (0.12, 0.52, 0.34), (0.0, 0.0, 0.0)),
+    "duck_tan":    (5, 4, (0.76, 0.62, 0.44), (0.0, 0.0, 0.0)),
+    "duck_bill":   (6, 4, (0.98, 0.58, 0.08), (0.0, 0.0, 0.0)),
+    "eye_dark":    (7, 4, (0.09, 0.10, 0.14), (0.0, 0.0, 0.0)),
+    "duck_white":  (0, 5, (0.98, 0.97, 0.92), (0.0, 0.0, 0.0)),
+    "duck_wing":   (1, 5, (0.92, 0.85, 0.64), (0.0, 0.0, 0.0)),
+    "pumpkin":     (2, 5, (0.94, 0.48, 0.12), (0.0, 0.0, 0.0)),
+    "tunic_berry": (3, 5, (0.82, 0.24, 0.44), (0.0, 0.0, 0.0)),
+    "ice_crystal": (4, 5, (0.44, 0.80, 0.99), (0.20, 0.54, 0.82)),
     "pad_tint":    (0, 7, (1.00, 1.00, 1.00), (0.0, 0.0, 0.0)),  # top row V in [0.875..1.0] for per-instance tinting!
     "pad_glow":    (1, 7, (0.96, 0.98, 1.00), (0.35, 0.35, 0.35)),
 }
@@ -265,6 +296,278 @@ def build_portal_pad():
         add_cyl(P, 6, 0.10, 0.08, 0.06, (math.cos(ang) * 1.16, math.sin(ang) * 1.16, 0.13), "gold")
     return merge_parts(P, "PortalPad")
 
+def build_flower_planter():
+    """Sculpted octagonal stone-and-terracotta planter urn with lush foliage & 3D blossoms (height ~1.22m)."""
+    P = []
+    # Tiered beveled octagonal stone pedestal
+    add_cyl(P, 8, 0.54, 0.48, 0.12, (0, 0, 0.06), "stone_dark")
+    add_cyl(P, 8, 0.44, 0.48, 0.34, (0, 0, 0.29), "stone_light")
+    add_cyl(P, 8, 0.55, 0.57, 0.11, (0, 0, 0.515), "terracotta")
+    add_cyl(P, 8, 0.52, 0.52, 0.05, (0, 0, 0.56), "stone_light")
+    # Rich dark soil mound
+    add_sphere(P, 12, 8, 0.44, (0, 0, 0.56), "soil", (1.0, 1.0, 0.36))
+    # Multi-lobed lush stylized bush crown
+    bush_pts = [
+        (0.0, 0.0, 0.84, 0.34, "leaf_bright"),
+        (-0.24, 0.16, 0.77, 0.25, "leaf_deep"),
+        (0.25, 0.14, 0.76, 0.24, "leaf_bright"),
+        (-0.20, -0.22, 0.75, 0.24, "leaf_bright"),
+        (0.22, -0.20, 0.78, 0.26, "leaf_deep"),
+        (0.0, 0.26, 0.74, 0.21, "leaf_deep"),
+        (0.0, -0.26, 0.74, 0.21, "leaf_bright"),
+    ]
+    for bx, by, bz, br, sw in bush_pts:
+        add_sphere(P, 10, 8, br, (bx, by, bz), sw, (1.08, 1.08, 0.88))
+    # 7 sculpted 3D blossoms (5 petals + gold center)
+    blooms = [
+        (0.0, 0.0, 1.15, "fl_coral", "fl_gold", 1.15),
+        (-0.26, 0.14, 1.00, "fl_gold", "terracotta", 0.95),
+        (0.26, 0.12, 0.99, "fl_pink", "fl_gold", 0.95),
+        (-0.22, -0.22, 0.96, "fl_violet", "cream", 0.90),
+        (0.23, -0.20, 1.00, "cream", "fl_gold", 0.92),
+        (0.02, 0.30, 0.92, "fl_pink", "cream", 0.85),
+        (-0.04, -0.30, 0.92, "fl_coral", "fl_gold", 0.85),
+    ]
+    for fx, fy, fz, psw, csw, sc in blooms:
+        add_sphere(P, 8, 6, 0.045 * sc, (fx, fy, fz + 0.02 * sc), csw)
+        for k in range(5):
+            a = k * 2.0 * math.pi / 5.0
+            add_sphere(P, 6, 5, 0.058 * sc, (fx + math.cos(a) * 0.072 * sc, fy + math.sin(a) * 0.072 * sc, fz), psw, (1.1, 1.1, 0.65))
+    return merge_parts(P, "FlowerPlanter")
+
+def build_bridge_arch():
+    """Grand carved stone-and-timber entrance archway with pitched tiled roof eaves & 2 hanging lanterns (span 5.2m, height ~5.85m)."""
+    P = []
+    # Two sculpted pillars at X = -2.6, +2.6 (matching archway3 colliders!)
+    for sg in (-1, 1):
+        px = sg * 2.6
+        # Stepped beveled stone plinth
+        add_box(P, (1.16, 1.16, 0.30), (px, 0, 0.15), "stone_dark", bevel=0.04)
+        add_box(P, (0.96, 0.96, 0.45), (px, 0, 0.52), "stone_mid", bevel=0.04)
+        # Main fluted light-stone pillar shaft
+        add_box(P, (0.76, 0.76, 3.35), (px, 0, 2.42), "stone_light", bevel=0.05)
+        # Gold & dark-stone ornamental collars
+        for cz in (1.15, 3.88):
+            add_box(P, (0.88, 0.88, 0.14), (px, 0, cz), "gold", bevel=0.02)
+        # Carved stone capital
+        add_box(P, (1.02, 1.02, 0.28), (px, 0, 4.24), "stone_mid", bevel=0.04)
+        add_box(P, (1.16, 1.16, 0.16), (px, 0, 4.46), "stone_light", bevel=0.03)
+        # Timber knee braces curving under main lintel
+        add_box(P, (0.20, 0.22, 0.98), (px - sg * 0.64, 0, 4.18), "wood_dark", rot=(0, sg * math.radians(45), 0), bevel=0.02)
+        # Hanging lantern bracket & glowing amber lantern inside archway
+        lx = px - sg * 0.72
+        add_cyl(P, 8, 0.028, 0.028, 0.34, (lx, 0, 4.30), "iron")
+        add_cyl(P, 6, 0.22, 0.09, 0.14, (lx, 0, 4.12), "copper")
+        add_cyl(P, 6, 0.14, 0.17, 0.34, (lx, 0, 3.88), "amber_glow")
+        add_cyl(P, 6, 0.09, 0.16, 0.10, (lx, 0, 3.66), "copper")
+        # Gold finials atop side pillar caps
+        add_sphere(P, 10, 8, 0.18, (px + sg * 0.46, 0, 4.96), "gold", (1, 1, 1.2))
+    # Main sculpted horizontal timber & stone entablature beam (span ~6.6m)
+    add_box(P, (6.50, 0.92, 0.46), (0, 0, 4.74), "wood_warm", bevel=0.04)
+    add_box(P, (6.72, 1.06, 0.16), (0, 0, 5.02), "wood_dark", bevel=0.03)
+    # Pitched cozy terracotta-red tiled roof gable over the archway
+    for side in (-1, 1):
+        add_box(P, (6.95, 0.92, 0.16), (0, side * 0.38, 5.34), "roof_red", rot=(side * math.radians(-30), 0, 0), bevel=0.03)
+    # Central stone/timber gable core & gold ridge beam
+    add_box(P, (6.40, 0.48, 0.42), (0, 0, 5.26), "cream", bevel=0.02)
+    add_cyl(P, 8, 0.12, 0.12, 7.05, (0, 0, 5.62), "gold", rot=(0, math.pi / 2, 0))
+    # Center emblem crest & end finials
+    add_sphere(P, 10, 8, 0.24, (0, 0, 5.76), "gold", (1.2, 0.9, 1.15))
+    for sg in (-1, 1):
+        add_sphere(P, 8, 6, 0.16, (sg * 3.54, 0, 5.62), "gold")
+    return merge_parts(P, "BridgeArch")
+
+def build_camp_tent(canvas_sw="tent_orange", name="CampTent_Orange"):
+    """Cozy stylized A-frame adventure tent with ridge pole, rolled flaps & warm lantern glow inside (2.4m x 2.7m x 1.85m)."""
+    P = []
+    # Ground sheet mat
+    add_box(P, (2.36, 2.66, 0.08), (0, 0, 0.04), "wood_dark", bevel=0.02)
+    # Dark cozy interior triangular core (recessed inside flaps)
+    add_box(P, (1.80, 2.24, 0.90), (0, 0.08, 0.50), "tent_dark", bevel=0.02)
+    # Warm glowing camp cushion / lantern inside open front entrance (-Y is front -> +Z in game)
+    add_box(P, (0.76, 0.90, 0.12), (0, -0.35, 0.12), "cream", bevel=0.03)
+    add_cyl(P, 8, 0.12, 0.14, 0.26, (0.0, -0.68, 0.26), "amber_glow")
+    add_cyl(P, 8, 0.16, 0.08, 0.08, (0.0, -0.68, 0.42), "copper")
+    # Two sloped A-frame canvas roof panels + decorative cream stripe bands
+    for sg in (-1, 1):
+        add_box(P, (0.14, 2.74, 2.02), (sg * 0.60, 0, 0.94), canvas_sw, rot=(0, sg * math.radians(-33), 0), bevel=0.03)
+        # Cream accent stripe near bottom of canvas
+        add_box(P, (0.16, 2.78, 0.24), (sg * 0.94, 0, 0.42), "cream", rot=(0, sg * math.radians(-33), 0), bevel=0.02)
+        # Rolled-back front entrance flaps
+        add_cyl(P, 8, 0.13, 0.13, 1.55, (sg * 0.66, -1.26, 0.80), "cream", rot=(0, sg * math.radians(-31), 0))
+        # Wooden ground stakes along sides
+        for sy in (-1.05, 0.0, 1.05):
+            add_cyl(P, 6, 0.04, 0.05, 0.34, (sg * 1.28, sy, 0.14), "wood_light", rot=(0, sg * math.radians(22), 0))
+    # Rear canvas wall
+    add_box(P, (1.88, 0.14, 1.10), (0, 1.24, 0.58), canvas_sw, bevel=0.03)
+    add_box(P, (1.16, 0.14, 0.72), (0, 1.24, 1.24), canvas_sw, bevel=0.03)
+    # Wooden ridge pole + front/rear vertical support poles with brass caps
+    add_cyl(P, 8, 0.075, 0.075, 2.98, (0, 0, 1.76), "wood_warm", rot=(math.pi / 2, 0, 0))
+    for sy in (-1.38, 1.38):
+        add_cyl(P, 8, 0.055, 0.065, 1.88, (0, sy, 0.94), "wood_warm")
+        add_sphere(P, 8, 6, 0.09, (0, sy, 1.89), "gold")
+    return merge_parts(P, name)
+
+def build_campfire_ring():
+    """Sculpted stone fire ring with glowing amber embers & crossed firewood logs (diam ~1.65m)."""
+    P = []
+    # Ash & glowing ember mound
+    add_cyl(P, 14, 0.66, 0.62, 0.08, (0, 0, 0.04), "charcoal")
+    add_sphere(P, 12, 8, 0.44, (0, 0, 0.09), "ember_glow", (1.0, 1.0, 0.32))
+    # Small glowing coal chunks
+    for k in range(6):
+        a = k * math.pi / 3.0 + 0.3
+        add_sphere(P, 6, 5, 0.11, (math.cos(a) * 0.25, math.sin(a) * 0.25, 0.14), "amber_glow" if k % 2 == 0 else "ember_glow", (1.2, 0.9, 0.7))
+    # 10 sculpted cobblestone rocks forming hearth ring
+    for k in range(10):
+        a = k * 2.0 * math.pi / 10.0
+        r = 0.72 + (0.04 if k % 2 else -0.02)
+        sw = ("stone_mid", "stone_light", "stone_dark")[k % 3]
+        add_box(P, (0.36, 0.28, 0.24 + (k % 3) * 0.03), (math.cos(a) * r, math.sin(a) * r, 0.13), sw, rot=(0, 0, a + 0.15), bevel=0.07)
+    # 5 crossed firewood logs stacked over the embers
+    for k in range(5):
+        a = k * 2.0 * math.pi / 5.0 + 0.2
+        add_cyl(P, 8, 0.085, 0.075, 0.98, (math.cos(a) * 0.18, math.sin(a) * 0.18, 0.26), "wood_dark" if k % 2 else "wood_warm", rot=(math.radians(66), 0, a + math.pi / 2))
+    return merge_parts(P, "CampFireRing")
+
+def build_picnic_set():
+    """Chunky stylized beveled timber picnic table + benches + checkered runner & wicker basket with apples (2.0m x 1.95m)."""
+    P = []
+    # Tabletop planks (3 chunky beveled boards)
+    for dy in (-0.29, 0.0, 0.29):
+        add_box(P, (1.96, 0.26, 0.09), (0, dy, 0.77), "wood_light", bevel=0.02)
+    # Two side benches
+    for sg in (-1, 1):
+        add_box(P, (1.96, 0.34, 0.08), (0, sg * 0.78, 0.45), "wood_light", bevel=0.02)
+    # Cross-beams & chunky A-frame timber legs at X = -0.68, +0.68
+    for sx in (-0.68, 0.68):
+        add_box(P, (0.11, 1.72, 0.10), (sx, 0, 0.38), "wood_dark", bevel=0.015)
+        add_box(P, (0.11, 0.86, 0.10), (sx, 0, 0.70), "wood_dark", bevel=0.015)
+        for sg in (-1, 1):
+            add_box(P, (0.11, 0.12, 0.82), (sx, sg * 0.44, 0.39), "wood_warm", rot=(sg * math.radians(-26), 0, 0), bevel=0.015)
+    # Cute folded red-and-cream table runner across center
+    add_box(P, (0.62, 0.92, 0.03), (0.06, 0, 0.825), "picnic_red", bevel=0.008)
+    for dx in (-0.18, 0.18):
+        add_box(P, (0.12, 0.93, 0.034), (0.06 + dx, 0, 0.828), "cream", bevel=0.006)
+    # Woven wicker picnic basket on left side of table
+    bx, by, bz = -0.44, 0.02, 0.82
+    add_box(P, (0.46, 0.34, 0.26), (bx, by, bz + 0.13), "wicker", bevel=0.04)
+    add_box(P, (0.50, 0.38, 0.06), (bx, by, bz + 0.27), "picnic_red", bevel=0.02)
+    add_cyl(P, 8, 0.022, 0.022, 0.36, (bx, by, bz + 0.42), "wood_dark", rot=(math.pi / 2, 0, 0))
+    for dy in (-0.17, 0.17):
+        add_cyl(P, 6, 0.022, 0.022, 0.18, (bx, by + dy, bz + 0.34), "wood_dark")
+    # Bowl + 3 bright apples on right side
+    add_cyl(P, 12, 0.14, 0.22, 0.09, (0.48, -0.05, 0.86), "cream")
+    for ax, ay, sw in ((0.44, -0.09, "fl_coral"), (0.54, -0.03, "fl_gold"), (0.45, 0.02, "fl_coral")):
+        add_sphere(P, 8, 6, 0.075, (ax, ay, 0.94), sw)
+    return merge_parts(P, "PicnicSet")
+
+def build_pond_duck(mallard=True, name="PondDuck_Mallard"):
+    """Cute smooth stylized swimming duck facing -Y in Blender (+Z in Game, length ~0.62m)."""
+    P = []
+    body_sw = "duck_tan" if mallard else "duck_white"
+    head_sw = "duck_head" if mallard else "duck_white"
+    wing_sw = "wood_warm" if mallard else "duck_wing"
+    # Plump sculpted oval floating body
+    add_sphere(P, 14, 10, 0.21, (0, 0.02, 0.16), body_sw, (0.95, 1.38, 0.78))
+    # Cute upturned tail feather tuft (+Y = back)
+    add_cyl(P, 8, 0.11, 0.02, 0.18, (0, 0.28, 0.24), wing_sw, rot=(math.radians(-58), 0, 0))
+    # Sculpted folded wings on left/right flanks
+    for sg in (-1, 1):
+        add_sphere(P, 10, 8, 0.14, (sg * 0.17, 0.05, 0.19), wing_sw, (0.45, 1.32, 0.72))
+    # Smooth neck & white collar ring (for Mallard)
+    add_cyl(P, 12, 0.095, 0.085, 0.19, (0, -0.17, 0.29), body_sw, rot=(math.radians(-14), 0, 0))
+    if mallard:
+        add_cyl(P, 12, 0.098, 0.095, 0.045, (0, -0.18, 0.33), "cream", rot=(math.radians(-14), 0, 0))
+    # Smooth rounded head
+    add_sphere(P, 14, 10, 0.135, (0, -0.20, 0.42), head_sw, (0.96, 1.06, 0.96))
+    # Cute wide rounded orange duck bill (-Y = forward)
+    add_sphere(P, 10, 8, 0.075, (0, -0.34, 0.395), "duck_bill", (0.95, 1.32, 0.46))
+    add_sphere(P, 8, 6, 0.055, (0, -0.32, 0.375), "duck_bill", (0.82, 1.05, 0.36))
+    # Glossy dark eyes + cute tiny white specular dot
+    for sg in (-1, 1):
+        add_sphere(P, 8, 6, 0.026, (sg * 0.098, -0.275, 0.445), "eye_dark")
+        add_sphere(P, 6, 5, 0.010, (sg * 0.112, -0.292, 0.456), "cream")
+    return merge_parts(P, name)
+
+def build_winter_crystal():
+    """Snow-crusted granite boulder base with 5 glowing faceted frost-crystal spires (height ~1.85m)."""
+    P = []
+    # Sculpted granite stone & snow mound base
+    add_cyl(P, 8, 0.78, 0.62, 0.34, (0, 0, 0.17), "stone_mid")
+    add_sphere(P, 10, 6, 0.56, (0.14, -0.10, 0.26), "snow", (1.2, 1.1, 0.48))
+    add_sphere(P, 10, 6, 0.44, (-0.22, 0.18, 0.24), "snow", (1.1, 1.0, 0.45))
+    # 5 faceted hexagonal glowing crystal spires
+    spires = [
+        (0.0, 0.0, 0.95, 0.22, 1.48, (0.04, -0.05, 0.2), "ice_glow"),
+        (0.30, -0.18, 0.66, 0.16, 1.02, (0.24, 0.22, 0.8), "ice_crystal"),
+        (-0.28, -0.16, 0.62, 0.15, 0.94, (0.22, -0.24, 1.4), "ice_glow"),
+        (0.14, 0.30, 0.56, 0.14, 0.84, (-0.28, 0.14, 2.1), "ice_crystal"),
+        (-0.22, 0.24, 0.48, 0.12, 0.68, (-0.26, -0.22, 2.8), "ice_trim"),
+    ]
+    for sx, sy, sz, sr, sh, rot, sw in spires:
+        add_cyl(P, 6, sr, sr * 0.72, sh * 0.72, (sx, sy, sz), sw, rot=rot)
+        # Pointed crystal tip along local axis
+        m = Matrix.Rotation(rot[0], 4, 'X') @ Matrix.Rotation(rot[1], 4, 'Y') @ Matrix.Rotation(rot[2], 4, 'Z')
+        tip_off = m @ Vector((0, 0, sh * 0.50))
+        add_cyl(P, 6, sr * 0.72, 0.01, sh * 0.30, (sx + tip_off.x, sy + tip_off.y, sz + tip_off.z), sw, rot=rot)
+    return merge_parts(P, "WinterCrystal")
+
+def build_sakura_lantern_post():
+    """Carved dark-timber Japanese garden lantern post with pagoda roof, glowing paper lantern & sakura blossoms (height ~2.35m)."""
+    P = []
+    # Stone plinth & base collar
+    add_cyl(P, 8, 0.42, 0.34, 0.24, (0, 0, 0.12), "stone_mid")
+    add_cyl(P, 8, 0.26, 0.22, 0.16, (0, 0, 0.32), "stone_light")
+    # Dark lacquer wooden post + red accent collar
+    add_box(P, (0.18, 0.18, 1.38), (0, 0, 1.06), "wood_dark", bevel=0.025)
+    add_box(P, (0.24, 0.24, 0.12), (0, 0, 1.56), "lacquer_red", bevel=0.02)
+    # Lantern platform shelf
+    add_box(P, (0.58, 0.58, 0.10), (0, 0, 1.72), "wood_dark", bevel=0.02)
+    # Warm glowing washi paper lantern box + corner lattice bars
+    add_box(P, (0.38, 0.38, 0.42), (0, 0, 1.98), "amber_glow", bevel=0.02)
+    for dx in (-0.20, 0.20):
+        for dy in (-0.20, 0.20):
+            add_box(P, (0.045, 0.045, 0.44), (dx, dy, 1.98), "wood_dark")
+    # Upturned curved red-lacquer pagoda roof cap + gold finial
+    add_cyl(P, 4, 0.56, 0.20, 0.20, (0, 0, 2.28), "lacquer_red", rot=(0, 0, math.pi / 4))
+    add_cyl(P, 4, 0.62, 0.54, 0.06, (0, 0, 2.20), "wood_dark", rot=(0, 0, math.pi / 4))
+    add_sphere(P, 8, 6, 0.09, (0, 0, 2.43), "gold", (1, 1, 1.25))
+    # Cute pink sakura blossom cluster nestled at stone base
+    for bx, by, bz, br, sw in ((0.30, -0.18, 0.24, 0.16, "sakura_blm"), (0.40, -0.06, 0.18, 0.12, "fl_pink"), (0.20, -0.28, 0.16, 0.11, "cream")):
+        add_sphere(P, 8, 6, br, (bx, by, bz), sw)
+    return merge_parts(P, "SakuraLanternPost")
+
+def build_garden_scarecrow():
+    """Charming stylized garden scarecrow with wide straw hat, berry tunic, pumpkin head & glowing lantern (height ~2.35m)."""
+    P = []
+    # Main wooden stake & crossbar arms
+    add_cyl(P, 8, 0.08, 0.07, 1.95, (0, 0, 0.98), "wood_warm")
+    add_cyl(P, 8, 0.055, 0.055, 1.72, (0, 0, 1.48), "wood_warm", rot=(0, math.pi / 2, 0))
+    # Berry-red patched tunic torso + belt
+    add_cyl(P, 10, 0.34, 0.24, 0.78, (0, 0, 1.24), "tunic_berry")
+    add_cyl(P, 10, 0.28, 0.28, 0.10, (0, 0, 1.06), "wood_dark")
+    add_box(P, (0.14, 0.14, 0.12), (0, -0.27, 1.06), "gold", bevel=0.02)
+    # Sleeves & straw cuff tufts
+    for sg in (-1, 1):
+        add_cyl(P, 8, 0.12, 0.10, 0.56, (sg * 0.44, 0, 1.48), "tunic_berry", rot=(0, math.pi / 2, 0))
+        add_cyl(P, 8, 0.11, 0.16, 0.18, (sg * 0.78, 0, 1.48), "straw", rot=(0, sg * math.pi / 2, 0))
+    # Straw collar & cheerful pumpkin head
+    add_cyl(P, 10, 0.26, 0.16, 0.16, (0, 0, 1.66), "straw")
+    add_sphere(P, 12, 10, 0.26, (0, 0, 1.92), "pumpkin", (1.08, 1.04, 0.94))
+    # Cute dark eyes & smile dots on front (-Y)
+    for sg in (-1, 1):
+        add_sphere(P, 6, 5, 0.038, (sg * 0.095, -0.24, 1.96), "eye_dark")
+    # Tilted wide-brim straw hat with red ribbon
+    add_cyl(P, 14, 0.54, 0.50, 0.06, (0.02, 0.02, 2.13), "straw", rot=(0.08, -0.10, 0))
+    add_cyl(P, 12, 0.28, 0.08, 0.38, (0.04, 0.04, 2.33), "straw", rot=(0.08, -0.10, 0))
+    add_cyl(P, 12, 0.30, 0.27, 0.07, (0.03, 0.03, 2.18), "picnic_red", rot=(0.08, -0.10, 0))
+    # Cute glowing lantern hanging from right arm
+    add_cyl(P, 6, 0.02, 0.02, 0.22, (0.72, 0, 1.34), "iron")
+    add_cyl(P, 6, 0.10, 0.12, 0.22, (0.72, 0, 1.15), "amber_glow")
+    add_cyl(P, 6, 0.14, 0.06, 0.07, (0.72, 0, 1.28), "copper")
+    return merge_parts(P, "GardenScarecrow")
+
 def transform_to_game_space(obj):
     # Apply modifiers first so Edge Split normals are baked cleanly!
     dg = bpy.context.evaluated_depsgraph_get()
@@ -336,7 +639,23 @@ bpy.data.images.remove(tfd_im)
 models_out = {}
 
 # 1. Build custom stylized models
-for name, fn in [("DesertLamp", build_desert_lamp), ("WinterLamp", build_winter_lamp), ("PortalPad", build_portal_pad)]:
+CUSTOM_MODELS = [
+    ("DesertLamp",        build_desert_lamp),
+    ("WinterLamp",        build_winter_lamp),
+    ("PortalPad",         build_portal_pad),
+    ("FlowerPlanter",     build_flower_planter),
+    ("BridgeArch",        build_bridge_arch),
+    ("CampTent_Orange",   lambda: build_camp_tent("tent_orange", "CampTent_Orange")),
+    ("CampTent_Blue",     lambda: build_camp_tent("tent_blue", "CampTent_Blue")),
+    ("CampFireRing",      build_campfire_ring),
+    ("PicnicSet",         build_picnic_set),
+    ("PondDuck_Mallard",  lambda: build_pond_duck(True, "PondDuck_Mallard")),
+    ("PondDuck_White",    lambda: build_pond_duck(False, "PondDuck_White")),
+    ("WinterCrystal",     build_winter_crystal),
+    ("SakuraLanternPost", build_sakura_lantern_post),
+    ("GardenScarecrow",   build_garden_scarecrow),
+]
+for name, fn in CUSTOM_MODELS:
     clear_scene()
     obj = fn()
     transform_to_game_space(obj)

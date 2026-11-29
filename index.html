@@ -6056,32 +6056,42 @@ const ANI_BIRD = { Penguin: 1, Crane: 1, Dove: 1, Pigeon: 1, Owl: 1 }, ANI_SPD =
 function animAnimal(o, sp, dt, now) {
   const P = o.P, mv = sp > .05 ? 1 : 0, k = Math.min(1, dt * 10), R = (q, ax, v) => { if (q) q.rotation[ax] += (v - q.rotation[ax]) * k; }; o.ga += (mv - o.ga) * Math.min(1, dt * 6);
   if (o.koi) { o.ph += dt * 7; if (P.tail) P.tail.rotation.y = Math.sin(o.ph) * .6; o.rig.rotation.y = Math.sin(o.ph) * .12; return; }
+  const cur = !!o.curious && !mv && !o.fly, cYaw = cur ? clamp(o.curYaw || 0, -.68, .68) : 0;
   if (ANI_BIRD[o.kind]) {
     o.ph += dt * (mv ? 9 + sp * 2 : 0); const s = Math.sin(o.ph), pg = o.kind === "Penguin", a = (o.kind === "Crane" ? .45 : .7) * o.ga, fly = o.fly ? 1 : 0;
     R(P.legL, "x", fly ? .9 : o.slide ? 1.2 : s * a); R(P.legR, "x", fly ? .9 : o.slide ? 1.2 : -s * a); o.rig.rotation.z = o.slide || fly ? 0 : s * o.ga * (pg ? .2 : .06);
-    const th = fly ? 1.15 + Math.sin(now * 22 + o.seed) * .75 : o.spread > 0 ? 1.15 + Math.sin(now * 5) * .2 : o.slide ? .55 : pg ? .12 + .12 * o.ga * Math.abs(s) : 0;
+    const th = fly ? 1.15 + Math.sin(now * 22 + o.seed) * .75 : o.spread > 0 ? 1.15 + Math.sin(now * 5) * .2 : o.slide ? .55 : pg ? .12 + .12 * o.ga * Math.abs(s) + (cur ? .18 + Math.sin(now * 9 + o.seed) * .1 : 0) : 0;
     if (P.wingR && P.wingL) { P.wingR.rotation.z += (th - P.wingR.rotation.z) * Math.min(1, dt * 20); P.wingL.rotation.z = -P.wingR.rotation.z; }
-    R(o.rig, "x", o.slide ? 1.3 : fly ? .25 : 0); o.rig.position.y += ((o.slide ? -o.h * o.g.scale.y * .3 / o.g.scale.y : 0) - o.rig.position.y) * k;
-    const peck = !mv && !fly && !pg && o.kind !== "Owl" && Math.sin(now * .9 + o.seed) > .5;
-    R(P.head, "x", peck ? .9 + Math.sin(now * 9 + o.seed) * .25 : mv && !o.slide ? s * .12 : o.slide ? -1.1 : 0); R(P.head, "y", o.kind === "Owl" ? Math.sin(now * .4 + o.seed) * 1.3 : mv || peck ? 0 : Math.sin(now * .7 + o.seed * 2) * .5);
+    R(o.rig, "x", o.slide ? 1.3 : fly ? .25 : 0);
+    const breath = !mv && !fly && !o.slide ? Math.sin(now * 2.4 + o.seed) * .014 : 0;
+    o.rig.position.y += (((o.slide ? -o.h * .3 : breath)) - o.rig.position.y) * k;
+    const peck = !mv && !fly && !pg && !cur && o.kind !== "Owl" && Math.sin(now * .9 + o.seed) > .5;
+    R(P.head, "x", peck ? .9 + Math.sin(now * 9 + o.seed) * .25 : mv && !o.slide ? s * .12 : o.slide ? -1.1 : cur ? -.14 : 0);
+    R(P.head, "y", o.kind === "Owl" ? Math.sin(now * .4 + o.seed) * 1.3 : cur ? cYaw : mv || peck ? 0 : Math.sin(now * .7 + o.seed * 2) * .5);
     return;
   }
   o.ph += dt * (mv ? 3 + sp * 3.2 / Math.max(.6, o.len) : 0); const s = Math.sin(o.ph), a = .5 * o.ga;
-  R(P.legFL, "x", s * a); R(P.legBR, "x", s * a); R(P.legFR, "x", -s * a); R(P.legBL, "x", -s * a); o.rig.position.y = Math.abs(Math.cos(o.ph)) * .03 * o.ga * o.len;
-  const graze = !mv && !o.happy && Math.sin(now * .35 + o.seed) > .55;
-  R(P.head, "x", mv ? Math.sin(o.ph * 2) * .05 : graze ? .7 : o.happy ? -.25 : Math.sin(now * 1.1 + o.seed) * .06); R(P.head, "y", mv || graze ? 0 : Math.sin(now * .5 + o.seed * 2) * .45);
-  if (P.head) P.head.rotation.z = o.kind === "Camel" && !mv && !graze ? Math.sin(now * 5 + o.seed) * .07 : 0;      /* верблюд жує */
-  if (P.tail) P.tail.rotation.y = Math.sin(now * (o.happy ? 16 : o.kind === "Cat" || o.kind === "Fox" || o.kind === "ArcticFox" || o.kind === "Fennec" ? 3 : 5) + o.seed) * (o.kind === "Camel" || o.kind === "Reindeer" ? .25 : o.happy ? .7 : .5);
+  R(P.legFL, "x", s * a); R(P.legBR, "x", s * a); R(P.legFR, "x", -s * a); R(P.legBL, "x", -s * a);
+  const hop = (o.happy || (cur && (o.kind === "Cat" || o.kind === "Fox" || o.kind === "Fennec" || o.kind === "ArcticFox"))) && Math.sin(now * 3.6 + o.seed) > .82 ? Math.abs(Math.sin(now * 14 + o.seed)) * .09 : 0;
+  o.rig.position.y = Math.abs(Math.cos(o.ph)) * .035 * o.ga * o.len + (!mv ? Math.sin(now * 2.2 + o.seed) * .012 * o.h + hop : 0);
+  const graze = !mv && !o.happy && !cur && Math.sin(now * .35 + o.seed) > .55;
+  R(P.head, "x", mv ? Math.sin(o.ph * 2) * .05 : graze ? .7 : (o.happy || cur) ? -.22 : Math.sin(now * 1.1 + o.seed) * .06);
+  R(P.head, "y", cur ? cYaw : mv || graze ? 0 : Math.sin(now * .5 + o.seed * 2) * .45);
+  if (P.head) P.head.rotation.z = o.kind === "Camel" && !mv && !graze ? Math.sin(now * 5 + o.seed) * .07 : cur ? Math.sin(now * 1.8 + o.seed) * .08 : 0;      /* верблюд жує; цікавість схиляє голову */
+  if (P.tail) P.tail.rotation.y = Math.sin(now * (o.happy ? 16 : cur ? 10 : o.kind === "Cat" || o.kind === "Fox" || o.kind === "ArcticFox" || o.kind === "Fennec" ? 3 : 5) + o.seed) * (o.kind === "Camel" || o.kind === "Reindeer" ? .25 : (o.happy || cur) ? .72 : .5);
   if (o.kind === "Lizard") o.rig.rotation.y = mv ? s * .25 : 0;
 }
 function animalsInit() {
   W.aniInit = 1; W.animals = W.animals || []; const D = aniData(); if (!D || W.tier < 0 || W.mode !== "hub" || !W.isl) return;
   const lite = W.tier === 0, rr = seeded("ani2-" + W.k), has = k => !!D.list[k];
   const spot = (I, m, sep) => { for (let t = 0; t < 90; t++) { const x = I.x0 + m + rr() * (I.x1 - I.x0 - 2 * m), z = I.z0 + m + rr() * (I.z1 - I.z0 - 2 * m); if (aniFree(x, z, 1.8) && !W.animals.some(q => Math.hypot(q.hx - x, q.hz - z) < sep)) return [x, z]; } return null; };
+  const putAt = (kind, s, x, z, r, ex) => { if (!has(kind) || !aniFree(x, z, 1.2)) return null; const o = aniAdd(kind, s, x, 0, z, r); if (o && ex) Object.assign(o, ex); return o; };
   const put = (i, kind, s, n, r, ex) => { const I = W.isl[i]; if (!I || !has(kind)) return; for (let j = 0; j < n; j++) { const p = spot(I, 7, 6), o = p && aniAdd(kind, s, p[0], 0, p[1], r); if (o && ex) Object.assign(o, ex); } };
   const flock = (i, kind, s, n, c0) => { const I = W.isl[i]; if (!I || !has(kind)) return; const c = c0 && aniFree(c0[0], c0[1], 2) ? c0 : spot(I, 9, 9); if (!c) return; const F = { alt: [c], k: 0, ts: -9 }; for (let j = 0; j < 3; j++) { const q = spot(I, 9, 9); if (q && Math.hypot(q[0] - c[0], q[1] - c[1]) > 9) F.alt.push(q); }
     for (let j = 0; j < n; j++) { const a = j * 2.4, d = .5 + (j % 3) * .55, o = aniAdd(kind, s, c[0] + Math.cos(a) * d, 0, c[1] + Math.sin(a) * d, .9); if (o) { o.flock = F; o.fk = 0; o.fd = [Math.cos(a) * d, Math.sin(a) * d]; } } };
-  put(0, "Cat", 1.15, 2, 5); put(0, "Dog", 1.1, 1, 6, { dog: 1 }); flock(0, "Pigeon", 1.6, lite ? 3 : 6, [-5, 31]);
+  if (!putAt("Cat", 1.18, -7.2, 24.5, 4.5)) put(0, "Cat", 1.18, 1, 5); put(0, "Cat", 1.12, 1, 5);
+  if (!putAt("Dog", 1.15, 5.2, 28.5, 6, { dog: 1 })) put(0, "Dog", 1.15, 1, 6, { dog: 1 });
+  flock(0, "Pigeon", 1.6, lite ? 3 : 6, [-5, 31]);
   put(1, "Reindeer", 1, 2, 5); put(1, "ArcticFox", 1.2, 2, 5); put(1, "Penguin", 1.5, lite ? 3 : 5, 5);
   put(2, "Crane", 1.15, 2, 4); put(2, "Fox", 1.2, 1, 5);
   if (W.koiAt) ["Koi1", "Koi2", "Koi3"].forEach((kd, j) => { if (!has(kd)) return; const o = aniAdd(kd, .5, W.koiAt[0] + .7, .46, W.koiAt[1], 0); if (o) o.koi = { r: .28 + j * .15, a: j * 2.1, v: (j % 2 ? -1 : 1) * (1 + j * .25) }; });
@@ -6100,10 +6110,14 @@ function animalsTick(dt, now) {
       if (o.fly) { o.fu += dt / o.ft; const u = Math.max(0, Math.min(1, o.fu)); o.x = o.f0[0] + (o.f1[0] - o.f0[0]) * u; o.z = o.f0[1] + (o.f1[1] - o.f0[1]) * u; o.yy = Math.sin(Math.PI * u) * o.fh; sp = 1; wander = false; if (u >= 1) { o.fly = 0; o.yy = 0; o.hx = o.x; o.hz = o.z; o.wait = 1 + Math.random() * 2; } } }
     if (o.dog) { const dp = Math.sqrt(d2), dh = Math.hypot(p.x - o.hx, p.z - o.hz); o.happy = 0;
       if (dp < 10 && dh < 18) { wander = false; o.t = null; const ex = p.x - o.x, ez = p.z - o.z; o.face = Math.atan2(ex, ez); if (dp > 2.3) { const v = Math.min(6, 1.5 + dp), nx = o.x + ex / dp * v * dt, nz = o.z + ez / dp * v * dt; if (aniFree(nx, nz, .5)) { o.x = nx; o.z = nz; sp = v; } } else o.happy = 1; } }
+    o.curious = !o.fly && !o.flock && d2 < 23;
+    if (o.curious) o.curYaw = angDiff(Math.atan2(p.x - o.x, p.z - o.z), o.g.rotation.y);
     if (wander) { const lz = o.kind === "Lizard", pg = o.kind === "Penguin"; if (o.wait > 0) { o.wait -= dt; if (o.kind === "Crane" && o.spread > 0) o.spread -= dt; }
       else if (!o.t) { const a = Math.random() * 6.28, d = lz ? .8 + Math.random() * 2.4 : 1.5 + Math.random() * o.r, tx = o.hx + Math.cos(a) * d, tz = o.hz + Math.sin(a) * d; let ok = true; for (let i = 1; i <= 5 && ok; i++) ok = aniFree(o.x + (tx - o.x) * i / 5, o.z + (tz - o.z) * i / 5, 1); if (ok) { o.t = [tx, tz]; o.slide = pg && Math.random() < .4; } else o.wait = .6; }
       else { const ex = o.t[0] - o.x, ez = o.t[1] - o.z, L = Math.hypot(ex, ez), v = o.slide ? 3.4 : ANI_SPD[o.kind] || 1; if (L < .15 || (d2 < 3 && !o.dog)) { o.t = null; o.slide = false; o.wait = lz ? 2 + Math.random() * 4 : 2 + Math.random() * 5; if (o.kind === "Crane" && Math.random() < .5) o.spread = 2.2; } else { sp = v; o.x += ex / L * v * dt; o.z += ez / L * v * dt; o.face = Math.atan2(ex, ez); } } }
-    o.g.position.set(o.x, o.y + (o.yy || 0), o.z); o.g.rotation.y += angDiff(o.face, o.g.rotation.y) * Math.min(1, dt * (o.fly ? 9 : 5)); animAnimal(o, sp, dt, now); });
+    o.g.position.set(o.x, o.y + (o.yy || 0), o.z); o.g.rotation.y += angDiff(o.face, o.g.rotation.y) * Math.min(1, dt * (o.fly ? 9 : 5));
+    if (o.sh) { const ay = o.yy || 0; o.sh.position.y = .025 - ay; o.sh.material.opacity = .24 * Math.max(.2, 1 - ay * .18); }
+    animAnimal(o, sp, dt, now); });
 }
 /* набір «Світ» (iqa_world.js): оглядові вежі в стилі островів (колізії ті самі, що в старої вежі) і скелі під островами */
 let WLD = null;
@@ -6565,11 +6579,17 @@ function bonusSide(C, rng, col) {
 let ANI = null;
 function aniLoad() { return iqaScript("iqa_animals.js", () => !!window.ANI_SRC || ANI !== null); }
 function aniData() { if (ANI === null) { try { ANI = window.ANI_SRC ? JSON.parse(window.ANI_SRC) : false; } catch (e) { ANI = false; } window.ANI_SRC = null; } return ANI || null; }
-function aniMat() { if (W.mats.aniAtlas) return W.mats.aniAtlas; const D = aniData(); if (!ANI.t) { const t = new THREE.TextureLoader().load(D.tex); t.encoding = THREE.sRGBEncoding; t.magFilter = t.minFilter = THREE.NearestFilter; t.generateMipmaps = false; ANI.t = t; } const m = M3("#FFFFFF", { name: "aniAtlas" }); m.map = ANI.t; return W.mats.aniAtlas = m; }
+function aniMat() { if (W.mats.aniAtlas) return W.mats.aniAtlas; const D = aniData(); if (!ANI.t) { const t = new THREE.TextureLoader().load(D.tex); t.encoding = THREE.sRGBEncoding; t.magFilter = t.minFilter = THREE.NearestFilter; t.generateMipmaps = false; ANI.t = t; } const m = M3("#FFFFFF", { name: "aniAtlas", shininess: 38 }); m.map = ANI.t; return W.mats.aniAtlas = m; }
+function aniShadow(len) {
+  const g = W.aniShGeo || (W.aniShGeo = new THREE.CircleGeometry(.5, 16).rotateX(-Math.PI / 2));
+  const m = new THREE.Mesh(g, new THREE.MeshBasicMaterial({ color: 0x162033, transparent: true, opacity: .24, depthWrite: false }));
+  const r = Math.max(.42, (len || 1) * .68); m.scale.set(r, 1, r * 1.18); m.position.y = .025; return m;
+}
 function makeAnimal(kind, s) {
-  const D = aniData(), A = D && D.list[kind]; if (!A) return null; const sm = ANI_BIRD[kind] || kind.slice(0, 3) === "Koi" ? 1 : 0, L = A.lod[Math.min(2, (W.tier >= 2 ? 0 : W.tier === 1 ? 1 : 2) + sm)], g = new THREE.Group(), rig = new THREE.Group(), P = {}, pv = A.piv; g.add(rig); g.scale.setScalar(s || 1);
-  L.forEach(q => { const pg = new THREE.Group(), v = pv[q.p]; pg.position.set(v[0], v[1], v[2]); const m = new THREE.Mesh(iqaDec(q.g), aniMat()); m.castShadow = true; pg.add(m); rig.add(pg); P[q.p] = pg; });
-  W.scene.add(g); return { g, rig, P, kind, len: A.len, h: A.h || 1, ph: Math.random() * 6, seed: Math.random() * 10, ga: 0, face: Math.random() * 6.28, wait: Math.random() * 3 };
+  const D = aniData(), A = D && D.list[kind]; if (!A) return null; const lv = W.tier >= 1 ? 0 : 2, L = A.lod[lv] || A.lod[0], g = new THREE.Group(), rig = new THREE.Group(), P = {}, pv = A.piv; g.add(rig); g.scale.setScalar(s || 1);
+  L.forEach(q => { const pg = new THREE.Group(), v = pv[q.p]; pg.position.set(v[0], v[1], v[2]); const m = new THREE.Mesh(iqaDec(q.g), aniMat()); m.castShadow = true; m.receiveShadow = true; pg.add(m); rig.add(pg); P[q.p] = pg; });
+  const sh = kind.slice(0, 3) !== "Koi" && kind !== "Owl" ? aniShadow(A.len) : null; if (sh) g.add(sh);
+  W.scene.add(g); return { g, rig, P, sh, kind, len: A.len, h: A.h || 1, ph: Math.random() * 6, seed: Math.random() * 10, ga: 0, face: Math.random() * 6.28, wait: Math.random() * 3 };
 }
 function animAnimal_v1(o, sp, dt, now) {
   const P = o.P, mv = sp > .05 ? 1 : 0, k = Math.min(1, dt * 10), R = (q, ax, v) => { if (q) q.rotation[ax] += (v - q.rotation[ax]) * k; };
@@ -6669,6 +6689,11 @@ function decorMat(texId, emisId) {
 function decorInst(id, x, y, z, ry = 0, s = 1) {
   const D = decorData(); if (!D || !D.m[id]) return false;
   const L = W.decorL = W.decorL || {}; (L[id] = L[id] || []).push([x, y, z, ry, s]); return true;
+}
+function decorMesh(id, s = 1) {
+  const D = decorData(), M = D && D.m[id]; if (!M) return null;
+  const lv = W.tier >= 2 ? 0 : W.tier === 1 ? 1 : 2, m = new THREE.Mesh(iqaDec(M.lod[lv] || M.lod[0]), decorMat(M.tex, M.emis));
+  m.scale.setScalar(s); m.castShadow = true; m.receiveShadow = true; return m;
 }
 function decorFlush() {
   const L = W.decorL, D = decorData(); W.decorL = null; if (!L || !D) return;
@@ -8126,8 +8151,10 @@ function look3DExtraAnim(a, P, dt, now) {
   if (a.prop) a.prop.rotation.y += dt * (P && !P.ground ? 26 : 9);
   if (a.balloon) { const sp = P ? Math.hypot(P.vx, P.vz) : 0; a.balloon.rotation.x = -Math.min(.6, sp * .07) + Math.sin(now * 1.7) * .08; a.balloon.rotation.z = Math.sin(now * 1.3) * .1; }
 }
-/* котик-робот біжить поруч по землі */
+/* котик-помічник біжить поруч по землі (HD-модель із iqa_animals.js або робо-котик) */
 function makeCat() {
+  const hd = makeAnimal("Cat", .96);
+  if (hd) { hd.g.position.copy(W.p.pos).add(new THREE.Vector3(1, 0, -1)); return { g: hd.g, cat: true, hd, t: new THREE.Vector3(), ph: 0 }; }
   const g = new THREE.Group(), part = (w, h, d, x, y, z, col, basic) => { const m = new THREE.Mesh(W.gbox, basic ? M3(col, { basic: true }) : M3(col, null, "b")); m.scale.set(w, h, d); m.position.set(x, y, z); m.castShadow = !basic; g.add(m); return m; };
   part(.42, .3, .66, 0, .32, 0, "#FFA94D"); const head = new THREE.Group(); head.position.set(0, .62, .34); g.add(head);
   const hp = (w, h, d, x, y, z, col, basic) => { const m = new THREE.Mesh(W.gbox, basic ? M3(col, { basic: true }) : M3(col, null, "b")); m.scale.set(w, h, d); m.position.set(x, y, z); head.add(m); return m; };
@@ -8144,6 +8171,7 @@ function catTick(dt, now) {
   if (d > 12) { g.position.set(tx, p.y, tz); return; }
   g.position.x += dx * k; g.position.z += dz * k; g.position.y += (p.y - g.position.y) * Math.min(1, dt * 8);
   const moving = d > .15; if (moving) g.rotation.y += angDiff(Math.atan2(dx, dz), g.rotation.y) * Math.min(1, dt * 8);
+  if (C.hd) { C.hd.happy = !moving; C.hd.curious = !moving; C.hd.curYaw = angDiff(Math.atan2(p.x - g.position.x, p.z - g.position.z), g.rotation.y); animAnimal(C.hd, moving ? Math.min(5, d * 3) : 0, dt, now); return; }
   C.ph += dt * (moving ? 14 : 2); C.legs.forEach((l, i) => { l.position.y = .1 + (moving ? Math.max(0, Math.sin(C.ph + i * Math.PI / 2)) * .08 : 0); });
   C.tail.rotation.y = Math.sin(now * 4) * .5; C.tail.rotation.x = -.5; C.head.rotation.y = Math.sin(now * 1.3) * .2;
 }
@@ -8452,6 +8480,7 @@ function bench3(x, z, alongZ, ry) {
   box3(x, .45, z, w, .9, d, null);
 }
 function planter3(x, z, cols) {
+  if (decorInst("FlowerPlanter", x, 0, z, ((x * 7 + z * 13) % 6.28), 1.05)) { box3(x, .28, z, .8, .56, .8, null, "solid"); return; }
   box3(x, .28, z, .8, .56, .8, "#C9CED6", "solid"); shp("ico", x, .78, z, .95, .6, .95, W.seas.bush[0], { lod: 1 });
   [[-.2, .1], [.22, -.12], [0, .24]].forEach(([dx, dz], i) => shp("sph", x + dx, 1.04 + i * .03, z + dz, .2, .2, .2, cols[i % cols.length], { lod: 1 }));
 }
@@ -8687,8 +8716,10 @@ function garden3(cx, cz, rng) {
       if (i === 1) shp("sph", x, .44, z, .44, .36, .44, "#F76707", L1); else if (i === 0) shp("ico", x, .48, z, .52, .44, .52, "#2F9E44", L1);
       else { shp("cyl", x, .78, z, .06, 1, .06, "#5C940D", L1); shp("cyl", x, 1.32, z, .44, .08, .44, "#FFD43B", { lod: 1, r: [1.2, 0, 0] }); shp("cyl", x, 1.33, z + .03, .2, .09, .2, "#7A4B2A", { lod: 1, r: [1.2, 0, 0] }); } } }
   // опудало
-  const ox = cx + 2.6, oz = cz - 1.6; shp("cyl", ox, 1, oz, .1, 2, .1, "#7A4B2A"); dbox(ox, 1.5, oz, 1.6, .1, .1, "#7A4B2A", L1); dbox(ox, 1.35, oz, .6, .7, .26, "#E64980", L1);
-  shp("sph", ox, 2.12, oz, .44, .44, .44, "#F3D9A4", L1); shp("cone", ox, 2.5, oz, .7, .5, .7, "#8D5A2B", L1); shp("cyl", ox, 2.28, oz, .9, .04, .9, "#8D5A2B", L1); box3(ox, 1, oz, .3, 2, .3, null);
+  const ox = cx + 2.6, oz = cz - 1.6;
+  if (decorInst("GardenScarecrow", ox, 0, oz, -.25, 1.0)) { box3(ox, 1, oz, .4, 2, .4, null); (W.lamps = W.lamps || []).push([ox + .7, 1.15, oz]); }
+  else { shp("cyl", ox, 1, oz, .1, 2, .1, "#7A4B2A"); dbox(ox, 1.5, oz, 1.6, .1, .1, "#7A4B2A", L1); dbox(ox, 1.35, oz, .6, .7, .26, "#E64980", L1);
+  shp("sph", ox, 2.12, oz, .44, .44, .44, "#F3D9A4", L1); shp("cone", ox, 2.5, oz, .7, .5, .7, "#8D5A2B", L1); shp("cyl", ox, 2.28, oz, .9, .04, .9, "#8D5A2B", L1); box3(ox, 1, oz, .3, 2, .3, null); }
   well3(cx + 2.8, cz + 2.2); secret3("garden", cx + 3.9, 1.0, cz + 2.3);
   // лійка й ящик
   dbox(cx + .9, .22, cz + 3.1, .7, .44, .5, "#C9A26B", L1); shp("cyl", cx - .3, .24, cz + 3.2, .36, .44, .36, "#2F9E8F", L1);
@@ -8705,20 +8736,26 @@ function pond3(cx, cz, rng) {
   else { [[-1.75, .4], [0, .7], [1.75, .4]].forEach(([dz, h]) => box3(cx, h / 2, cz + dz, 1.5, h, 1.75, "#A0723F", "solid", { fx: "nb" }));
   [-.72, .72].forEach(dx => { [-2.5, -.88, .88, 2.5].forEach(dz => dbox(cx + dx, 1, cz + dz, .1, Math.abs(dz) > 1 ? 1.2 : 1.6, .1, "#7A4B2A", L1)); dbox(cx + dx, 1.56, cz, .08, .08, 5.1, "#7A4B2A", L1); }); }
   xcoin("pond" + Math.round(cz), cx, 1.8, cz);
-  // качки
+  // качки (гладкі HD-качки з iqa_decor.js або запасні кубічні)
   const dg = new THREE.Group(); W.scene.add(dg); W.deco.push(dg);
-  const ducks = [0, 1].map(i => { const g = new THREE.Group(); dg.add(g); dmesh(g, null, i ? "#F8F9FA" : "#E9C46A", 0, .14, 0, .3, .22, .46); dmesh(g, null, i ? "#F8F9FA" : "#2F9E44", 0, .34, .2, .2, .2, .2); dmesh(g, null, "#F08C00", 0, .32, .34, .1, .06, .12, null, ""); return g; });
-  W.anim.push((dt, now) => { if (!dg.visible) return; ducks.forEach((g, i) => { const a = now * .45 + i * 3.1; g.position.set(cx + Math.cos(a) * 2.3 * (i ? 1 : -1), .08, cz + Math.sin(a) * 1.4); g.rotation.y = i ? -a : a + Math.PI; }); });
+  const ducks = [0, 1].map(i => { const g = new THREE.Group(); dg.add(g); const dm = decorMesh(i ? "PondDuck_White" : "PondDuck_Mallard", 1.25);
+    if (dm) g.add(dm); else { dmesh(g, null, i ? "#F8F9FA" : "#E9C46A", 0, .14, 0, .3, .22, .46); dmesh(g, null, i ? "#F8F9FA" : "#2F9E44", 0, .34, .2, .2, .2, .2); dmesh(g, null, "#F08C00", 0, .32, .34, .1, .06, .12, null, ""); } return g; });
+  W.anim.push((dt, now) => { if (!dg.visible) return; ducks.forEach((g, i) => { const a = now * .45 + i * 3.1; g.position.set(cx + Math.cos(a) * 2.3 * (i ? 1 : -1), .05 + Math.sin(now * 2.6 + i * 2) * .018, cz + Math.sin(a) * 1.4); g.rotation.y = i ? -a : a + Math.PI; g.rotation.x = Math.sin(now * 3.1 + i * 1.7) * .055; }); });
 }
 function camp3(cx, cz, rng) {
   W.noTree.push([cx, cz, 4.4]); const L1 = { lod: 1 };
-  [[-2.4, .7, "#E8590C", .5], [2.3, 1, "#1C7ED6", -.6]].forEach(([dx, dz, col, ry]) => { shp("pyr", cx + dx, .86, cz + dz, 2.4, 1.72, 2.8, col, { ry }); box3(cx + dx, .7, cz + dz, 1.5, 1.4, 1.7, null); dbox(cx + dx - Math.sin(ry) * .9, .5, cz + dz - Math.cos(ry) * .95, .6, 1, .04, "#3D2A14", { r: [0, ry, 0], fx: "", lod: 1 }); });
-  for (let i = 0; i < 7; i++) { const a = i / 7 * 6.283; shp("rock", cx + Math.cos(a) * .72, .12, cz - 1.2 + Math.sin(a) * .72, .34, .26, .34, "#868E96", { lod: 1, ry: a }); }
-  [0, 1.05, 2.1].forEach(a => shp("cyl", cx, .2, cz - 1.2, .16, 1.1, .16, "#5C3B1E", { lod: 1, r: [Math.PI / 2 - .25, a, 0] }));
+  [[-2.4, .7, "#E8590C", .5, "CampTent_Orange"], [2.3, 1, "#1C7ED6", -.6, "CampTent_Blue"]].forEach(([dx, dz, col, ry, nm]) => {
+    if (decorInst(nm, cx + dx, 0, cz + dz, ry + Math.PI, 1.0)) { box3(cx + dx, .7, cz + dz, 1.5, 1.4, 1.7, null); }
+    else { shp("pyr", cx + dx, .86, cz + dz, 2.4, 1.72, 2.8, col, { ry }); box3(cx + dx, .7, cz + dz, 1.5, 1.4, 1.7, null); dbox(cx + dx - Math.sin(ry) * .9, .5, cz + dz - Math.cos(ry) * .95, .6, 1, .04, "#3D2A14", { r: [0, ry, 0], fx: "", lod: 1 }); } });
+  if (!decorInst("CampFireRing", cx, 0, cz - 1.2, 0, 1.0)) {
+    for (let i = 0; i < 7; i++) { const a = i / 7 * 6.283; shp("rock", cx + Math.cos(a) * .72, .12, cz - 1.2 + Math.sin(a) * .72, .34, .26, .34, "#868E96", { lod: 1, ry: a }); }
+    [0, 1.05, 2.1].forEach(a => shp("cyl", cx, .2, cz - 1.2, .16, 1.1, .16, "#5C3B1E", { lod: 1, r: [Math.PI / 2 - .25, a, 0] })); }
   const fl = fxSprite(W.dotTex, "#FF922B", true, .9); fl.position.set(cx, .65, cz - 1.2); fl.scale.setScalar(1.5); W.scene.add(fl); const f2 = fxSprite(W.dotTex, "#FFE066", true, .9); f2.position.set(cx, .5, cz - 1.2); f2.scale.setScalar(.8); W.scene.add(f2); W.deco.push(fl, f2);
   W.anim.push((dt, now) => { const s = 1.35 + Math.sin(now * 11) * .16 + Math.sin(now * 17.3) * .1; fl.scale.set(s, s * 1.25, 1); fl.position.y = .62 + s * .08; f2.material.opacity = .7 + Math.sin(now * 23) * .2; });
   [[0, -3, 0], [-1.9, -1.9, 1], [1.9, -1.9, -1]].forEach(([dx, dz, t]) => { shp("cyl", cx + dx, .26, cz + dz, .5, 1.9, .5, "#8B5E3C", { r: [0, t * .8, Math.PI / 2] }); box3(cx + dx, .25, cz + dz, t ? 1.2 : 1.9, .5, t ? 1.2 : .5, null); });
-  dbox(cx + 3.3, .25, cz - 1.6, .5, .5, .5, "#C9A26B", L1); shp("cyl", cx - 3.4, .5, cz - 1.5, .1, 1, .1, "#495057", L1); dbox(cx - 3.4, 1.12, cz - 1.5, .26, .3, .26, "#FFE08A", { basic: true, fx: "", lod: 1 });
+  dbox(cx + 3.3, .25, cz - 1.6, .5, .5, .5, "#C9A26B", L1);
+  if (decorInst("WinterLamp", cx - 3.4, 0, cz - 1.5, .6, .78)) (W.lamps = W.lamps || []).push([cx - 3.4, 1.8, cz - 1.5]);
+  else { shp("cyl", cx - 3.4, .5, cz - 1.5, .1, 1, .1, "#495057", L1); dbox(cx - 3.4, 1.12, cz - 1.5, .26, .3, .26, "#FFE08A", { basic: true, fx: "", lod: 1 }); }
 }
 function stones3(cx, cz, rng) {
   W.noTree.push([cx, cz, 4.4]);
@@ -8743,6 +8780,7 @@ function tower3(cx, cz) {
 function picnic3(cx, cz, rng) {
   W.noTree.push([cx, cz, 4.2]); const L1 = { lod: 1 };
   [[-2, .2], [2.1, .9]].forEach(([dx, dz], i) => { const x = cx + dx, z = cz + dz;
+    if (decorInst("PicnicSet", x, 0, z, i ? .16 : -.12, 1.0)) { box3(x, .4, z, 1.9, .8, 2, null); return; }
     dbox(x, .76, z, 1.9, .1, .9, "#C08552"); [-.6, .6].forEach(d => { dbox(x, .46, z + d * 1.35, 1.9, .08, .36, "#C08552", L1); dbox(x + d * 1.3, .38, z, .1, .76, 1.9, "#7A4B2A", L1); });
     box3(x, .4, z, 1.9, .8, 2, null); if (i) { dbox(x - .3, .9, z, .4, .2, .3, "#C9A26B", L1); shp("sph", x + .35, .88, z + .1, .16, .16, .16, "#FA5252", L1); } else { shp("cyl", x, .86, z, .5, .1, .5, "#F8F9FA", L1); shp("sph", x, .95, z, .3, .16, .3, "#F08C00", L1); } });
   dbox(cx + .1, .04, cz - 2.2, 2.4, .04, 1.7, "#E03131", { fx: "c", cast: false }); dbox(cx - .4, .2, cz - 2.2, .5, .3, .4, "#C9A26B", L1); shp("sph", cx + .5, .16, cz - 2, .2, .2, .2, "#FFD43B", L1);
@@ -9262,9 +9300,16 @@ function lookout3(x, z, col, id, H = 7.15) { (W.lk = W.lk || {})[id] = { x, z, H
   dbox(x, H + 2.4, z, .1, 2.6, .1, "#E8ECF2"); dbox(x + .7, H + 3.2, z, 1.3, .8, .06, col, { fx: "" });
   const c = coin3(x, H + 1.3, z); c.id = "lk" + id;
 }
-/* арка-вхід на міст: колір розділу, назва острова */
+/* арка-вхід на міст: різьблена камʼяно-деревʼяна арка з ліхтариками + колір розділу */
 function archway3(x, z, alongX, col, label) {
   const o = 2.6, L1 = { lod: 1 };
+  if (decorInst("BridgeArch", x, 0, z, alongX ? Math.PI / 2 : 0, 1.0)) {
+    [-1, 1].forEach(s => { const px = alongX ? x : x + s * o, pz = alongX ? z + s * o : z; box3(px, 2.3, pz, .9, 4.6, .9, null);
+      const lx = alongX ? x : x + s * 1.88, lz = alongX ? z + s * 1.88 : z; (W.lamps = W.lamps || []).push([lx, 3.9, lz]); });
+    dbox(x, 4.76, z, alongX ? .98 : 3.2, .34, alongX ? 3.2 : .98, col, { fx: "", cast: false });
+    if (label) sprite3(signTex(label, "", col), x, 7.1, z, 3.6, 1.8);
+    return;
+  }
   [-1, 1].forEach(s => { const px = alongX ? x : x + s * o, pz = alongX ? z + s * o : z; dbox(px, 2.3, pz, .8, 4.6, .8, "#F1F3F5", { fx: "b" }); box3(px, 2.3, pz, .8, 4.6, .8, null); shp("sph", px, 4.9, pz, .5, .5, .5, col, L1); });
   dbox(x, 4.9, z, alongX ? .9 : 2 * o + 1.3, 1, alongX ? 2 * o + 1.3 : .9, col, { fx: "b" }); dbox(x, 5.55, z, alongX ? .5 : 2 * o + .8, .22, alongX ? 2 * o + .8 : .5, "#FFFFFF", L1);
   if (label) sprite3(signTex(label, "", col), x, 6.9, z, 3.6, 1.8);
@@ -9321,8 +9366,8 @@ function butterflies3(rng, areas) {
 }
 function blockProp(ch, x, z, n, D) {
   const L1 = { lod: 1 };
-  if (ch === 1) { dbox(x, .6, z, 1.2, 1.2, 1.2, mix(D.col, "#FFFFFF", .35), { fx: "b" }); dbox(x + .5, 1.5, z - .3, .8, .8, .8, mix(D.col, "#FFFFFF", .55), L1); }
-  else if (ch === 2) { shp("cyl", x, .9, z, .12, 1.8, .12, "#6D4C41", L1); dbox(x, 1.9, z, .9, .55, .6, "#F783AC", { fx: "b" }); dbox(x + .55, 2.2, z, .08, .5, .08, "#E03131", L1); }
+  if (ch === 1) { if (decorInst("WinterCrystal", x, 0, z, n * 1.4, 1.0)) box3(x, .8, z, 1.2, 1.6, 1.2, null); else { dbox(x, .6, z, 1.2, 1.2, 1.2, mix(D.col, "#FFFFFF", .35), { fx: "b" }); dbox(x + .5, 1.5, z - .3, .8, .8, .8, mix(D.col, "#FFFFFF", .55), L1); } }
+  else if (ch === 2) { if (decorInst("SakuraLanternPost", x, 0, z, n * .8, 1.0)) { box3(x, 1.1, z, .7, 2.2, .7, null); (W.lamps = W.lamps || []).push([x, 2.0, z]); } else { shp("cyl", x, .9, z, .12, 1.8, .12, "#6D4C41", L1); dbox(x, 1.9, z, .9, .55, .6, "#F783AC", { fx: "b" }); dbox(x + .55, 2.2, z, .08, .5, .08, "#E03131", L1); } }
   else if (ch === 3) { const nm = ["TFD_Urn", "TFD_Brazier", "TFD_Altar"][n % 3]; if (decorInst(nm, x, 0, z, n * 1.1, nm === "TFD_Urn" ? 1.15 : .85)) box3(x, .7, z, .9, 1.4, .9, null); else { dbox(x, .5, z, 1, 1, 1, ["#FF6B6B", "#4DABF7", "#FFD43B", "#69DB7C"][n % 4], { fx: "b" }); dbox(x, .5, z, 1.04, 1.04, .16, "#FFFFFF", L1); dbox(x, .5, z, .16, 1.04, 1.04, "#FFFFFF", L1); } }
   else if (IQA.m.A_Cypress) iqaProp("A_Cypress", x, z, .8, n);
   else { dbox(x, 2.2, z, .35, 4.4, .35, "#3B2A5E", { fx: "b" }); dbox(x, 4.6, z, 1.2, .12, .12, "#3B2A5E", L1); dbox(x, 4.75, z, .3, .3, .3, "#FF3B1F", { basic: true, fx: "", lod: 1 }); }
