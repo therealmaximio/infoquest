@@ -5286,7 +5286,7 @@ function makeAvatar(k, colOverride, skinId, look) {
     legL = rel(pv.legL, [0, 0, 0], fit); legR = rel(pv.legR, [0, 0, 0], fit); body = rel(bd, [0, 0, 0], fit);
     armL = rel(pv.armL, bd, body); armR = rel(pv.armR, bd, body); head = rel(pv.head, bd, body); if (!sk || sk.ant !== 0) ant = rel(pv.ant, pv.head, head);
     const par = { legL, legR, body, armL, armR, head, ant };
-    const lv = W.tier >= 2 ? 0 : W.tier === 1 ? 1 : 2, OD = outfitsData(), OF = look && look.o && OD && OD.outfits && OD.outfits[look.o] ? OD.outfits[look.o] : null;
+    const lv = W.tier >= 2 ? 0 : W.tier === 1 ? 1 : 2, OD = outfitsData(), OALT = look && look.o && OD && OD.alts && OD.alts[look.o], OF = OALT ? (OD.outfits[OALT.base] ? { tex: OALT.tex, parts: OD.outfits[OALT.base].parts } : null) : (look && look.o && OD && OD.outfits && OD.outfits[look.o] ? OD.outfits[look.o] : null);
     BL.forEach(q => { const P = par[q.p]; if (!P) return; if (OF && OF.parts && OF.parts[q.p]) return; const col = q.s === 1 ? (q.p === "head" ? light : c) : q.s === 2 ? dark : shoe, m = new THREE.Mesh(iqaDec(q.g), q.s ? M3(col, null, "b") : bitMat()); if (q.s) m.userData.col = col; m.castShadow = true; P.add(m); });
     if (OF && OF.parts) { const om = outfitsMat(OF.tex); Object.keys(OF.parts).forEach(pk => { const P = par[pk], arr = OF.parts[pk]; if (!P || !arr) return; const m = new THREE.Mesh(iqaDec(arr[lv] || arr[0]), om); m.castShadow = true; P.add(m); }); }
     lids = BT.lids.map(l => { const m = part(l[3], l[4], .012, l[0], l[1], l[2], "#11141C", head, true); m.visible = false; return m; });
@@ -6439,10 +6439,24 @@ function bitHat(name, head) {
   const hp = head.userData.real || head, B = bitData(), H = name && B && B.hats && B.hats[name]; if (!H || !hp.userData.bit) return false;
   const m = new THREE.Mesh(iqaDec(H[W.tier >= 2 ? 0 : W.tier === 1 ? 1 : 2]), bitMat()); m.castShadow = true; (name === "BowTie" ? hp.parent : hp).add(m); return true;
 }
-/* ---- K-OUTFIT: 7 костюмів і 5 шапок для Біта з KayKit Adventurers (iqa_outfits.js) ---- */
+/* ---- K-OUTFIT: 7 костюмів (+21 альт-розфарбовка), 5 шапок і 8 аксесуарів Біта (iqa_outfits.js + iqa_outfits_ext.js) ---- */
 let OUTFITS = null, KARTD = null;
-function outfitsLoad() { return iqaScript("iqa_outfits.js", () => !!window.OUTFITS_SRC || OUTFITS !== null); }
-function outfitsData() { if (OUTFITS === null) { try { OUTFITS = window.OUTFITS_SRC ? JSON.parse(window.OUTFITS_SRC) : false; } catch (e) { OUTFITS = false; } window.OUTFITS_SRC = null; } return OUTFITS || null; }
+function outfitsLoad() { return Promise.all([iqaScript("iqa_outfits.js", () => !!window.OUTFITS_SRC || OUTFITS !== null), iqaScript("iqa_outfits_ext.js", () => !!window.OUTFITS_EXT_SRC || !!(OUTFITS && OUTFITS._ext))]); }
+function outfitsData() {
+  if (OUTFITS === null) { try { OUTFITS = window.OUTFITS_SRC ? JSON.parse(window.OUTFITS_SRC) : false; } catch (e) { OUTFITS = false; } window.OUTFITS_SRC = null; }
+  if (OUTFITS && !OUTFITS._ext && window.OUTFITS_EXT_SRC) {
+    try {
+      const E = JSON.parse(window.OUTFITS_EXT_SRC);
+      Object.assign(OUTFITS.tex, E.tex || {});
+      Object.assign(OUTFITS.texS, E.texS || {});
+      OUTFITS.alts = E.alts || {};
+      OUTFITS.props = E.props || {};
+      OUTFITS._ext = true;
+    } catch (e) {}
+    window.OUTFITS_EXT_SRC = null;
+  }
+  return OUTFITS || null;
+}
 function outfitsMat(texId) {
   const key = "outfit|" + texId + "|" + (W.tier <= 0 ? "s" : "h"); if (W.mats[key]) return W.mats[key];
   const D = outfitsData(); if (!D) return M3("#FFFFFF");
@@ -6456,6 +6470,12 @@ function outfitsHat(name, head, a) {
   const hp = head.userData.real || head, D = outfitsData(), H = name && D && D.hats && D.hats[name]; if (!H || !hp.userData.bit) return false;
   if (a && a.ant) a.ant.visible = !H.hideAnt;
   const lv = W.tier >= 2 ? 0 : W.tier === 1 ? 1 : 2, m = new THREE.Mesh(iqaDec(H.lod[lv] || H.lod[0]), outfitsMat(H.tex)); m.castShadow = true; hp.add(m); return true;
+}
+function outfitsProp(id, a) {
+  const D = outfitsData(), P = id && D && D.props && D.props[id]; if (!P || !a) return false;
+  const par = P.attach === "armR" ? a.armR : P.attach === "armL" ? a.armL : a.body; if (!par) return false;
+  const lv = W.tier >= 2 ? 0 : W.tier === 1 ? 1 : 2, m = new THREE.Mesh(iqaDec(P.lod[lv] || P.lod[0]), outfitsMat(P.tex));
+  m.position.set(P.pos[0], P.pos[1], P.pos[2]); m.rotation.set(P.rot[0], P.rot[1], P.rot[2]); m.castShadow = true; par.add(m); return true;
 }
 function kartLoad() { return iqaScript("iqa_kart.js", () => !!window.KART_SRC || KARTD !== null); }
 function kartData() { if (KARTD === null) { try { KARTD = window.KART_SRC ? JSON.parse(window.KART_SRC) : false; } catch (e) { KARTD = false; } window.KART_SRC = null; } return KARTD || null; }
@@ -7810,8 +7830,16 @@ function look3DAnim(a, P, dt, now) {
   { id: "h:ushanka", n: "Шапка-вушанка", mis: "m3" }, { id: "h:cyber", n: "Кібер-окуляри", mis: "m8" }, { id: "h:astro", n: "Шолом космонавта", mis: "m11" }, { id: "h:king", n: "Королівська корона", mis: "m12" },
   { id: "t:bubbles", n: "Бульбашки", p: 45 }, { id: "t:pixels", n: "Пікселі", p: 55 }, { id: "t:stars", n: "Зорепад", mis: "m4" }, { id: "t:confetti", n: "Конфеті", mis: "m9" },
   { id: "a:balloon", n: "Повітряна кулька", p: 60 }, { id: "a:guitar", n: "Гітара", p: 100 }, { id: "a:cat", n: "Котик-робот", p: 180 }, { id: "a:backpack", n: "Шкільний рюкзак", mis: "m1" },
-  { id: "o:", n: "Стандартний Біт", p: 0 }, { id: "o:knight", n: "Костюм лицаря", p: 0 }, { id: "o:mage", n: "Костюм мага", p: 0 }, { id: "o:barbarian", n: "Костюм варвара", p: 0 },
-  { id: "o:rogue", n: "Костюм розбійника", p: 0 }, { id: "o:ranger", n: "Костюм слідопита", p: 0 }, { id: "o:druid", n: "Костюм друїда", p: 0 }, { id: "o:engineer", n: "Костюм інженера", p: 0 },
+  { id: "a:wrench", n: "Ключ інженера", p: 0 }, { id: "a:spellbook", n: "Книга заклять", p: 0 }, { id: "a:wand", n: "Чарівна паличка", p: 0 }, { id: "a:staff", n: "Посох друїда", p: 0 },
+  { id: "a:shield", n: "Щит лицаря", p: 0 }, { id: "a:sword", n: "Меч лицаря", p: 0 }, { id: "a:quiver", n: "Сагайдак слідопита", p: 0 }, { id: "a:potion", n: "Еліксир знань", p: 0 },
+  { id: "o:", n: "Стандартний Біт", p: 0 },
+  { id: "o:knight", n: "Костюм лицаря", p: 0 }, { id: "o:knight_a", n: "Лицар · Стиль A", p: 0 }, { id: "o:knight_b", n: "Лицар · Стиль B", p: 0 }, { id: "o:knight_c", n: "Лицар · Стиль C", p: 0 },
+  { id: "o:mage", n: "Костюм мага", p: 0 }, { id: "o:mage_a", n: "Маг · Стиль A", p: 0 }, { id: "o:mage_b", n: "Маг · Стиль B", p: 0 }, { id: "o:mage_c", n: "Маг · Стиль C", p: 0 },
+  { id: "o:barbarian", n: "Костюм варвара", p: 0 }, { id: "o:barbarian_a", n: "Варвар · Стиль A", p: 0 }, { id: "o:barbarian_b", n: "Варвар · Стиль B", p: 0 }, { id: "o:barbarian_c", n: "Варвар · Стиль C", p: 0 },
+  { id: "o:rogue", n: "Костюм розбійника", p: 0 }, { id: "o:rogue_a", n: "Розбійник · Стиль A", p: 0 }, { id: "o:rogue_b", n: "Розбійник · Стиль B", p: 0 }, { id: "o:rogue_c", n: "Розбійник · Стиль C", p: 0 },
+  { id: "o:ranger", n: "Костюм слідопита", p: 0 }, { id: "o:ranger_a", n: "Слідопит · Стиль A", p: 0 }, { id: "o:ranger_b", n: "Слідопит · Стиль B", p: 0 }, { id: "o:ranger_c", n: "Слідопит · Стиль C", p: 0 },
+  { id: "o:druid", n: "Костюм друїда", p: 0 }, { id: "o:druid_a", n: "Друїд · Стиль A", p: 0 }, { id: "o:druid_b", n: "Друїд · Стиль B", p: 0 }, { id: "o:druid_c", n: "Друїд · Стиль C", p: 0 },
+  { id: "o:engineer", n: "Костюм інженера", p: 0 }, { id: "o:engineer_a", n: "Інженер · Стиль A", p: 0 }, { id: "o:engineer_b", n: "Інженер · Стиль B", p: 0 }, { id: "o:engineer_c", n: "Інженер · Стиль C", p: 0 },
   { id: "h:knight_helm", n: "Шолом лицаря", p: 0 }, { id: "h:mage_hat", n: "Капелюх мага", p: 0 }, { id: "h:bear_hat", n: "Ведмежа шапка", p: 0 }, { id: "h:rogue_mask", n: "Маска розбійника", p: 0 }, { id: "h:eng_goggles", n: "Окуляри інженера", p: 0 }
 ].forEach(it => { it.cat = it.id[0]; if (it.p == null) it.p = 0; SHOP3.push(it); });
 SHOP_CAT.h = "Шапки й окуляри";
@@ -7841,8 +7869,17 @@ Object.assign(SHOP_IC, {
   pixels: svgI('<rect x="4" y="4" width="5" height="5"/><rect x="15" y="6" width="4" height="4"/><rect x="9" y="14" width="6" height="6"/>'), stars: IC.gfx,
   confetti: svgI('<path d="M4 20l5-14 9 9z"/><path d="M14 4l1 2M19 7l2-1M18 3l-1 2"/>'), balloon: svgI('<ellipse cx="12" cy="9" rx="6" ry="7"/><path d="M12 16l-1 2h2zM12 18c0 2-2 2-2 4"/>'),
   guitar: svgI('<circle cx="8" cy="16" r="5"/><path d="M11 13l8-8M17 3l4 4"/>'), cat: svgI('<path d="M5 9l-1-5 4 3h8l4-3-1 5v6a5 5 0 0 1-5 5H10a5 5 0 0 1-5-5z"/><path d="M9 13h.5M14.5 13h.5"/>'),
-  backpack: svgI('<rect x="5" y="7" width="14" height="14" rx="3"/><path d="M9 7V5a3 3 0 0 1 6 0v2M8 14h8"/>')
+  backpack: svgI('<rect x="5" y="7" width="14" height="14" rx="3"/><path d="M9 7V5a3 3 0 0 1 6 0v2M8 14h8"/>'),
+  wrench: svgI('<path d="M14.7 6.3a4 4 0 0 0-5.4 5.4L4 17l3 3 5.3-5.3a4 4 0 0 0 5.4-5.4l-2.2 2.2-3-3 2.2-2.2z"/>'),
+  spellbook: svgI('<path d="M4 19V6a2 2 0 0 1 2-2h5v16H6a2 2 0 0 1-2-1zm16 0V6a2 2 0 0 0-2-2h-5v16h5a2 2 0 0 0 2-1z"/>'),
+  wand: svgI('<path d="M5 19L16 8M15 4v3M19 8h3M18 5l2-2"/>'),
+  staff: svgI('<path d="M12 21V6M12 6a3 3 0 1 0-3-3c0 2 3 3 3 3zm0 4c3 0 5-2 5-4"/>'),
+  shield: svgI('<path d="M12 3l7 3v6c0 4.5-3 7.5-7 9-4-1.5-7-4.5-7-9V6l7-3z"/>'),
+  sword: svgI('<path d="M5 19l4-4m-2-2l9-9h3v3l-9 9m-4-4l4 4"/>'),
+  quiver: svgI('<path d="M7 20l4-12 6 2-4 12zM13 6l2-3M16 7l2-3"/>'),
+  potion: svgI('<path d="M9 3h6M10 3v5l-5 8a3 3 0 0 0 2.6 4.5h8.8A3 3 0 0 0 19 16l-5-8V3"/>')
 });
+["knight", "mage", "barbarian", "rogue", "ranger", "druid", "engineer"].forEach(b => ["a", "b", "c"].forEach(v => { SHOP_IC[b + "_" + v] = SHOP_IC[b]; }));
 /* шапка на голові (замість наряду з гардероба) */
 function hat3D(a, id, head) {
   const add = (geo, col, x, y, z, opts, rx = 0, ry = 0, rz = 0) => { const m = new THREE.Mesh(geo, M3(col, opts)); m.position.set(x, y, z); m.rotation.set(rx, ry, rz); m.castShadow = true; head.add(m); return m; };
@@ -7873,6 +7910,7 @@ function look3DExtra(a, L, body, head) {
     if (L.c === "chroma") a.chroma = [...mats.values()];
   }
   if (L.h) hat3D(a, L.h, head);
+  if (L.a && outfitsProp(L.a, a)) return;
   const add = (geo, col, x, y, z, parent, opts) => { const m = new THREE.Mesh(geo, M3(col, opts, "b")); m.position.set(x, y, z); m.castShadow = true; parent.add(m); return m; };
   if (L.a === "backpack") { const bp = add(new THREE.BoxGeometry(.66, .66, .3), "#1C7ED6", 0, .36, -.5, body); add(new THREE.BoxGeometry(.5, .26, .06), "#1864AB", 0, .26, -.67, body); add(new THREE.BoxGeometry(.7, .14, .32), "#FFD43B", 0, .7, -.5, body); void bp; }
   if (L.a === "guitar") { const g = new THREE.Group(); g.position.set(0, .4, -.5); g.rotation.z = .6; body.add(g); add(new THREE.CylinderGeometry(.32, .32, .14, 16), "#C2410C", 0, -.18, 0, g).rotation.x = Math.PI / 2; add(new THREE.CylinderGeometry(.24, .24, .14, 16), "#C2410C", 0, .18, 0, g).rotation.x = Math.PI / 2; add(new THREE.BoxGeometry(.1, .9, .06), "#5C3B1E", 0, .72, 0, g); add(new THREE.BoxGeometry(.18, .18, .07), "#2B2F36", 0, 1.2, 0, g); }
