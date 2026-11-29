@@ -5987,15 +5987,15 @@ function wxTick(dt, now) {
     for (let i = 0; i < n; i++) ps.push({ x: P.x + (Math.random() - .5) * 40, y: P.y - 1 + Math.random() * 12, z: P.z + (Math.random() - .5) * 40, s: .6 + Math.random() * .8, ph: Math.random() * 6.28, v: .6 + Math.random() * .8 });
     im.frustumCulled = false; im.visible = false; W.scene.add(im); X = W.wx = { im, ps, kind: "", a: 0 }; }
   const i = islAt(P), F = W.seas.fall, want = i === 1 && F !== "snow" ? "snow" : i === 3 ? "sand" : i === 2 && F !== "petals" ? "petals" : "";
-  if (want !== X.kind) { X.a = Math.max(0, X.a - dt * 1.4); if (X.a <= 0) { X.kind = want; const pal = want === "sand" ? ["#FFF1CF", "#F7E2B0", "#FFFFFF"] : want === "petals" ? ["#FCC2D7", "#FFDEEB", "#FFFFFF"] : ["#FFFFFF"], c = new THREE.Color(); for (let j = 0; j < X.ps.length; j++) X.im.setColorAt(j, c.set(pal[j % pal.length]).convertSRGBToLinear()); if (X.im.instanceColor) X.im.instanceColor.needsUpdate = true; } }
+  if (want !== X.kind) { X.a = Math.max(0, X.a - dt * 1.4); if (X.a <= 0) { X.kind = want; const pal = want === "sand" ? ["#E8C27A", "#D9A85B", "#F3D79B"] : want === "petals" ? ["#FCC2D7", "#FFDEEB", "#FFFFFF"] : ["#FFFFFF"], c = new THREE.Color(); for (let j = 0; j < X.ps.length; j++) X.im.setColorAt(j, c.set(pal[j % pal.length]).convertSRGBToLinear()); if (X.im.instanceColor) X.im.instanceColor.needsUpdate = true; } }
   else if (want) X.a = Math.min(1, X.a + dt * .8);
-  X.im.visible = !!X.kind && X.a > 0; if (!X.im.visible) return; const K = X.kind, dm = W.dm; X.im.material.opacity = X.a * (K === "sand" ? .8 : .9);
+  X.im.visible = !!X.kind && X.a > 0; if (!X.im.visible) return; const K = X.kind, dm = W.dm; X.im.material.opacity = X.a * (K === "sand" ? .42 : .9);
   X.ps.forEach((q, j) => {
-    if (K === "sand") { q.x += (5 + q.v * 4) * dt; q.z += Math.sin(now * .6 + q.ph) * dt * .8; q.y = P.y + .12 + (q.ph / 6.28) * 1.7 + Math.sin(now * 1.3 + q.ph) * .12; }
+    if (K === "sand") { q.x += (2.8 + q.v * 2.2) * dt; q.z += Math.sin(now * .7 + q.ph) * dt * .9; q.y = P.y + .08 + (q.ph / 6.28) * 2.2 + Math.sin(now * 1.4 + q.ph) * .14; }
     else { q.y -= (K === "snow" ? 1.5 : 1) * q.v * dt; q.x += Math.sin(now * .8 + q.ph) * dt * (K === "snow" ? .35 : .9); if (q.y < P.y - 1) q.y += 12; else if (q.y > P.y + 11) q.y -= 12; }
     if (q.x - P.x > 20) q.x -= 40; else if (q.x - P.x < -20) q.x += 40; if (q.z - P.z > 20) q.z -= 40; else if (q.z - P.z < -20) q.z += 40;
     dm.position.set(q.x, q.y, q.z); if (K === "petals") dm.rotation.set(now * 1.2 + q.ph, now * .8 + q.ph, now * .5); else dm.quaternion.copy(W.camera.quaternion);
-    if (K === "sand") dm.scale.set(q.s * 1.5, q.s * .11, 1); else { const s = (K === "snow" ? .28 : .26) * q.s; dm.scale.set(s, s, s); } dm.updateMatrix(); X.im.setMatrixAt(j, dm.matrix); });
+    if (K === "sand") dm.scale.set(q.s * .14, q.s * .07, 1); else { const s = (K === "snow" ? .28 : .26) * q.s; dm.scale.set(s, s, s); } dm.updateMatrix(); X.im.setMatrixAt(j, dm.matrix); });
   X.im.instanceMatrix.needsUpdate = true;
 }
 /* сценки учнів у дворі й на островах: сидять на лавці й розмовляють, кидають м'яч у кільце, катаються на каруселі, годують коропів, ліплять сніговика */
@@ -6742,16 +6742,16 @@ function iqaCull(cam) {
 }
 /* альпійський будинок уроку (льодовий острів): модель + колізія + значок теми біля дверей */
 function alpineHouse(px, cz, flip, tint, id) {
-  const iz = cz - 2.12; box3(px, 2.2, cz, 5.0, 4.4, 4.1, null, "solid");
-  iqaPut("Snowy_AlpineHouse", px, 0, cz, flip ? Math.PI : 0, 1.22, tint);
-  (W.hIcons = W.hIcons || {})[id] = (W.hIcons[id] || []).concat([[px - 1.62, 1.95, flip ? 2 * cz - iz : iz, !!flip]]);
+  const iz = cz - 1.86; box3(px, 2.2, cz, 4.6, 4.4, 3.8, null, "solid");
+  iqaPut("Snowy_AlpineHouse", px, 0, cz, flip ? Math.PI : 0, 1.06, tint);
+  (W.hIcons = W.hIcons || {})[id] = (W.hIcons[id] || []).concat([[px - 1.41, 1.72, flip ? 2 * cz - iz : iz, !!flip]]);
 }
 /* чайний будиночок уроку (острів сакури): модель + колізія + значок теми біля сьодзі */
 const TEA_OZ = .37;  /* стіни моделі зсунуті назад відносно центру (попереду — веранда) */
 function teaHouse(px, cz, flip, tint, id) {
-  const zc = cz + TEA_OZ, iz = zc - 1.86; box3(px, 2.1, zc, 5.0, 4.2, 3.7, null, "solid");
-  iqaPut("TeaHouse", px, 0, cz, flip ? Math.PI : 0, 1, tint);
-  (W.hIcons = W.hIcons || {})[id] = (W.hIcons[id] || []).concat([[px - 1.96, 1.62, flip ? 2 * cz - iz : iz, !!flip]]);
+  const zc = cz + TEA_OZ, iz = zc - 1.86; box3(px, 2.2, zc, 5.0, 4.4, 3.7, null, "solid");
+  iqaPut("TeaHouse", px, 0, cz, flip ? Math.PI : 0, [1, 1.12, 1], tint);
+  (W.hIcons = W.hIcons || {})[id] = (W.hIcons[id] || []).concat([[px - 1.96, 1.82, flip ? 2 * cz - iz : iz, !!flip]]);
 }
 /* пагода на набережній острова сакури (фасад до стежки) */
 function pagoda3(x, z, zd) { iqaPut("Pagoda", x, 0, z, zd > 0 ? 0 : Math.PI, 1); box3(x, 2.6, z, 4.8, 5.2, 4.8, null); W.noTree.push([x, z, 5]);
@@ -6793,7 +6793,7 @@ function aBench3(cx, cz, rng) { iqaProp("A_Bench", cx - 1.5, cz - .8, 1, 0); iqa
 /* пустельний острів */
 function dCamp3(cx, cz) { iqaProp("D_Campfire", cx, cz, 1.1, 0, false, .6); iqaProp("D_Barrels", cx + 3.2, cz + .6, .95, -.5); (W.lamps = W.lamps || []).push([cx, 1, cz]); }
 function dBazaar3(cx, cz) { iqaProp("D_BazaarStall", cx - 2.3, cz, .95, 0); iqaProp("D_BazaarStall", cx + 2.3, cz, .95, 0); iqaProp("D_Cargo", cx, cz + 2.4, .8, Math.PI); }
-function dHut3(cx, cz, rng) { iqaProp("D_DomeHut", cx - 1.2, cz, 1, rng ? (rng() - .5) * .6 : 0); iqaProp("D_Cargo", cx + 2.6, cz + .3, .85, -.4); }
+function dHut3(cx, cz, rng) { iqaProp("D_DomeHut", cx - 1.2, cz, .88, rng ? (rng() - .5) * .6 : 0); iqaProp("D_Cargo", cx + 2.6, cz + .3, .85, -.4); }
 function dCargo3(cx, cz) { iqaProp("D_Cargo", cx - 1.5, cz, 1, .2); iqaProp("D_Barrels", cx + 1.8, cz + .4, .95, -.6); xcoin("hay" + Math.round(cz), cx, 1.1, cz - 2.2); }
 function dOasis3(cx, cz) { W.noTree.push([cx, cz, 4.8]); shp("cyl", cx, .03, cz, 7.8, .06, 5.8, "#F2D9A0", { cast: false }); shp("cyl", cx, .05, cz, 6.4, .06, 4.4, "#3FB6D8", { cast: false }); shp("cyl", cx - .4, .06, cz + .2, 3.4, .06, 2.2, "#6FD0E8", { cast: false, lod: 1 });
   [[-3.9, -1.6, 1.4], [3.8, -1.2, 1.25], [3.2, 2.3, 1.5]].forEach(([dx, dz, sc], i) => { iqaPut("D_DatePalm", cx + dx, 0, cz + dz, i * 2.1, sc); box3(cx + dx, 1, cz + dz, .5, 2, .5, null); }); xcoin("pond" + Math.round(cz), cx, 1.1, cz); }
@@ -6801,29 +6801,29 @@ function dRocks3(cx, cz) { iqaProp("D_Rocks", cx - 1.6, cz, 1.2, .4); iqaProp("D
   xcoin("tw" + Math.round(cz) + "a", cx - .5, 1.1, cz - 2); xcoin("tw" + Math.round(cz) + "b", cx + .6, 1.1, cz - 2); secret3("tower", cx + 2.9, 1.0, cz - .8); }
 function dWell3(cx, cz) { iqaProp("D_Well", cx, cz, 1.25, 0); ipAdd("well", cx, cz, 3.4, "КОЛОДЯЗЬ", "заряд для Біта", "#E67700", 4); [[-3, .4, 1.35], [3.1, -.3, 1.2]].forEach(([dx, dz, sc], i) => { iqaPut("D_DatePalm", cx + dx, 0, cz + dz, i * 2.7, sc); box3(cx + dx, 1, cz + dz, .5, 2, .5, null); }); W.noTree.push([cx, cz, 5]); }
 /* глинобитний будинок уроку: модель + колізія + значок біля входу */
-const ADOBE_S = .92, ADOBE_OZ = 0;
+const ADOBE_S = [.94, 1.36, .94], ADOBE_OZ = 0;
 function adobeHouse(px, cz, flip, tint, id) {
-  const zm = cz + ADOBE_OZ, iz = zm - 1.33; box3(px - .08, 1.8, zm + .57, 4.7, 3.6, 3.7, null, "solid");
+  const zm = cz + ADOBE_OZ, iz = zm - 1.36; box3(px - .08, 2.3, zm + .57, 4.7, 4.6, 3.7, null, "solid");
   iqaPut("D_AdobeHouse", px, 0, flip ? cz - ADOBE_OZ : zm, flip ? Math.PI : 0, ADOBE_S, tint);
-  (W.hIcons = W.hIcons || {})[id] = (W.hIcons[id] || []).concat([[flip ? px + 1.8 : px - 1.8, 2.0, flip ? 2 * cz - iz : iz, !!flip]]);
+  (W.hIcons = W.hIcons || {})[id] = (W.hIcons[id] || []).concat([[flip ? px + 1.82 : px - 1.82, 2.45, flip ? 2 * cz - iz : iz, !!flip]]);
 }
 /* ворота-стіна з аркою на вході з мосту (прохід уздовж X); забор біля стіни не ставимо */
-function desertGate3(x, z, col, label) { const s = 2.0; iqaPut("D_Gate", x, 0, z, Math.PI / 2, s); [-1, 1].forEach(g => box3(x, 3, z + g * 5.1, 1.4, 6, 5.1, null)); if (label) sprite3(signTex(label, "", col), x, 9.2, z, 3.6, 1.8); W.noTree.push([x, z, 8.5]); (W.gaps = W.gaps || []).push([x, z, 8.5]); }
+function desertGate3(x, z, col, label) { const s = 1.72; iqaPut("D_Gate", x, 0, z, Math.PI / 2, s); [-1, 1].forEach(g => box3(x, 3, z + g * 4.4, 1.3, 6, 4.4, null)); if (label) sprite3(signTex(label, "", col), x, 8.1, z, 3.6, 1.8); W.noTree.push([x, z, 8.0]); (W.gaps = W.gaps || []).push([x, z, 8.0]); }
 /* храм уроку (античний острів): модель + колізія целли й портика + значок біля дверей */
-const TEMPLE_S = .9, TEMPLE_OZ = 1.0;  /* модель зсунута назад, щоб сходи портика не налазили на доріжку */
+const TEMPLE_S = [.92, .98, .92], TEMPLE_OZ = 1.0;  /* модель зсунута назад, щоб сходи портика не налазили на доріжку */
 function templeHouse(px, cz, flip, tint, id) {
-  const zm = cz + TEMPLE_OZ, iz = zm - 2.45; box3(px, 2.2, zm + .35, 4.8, 4.4, 5.4, null, "solid");
+  const zm = cz + TEMPLE_OZ, iz = zm - 2.45; box3(px, 2.4, zm + .35, 4.8, 4.8, 5.4, null, "solid");
   iqaPut("A_Temple", px, 0, flip ? cz - TEMPLE_OZ : zm, flip ? Math.PI : 0, TEMPLE_S, tint);
-  (W.hIcons = W.hIcons || {})[id] = (W.hIcons[id] || []).concat([[px - 1.33, 1.6, flip ? 2 * cz - iz : iz, !!flip]]);
+  (W.hIcons = W.hIcons || {})[id] = (W.hIcons[id] || []).concat([[px - 1.33, 1.75, flip ? 2 * cz - iz : iz, !!flip]]);
 }
 /* арка з мозаїкою на вході з мосту (прохід уздовж Z) */
-function ancientArch3(x, z, col, label) { const s = 2.0; iqaPut("A_Arch", x, 0, z, 0, s); [-1, 1].forEach(g => box3(x + g * 1.05 * s, 2.1, z, .62 * s, 4.2, .6 * s, null)); if (label) sprite3(signTex(label, "", col), x, 8.4, z, 3.6, 1.8); W.noTree.push([x, z, 5]); }
+function ancientArch3(x, z, col, label) { const s = 1.85; iqaPut("A_Arch", x, 0, z, 0, s); [-1, 1].forEach(g => box3(x + g * 1.05 * s, 2.1, z, .62 * s, 4.2, .6 * s, null)); if (label) sprite3(signTex(label, "", col), x, 7.9, z, 3.6, 1.8); W.noTree.push([x, z, 5]); }
 /* криниця на набережній льодового острова */
 function nordicWell3(x, z) { iqaPut("Well", x, 0, z, 0, 1.4); box3(x, 1, z, 2.6, 2, 2.6, null); W.noTree.push([x, z, 3.2]); }
 /* ворота з ліхтарями на вході з мосту (прохід уздовж X) */
 function nordicGate3(x, z, col, label) {
-  const s = 1.4; iqaPut("Gate", x, 0, z, Math.PI / 2, s); [-1, 1].forEach(g => box3(x, 1.9, z + g * 2.0 * s, 1.0 * s, 3.8, 1.0 * s, null));
-  if (label) sprite3(signTex(label, "", col), x, 6.5, z, 3.6, 1.8); W.noTree.push([x, z, 5]);
+  const s = 1.75; iqaPut("Gate", x, 0, z, Math.PI / 2, s); [-1, 1].forEach(g => box3(x, 2.4, z + g * 2.0 * s, 1.0 * s, 4.8, 1.0 * s, null));
+  if (label) sprite3(signTex(label, "", col), x, 7.8, z, 3.6, 1.8); W.noTree.push([x, z, 5.5]);
 }
 const BIOME = {
   P: { top: null, fx: "gb", lip: "#8BE05A", rock: ["#9A6B43", "#8B5E3C", "#A87A52", "#7D5636"], pal: null },
@@ -9075,7 +9075,7 @@ function lessonHouse(px, pz, l, st, ch, flip) {
   else if (id === "test") shp("sph", px, 5.1, cz, .9, .9, .9, "#FFC21A", L1);
   }
   // прапор стану: колір = засвоєння (на альпійському будинку — на схилі даху)
-  const fc = st.done && !st.lvl ? "#FFC21A" : st.lvl ? KM_COL[st.lvl] : "#ADB5BD", fx = alp ? px + 1.3 : tea ? px + 1.6 : anc ? px + 1.9 : ado ? px - 1.2 : px + 2.5, fz = alp ? cz + .9 : tea ? cz + 1.2 : anc ? cz + 2.2 : ado ? cz + 1.0 : pz + 2.7, fy = alp ? -.7 : tea ? -1.9 : anc ? -1.4 : ado ? -2.4 : 0;
+  const fc = st.done && !st.lvl ? "#FFC21A" : st.lvl ? KM_COL[st.lvl] : "#ADB5BD", fx = alp ? px + 1.15 : tea ? px + 1.6 : anc ? px + 1.9 : ado ? px - 1.2 : px + 2.5, fz = alp ? cz + .8 : tea ? cz + 1.2 : anc ? cz + 2.2 : ado ? cz + 1.0 : pz + 2.7, fy = alp ? -1.45 : tea ? -1.35 : anc ? -1.0 : ado ? -1.0 : 0;
   shp("cyl", fx, 6.3 + fy, fz, .09, 2.2, .09, "#CED4DA", L1); dbox(fx + .55, 7.1 + fy, fz, 1.1, .6, .06, fc, { fx: "", cast: false });
   if (st.lvl === 4) shp("sph", fx, 7.5 + fy, fz, .3, .3, .3, "#FFE066", L1);
   if (st.lvl === 1 || st.lvl === 2) { [-1, 1].forEach(s => dbox(px + s * 3.25, 2.2, zf + .6, .14, 4.4, .14, "#A0723F", L1)); [1.2, 2.6, 3.9].forEach(y => dbox(px + 3.25, y, zf + .6, .14, .14, 2.8, "#A0723F", L1)); dbox(px - 3.25, 3.1, zf + .6, .14, .14, 2.4, "#A0723F", L1); }
