@@ -121,7 +121,7 @@
 | K-GOLF | Мінігольф `mg_golf.js` | ChatGPT / Codex | ⚪ свободно | |
 | K-MARBLE | Мраморная трасса `mg_marble.js` | ChatGPT / Codex | ⚪ свободно | |
 | K-TEXT | Тексты и задания для новых игр | ChatGPT | ⚪ свободно | |
-| K-UI | UI: кнопки, слайдеры, джойстик, подсказки, медали | Antigravity → интегратор | ⚪ свободно | |
+| K-UI | UI: кнопки, слайдеры, джойстик, подсказки, медали | Antigravity (Windows ПК) | 🟢 готово 29.11 | Інтерактивні макети `content/incoming/ui/mockups.html`, готовий CSS-кіт `ui_kit.css` (світла й темна теми, `≥48px`, мобільна 2-колоночна панель питань, `LANE_C`), офлайн SVG-бандл `ui_assets.js` (`window.IQ_UI_ASSETS`: 11 HUD-іконок, джойстик + кнопки Android, 6 Input Prompts «Як грати», 6 медалей/звань), 5 PNG-макетів у `content/incoming/ui/png/` і специфікація `content/incoming/kenney-ui.md` |
 | K-SND | Звуки интерфейса и музыка | Claude-Mac | ⚪ свободно | |
 | K-ICONS | 24 иконки тем информатики (SVG) | Antigravity (Windows ПК) | 🟢 готово 29.11 | 24 SVG-іконки `48×48` без тексту в стилі Kenney + ІнфоКвест HD (`content/incoming/icons/*.svg`, 23.2 КБ разом), готовий JS-бандл `window.IQ_TOPIC_ICONS` (`content/incoming/icons/icons_bundle.js`, 25.2 КБ), превʼю світлої й темної тем (`preview.html`), генератор `generate_icons.py` і звіт `content/incoming/kenney-icons.md` |
 | K-ANIM | Анимации KayKit → части Біта (обби, двор) | Claude-Mac | 🟢 готово 29.11 | ветка `hd-anim`: 17 движений KayKit запечены в части Біта (`iqa_anim.js` 77 КБ, `tools/kaykit_anim_bake.py`), проигрыватель состояний в `animAvatar` (стоїть, йде, біжить, відрив, у повітрі, приземлення, «ура», махає, «ой» при падінні; для сценок — сидить, підняти, кинути, ухилитись); без файлу — старі формули; тест «анімації Біта». Работает и для учеников-NPC |
