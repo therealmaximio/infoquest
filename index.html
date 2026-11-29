@@ -5,6 +5,8 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito:wght@600;700;800;900&family=JetBrains+Mono:wght@600;800&family=Unbounded:wght@600;800&display=swap">
 <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+<script src="iqa_art.js"></script>
+<script>if(window.IQ_ART&&IQ_ART.app_icon){const l=document.createElement("link");l.rel="icon";l.href=IQ_ART.app_icon;document.head.appendChild(l);}</script>
 <style>
 /* Layout: a game app — chunky 3D buttons that press down, a robot mascot «Біт» that reacts, XP/levels/streak; each class tints everything with its colour. */
 :root{
@@ -1362,7 +1364,27 @@ button.w3chip{border:0;cursor:pointer;box-shadow:0 3px 0 rgba(0,0,0,.25)}button.
 .chp.wait,.chp.keys{opacity:.88}
 .chp.wait .chart{filter:grayscale(.85) brightness(.8)}
 .chart{flex:none;line-height:0}
-.chart svg{border-radius:20px;display:block}
+.chart svg,.chart img.boss-img{border-radius:20px;display:block;object-fit:cover}
+.chart img.boss-img{border:3px solid var(--c);box-shadow:0 6px 16px rgba(0,0,0,.22);background:#1B0B33}
+.chp.has-isl{position:relative;overflow:hidden}
+.chp-bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.14;pointer-events:none;z-index:0}
+.chp.has-isl>*:not(.chp-bg){position:relative;z-index:1}
+.art-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(175px,1fr));gap:10px;margin:12px 0 18px}
+.art-card{position:relative;display:flex;flex-direction:column;justify-content:flex-end;aspect-ratio:16/10;border-radius:16px;overflow:hidden;text-decoration:none;color:#fff;border:2px solid var(--line);box-shadow:0 4px 0 var(--edge);background:#18203A;transition:transform .14s ease,box-shadow .14s ease}
+.art-card:hover{transform:translateY(-2px);box-shadow:0 6px 0 var(--edge)}
+.art-card img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .28s ease}
+.art-card:hover img{transform:scale(1.04)}
+.art-card::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(14,20,38,.04) 28%,rgba(14,20,38,.86) 100%)}
+.art-card span{position:relative;z-index:1;padding:10px 11px 9px;display:grid;gap:1px}
+.art-card b{font-size:14px;line-height:1.2;text-shadow:0 1px 3px rgba(0,0,0,.6)}
+.art-card small{font-size:11px;font-weight:700;opacity:.9;line-height:1.2}
+.mm.has-art{padding:0;overflow:hidden;display:grid;text-align:left;min-width:138px}
+.mm.has-art .mm-img{width:100%;aspect-ratio:16/9;object-fit:cover;display:block}
+.mm.has-art .mm-in{padding:6px 8px;display:grid;gap:1px}
+.cert.has-art{background-size:cover;background-position:center;padding:28px 26px;position:relative;overflow:hidden}
+.cert.has-art::before{content:"";position:absolute;inset:14px;border-radius:12px;background:rgba(255,253,245,.86);z-index:0}
+.cert.has-art>*{position:relative;z-index:1}
+.brand-ico{width:34px;height:34px;border-radius:10px;object-fit:cover;display:block;box-shadow:0 2px 6px rgba(0,0,0,.22)}
 .chbody{flex:1;min-width:0;display:grid;gap:3px}
 .chbody small{font-size:12px;font-weight:800;color:var(--muted);text-transform:uppercase;letter-spacing:.04em}
 .chbody b{font-size:19px}
@@ -1915,7 +1937,7 @@ function renderTop() {
   top.innerHTML = `<div class="wrap">
     <button class="icon-btn nav-menu-btn" data-act="menu" aria-label="Меню" title="Меню">${IC.menu}<span class="hide-s">Меню</span></button>
     ${bt ? `<button class="icon-btn nav-back-btn" data-act="back" aria-label="Назад: ${esc(bt.label)}" title="Назад: ${esc(bt.label)}">${IC.back}<span class="hide-s">Назад</span></button>` : ""}
-    <a class="brand" href="#">${bot("idle")}<span>ІнфоКвест</span></a>
+    <a class="brand" href="#">${window.IQ_ART && IQ_ART.app_icon ? `<img class="brand-ico" src="${IQ_ART.app_icon}" alt="">` : bot("idle")}<span>ІнфоКвест</span></a>
     <nav class="crumbs">${crumbs.join("")}</nav>
     <span class="spacer"></span>
     <span id="stats" style="display:flex;align-items:center">${statsHtml()}</span>${evChip()}
@@ -2013,6 +2035,7 @@ function renderClass() {
       </div>
       <div class="homeduo">${questHtml()}${goalHtml(k)}</div>
       ${kmAdvice(k)}
+      ${artShowcaseHtml(k)}
       ${arcadeHtml(k)}
       ${labHtml(k)}
       ${groups.length ? groups.map(g => `<p class="month">${g.key}</p><div class="path">${g.items.map(l => stepHtml(k, l, best, now)).join("")}</div>`).join("") : `<div class="empty">Нічого не знайдено</div>`}
@@ -2021,6 +2044,22 @@ function renderClass() {
   goalFetch();
   const s = document.getElementById("search");
   s.addEventListener("input", () => { S.q = s.value; const pos = s.selectionStart; renderClass(); const n = document.getElementById("search"); n.focus(); try { n.setSelectionRange(pos, pos); } catch (e) {} });
+}
+function artShowcaseHtml(k) {
+  const A = window.IQ_ART; if (!A) return "";
+  const cards = [
+    ["island_school", `#k${k}-svit`, "Світ Біта 3D", "Школа та 4 острови"],
+    ["mode_club", `#k${k}-klub`, "Комп’ютерний клуб", "Тайкун · будуй клуб"],
+    ["mode_kart", `#k${k}-mapa-meadow-kart`, "Картинг знань", "Гонка 3 кола + турбо"],
+    ["mode_td", `#k${k}-mapa-meadow-td`, "Захисти сервер", "Башти проти вірусів"],
+    ["mode_golf", `#k${k}-mapa-meadow-golf`, "Мінігольф", "Програмуй удар"],
+    ["mode_marble", `#k${k}-mapa-meadow-marble`, "Мармурова траса", "Склади алгоритм"],
+    ["mode_lava", `#k${k}-mapa-meadow-lava`, "Лава піднімається", "Встигни на вірний поверх"],
+    ["mode_detective", `#k${k}-klas`, "Клас 3D · місії", "Шкільні пригоди й пошук"],
+    xmasOn() ? ["mode_newyear", `#k${k}-mapa-winter-train`, "Новорічний потяг", "Святковий режим"] : ["mode_obby", `#k${k}-mapa-meadow`, "Обби-паркур 3D", "Стрибки й ворота знань"]
+  ].filter(([id]) => A[id]);
+  if (!cards.length) return "";
+  return `<h2 class="sec">3D-світ та міні-ігри</h2><div class="art-grid">${cards.map(([id, href, t, s]) => `<a class="art-card" href="${href}"><img src="${A[id]}" alt="${esc(t)}" loading="lazy"><span><b>${esc(t)}</b><small>${esc(s)}</small></span></a>`).join("")}</div>`;
 }
 function labHtml(k) {
   const kd = Object.keys(store.get("kod", {})).length, tiles = [
@@ -5917,7 +5956,16 @@ function buildClub() {
   box3(0, 2.8, 10.4, 27.2, 5.6, .6, "#262B47"); box3(0, 5.66, 10.1, 27.2, .12, .1, "#22D3EE", "deco", { basic: true }); box3(0, .12, 10.08, 27.2, .12, .06, "#F472B6", "deco", { basic: true });
   [-1, 1].forEach(g => { box3(g * 13.4, 1.1, .5, .5, 2.2, 20.2, "#262B47"); box3(g * 13.4, 2.26, .5, .56, .1, 20.2, "#22D3EE", "deco", { basic: true }); });
   box3(0, .5, -9.4, 27.2, 1, .5, "#262B47"); box3(0, 1.06, -9.4, 27.2, .1, .56, "#F472B6", "deco", { basic: true });
-  [[-9, "#F472B6"], [-5.2, "#22D3EE"], [5.2, "#4ADE80"], [9, "#FFD43B"]].forEach(([x, c], i) => { box3(x, 3.2, 10.06, 2.2, 1.5, .06, "#141627", "deco"); box3(x, 3.2, 10.02, 1.9, 1.2, .06, c, "deco", { basic: true }); box3(x + (i % 2 ? .3 : -.3), 3.1, 9.98, .7, .7, .06, "#141627", "deco", { basic: true }); });
+  const posters = [["poster_trolls", -7.8, "#F472B6"], ["poster_bit_graffiti", 0, "#22D3EE"], ["poster_shortcuts", 7.8, "#FFD43B"]];
+  if (window.IQ_ART && posters.some(([id]) => IQ_ART[id])) {
+    posters.forEach(([id, x, c]) => {
+      box3(x, 3.3, 10.06, 2.35, 3.05, .08, c, "deco", { basic: true });
+      box3(x, 3.3, 10.03, 2.18, 2.88, .08, "#141627", "deco");
+      if (IQ_ART[id]) { const t = new THREE.TextureLoader().load(IQ_ART[id]); t.encoding = THREE.sRGBEncoding; t.anisotropy = 4; wallPlane(new THREE.MeshBasicMaterial({ map: t }), x, 3.3, 9.97, 2.08, 2.76, Math.PI); }
+    });
+  } else {
+    [[-9, "#F472B6"], [-5.2, "#22D3EE"], [5.2, "#4ADE80"], [9, "#FFD43B"]].forEach(([x, c], i) => { box3(x, 3.2, 10.06, 2.2, 1.5, .06, "#141627", "deco"); box3(x, 3.2, 10.02, 1.9, 1.2, .06, c, "deco", { basic: true }); box3(x + (i % 2 ? .3 : -.3), 3.1, 9.98, .7, .7, .06, "#141627", "deco", { basic: true }); });
+  }
   clubPut("CashDesk", 3, 0, -2.5, Math.PI, 1); box3(3, .53, -2.5, 2.5, 1.06, .9, null); sprite3(signTex("ТЕРМІНАЛ", "відповідай — клуб працює", "#0B7285"), 3, 3.1, -2.5, 2.4, 1.2);
   for (let i = 0; i < 5; i++) clubPut("Conveyor", 8.5, 0, -3 + i * 2, -Math.PI / 2, 1); box3(8.5, .45, 1, 1, .9, 10, null);
   clubPut("Assembler", 8.5, 0, -5.1, -Math.PI / 2, 1); box3(8.5, 1, -5.1, 1.6, 2, 1.8, null); clubPut("Warehouse", 8.5, 0, 7.4, Math.PI, 1); box3(8.5, 1.1, 7.4, 2, 2.2, 1, null);
@@ -6716,6 +6764,7 @@ function decorMat(texId, emisId) {
   return W.mats[key] = m;
 }
 function decorInst(id, x, y, z, ry = 0, s = 1) {
+  if (W.tier <= 0) return false;
   const D = decorData(); if (!D || !D.m[id]) return false;
   const L = W.decorL = W.decorL || {}; (L[id] = L[id] || []).push([x, y, z, ry, s]); return true;
 }
@@ -7446,8 +7495,11 @@ function storyReady(k) { return [1, 2, 3, 4].some(n => chInfo(k, n).state === "r
 function ownGive(id) { const own = store.get("own3d", []) || []; if (id && !own.includes(id)) { own.push(id); store.set("own3d", own); return true; } return false; }
 function itemName(id) { const it = typeof SHOP3 !== "undefined" ? SHOP3.find(x => x.id === id) : null; return it ? it.n : id; }
 /* портрет боса */
-function bossArt(n, sz) {     /* портрети босів такі самі, як їхні 3D-моделі: Глюк — піксельний жучок, Спамілла — конверт із крилами, Троян — дерев'яний кінь, Вірус-X — кристал із шипами */
-  const D = CH_DEF[n - 1], c = D.col, d = D.body, K = "#14082A";
+const BOSS_ART_KEY = ["boss_glitch", "boss_spamilla", "boss_trojan", "boss_virusx"];
+const CH_ISL_ART = ["island_winter", "island_sakura", "island_ancient", "island_desert"];
+function bossArt(n, sz) {     /* HD-портрет боса з iqa_art.js (фолбек — SVG) */
+  const D = CH_DEF[n - 1], c = D.col, d = D.body, K = "#14082A", ak = BOSS_ART_KEY[n - 1];
+  if (window.IQ_ART && IQ_ART[ak]) return `<img class="boss-img" src="${IQ_ART[ak]}" width="${sz}" height="${sz}" alt="${esc(D.n)}" style="--c:${c}">`;
   let s = `<svg viewBox="0 0 120 120" width="${sz}" height="${sz}" aria-hidden="true" focusable="false"><rect x="2" y="2" width="116" height="116" rx="22" fill="#1B0B33" stroke="${c}" stroke-width="3"/>`;
   if (n === 1) s += `<rect x="42" y="16" width="4" height="12" fill="${d}"/><rect x="74" y="16" width="4" height="12" fill="${d}"/><rect x="39" y="9" width="10" height="9" fill="${c}"/><rect x="71" y="9" width="10" height="9" fill="${c}"/>
     <rect x="38" y="28" width="44" height="8" fill="${d}"/><rect x="30" y="36" width="60" height="52" fill="${d}"/><rect x="23" y="46" width="7" height="32" fill="${d}"/><rect x="90" y="46" width="7" height="32" fill="${d}"/>
@@ -7478,16 +7530,18 @@ function renderStory() {
   const k = S.k; setClassColor(k); store.set("lastK", k);
   const I = [1, 2, 3, 4].map(n => chInfo(k, n)), won = I.filter(x => x.done).length, name = store.get("name", "");
   const say = won === 4 ? "Школу врятовано! Ти переміг усіх босів і повернув усі чотири ключі." : I.some(x => x.state === "ready") ? "Ключів достатньо — один із босів чекає на тебе! Готовий до битви?" : "Проходь уроки розділу, щоб зібрати ключі. Кожен пройдений урок — це ключ.";
-  const cert = won === 4 ? `<div class="cert"><span>Грамота</span><h2>Захисник школи</h2><p>${name ? esc(name) : "Відважний гравець"} · ${k} клас</p><small>за перемогу над Вірусом-X і порятунок шкільного сервера</small></div>` : "";
+  const certBg = window.IQ_ART && IQ_ART.cert_bg ? ` style="background-image:url('${IQ_ART.cert_bg}')"` : "";
+  const cert = won === 4 ? `<div class="cert${certBg ? " has-art" : ""}"${certBg}><span>Грамота</span><h2>Захисник школи</h2><p>${name ? esc(name) : "Відважний гравець"} · ${k} клас</p><small>за перемогу над Вірусом-X і порятунок шкільного сервера</small></div>` : "";
   app.innerHTML = `<div class="band"><div class="wrap">${bot(won === 4 ? "happy" : "think")}<div style="flex:1;min-width:0"><p class="eyebrow">Історія · ${k} клас</p><h1>Врятуй школу від Вірусу-X</h1><p>Чотири розділи, чотири боси. Перемагай їх питаннями з уроків.</p></div></div></div>
     <div class="wrap"><div class="lead"><div class="talk"><div class="bubble" style="max-width:640px">${say}</div></div><div class="cta-row"><button class="btn ghost" data-act="storyintro">${IC.book} Про що історія</button></div></div>
       <div class="rtiles rvstats"><div class="rtile" style="--c:#7A1FA2"><span>Босів переможено</span><b>${won}/4</b></div><div class="rtile" style="--c:var(--gold-edge)"><span>Ключів зібрано</span><b>${I.reduce((a, x) => a + (x.done ? x.need : Math.min(x.have, x.need)), 0)}</b></div></div>
       ${cert}
       <div class="chlist">${I.map((x, i) => { const n = i + 1, D = CH_DEF[i], pct = Math.min(100, Math.round(x.have / x.need * 100)), dates = (a => a ? `${fmtDate(x.from.d)} — ${fmtDate(a.d)}` : "")(x.from && x.from.d ? x.ls.slice().reverse().find(l => l.d) : null);
+        const islArt = window.IQ_ART && IQ_ART[CH_ISL_ART[i]] ? IQ_ART[CH_ISL_ART[i]] : "";
         const act = x.state === "done" ? `<span class="chip ok">${IC.trophy} ${fmtMs(x.done.ms)}</span><a class="btn ghost small" href="#k${k}-boss-${n}">Ще раз</a>`
           : x.state === "ready" ? `<a class="btn g" href="#k${k}-boss-${n}">${IC.bug} Битва</a>`
           : x.state === "keys" ? `<span class="chip">${IC.lock} Ще ${x.need - x.have} ${plural(x.need - x.have, ["ключ", "ключі", "ключів"])}</span>` : `<span class="chip">${IC.lock} Спершу розділ ${n - 1}</span>`;
-        return `<div class="chp tile ${x.state}" style="--c:${D.col}"><span class="chart">${bossArt(n, 84)}</span>
+        return `<div class="chp tile ${x.state}${islArt ? " has-isl" : ""}" style="--c:${D.col}">${islArt ? `<img class="chp-bg" src="${islArt}" alt="">` : ""}<span class="chart">${bossArt(n, 88)}</span>
           <span class="chbody"><small>Розділ ${n}${dates ? " · " + dates : ""}</small><b>${esc(D.n)} — ${esc(D.t)}</b><p>${esc(D.blurb)}</p>
             <span class="chkeys"><i style="width:${x.done ? 100 : pct}%"></i></span><em>Ключі: ${x.done ? x.need : Math.min(x.have, x.need)} з ${x.need} · уроки ${x.from ? x.from.n : ""}–${x.to ? x.to.n : ""}</em></span>
           <span class="chact">${act}</span></div>`; }).join("")}</div>
@@ -7502,6 +7556,8 @@ function chapterBank(k, n) {
 }
 /* ---- 3D: арена босса ---- */
 function bossFaceTex(D, n) {
+  const ak = BOSS_ART_KEY[n - 1];
+  if (window.IQ_ART && IQ_ART[ak]) { const t = new THREE.TextureLoader().load(IQ_ART[ak]); t.encoding = THREE.sRGBEncoding; t.anisotropy = 4; return t; }
   const r = seeded("bossface-" + n);
   return texText(256, 256, (g, w, h) => {
     g.fillStyle = "#14082A"; g.fillRect(0, 0, w, h);
@@ -12536,11 +12592,14 @@ function modeFail(why) {
   }, 1100);
 }
 /* список мап і режимів у діалозі */
+const MMODE_ART = { parkour: "mode_obby", lava: "mode_lava", kart: "mode_kart", td: "mode_td", golf: "mode_golf", marble: "mode_marble", train: "mode_newyear", snow: "mode_newyear" };
 function mapsListHtml(k) {
-  const rec = store.get("maprec", {}) || {};
+  const rec = store.get("maprec", {}) || {}, A = window.IQ_ART || {};
   return `<div class="mapl">${MAPS.map(M => { const op = mapOpen(k, M.id), need = M.un ? MIS.find(m => m.id === M.un) : null;
     return `<div class="mapi ${op ? "" : "lock"}" style="--mc:${M.c}"><span class="mapic">${op ? IC.cube : IC.lock}</span><span><b>${esc(M.n)}</b><small>${op ? esc(M.d) : `Відкриється за місію «${esc(need.t)}»`}</small></span>
-      ${op ? `<div class="mapm">${mmodesNow().map(md => { const r = rec[mapRecKey(k, M.id, md.id)]; return `<button class="mm" data-w3="mapgo" data-id="${M.id}" data-m="${md.id}" title="${esc(md.d)}">${IC[md.ic]}<b>${esc(md.n)}</b><small>${r ? fmtMs(r) : "новий"}</small></button>`; }).join("")}</div>` : ""}</div>`; }).join("")}</div>`;
+      ${op ? `<div class="mapm">${mmodesNow().map(md => { const r = rec[mapRecKey(k, M.id, md.id)], img = A[MMODE_ART[md.id]];
+        return img ? `<button class="mm has-art" data-w3="mapgo" data-id="${M.id}" data-m="${md.id}" title="${esc(md.d)}"><img class="mm-img" src="${img}" alt="${esc(md.n)}"><span class="mm-in"><b>${esc(md.n)}</b><small>${r ? fmtMs(r) : "новий"}</small></span></button>`
+          : `<button class="mm" data-w3="mapgo" data-id="${M.id}" data-m="${md.id}" title="${esc(md.d)}">${IC[md.ic]}<b>${esc(md.n)}</b><small>${r ? fmtMs(r) : "новий"}</small></button>`; }).join("")}</div>` : ""}</div>`; }).join("")}</div>`;
 }
 
 /* ---------- board setup ---------- */
