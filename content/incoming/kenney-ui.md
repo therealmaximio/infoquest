@@ -11,7 +11,7 @@
 |---|---|
 | `content/incoming/ui/mockups.html` | Інтерактивна вітрина всіх 5 екранів/макетів (перемикач світлої/темної теми, тест таймера ≤3 с, інтерактивний джойстик, живі слайдери звуку, клікабельні відповіді А–Г з `whyOf`) |
 | `content/incoming/ui/ui_kit.css` | Готові CSS-компоненти для інтеграції в `index.html` (`.iq-btn`, `.iq-mixer`, `.iq-range`, `.iq-hud-bar`, `.iq-timer-wrap.low`, `.iq-qpanel.mobile`, `.iq-joy-pad`, `.iq-touch-btn`, `.iq-mg-card`, `.iq-medal-card`) |
-| `content/incoming/ui/ui_assets.js` | Офлайн JS-бандл `window.IQ_UI_ASSETS`: **11 HUD-іконок**, **4 сенсорні елементи (джойстик/кнопки)**, **6 Input Prompts («Як грати»)**, **6 медалей і звань** (`64×64` SVG) |
+| `content/incoming/ui/ui_assets.js` | Офлайн JS-бандл `window.IQ_UI_ASSETS`: **12 HUD-іконок**, **4 сенсорні елементи (джойстик/кнопки)**, **6 Input Prompts («Як грати»)**, **6 медалей і звань** (`64×64` SVG) |
 | `content/incoming/ui/png/01_minigames_menu.png` | PNG-макет: екран меню міні-ігор (4 колонки на ПК, іконки з `K-ICONS`, зірки, кнопки `≥48px`) |
 | `content/incoming/ui/png/02_hud_3d_desktop.png` | PNG-макет: 3D HUD (монети, серця, ключі, таймер, звук/повний екран), картка питання А–Г, `whyOf`, «Як грати» |
 | `content/incoming/ui/png/03_mobile_question_joystick.png` | PNG-макет: Android APK портрет (`390×844`) + ландшафт (`844×390`), 2-колоночна панель питання + віртуальний джойстик і кнопки стрибка/дії |

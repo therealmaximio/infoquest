@@ -842,19 +842,27 @@
     const bgmRange = document.getElementById("bgmRange");
     const sfxPct = document.getElementById("sfxPct");
     const bgmPct = document.getElementById("bgmPct");
+    const sfxToggle = document.getElementById("sfxToggle");
+    const bgmToggle = document.getElementById("bgmToggle");
     const audioLog = document.getElementById("audioStateLog");
-    let mutedAll = false;
+    let mutedAll = false, sfxOff = false, bgmOff = false;
     function syncAudio() {
+      const sOff = mutedAll || sfxOff || Number(sfxRange.value) === 0;
+      const bOff = mutedAll || bgmOff || Number(bgmRange.value) === 0;
       sfxRange.style.setProperty("--val", sfxRange.value + "%");
       bgmRange.style.setProperty("--val", bgmRange.value + "%");
-      sfxPct.textContent = mutedAll ? "0%" : sfxRange.value + "%";
-      bgmPct.textContent = mutedAll ? "0%" : bgmRange.value + "%";
-      sfxRange.disabled = mutedAll;
-      bgmRange.disabled = mutedAll;
-      audioLog.textContent = mutedAll ? "ВИМКНЕНО (muted)" : `SFX ${sfxRange.value}% · BGM ${bgmRange.value}%`;
+      sfxPct.textContent = sOff ? "0%" : sfxRange.value + "%";
+      bgmPct.textContent = bOff ? "0%" : bgmRange.value + "%";
+      sfxRange.disabled = mutedAll || sfxOff;
+      bgmRange.disabled = mutedAll || bgmOff;
+      sfxToggle.innerHTML = sOff ? A.hud.sound_off : A.hud.sound_on;
+      bgmToggle.innerHTML = bOff ? A.hud.music_off : A.hud.music;
+      audioLog.textContent = mutedAll ? "ВИМКНЕНО (muted)" : `SFX ${sOff ? 0 : sfxRange.value}% · BGM ${bOff ? 0 : bgmRange.value}%`;
     }
-    sfxRange.addEventListener("input", syncAudio);
-    bgmRange.addEventListener("input", syncAudio);
+    sfxRange.addEventListener("input", () => { sfxOff = false; syncAudio(); });
+    bgmRange.addEventListener("input", () => { bgmOff = false; syncAudio(); });
+    sfxToggle.addEventListener("click", () => { sfxOff = !sfxOff; syncAudio(); });
+    bgmToggle.addEventListener("click", () => { bgmOff = !bgmOff; syncAudio(); });
     document.getElementById("muteAllBtn").addEventListener("click", (e) => {
       mutedAll = !mutedAll;
       e.target.textContent = mutedAll ? "🔊 Увімкнути звук" : "Вимкнути все";

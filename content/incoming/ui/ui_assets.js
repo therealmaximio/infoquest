@@ -12,9 +12,38 @@ window.IQ_UI_ASSETS = {
     key: `<svg viewBox="0 0 32 32" xmlns="http://www.w3.org/2000/svg"><path d="M14.5 18.5l12-12M22.5 10.5l3 3M25 8l2.5 2.5" stroke="#1E293B" stroke-width="5" stroke-linecap="round"/><path d="M14.5 18.5l12-12M22.5 10.5l3 3M25 8l2.5 2.5" stroke="#FFBF1F" stroke-width="2.6" stroke-linecap="round"/><circle cx="10.5" cy="21.5" r="6" fill="#FFBF1F" stroke="#1E293B" stroke-width="2.2"/><circle cx="10.5" cy="21.5" r="2.2" fill="#1E293B"/></svg>`,
     star: `<svg viewBox="0 0 32 32" xmlns="http://www.w3.org/2000/svg"><path d="M16 3.5l3.7 7.6 8.3 1.2-6 5.9 1.4 8.3-7.4-3.9-7.4 3.9 1.4-8.3-6-5.9 8.3-1.2z" fill="#FFBF1F" stroke="#1E293B" stroke-width="2" stroke-linejoin="round"/></svg>`,
     star_off: `<svg viewBox="0 0 32 32" xmlns="http://www.w3.org/2000/svg"><path d="M16 3.5l3.7 7.6 8.3 1.2-6 5.9 1.4 8.3-7.4-3.9-7.4 3.9 1.4-8.3-6-5.9 8.3-1.2z" fill="#CBD5E1" fill-opacity="0.45" stroke="#94A3B8" stroke-width="1.8" stroke-linejoin="round"/></svg>`,
-    sound_on: `<svg viewBox="0 0 32 32" xmlns="http://www.w3.org/2000/svg"><path d="M5 12h6l7-6v20l-7-6H5z" fill="#4DABF7" stroke="#1E293B" stroke-width="2" stroke-linejoin="round"/><path d="M22 11a6.5 6.5 0 0 1 0 10M25.5 8a11 11 0 0 1 0 16" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg>`,
-    sound_off: `<svg viewBox="0 0 32 32" xmlns="http://www.w3.org/2000/svg"><path d="M5 12h6l7-6v20l-7-6H5z" fill="#94A3B8" stroke="#1E293B" stroke-width="2" stroke-linejoin="round"/><path d="M22 12l6 8M28 12l-6 8" stroke="#EE4949" stroke-width="2.8" stroke-linecap="round"/></svg>`,
-    music: `<svg viewBox="0 0 32 32" xmlns="http://www.w3.org/2000/svg"><path d="M12 23V9l13-3v14" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/><circle cx="9.5" cy="23.5" r="3.5" fill="#9775FA" stroke="#1E293B" stroke-width="2"/><circle cx="22.5" cy="20.5" r="3.5" fill="#9775FA" stroke="#1E293B" stroke-width="2"/></svg>`,
+    sound_on: `<svg viewBox="0 0 32 32" xmlns="http://www.w3.org/2000/svg">
+      <!-- rounded speaker body (crisp white + slate shade so it pops on green, dark & light) -->
+      <path d="M5 12.2a2.2 2.2 0 0 1 2.2-2.2H11l5.6-4.7A1.4 1.4 0 0 1 19 6.4v19.2a1.4 1.4 0 0 1-2.4 1.1L11 22H7.2A2.2 2.2 0 0 1 5 19.8z" fill="#F8FAFC" stroke="#1E293B" stroke-width="2.2" stroke-linejoin="round"/>
+      <path d="M11 10.6v10.8" stroke="#CBD5E1" stroke-width="2" stroke-linecap="round"/>
+      <!-- bold 2-layer sound waves (dark outline + warm bright core) -->
+      <path d="M22.2 11.4a6.4 6.4 0 0 1 0 9.2M25.6 8.2a11 11 0 0 1 0 15.6" fill="none" stroke="#1E293B" stroke-width="4.6" stroke-linecap="round"/>
+      <path d="M22.2 11.4a6.4 6.4 0 0 1 0 9.2M25.6 8.2a11 11 0 0 1 0 15.6" fill="none" stroke="#FFE066" stroke-width="2.3" stroke-linecap="round"/>
+    </svg>`,
+    sound_off: `<svg viewBox="0 0 32 32" xmlns="http://www.w3.org/2000/svg">
+      <path d="M5 12.2a2.2 2.2 0 0 1 2.2-2.2H11l5.6-4.7A1.4 1.4 0 0 1 19 6.4v19.2a1.4 1.4 0 0 1-2.4 1.1L11 22H7.2A2.2 2.2 0 0 1 5 19.8z" fill="#CBD5E1" stroke="#1E293B" stroke-width="2.2" stroke-linejoin="round"/>
+      <path d="M21.8 12.2l6.4 7.6M28.2 12.2l-6.4 7.6" fill="none" stroke="#1E293B" stroke-width="5" stroke-linecap="round"/>
+      <path d="M21.8 12.2l6.4 7.6M28.2 12.2l-6.4 7.6" fill="none" stroke="#FF6B6B" stroke-width="2.6" stroke-linecap="round"/>
+    </svg>`,
+    music: `<svg viewBox="0 0 32 32" xmlns="http://www.w3.org/2000/svg">
+      <!-- chunky double eighth-note in warm white/gold with dark outline (pops on purple & dark HUD) -->
+      <path d="M12.5 22.5V8.6l13-3.2V19.5" fill="none" stroke="#1E293B" stroke-width="6.4" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="M12.5 8.6l13-3.2v4.4l-13 3.2z" fill="#FFE066" stroke="#1E293B" stroke-width="2" stroke-linejoin="round"/>
+      <path d="M12.5 22.5V9.5M25.5 19.5V6.2" fill="none" stroke="#FFF9DB" stroke-width="2.6" stroke-linecap="round"/>
+      <ellipse cx="9.6" cy="23.2" rx="4.4" ry="3.4" transform="rotate(-18 9.6 23.2)" fill="#FFE066" stroke="#1E293B" stroke-width="2.2"/>
+      <ellipse cx="22.6" cy="20.2" rx="4.4" ry="3.4" transform="rotate(-18 22.6 20.2)" fill="#FFE066" stroke="#1E293B" stroke-width="2.2"/>
+      <circle cx="8.6" cy="22.4" r="1.2" fill="#FFFFFF"/>
+      <circle cx="21.6" cy="19.4" r="1.2" fill="#FFFFFF"/>
+    </svg>`,
+    music_off: `<svg viewBox="0 0 32 32" xmlns="http://www.w3.org/2000/svg">
+      <path d="M12.5 22.5V8.6l13-3.2V19.5" fill="none" stroke="#1E293B" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="M12.5 8.6l13-3.2v4.4l-13 3.2z" fill="#CBD5E1" stroke="#1E293B" stroke-width="2" stroke-linejoin="round"/>
+      <path d="M12.5 22.5V9.5M25.5 19.5V6.2" fill="none" stroke="#CBD5E1" stroke-width="2.4" stroke-linecap="round"/>
+      <ellipse cx="9.6" cy="23.2" rx="4.2" ry="3.2" transform="rotate(-18 9.6 23.2)" fill="#CBD5E1" stroke="#1E293B" stroke-width="2"/>
+      <ellipse cx="22.6" cy="20.2" rx="4.2" ry="3.2" transform="rotate(-18 22.6 20.2)" fill="#CBD5E1" stroke="#1E293B" stroke-width="2"/>
+      <path d="M6 6l20 20" stroke="#1E293B" stroke-width="5.2" stroke-linecap="round"/>
+      <path d="M6 6l20 20" stroke="#FF6B6B" stroke-width="2.6" stroke-linecap="round"/>
+    </svg>`,
     fullscreen: `<svg viewBox="0 0 32 32" xmlns="http://www.w3.org/2000/svg"><path d="M5 12V5h7M20 5h7v7M27 20v7h-7M12 27H5v-7" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/></svg>`
   },
 
