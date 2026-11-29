@@ -118,6 +118,15 @@ PAL = {
     "pumpkin":     (2, 5, (0.94, 0.48, 0.12), (0.0, 0.0, 0.0)),
     "tunic_berry": (3, 5, (0.82, 0.24, 0.44), (0.0, 0.0, 0.0)),
     "ice_crystal": (4, 5, (0.44, 0.80, 0.99), (0.20, 0.54, 0.82)),
+    "club_wall":   (5, 5, (0.16, 0.20, 0.34), (0.0, 0.0, 0.0)),
+    "club_trim":   (6, 5, (0.28, 0.34, 0.50), (0.0, 0.0, 0.0)),
+    "glass_dark":  (7, 5, (0.08, 0.14, 0.24), (0.04, 0.12, 0.22)),
+    "cyan_glow":   (0, 6, (0.22, 0.92, 1.00), (0.18, 0.86, 1.00)),
+    "violet_glow": (1, 6, (0.68, 0.42, 1.00), (0.58, 0.30, 1.00)),
+    "pink_glow":   (2, 6, (1.00, 0.38, 0.72), (0.94, 0.28, 0.62)),
+    "brick_warm":  (3, 6, (0.76, 0.40, 0.24), (0.0, 0.0, 0.0)),
+    "brick_dark":  (4, 6, (0.58, 0.28, 0.17), (0.0, 0.0, 0.0)),
+    "cork":        (5, 6, (0.80, 0.62, 0.40), (0.0, 0.0, 0.0)),
     "pad_tint":    (0, 7, (1.00, 1.00, 1.00), (0.0, 0.0, 0.0)),  # top row V in [0.875..1.0] for per-instance tinting!
     "pad_glow":    (1, 7, (0.96, 0.98, 1.00), (0.35, 0.35, 0.35)),
 }
@@ -568,6 +577,156 @@ def build_garden_scarecrow():
     add_cyl(P, 6, 0.14, 0.06, 0.07, (0.72, 0, 1.28), "copper")
     return merge_parts(P, "GardenScarecrow")
 
+def build_club_building():
+    """Stylized modern Cyber & Esports Computer Club building facing -Y (+Z in game), ~5.6m x 4.4m x 4.8m."""
+    P = []
+    # Stepped light-stone & dark-slate terrace foundation + entrance steps (-Y front)
+    add_box(P, (5.70, 4.30, 0.26), (0, 0.05, 0.13), "stone_dark", bevel=0.04)
+    add_box(P, (5.40, 4.00, 0.14), (0, 0.05, 0.33), "stone_light", bevel=0.03)
+    add_box(P, (2.40, 0.72, 0.16), (0, -2.28, 0.08), "stone_mid", bevel=0.03)
+    add_box(P, (2.10, 0.42, 0.14), (0, -2.14, 0.22), "stone_light", bevel=0.02)
+    # Glowing cyan welcome floor strip at entrance threshold
+    add_box(P, (1.68, 0.14, 0.04), (0, -1.96, 0.40), "cyan_glow")
+    # Main architectural indigo-slate building volume
+    add_box(P, (5.10, 3.60, 3.15), (0, 0.15, 1.97), "club_wall", bevel=0.06)
+    # Chamfered light-stone & metallic vertical architectural corner pilasters
+    for sx in (-2.52, 2.52):
+        for sy in (-1.62, 1.92):
+            add_box(P, (0.42, 0.42, 3.30), (sx, sy, 2.02), "club_trim", bevel=0.04)
+        # Vertical neon accent strips on front pilasters
+        add_box(P, (0.09, 0.08, 2.55), (sx, -1.84, 1.96), "violet_glow")
+    # Horizontal metallic facade belt & neon cornice wrap around entire top
+    add_box(P, (5.46, 3.96, 0.26), (0, 0.15, 3.64), "club_trim", bevel=0.04)
+    add_box(P, (5.58, 4.08, 0.11), (0, 0.15, 3.50), "cyan_glow", bevel=0.015)
+    add_box(P, (5.54, 4.04, 0.09), (0, 0.15, 3.80), "violet_glow", bevel=0.015)
+    # Recessed futuristic portal entrance in center front (-Y)
+    add_box(P, (1.82, 0.24, 2.48), (0, -1.66, 1.64), "club_trim", bevel=0.04)
+    add_box(P, (1.52, 0.14, 2.26), (0, -1.73, 1.54), "cyan_glow", bevel=0.02)
+    add_box(P, (1.30, 0.14, 2.12), (0, -1.76, 1.48), "glass_dark", bevel=0.02)
+    # Door vertical frame mullion & bright handles
+    add_box(P, (0.07, 0.08, 2.10), (0, -1.82, 1.48), "club_trim")
+    for sg in (-1, 1):
+        add_box(P, (0.05, 0.08, 0.34), (sg * 0.12, -1.84, 1.42), "cyan_glow")
+    # Angled modern cantilevered entrance awning canopy with neon edge
+    add_box(P, (2.42, 0.96, 0.15), (0, -2.06, 2.94), "club_trim", rot=(math.radians(8), 0, 0), bevel=0.03)
+    add_box(P, (2.48, 0.10, 0.09), (0, -2.52, 2.88), "pink_glow", bevel=0.015)
+    # Two panoramic cyber-cafe storefront windows left & right of entrance
+    for sg in (-1, 1):
+        wx = sg * 1.66
+        add_box(P, (1.28, 0.20, 1.62), (wx, -1.66, 1.76), "club_trim", bevel=0.03)
+        add_box(P, (1.10, 0.12, 1.42), (wx, -1.72, 1.76), "glass_dark", bevel=0.015)
+        # Glowing stylized gaming monitor silhouettes visible inside window!
+        add_box(P, (0.52, 0.06, 0.34), (wx - sg * 0.12, -1.76, 1.72), "cyan_glow" if sg < 0 else "violet_glow", bevel=0.01)
+        add_box(P, (0.14, 0.05, 0.16), (wx - sg * 0.12, -1.76, 1.48), "stone_light")
+        add_box(P, (0.36, 0.06, 0.24), (wx + sg * 0.26, -1.76, 1.66), "pink_glow" if sg < 0 else "amber_glow", bevel=0.01)
+        # Window sill planter ledge
+        add_box(P, (1.36, 0.28, 0.12), (wx, -1.76, 0.92), "stone_light", bevel=0.02)
+    # Side wall windows for 360-degree architectural detail
+    for sg in (-1, 1):
+        for sy in (-0.45, 0.85):
+            add_box(P, (0.18, 0.92, 1.24), (sg * 2.58, sy, 1.98), "club_trim", bevel=0.03)
+            add_box(P, (0.12, 0.76, 1.06), (sg * 2.63, sy, 1.98), "glass_dark")
+            add_box(P, (0.06, 0.44, 0.10), (sg * 2.66, sy, 1.88), "cyan_glow" if sy < 0 else "violet_glow")
+    # Sloped tech roof parapet & rooftop server/cooling penthouse
+    add_box(P, (4.76, 3.26, 0.34), (0, 0.15, 3.98), "stone_dark", bevel=0.05)
+    add_box(P, (1.30, 1.05, 0.56), (1.42, 0.65, 4.38), "stone_mid", bevel=0.04)
+    add_cyl(P, 10, 0.28, 0.28, 0.16, (1.42, 0.65, 4.70), "iron")
+    # Iconic 3D Giant Pixel-Monitor / Bit-Screen Rooftop Mascot Sign facing front!
+    add_box(P, (2.24, 0.46, 1.38), (0, -0.78, 4.76), "club_trim", bevel=0.07)
+    add_box(P, (1.96, 0.16, 1.12), (0, -0.98, 4.76), "glass_dark", bevel=0.02)
+    # Glowing friendly pixel face / controller icon on rooftop screen
+    add_box(P, (0.28, 0.08, 0.34), (-0.42, -1.06, 4.86), "cyan_glow", bevel=0.015)
+    add_box(P, (0.28, 0.08, 0.34), (0.42, -1.06, 4.86), "cyan_glow", bevel=0.015)
+    add_box(P, (0.68, 0.08, 0.12), (0.0, -1.06, 4.48), "pink_glow", bevel=0.015)
+    # Monitor rooftop antenna & glowing orb
+    add_cyl(P, 8, 0.045, 0.035, 0.52, (0, -0.78, 5.66), "stone_light")
+    add_sphere(P, 10, 8, 0.14, (0, -0.78, 5.96), "cyan_glow")
+    # Two stylized flanking RGB tech-bollard lamps on terrace corners
+    for sg in (-1, 1):
+        bx, by = sg * 2.48, -2.06
+        add_box(P, (0.36, 0.36, 0.96), (bx, by, 0.48), "club_wall", bevel=0.03)
+        add_box(P, (0.28, 0.28, 0.24), (bx, by, 1.06), "cyan_glow" if sg < 0 else "pink_glow", bevel=0.02)
+        add_box(P, (0.40, 0.40, 0.09), (bx, by, 1.22), "club_trim", bevel=0.02)
+    return merge_parts(P, "ClubBuilding")
+
+def build_school_gate_arch():
+    """Grand warm-brick & limestone school courtyard entrance gateway with lanterns & clock gable (pillars at x=+-2.3m)."""
+    P = []
+    # Two stately brick-and-stone gate pillars at X = -2.3, +2.3
+    for sg in (-1, 1):
+        px = sg * 2.3
+        add_box(P, (1.12, 1.12, 0.36), (px, 0, 0.18), "stone_mid", bevel=0.04)
+        add_box(P, (0.86, 0.86, 3.16), (px, 0, 1.92), "brick_warm", bevel=0.05)
+        # Decorative cream stone quoins / bands
+        for bz in (0.95, 2.05, 3.15):
+            add_box(P, (0.94, 0.94, 0.14), (px, 0, bz), "stone_light", bevel=0.02)
+        # Carved stone pillar cap & classic brass globe lantern
+        add_box(P, (1.14, 1.14, 0.22), (px, 0, 3.60), "stone_light", bevel=0.04)
+        add_cyl(P, 8, 0.16, 0.12, 0.18, (px, 0, 3.78), "iron")
+        add_sphere(P, 12, 8, 0.24, (px, 0, 4.06), "amber_glow")
+        add_cyl(P, 8, 0.24, 0.04, 0.14, (px, 0, 4.30), "iron")
+        # Front wall sconce brackets
+        add_box(P, (0.22, 0.26, 0.34), (px, -0.52, 2.56), "amber_glow", bevel=0.02)
+        add_box(P, (0.28, 0.32, 0.08), (px, -0.52, 2.75), "iron", bevel=0.01)
+    # Sculpted arched timber & stone crossbeam supporting sign & clock tower
+    add_box(P, (5.70, 0.58, 0.42), (0, 0, 3.88), "wood_dark", bevel=0.04)
+    add_box(P, (5.92, 0.68, 0.14), (0, 0, 4.14), "stone_light", bevel=0.03)
+    # Ornamental decorative wrought-iron scroll arch brackets under beam
+    for sg in (-1, 1):
+        add_box(P, (0.14, 0.14, 0.86), (sg * 1.56, 0, 3.44), "iron", rot=(0, sg * math.radians(42), 0), bevel=0.015)
+    # Central cream-and-brick clock tower housing above sign (sign sits at y=4.9, clock at y=7.1!)
+    add_box(P, (3.68, 0.64, 0.24), (0, 0, 5.86), "wood_dark", bevel=0.03)
+    add_box(P, (2.42, 0.62, 2.26), (0, 0, 7.06), "cream", bevel=0.05)
+    for sg in (-1, 1):
+        add_box(P, (0.28, 0.72, 2.26), (sg * 1.26, 0, 7.06), "brick_warm", bevel=0.03)
+    # Pitched cozy red-tiled gable roof + spire finial
+    for side in (-1, 1):
+        add_box(P, (1.88, 1.06, 0.18), (side * 0.76, 0, 8.66), "roof_red", rot=(0, side * math.radians(36), 0), bevel=0.03)
+    add_box(P, (2.20, 0.66, 0.70), (0, 0, 8.48), "cream", bevel=0.02)
+    add_cyl(P, 8, 0.055, 0.03, 0.74, (0, 0, 9.52), "gold")
+    add_sphere(P, 10, 8, 0.18, (0, 0, 9.94), "gold")
+    return merge_parts(P, "SchoolGateArch")
+
+def build_school_fence_seg():
+    """Charming jumpable low brick-and-wrought-iron school courtyard fence segment (3.0m wide x 1.08m tall)."""
+    P = []
+    # Low warm-brick dwarf wall + stone coping ledge
+    add_box(P, (3.00, 0.26, 0.36), (0, 0, 0.18), "brick_warm", bevel=0.025)
+    add_box(P, (3.06, 0.32, 0.08), (0, 0, 0.39), "stone_light", bevel=0.015)
+    # Brick end pillar at left edge (-1.5) so chained segments seamlessly form pillared school fence!
+    add_box(P, (0.38, 0.38, 1.02), (-1.50, 0, 0.51), "brick_warm", bevel=0.03)
+    add_box(P, (0.46, 0.46, 0.10), (-1.50, 0, 1.05), "stone_light", bevel=0.02)
+    add_sphere(P, 8, 6, 0.09, (-1.50, 0, 1.16), "gold")
+    # Wrought-iron top & bottom rails
+    add_box(P, (2.78, 0.06, 0.06), (0, 0, 0.94), "iron")
+    add_box(P, (2.78, 0.06, 0.05), (0, 0, 0.52), "iron")
+    # 7 wrought-iron pickets with tiny gold spear tips
+    for k in range(7):
+        px = -1.08 + k * 0.36
+        add_cyl(P, 6, 0.024, 0.024, 0.58, (px, 0, 0.72), "iron")
+        add_cyl(P, 6, 0.036, 0.005, 0.10, (px, 0, 1.04), "gold")
+    return merge_parts(P, "SchoolFenceSeg")
+
+def build_school_board():
+    """Cozy roofed wooden school courtyard bulletin board with colorful pinned notices (height ~2.45m)."""
+    P = []
+    # Two timber posts on stone feet
+    for sg in (-1, 1):
+        add_box(P, (0.24, 0.24, 0.22), (sg * 0.92, 0, 0.11), "stone_mid", bevel=0.02)
+        add_box(P, (0.14, 0.14, 2.04), (sg * 0.92, 0, 1.12), "wood_dark", bevel=0.02)
+    # Framed cork bulletin board
+    add_box(P, (1.84, 0.14, 1.08), (0, 0, 1.46), "wood_warm", bevel=0.03)
+    add_box(P, (1.64, 0.16, 0.88), (0, 0, 1.46), "cork", bevel=0.01)
+    # 4 pinned colorful school posters on front (-Y)
+    for px, pz, pw, ph, sw in ((-0.46, 1.56, 0.42, 0.48, "cream"), (0.04, 1.52, 0.38, 0.52, "fl_gold"), (0.48, 1.54, 0.36, 0.44, "ice_trim"), (-0.18, 1.18, 0.46, 0.22, "sakura_blm")):
+        add_box(P, (pw, 0.03, ph), (px, -0.09, pz), sw)
+        add_sphere(P, 6, 4, 0.028, (px, -0.11, pz + ph * 0.38), "fl_coral")
+    # Cozy pitched mini shingle roof over board
+    for side in (-1, 1):
+        add_box(P, (2.22, 0.52, 0.10), (0, side * 0.22, 2.22), "roof_red", rot=(side * math.radians(-28), 0, 0), bevel=0.02)
+    add_cyl(P, 8, 0.06, 0.06, 2.26, (0, 0, 2.38), "gold", rot=(0, math.pi / 2, 0))
+    return merge_parts(P, "SchoolBoard")
+
 def transform_to_game_space(obj):
     # Apply modifiers first so Edge Split normals are baked cleanly!
     dg = bpy.context.evaluated_depsgraph_get()
@@ -654,6 +813,10 @@ CUSTOM_MODELS = [
     ("WinterCrystal",     build_winter_crystal),
     ("SakuraLanternPost", build_sakura_lantern_post),
     ("GardenScarecrow",   build_garden_scarecrow),
+    ("ClubBuilding",      build_club_building),
+    ("SchoolGateArch",    build_school_gate_arch),
+    ("SchoolFenceSeg",    build_school_fence_seg),
+    ("SchoolBoard",       build_school_board),
 ]
 for name, fn in CUSTOM_MODELS:
     clear_scene()
