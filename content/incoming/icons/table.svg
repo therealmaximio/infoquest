@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" width="48" height="48"><rect x="6" y="8" width="36" height="32" rx="4" fill="#F8FAFC" stroke="#1E293B" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- emerald header row -->
+  <path d="M6 12a4 4 0 0 1 4-4h28a4 4 0 0 1 4 4v6H6v-6z" fill="#20C997" stroke="#1E293B" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- grid lines -->
+  <path d="M6 26h36M6 33h36M18 18v22M30 18v22" stroke="#1E293B" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- highlighted cell -->
+  <rect x="19.5" y="19.5" width="9" height="5" fill="#FCC21A"/></svg>

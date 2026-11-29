@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" width="48" height="48"><!-- stand legs -->
+  <path d="M24 33v9M16 42l8-6 8 6" stroke="#1E293B" stroke-width="4.6" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M24 33v9M16 42l8-6 8 6" stroke="#CBD5E1" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- top bar -->
+  <rect x="5" y="6" width="38" height="5" rx="2.5" fill="#FF922B" stroke="#1E293B" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- screen -->
+  <rect x="8" y="11" width="32" height="22" rx="2.5" fill="#FFF9DB" stroke="#1E293B" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- mini bar chart on slide -->
+  <rect x="13" y="23" width="5" height="6" rx="1" fill="#4DABF7" stroke="#1E293B" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="21.5" y="18" width="5" height="11" rx="1" fill="#38A83D" stroke="#1E293B" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="30" y="15" width="5" height="14" rx="1" fill="#E63329" stroke="#1E293B" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>

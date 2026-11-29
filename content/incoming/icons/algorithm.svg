@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" width="48" height="48"><!-- connector arrows -->
+  <path d="M24 14v5M24 29v5" stroke="#1E293B" stroke-width="4.6" stroke-linecap="round"/>
+  <path d="M24 14v5M24 29v5" stroke="#CBD5E1" stroke-width="2.2" stroke-linecap="round"/>
+  <!-- start pill -->
+  <rect x="13" y="5" width="22" height="9" rx="4.5" fill="#38A83D" stroke="#1E293B" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- step rectangle -->
+  <rect x="10" y="19" width="28" height="10" rx="2.5" fill="#4DABF7" stroke="#1E293B" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M16 24h16" stroke="#E7F5FF" stroke-width="2.4" stroke-linecap="round"/>
+  <!-- end/decision diamond -->
+  <path d="M24 33l11 5.5L24 44l-11-5.5z" fill="#FCC21A" stroke="#1E293B" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg>

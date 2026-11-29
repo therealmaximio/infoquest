@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" width="48" height="48"><!-- branches -->
+  <path d="M16 17H10v13M32 17h6v13" fill="none" stroke="#1E293B" stroke-width="4.8" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M16 17H10v13M32 17h6v13" fill="none" stroke="#CBD5E1" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- central decision diamond -->
+  <path d="M24 6l12 11-12 11-12-11z" fill="#FCC21A" stroke="#1E293B" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="24" cy="17" r="3" fill="#FFF9DB"/>
+  <!-- left TRUE green badge -->
+  <circle cx="10" cy="36" r="6.5" fill="#38A83D" stroke="#1E293B" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M7.2 36l2 2 3.8-4" fill="none" stroke="#FFFFFF" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- right FALSE red badge -->
+  <circle cx="38" cy="36" r="6.5" fill="#E63329" stroke="#1E293B" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M35.5 33.5l5 5M40.5 33.5l-5 5" fill="none" stroke="#FFFFFF" stroke-width="2.4" stroke-linecap="round"/></svg>

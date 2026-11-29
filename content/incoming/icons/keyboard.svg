@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" width="48" height="48"><!-- board -->
+  <rect x="4" y="12" width="40" height="24" rx="5" fill="#CBD5E1" stroke="#1E293B" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M7 15h34v3H7z" fill="#F8FAFC" opacity="0.7"/>
+  <!-- keycaps row 1 -->
+  <rect x="8.5" y="17.5" width="4.5" height="4" rx="1" fill="#FFFFFF" stroke="#1E293B" stroke-width="1.5"/>
+  <rect x="15.5" y="17.5" width="4.5" height="4" rx="1" fill="#FFFFFF" stroke="#1E293B" stroke-width="1.5"/>
+  <rect x="22.5" y="17.5" width="4.5" height="4" rx="1" fill="#FFFFFF" stroke="#1E293B" stroke-width="1.5"/>
+  <rect x="29.5" y="17.5" width="4.5" height="4" rx="1" fill="#FFFFFF" stroke="#1E293B" stroke-width="1.5"/>
+  <rect x="36" y="17.5" width="3.5" height="4" rx="1" fill="#FF922B" stroke="#1E293B" stroke-width="1.5"/>
+  <!-- keycaps row 2 -->
+  <rect x="9.5" y="23.5" width="4.5" height="4" rx="1" fill="#FFFFFF" stroke="#1E293B" stroke-width="1.5"/>
+  <rect x="16.5" y="23.5" width="4.5" height="4" rx="1" fill="#FFFFFF" stroke="#1E293B" stroke-width="1.5"/>
+  <rect x="23.5" y="23.5" width="4.5" height="4" rx="1" fill="#FFFFFF" stroke="#1E293B" stroke-width="1.5"/>
+  <rect x="30.5" y="23.5" width="8" height="4" rx="1" fill="#4DABF7" stroke="#1E293B" stroke-width="1.5"/>
+  <!-- spacebar -->
+  <rect x="14" y="29.5" width="20" height="3.8" rx="1.4" fill="#FCC21A" stroke="#1E293B" stroke-width="1.5"/></svg>
