@@ -5262,7 +5262,7 @@ async function open3D(mode) {
   try { await loadThree(); } catch (e) { return w3dFail(mode, "Не вдалося завантажити 3D-рушій. Перевір інтернет або відкрий ІнфоКвест на комп’ютері."); }
   await Promise.all([iqaHiLoad(), bitLoad(), outfitsLoad(), aniLoad(), nyLoad(), clubLoad(), bossLoad(), wldLoad(), kayLoad(), view === "map" && S.mmode === "kart" ? iqaScript("mg_kart.js", () => !!window.MG_KART) : null, view === "map" && S.mmode === "kart" ? kartLoad() : null]);
   if (S.view !== view || S.k !== k || S.u !== u) return;
-  try { start3D(mode); } catch (e) { console.error(e); stop3D(); w3dFail(mode, "3D не запустилося на цьому пристрої."); }
+  try { start3D(mode); if (S._restore3d && W && W.p) { const r = S._restore3d; S._restore3d = null; W.p.pos.copy(r.p); W.p.face = r.f; W.yaw = r.yaw; W.pitch = r.pitch; W.dist = r.dist; if (r.msg) msg3D(r.msg); } } catch (e) { console.error(e); stop3D(); w3dFail(mode, "3D не запустилося на цьому пристрої."); }
 }
 function w3dFail(mode, msg) {
   stop3D(); document.body.classList.remove("w3d-on");
@@ -5414,13 +5414,14 @@ function makeAvatar(k, colOverride, skinId, look) {
   const pivot = (x, y, z, parent) => { const p = new THREE.Group(); p.position.set(x, y, z); parent.add(p); return p; };
   const sk = skinOf(skinId === undefined ? store.get("skin", "") : skinId, skinId !== undefined);
   let legL, legR, body, armL, armR, head, eyes = [], lids = null, ant = null;
-  const BT = bitData(), BL = BT && BT.lod[W.tier >= 2 ? 0 : W.tier === 1 ? 1 : 2];
+  const isMe = skinId === undefined, blv = isMe ? (W.tier >= 1 ? 0 : W.tier === 0 ? 1 : 2) : (W.tier >= 2 ? 0 : W.tier === 1 ? 1 : 2);
+  const BT = bitData(), BL = BT && BT.lod[blv];
   if (BL) {
     const fit = new THREE.Group(); fit.scale.setScalar(BIT_FIT); rig.add(fit); const pv = BT.piv, bd = pv.body, rel = (a, b, par) => pivot(a[0] - b[0], a[1] - b[1], a[2] - b[2], par);
     legL = rel(pv.legL, [0, 0, 0], fit); legR = rel(pv.legR, [0, 0, 0], fit); body = rel(bd, [0, 0, 0], fit);
     armL = rel(pv.armL, bd, body); armR = rel(pv.armR, bd, body); head = rel(pv.head, bd, body); if (!sk || sk.ant !== 0) ant = rel(pv.ant, pv.head, head);
     const par = { legL, legR, body, armL, armR, head, ant };
-    const lv = W.tier >= 2 ? 0 : W.tier === 1 ? 1 : 2, OD = outfitsData(), OALT = look && look.o && OD && OD.alts && OD.alts[look.o], OF = OALT ? (OD.outfits[OALT.base] ? { tex: OALT.tex, parts: OD.outfits[OALT.base].parts } : null) : (look && look.o && OD && OD.outfits && OD.outfits[look.o] ? OD.outfits[look.o] : null);
+    const lv = blv, OD = outfitsData(), OALT = look && look.o && OD && OD.alts && OD.alts[look.o], OF = OALT ? (OD.outfits[OALT.base] ? { tex: OALT.tex, parts: OD.outfits[OALT.base].parts } : null) : (look && look.o && OD && OD.outfits && OD.outfits[look.o] ? OD.outfits[look.o] : null);
     BL.forEach(q => { const P = par[q.p]; if (!P) return; if (OF && OF.parts && OF.parts[q.p]) return; const col = q.s === 1 ? (q.p === "head" ? light : c) : q.s === 2 ? dark : shoe, m = new THREE.Mesh(iqaDec(q.g), q.s ? M3(col, null, "b") : bitMat()); if (q.s) m.userData.col = col; m.castShadow = true; P.add(m); });
     if (OF && OF.parts) { const om = outfitsMat(OF.tex); Object.keys(OF.parts).forEach(pk => { const P = par[pk], arr = OF.parts[pk]; if (!P || !arr) return; const m = new THREE.Mesh(iqaDec(arr[lv] || arr[0]), om); m.castShadow = true; P.add(m); }); }
     lids = BT.lids.map(l => { const m = part(l[3], l[4], .012, l[0], l[1], l[2], "#11141C", head, true); m.visible = false; return m; });
@@ -5573,7 +5574,7 @@ function start3D(mode) {
   W = { mode, k, u: S.u, scene, camera, renderer, canvas, off: [], mats: {}, solids: [], movers: [], coins: [], keys: {}, joy: { x: 0, y: 0 },
     yaw: 0, pitch: .4, dist: 8.5, acc: 0, last: 0, time: 0, started: false, paused: false, coinsN: 0, falls: 0, wrong: 0, right: 0, misses: [], coarse,
     speed: 6.4, jumpV: 10.2, jumpBuf: 0, killY: -20, tmpV: new THREE.Vector3(), tmpT: new THREE.Vector3(), portals: [], npcs: [], walkers: [], gates: [], gi: 0,
-    sun, sunDir, tier, gfx: pref, phong: tier > 0, uTime: { value: 0 }, batch: [], flags: [], rings: [], parts: [], deco: [], anim: [], dm: new THREE.Object3D(), waterY: null, shake: 0,
+    sun, sunDir, tier, lodTier: tier, gfx: pref, phong: tier > 0, uTime: { value: 0 }, batch: [], flags: [], rings: [], parts: [], deco: [], anim: [], dm: new THREE.Object3D(), waterY: null, shake: 0,
     cOn: lin("#FFE066"), cOff: lin("#6B5A2E"), cOk: lin("#5CFF9A"), tramps: [], spins: [], vanish: [], look: look3d(), seas: SEAS[season3()] || SEAS.summer };
   W.gbox = new THREE.BoxGeometry(1, 1, 1);
   W.custom = mode === "obby" && S.view === "makerplay" ? S.world : null;
@@ -5647,7 +5648,16 @@ function gfxCycle() {
   const order = ["a", 2, 1, 0, -1], nx = order[(order.indexOf(W.gfx) + 1) % 5];
   W.gfx = nx; store.set("gfx", nx); W.fN = 0; W.fWarm = 0; W.fBad = 0;
   if (nx === "a") store.set("gfxA", null);
-  gfxApply(nx === "a" ? gfxAuto(W.renderer, W.coarse) : nx);
+  const nt = nx === "a" ? gfxAuto(W.renderer, W.coarse) : nx, needReload = Math.max(0, nt) !== Math.max(0, W.lodTier || 0) || (nt >= 2 && !iqaHi(0)) || (nt >= 1 && !iqaHi(1));
+  gfxApply(nt);
+  if (needReload && W.p) {
+    const mode = W.mode;
+    S._restore3d = { p: W.p.pos.clone(), f: W.p.face, yaw: W.yaw, pitch: W.pitch, dist: W.dist, msg: "Графіка: " + GFX_NAMES[nx] };
+    msg3D("Графіка: " + GFX_NAMES[nx] + "…");
+    iqaHiLoad(nt).then(() => { if (!W) return; stop3D(); open3D(mode); });
+    return;
+  }
+  if (W.av) avatarRefresh();
   msg3D("Графіка: " + GFX_NAMES[nx]);
 }
 function radTex(stops) { return texText(64, 64, (g, w, h) => { const gr = g.createRadialGradient(32, 32, 0, 32, 32, 32); stops.forEach(([o, c]) => gr.addColorStop(o, c)); g.fillStyle = gr; g.fillRect(0, 0, w, h); }); }
@@ -5768,9 +5778,11 @@ function iqaHi(n) { if (IQA_HI[n] === undefined) { const k = "IQA_SRC" + n; try 
 function iqaSrc(id) { const t = W ? W.tier : 0, pick = n => { const H = iqaHi(n); return H && H[id]; }; return (t >= 2 && IQA_L0.has(id) && pick(0)) || (t >= 1 && pick(1)) || IQA.m[id]; }
 function iqaScript(src, done) { return new Promise(res => { if (done()) return res(); const s = document.createElement("script"); s.src = src; s.async = true; s.onload = res; s.onerror = () => { s.remove(); res(); }; document.head.appendChild(s); }); }
 let iqaHiP = null;
-function iqaHiLoad() {
+function iqaHiLoad(forceTier) {
   if (iqaHiP) return iqaHiP;
-  const pref = store.get("gfx", "a"), mem = store.get("gfxA", null), want = pref === "a" ? (GPU_SOFT ? -1 : mem && typeof mem.t === "number" ? mem.t : 2) : +pref || 0;
+  const pref = store.get("gfx", "a"), mem = store.get("gfxA", null);
+  const autoWant = GPU_SOFT ? -1 : Math.max(gpuGuess(GPU_NAME, false) >= 2 ? 2 : 1, mem && typeof mem.t === "number" ? mem.t : 2);
+  const want = forceTier != null ? forceTier : pref === "a" ? autoWant : +pref || 0;
   const one = n => iqaScript("iqa_lod" + n + ".js", () => !!window["IQA_SRC" + n] || IQA_HI[n] !== undefined);
   if (want < 1) return Promise.resolve();
   return iqaHiP = Promise.all(want >= 2 ? [one(1), one(0)] : [one(1)]).then(() => { iqaHiP = null; });
@@ -6602,7 +6614,7 @@ const BIT_SKIN = { cap: "RedCap", glasses: "NerdGlasses", bow: "BowTie", phones:
 const BIT_HAT = { astro: "AstronautHelmet", chef: "ChefHat", cowboy: "CowboyHat", cyber: "CyberVisor", king: "Crown", party: "PartyHat", pirate: "PirateHat", prop: "PropellerCap", shades: "Sunglasses", ushanka: "Ushanka", viking: "VikingHelmet" };
 function bitHat(name, head) {
   const hp = head.userData.real || head, B = bitData(), H = name && B && B.hats && B.hats[name]; if (!H || !hp.userData.bit) return false;
-  const m = new THREE.Mesh(iqaDec(H[W.tier >= 2 ? 0 : W.tier === 1 ? 1 : 2]), bitMat()); m.castShadow = true; (name === "BowTie" ? hp.parent : hp).add(m); return true;
+  const m = new THREE.Mesh(iqaDec(H[W.tier >= 1 ? 0 : W.tier === 0 ? 1 : 2]), bitMat()); m.castShadow = true; (name === "BowTie" ? hp.parent : hp).add(m); return true;
 }
 /* ---- K-OUTFIT: 7 костюмів (+21 альт-розфарбовка), 5 шапок і 8 аксесуарів Біта (iqa_outfits.js + iqa_outfits_ext.js) ---- */
 let OUTFITS = null, KARTD = null;
@@ -6634,12 +6646,12 @@ const OUTFIT_HAT = { knight_helm: "KnightHelmet", mage_hat: "MageHat", bear_hat:
 function outfitsHat(name, head, a) {
   const hp = head.userData.real || head, D = outfitsData(), H = name && D && D.hats && D.hats[name]; if (!H || !hp.userData.bit) return false;
   if (a && a.ant) a.ant.visible = !H.hideAnt;
-  const lv = W.tier >= 2 ? 0 : W.tier === 1 ? 1 : 2, m = new THREE.Mesh(iqaDec(H.lod[lv] || H.lod[0]), outfitsMat(H.tex)); m.castShadow = true; hp.add(m); return true;
+  const lv = W.tier >= 1 ? 0 : W.tier === 0 ? 1 : 2, m = new THREE.Mesh(iqaDec(H.lod[lv] || H.lod[0]), outfitsMat(H.tex)); m.castShadow = true; hp.add(m); return true;
 }
 function outfitsProp(id, a) {
   const D = outfitsData(), P = id && D && D.props && D.props[id]; if (!P || !a) return false;
   const par = P.attach === "armR" ? a.armR : P.attach === "armL" ? a.armL : a.body; if (!par) return false;
-  const lv = W.tier >= 2 ? 0 : W.tier === 1 ? 1 : 2, m = new THREE.Mesh(iqaDec(P.lod[lv] || P.lod[0]), outfitsMat(P.tex));
+  const lv = W.tier >= 1 ? 0 : W.tier === 0 ? 1 : 2, m = new THREE.Mesh(iqaDec(P.lod[lv] || P.lod[0]), outfitsMat(P.tex));
   m.position.set(P.pos[0], P.pos[1], P.pos[2]); m.rotation.set(P.rot[0], P.rot[1], P.rot[2]); m.castShadow = true; par.add(m); return true;
 }
 function kartLoad() { return iqaScript("iqa_kart.js", () => !!window.KART_SRC || KARTD !== null); }
