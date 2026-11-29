@@ -127,8 +127,13 @@ PAL = {
     "brick_warm":  (3, 6, (0.76, 0.40, 0.24), (0.0, 0.0, 0.0)),
     "brick_dark":  (4, 6, (0.58, 0.28, 0.17), (0.0, 0.0, 0.0)),
     "cork":        (5, 6, (0.80, 0.62, 0.40), (0.0, 0.0, 0.0)),
+    "school_yellow":(6, 6, (1.00, 0.78, 0.22), (0.0, 0.0, 0.0)),
+    "water_cyan":  (7, 6, (0.14, 0.84, 0.98), (0.06, 0.45, 0.65)),
     "pad_tint":    (0, 7, (1.00, 1.00, 1.00), (0.0, 0.0, 0.0)),  # top row V in [0.875..1.0] for per-instance tinting!
     "pad_glow":    (1, 7, (0.96, 0.98, 1.00), (0.35, 0.35, 0.35)),
+    "bus_glass":   (2, 7, (0.28, 0.74, 0.96), (0.05, 0.16, 0.28)),
+    "purple_crystal":(3, 7, (0.68, 0.22, 0.98), (0.48, 0.14, 0.86)),
+    "lime_bright": (4, 7, (0.48, 0.88, 0.22), (0.0, 0.0, 0.0)),
 }
 
 def make_palette_textures():
@@ -727,6 +732,208 @@ def build_school_board():
     add_cyl(P, 8, 0.06, 0.06, 2.26, (0, 0, 2.38), "gold", rot=(0, math.pi / 2, 0))
     return merge_parts(P, "SchoolBoard")
 
+def build_stylized_fountain():
+    """Nintendo/Supercell stylized multi-tier sandstone courtyard fountain with glowing turquoise basin & bowls (diameter ~8.8m)."""
+    P = []
+    # Wide stepped octagonal cream-sandstone curb base (R=4.45m, height=0.82m)
+    add_cyl(P, 12, 4.65, 4.55, 0.20, (0, 0, 0.10), "stone_mid")
+    add_cyl(P, 12, 4.35, 4.35, 0.56, (0, 0, 0.46), "cream")
+    # Sculpted overhanging coping lip segments around outer rim
+    for i in range(12):
+        a = i / 12.0 * math.tau
+        px, py = math.cos(a) * 4.22, math.sin(a) * 4.22
+        add_box(P, (0.58, 2.28, 0.16), (px, py, 0.78), "stone_light", rot=(0, 0, a), bevel=0.02)
+    # Glowing crystal-turquoise outer water basin
+    add_cyl(P, 12, 3.96, 3.96, 0.14, (0, 0, 0.62), "water_cyan")
+    # Decorative subtle foam inner ring
+    add_cyl(P, 12, 1.92, 2.02, 0.06, (0, 0, 0.70), "snow")
+    # Central sculpted pedestal column
+    add_cyl(P, 10, 1.48, 1.18, 0.52, (0, 0, 0.92), "stone_mid")
+    add_cyl(P, 10, 0.92, 0.72, 1.05, (0, 0, 1.62), "cream")
+    # Lower wide scalloped bowl brimming with turquoise water
+    add_cyl(P, 12, 0.85, 2.25, 0.46, (0, 0, 2.22), "cream")
+    add_cyl(P, 12, 2.34, 2.28, 0.14, (0, 0, 2.50), "stone_light")
+    add_cyl(P, 12, 2.06, 2.06, 0.08, (0, 0, 2.52), "water_cyan")
+    # Upper slender column + second tier bowl
+    add_cyl(P, 8, 0.56, 0.42, 0.98, (0, 0, 3.00), "cream")
+    add_cyl(P, 10, 0.48, 1.24, 0.34, (0, 0, 3.56), "cream")
+    add_cyl(P, 10, 1.32, 1.26, 0.10, (0, 0, 3.76), "stone_light")
+    add_cyl(P, 10, 1.08, 1.08, 0.06, (0, 0, 3.78), "water_cyan")
+    # Top finial bud & glowing water crown
+    add_cyl(P, 8, 0.28, 0.14, 0.42, (0, 0, 4.02), "stone_light")
+    add_sphere(P, 8, 6, 0.34, (0, 0, 4.38), "water_cyan")
+    # 4 stylized turquoise water arcs cascading from upper bowl to outer basin
+    for i in range(4):
+        a = i * math.pi / 2.0 + math.pi / 4.0
+        for step in range(4):
+            t = (step + 0.5) / 4.0
+            r = 0.85 + t * 2.15
+            z = 3.78 - t * t * 2.95 + math.sin(t * math.pi) * 0.48
+            add_sphere(P, 6, 5, 0.16 - t * 0.03, (math.cos(a) * r, math.sin(a) * r, z), "water_cyan")
+    return merge_parts(P, "StylizedFountain")
+
+def build_stylized_school_bus():
+    """Chunky low-poly sunny yellow school bus (~6.2m long along Y, front facing -Y, width ~2.35m)."""
+    P = []
+    # Main yellow passenger cabin & rounded nose hood
+    add_box(P, (2.28, 4.90, 1.88), (0, 0.55, 1.56), "school_yellow", bevel=0.12)
+    add_box(P, (1.88, 1.36, 1.08), (0, -2.42, 1.16), "school_yellow", bevel=0.10)
+    # Crisp white roof cap & rooftop warning strobe
+    add_box(P, (2.06, 4.66, 0.22), (0, 0.58, 2.58), "cream", bevel=0.06)
+    add_box(P, (0.58, 0.32, 0.12), (0, -1.62, 2.70), "amber_glow", bevel=0.02)
+    # Signature dark charcoal side belt stripe & bumpers
+    add_box(P, (2.34, 4.94, 0.16), (0, 0.55, 1.28), "charcoal", bevel=0.01)
+    add_box(P, (2.36, 0.26, 0.26), (0, -3.10, 0.62), "stone_dark", bevel=0.04)
+    add_box(P, (2.36, 0.26, 0.26), (0, 3.04, 0.62), "stone_dark", bevel=0.04)
+    # Front chrome radiator grille + glowing headlights + turn signals
+    add_box(P, (1.16, 0.10, 0.58), (0, -3.11, 1.12), "stone_light", bevel=0.02)
+    for gx in (-0.36, -0.12, 0.12, 0.36):
+        add_box(P, (0.08, 0.12, 0.44), (gx, -3.13, 1.12), "charcoal")
+    for sg in (-1, 1):
+        add_cyl(P, 8, 0.18, 0.18, 0.08, (sg * 0.72, -3.11, 1.14), "amber_glow", rot=(math.pi / 2, 0, 0))
+        add_box(P, (0.28, 0.08, 0.18), (sg * 0.78, 3.02, 1.08), "ember_glow", bevel=0.02)
+    # Windshield & rear window (sky-reflecting cyan glass)
+    add_box(P, (1.96, 0.12, 0.78), (0, -1.89, 2.02), "bus_glass", rot=(math.radians(-12), 0, 0), bevel=0.02)
+    add_box(P, (1.66, 0.10, 0.74), (0, 3.01, 1.98), "bus_glass", bevel=0.02)
+    # 5 side windows per side
+    for sg in (-1, 1):
+        for wy in (-1.22, -0.34, 0.54, 1.42, 2.30):
+            add_box(P, (0.08, 0.68, 0.68), (sg * 1.14, wy, 1.98), "bus_glass", bevel=0.015)
+        # Side mirrors
+        add_box(P, (0.12, 0.08, 0.32), (sg * 1.28, -2.02, 1.72), "charcoal", bevel=0.015)
+    # Cute red fold-out STOP paddle on driver side (-X)
+    add_cyl(P, 8, 0.24, 0.24, 0.05, (-1.28, -1.28, 1.54), "picnic_red", rot=(0, math.pi / 2, 0))
+    # 4 chunky tires with silver wheel hubs
+    for sg in (-1, 1):
+        for wy in (-2.02, 1.72):
+            add_cyl(P, 12, 0.48, 0.48, 0.34, (sg * 1.02, wy, 0.48), "charcoal", rot=(0, math.pi / 2, 0))
+            add_cyl(P, 10, 0.24, 0.24, 0.38, (sg * 1.02, wy, 0.48), "stone_light", rot=(0, math.pi / 2, 0))
+    return merge_parts(P, "StylizedSchoolBus")
+
+def build_stylized_balloon():
+    """Vibrant 8-stripe faceted rainbow low-poly hot-air balloon with glowing burner & wicker basket (~5.6m tall)."""
+    P = []
+    rain = ("fl_coral", "tent_orange", "fl_gold", "lime_bright", "water_cyan", "tent_blue", "fl_violet", "fl_pink")
+    # 8 rainbow vertical gore stripes built from tapered faceted panels
+    rings = [(2.15, 0.72), (2.75, 1.45), (3.55, 1.92), (4.35, 1.84), (5.00, 1.24), (5.42, 0.48)]
+    for i, sw in enumerate(rain):
+        a0 = i / 8.0 * math.tau
+        a1 = (i + 1) / 8.0 * math.tau
+        am = (a0 + a1) * 0.5
+        bm = bmesh.new()
+        for k in range(len(rings) - 1):
+            z0, r0 = rings[k]
+            z1, r1 = rings[k + 1]
+            v0 = bm.verts.new((math.cos(a0) * r0, math.sin(a0) * r0, z0))
+            v1 = bm.verts.new((math.cos(a1) * r0, math.sin(a1) * r0, z0))
+            v2 = bm.verts.new((math.cos(a1) * r1, math.sin(a1) * r1, z1))
+            v3 = bm.verts.new((math.cos(a0) * r1, math.sin(a0) * r1, z1))
+            bm.faces.new((v0, v1, v2, v3))
+        # Top cap wedge
+        zt, rt = rings[-1]
+        vc = bm.verts.new((0, 0, 5.62))
+        va = bm.verts.new((math.cos(a0) * rt, math.sin(a0) * rt, zt))
+        vb = bm.verts.new((math.cos(a1) * rt, math.sin(a1) * rt, zt))
+        bm.faces.new((va, vb, vc))
+        paint_bm(bm, sw)
+        P.append(bm)
+    # Golden top crown button & lower throat collar
+    add_sphere(P, 8, 5, 0.22, (0, 0, 5.65), "gold")
+    add_cyl(P, 8, 0.64, 0.78, 0.24, (0, 0, 2.08), "gold")
+    # Warm glowing burner flame inside throat
+    add_sphere(P, 8, 5, 0.24, (0, 0, 1.82), "amber_glow")
+    # 4 corner suspension ropes
+    for sx in (-0.42, 0.42):
+        for sy in (-0.42, 0.42):
+            add_cyl(P, 5, 0.025, 0.025, 1.10, (sx, sy, 1.48), "iron")
+    # Cozy woven wicker basket with dark wood rim & corner sandbags
+    add_box(P, (1.02, 1.02, 0.88), (0, 0, 0.48), "wicker", bevel=0.05)
+    add_box(P, (1.12, 1.12, 0.14), (0, 0, 0.94), "wood_dark", bevel=0.03)
+    add_box(P, (0.96, 0.96, 0.10), (0, 0, 0.05), "wood_dark", bevel=0.02)
+    return merge_parts(P, "StylizedBalloon")
+
+def build_stylized_school():
+    """Sunny yellow stucco school from island_school art: terracotta hipped roofs, arched cyan windows, white portico, clock gable & cupola flag!"""
+    P = []
+    # Stone plinth foundation (center block 9.0x6.4 + two wings 6.2x5.2 = 21.2m wide x 7.6m deep)
+    add_box(P, (9.2, 6.8, 0.56), (0, 0.2, 0.28), "stone_light", bevel=0.04)
+    for sg in (-1, 1):
+        add_box(P, (6.4, 5.4, 0.52), (sg * 7.5, 0.5, 0.26), "stone_light", bevel=0.04)
+    # Warm golden-yellow stucco walls
+    add_box(P, (8.8, 6.4, 6.0), (0, 0.2, 3.52), "school_yellow", bevel=0.08)
+    for sg in (-1, 1):
+        add_box(P, (6.2, 5.0, 4.7), (sg * 7.4, 0.5, 2.86), "school_yellow", bevel=0.08)
+    # Cream limestone corner pilasters & horizontal cornices
+    for px in (-4.38, 4.38, -10.48, 10.48):
+        h = 6.1 if abs(px) < 5 else 4.8
+        py = -2.98 if abs(px) < 5 else -1.98
+        add_box(P, (0.42, 0.42, h), (px, py, 0.52 + h * 0.5), "cream", bevel=0.03)
+    add_box(P, (9.3, 6.8, 0.26), (0, 0.2, 6.56), "cream", bevel=0.03)
+    for sg in (-1, 1):
+        add_box(P, (6.6, 5.4, 0.24), (sg * 7.4, 0.5, 5.26), "cream", bevel=0.03)
+    # Cozy terracotta hipped roofs on wings (2 tiered beveled slabs for clean low-poly hipped silhouette)
+    for sg in (-1, 1):
+        add_box(P, (7.2, 6.0, 0.42), (sg * 7.4, 0.5, 5.56), "terracotta", bevel=0.06)
+        add_box(P, (6.1, 4.7, 0.54), (sg * 7.4, 0.5, 6.02), "terracotta", bevel=0.08)
+        add_box(P, (4.8, 3.2, 0.48), (sg * 7.4, 0.5, 6.50), "roof_red", bevel=0.08)
+        add_box(P, (3.6, 0.28, 0.18), (sg * 7.4, 0.5, 6.80), "cream", bevel=0.02)
+    # Main central roof + triangular front clock gable pediment
+    add_box(P, (9.6, 7.2, 0.46), (0, 0.2, 6.86), "terracotta", bevel=0.06)
+    add_box(P, (8.2, 5.6, 0.64), (0, 0.2, 7.38), "terracotta", bevel=0.08)
+    # Front central clock gable face (facing -Y -> +Z in game!)
+    add_box(P, (5.2, 1.4, 2.2), (0, -2.55, 7.28), "school_yellow", bevel=0.05)
+    for side in (-1, 1):
+        add_box(P, (3.35, 1.88, 0.28), (side * 1.42, -2.55, 8.68), "terracotta", rot=(0, side * math.radians(34), 0), bevel=0.04)
+    add_box(P, (3.6, 1.32, 1.10), (0, -2.55, 8.46), "school_yellow", bevel=0.03)
+    # Round cream clock frame bezel on front gable (live hands sit at game y=7.65, z=zf+0.12)
+    add_cyl(P, 16, 1.24, 1.24, 0.16, (0, -3.28, 7.65), "cream", rot=(math.pi / 2, 0, 0))
+    add_cyl(P, 16, 1.06, 1.06, 0.18, (0, -3.30, 7.65), "wood_dark", rot=(math.pi / 2, 0, 0))
+    # Rooftop cupola belfry + yellow flag
+    add_box(P, (2.3, 2.3, 1.35), (0, -0.4, 8.32), "school_yellow", bevel=0.04)
+    add_box(P, (2.5, 2.5, 0.20), (0, -0.4, 9.06), "cream", bevel=0.02)
+    add_cyl(P, 4, 1.95, 0.18, 1.15, (0, -0.4, 9.72), "terracotta", rot=(0, 0, math.pi / 4))
+    add_cyl(P, 6, 0.055, 0.04, 1.65, (0, -0.4, 11.05), "gold")
+    add_box(P, (1.10, 0.06, 0.62), (0.56, -0.4, 11.55), "fl_gold", bevel=0.01)
+    # Inviting white-columned front portico + stone steps + arched timber double doors
+    add_box(P, (4.2, 1.9, 0.26), (0, -3.72, 0.13), "stone_light", bevel=0.02)
+    add_box(P, (3.8, 1.4, 0.26), (0, -3.52, 0.39), "cream", bevel=0.02)
+    for sg in (-1, 1):
+        add_box(P, (0.56, 0.56, 0.32), (sg * 1.65, -4.22, 0.68), "cream", bevel=0.02)
+        add_cyl(P, 10, 0.22, 0.20, 2.95, (sg * 1.65, -4.22, 2.28), "cream")
+        add_box(P, (0.54, 0.54, 0.20), (sg * 1.65, -4.22, 3.82), "cream", bevel=0.02)
+    # Portico roof pediment
+    add_box(P, (4.4, 1.75, 0.26), (0, -3.65, 4.04), "cream", bevel=0.03)
+    for side in (-1, 1):
+        add_box(P, (2.65, 1.95, 0.22), (side * 1.12, -3.65, 4.72), "terracotta", rot=(0, side * math.radians(28), 0), bevel=0.03)
+    add_box(P, (3.1, 1.60, 0.66), (0, -3.65, 4.52), "school_yellow", bevel=0.02)
+    # Warm timber arched double entrance doors
+    add_box(P, (2.36, 0.22, 2.96), (0, -3.02, 2.02), "cream", bevel=0.03)
+    add_box(P, (1.98, 0.26, 2.68), (0, -3.04, 1.88), "wood_warm", bevel=0.02)
+    add_box(P, (0.08, 0.30, 2.64), (0, -3.05, 1.88), "wood_dark")
+    for sg in (-1, 1):
+        add_sphere(P, 6, 4, 0.08, (sg * 0.20, -3.20, 1.72), "gold")
+    # Sky-reflecting arched cyan windows across main facade & wings
+    win_specs = [
+        (-3.0, -3.02, 2.25), (3.0, -3.02, 2.25),
+        (-3.0, -3.02, 4.85), (3.0, -3.02, 4.85),
+        (-5.8, -2.02, 2.05), (-8.6, -2.02, 2.05),
+        (-5.8, -2.02, 3.92), (-8.6, -2.02, 3.92),
+        (5.8, -2.02, 2.05), (8.6, -2.02, 2.05),
+        (5.8, -2.02, 3.92), (8.6, -2.02, 3.92),
+    ]
+    for wx, wy, wz in win_specs:
+        add_box(P, (1.44, 0.16, 1.48), (wx, wy, wz), "cream", bevel=0.025)
+        add_box(P, (1.16, 0.20, 1.22), (wx, wy - 0.02, wz), "bus_glass", bevel=0.015)
+        add_box(P, (0.07, 0.24, 1.22), (wx, wy - 0.03, wz), "cream")
+        add_box(P, (1.16, 0.24, 0.07), (wx, wy - 0.03, wz), "cream")
+    # Lush stylized hedges flanking the front entrance steps (just like island_school art!)
+    for sg in (-1, 1):
+        for hx in (2.8, 3.8, 4.8):
+            add_box(P, (0.96, 0.88, 0.84), (sg * hx, -3.46, 0.42), "lime_bright", bevel=0.14)
+        for fx, fz, fsw in ((3.1, 0.88, "fl_pink"), (4.2, 0.88, "fl_gold"), (4.9, 0.86, "fl_pink")):
+            add_sphere(P, 6, 4, 0.14, (sg * fx, -3.55, fz), fsw)
+    return merge_parts(P, "StylizedSchool")
+
 def transform_to_game_space(obj):
     # Apply modifiers first so Edge Split normals are baked cleanly!
     dg = bpy.context.evaluated_depsgraph_get()
@@ -817,6 +1024,10 @@ CUSTOM_MODELS = [
     ("SchoolGateArch",    build_school_gate_arch),
     ("SchoolFenceSeg",    build_school_fence_seg),
     ("SchoolBoard",       build_school_board),
+    ("StylizedFountain",  build_stylized_fountain),
+    ("StylizedSchoolBus", build_stylized_school_bus),
+    ("StylizedBalloon",   build_stylized_balloon),
+    ("StylizedSchool",    build_stylized_school),
 ]
 for name, fn in CUSTOM_MODELS:
     clear_scene()

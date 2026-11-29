@@ -5653,9 +5653,71 @@ function fitDraw(g, text, x, y, maxW, maxH, big, small, color, weight = 900) {
 }
 function rrect(g, x, y, w, h, r) { g.beginPath(); g.moveTo(x + r, y); g.arcTo(x + w, y, x + w, y + h, r); g.arcTo(x + w, y + h, x, y + h, r); g.arcTo(x, y + h, x, y, r); g.arcTo(x, y, x + w, y, r); g.closePath(); }
 function sprite3(tex, x, y, z, sw, sh) { const s = new THREE.Sprite(new THREE.SpriteMaterial({ map: tex, transparent: true })); s.position.set(x, y, z); s.scale.set(sw, sh, 1); W.scene.add(s); return s; }
-function signTex(title, sub, bg = "#18203A") {
-  return texText(512, 256, (g, w, h) => { rrect(g, 8, 8, w - 16, h - 16, 40); g.fillStyle = bg; g.fill(); g.lineWidth = 10; g.strokeStyle = "rgba(255,255,255,.85)"; g.stroke();
-    fitDraw(g, title, w / 2, sub ? 100 : h / 2, w - 60, sub ? 130 : 200, 120, 40, "#FFFFFF"); if (sub) fitDraw(g, sub, w / 2, 196, w - 60, 70, 54, 26, "#FFD866", 800); });
+function signTex(title, sub, bg = "#6C5CE7") {
+  const ac = bg === "#18203A" ? "#7C5CE0" : bg;
+  return texText(512, 256, (g, w, h) => {
+    g.clearRect(0, 0, w, h);
+    /* 2026 Dark Frosted-Glass Bento Badge */
+    rrect(g, 14, 14, w - 28, h - 28, 44);
+    const gr = g.createLinearGradient(0, 14, 0, h - 14);
+    gr.addColorStop(0, "rgba(28, 32, 62, .94)");
+    gr.addColorStop(1, "rgba(14, 16, 34, .96)");
+    g.fillStyle = gr; g.fill();
+    /* subtle top glass sheen */
+    g.save(); rrect(g, 18, 18, w - 36, (h - 36) * .46, 38);
+    const sh = g.createLinearGradient(0, 18, 0, h * .5);
+    sh.addColorStop(0, "rgba(255, 255, 255, .14)"); sh.addColorStop(1, "rgba(255, 255, 255, 0)");
+    g.fillStyle = sh; g.fill(); g.restore();
+    /* luminous top accent pill */
+    rrect(g, w * .28, 22, w * .44, 10, 5); g.fillStyle = ac; g.fill();
+    /* glowing accent border */
+    rrect(g, 14, 14, w - 28, h - 28, 44); g.lineWidth = 10; g.strokeStyle = ac; g.stroke();
+    rrect(g, 20, 20, w - 40, h - 40, 38); g.lineWidth = 2.5; g.strokeStyle = "rgba(255, 255, 255, .22)"; g.stroke();
+    fitDraw(g, title, w / 2, sub ? 104 : h / 2 + 4, w - 76, sub ? 114 : 176, 98, 38, "#FFFFFF");
+    if (sub) {
+      rrect(g, 56, 164, w - 112, 54, 27); g.fillStyle = "rgba(255, 255, 255, .08)"; g.fill();
+      fitDraw(g, sub, w / 2, 192, w - 130, 44, 40, 22, "#FFE074", 800);
+    }
+  });
+}
+/* живий анімований 3D-вогонь із іскрами для чаш-бразьєрів і вогнищ */
+function fire3(x, y, z, s = 1) {
+  if (W.tier <= 0) return;
+  if (!W._fGeo) {
+    W._fGeo = {
+      out: new THREE.ConeGeometry(.27, .74, 5).translate(0, .37, 0),
+      inn: new THREE.ConeGeometry(.15, .48, 5).translate(0, .24, 0),
+      sp: new THREE.BoxGeometry(.065, .065, .065),
+      mOut: new THREE.MeshPhongMaterial({ color: lin("#FF5A1F"), emissive: lin("#FF3000"), flatShading: true, shininess: 4 }),
+      mInn: new THREE.MeshPhongMaterial({ color: lin("#FFF066"), emissive: lin("#FFB800"), flatShading: true, shininess: 4 }),
+      mSp: new THREE.MeshBasicMaterial({ color: lin("#FFE066") })
+    };
+  }
+  const G = W._fGeo, g = new THREE.Group(); g.position.set(x, y, z); g.scale.setScalar(s);
+  const f1 = new THREE.Mesh(G.out, G.mOut), f2 = new THREE.Mesh(G.inn, G.mInn); f2.position.y = .04;
+  const gl = fxSprite(W.dotTex, "#FF922B", true, .72); gl.position.y = .45; gl.scale.setScalar(1.65);
+  const sps = [0, 1, 2].map(() => { const m = new THREE.Mesh(G.sp, G.mSp); g.add(m); return m; });
+  g.add(f1, f2, gl); W.scene.add(g); W.deco.push(g);
+  if (!W.fires) {
+    W.fires = [];
+    W.anim.push((dt, now) => {
+      for (let i = 0; i < W.fires.length; i++) {
+        const F = W.fires[i]; if (!F.g.visible) continue;
+        const p = F.ph, w1 = Math.sin(now * 11.5 + p), w2 = Math.sin(now * 17.3 + p * 1.7);
+        F.f1.scale.set(1 + w2 * .12, 1 + w1 * .2 + w2 * .1, 1 - w2 * .12);
+        F.f1.rotation.y = now * 1.4 + p; F.f1.rotation.z = w1 * .12;
+        F.f2.scale.set(1 - w1 * .1, 1 + w2 * .22, 1 + w1 * .1);
+        F.f2.rotation.y = -now * 2.1 + p;
+        F.gl.material.opacity = .56 + w1 * .16; F.gl.scale.setScalar(1.55 + w2 * .22);
+        for (let k = 0; k < 3; k++) {
+          const t = (now * .85 + p * .31 + k * .333) % 1, sp = F.sps[k], a = p + k * 2.1 + t * 3.2, r = .14 + t * .28;
+          sp.position.set(Math.cos(a) * r, .3 + t * 1.15, Math.sin(a) * r);
+          const sc = Math.sin(t * Math.PI) * 1.1; sp.scale.setScalar(Math.max(.01, sc));
+        }
+      }
+    });
+  }
+  W.fires.push({ g, f1, f2, gl, sps, ph: (x * 1.3 + z * 2.1) % 6.28 });
 }
 
 /* blocky Біт for 3D */
@@ -7227,15 +7289,15 @@ function hanami3(cx, cz, rng) { picnic3(cx, cz, rng); iqaProp("CherryTree", cx +
 /* античний острів */
 function aFountain3(cx, cz) { iqaProp("A_Fountain", cx, cz, 1.2, 0, false, 1.2); ipAdd("wish", cx, cz, 3.9, "ФОНТАН БАЖАНЬ", "кинь монетку", "#1971C2", 4.7); xcoin("pond" + Math.round(cz), cx, 1.1, cz - 3.1); }
 function aRuins3(cx, cz) { iqaProp("A_Ruins", cx - .6, cz, 1.25, .3); iqaProp("A_Cypress", cx + 2.8, cz + 1.2, .9, 0); if (decorInst("TFD_Altar", cx - 2.6, 0, cz + 1.4, .5, .9)) box3(cx - 2.6, .85, cz + 1.4, .9, 1.7, .6, null); xcoin("st" + Math.round(cz), cx, 1.8, cz - 2.2); secret3("stones", cx + 1.9, 1.0, cz - .6); }
-function aBraziers3(cx, cz) { [-1.8, 1.8].forEach(d => { iqaProp("A_Brazier", cx + d, cz, .85, 0, true); (W.lamps = W.lamps || []).push([cx + d, 2.1, cz]); }); iqaProp("A_Bench", cx, cz + 1.2, 1, Math.PI); }
+function aBraziers3(cx, cz) { [-1.8, 1.8].forEach(d => { iqaProp("A_Brazier", cx + d, cz, .85, 0, true); fire3(cx + d, 1.46, cz, .95); (W.lamps = W.lamps || []).push([cx + d, 2.1, cz]); }); iqaProp("A_Bench", cx, cz + 1.2, 1, Math.PI); }
 function aAmph3(cx, cz) { iqaProp("A_Amphorae", cx - 1.4, cz, 1.1, .4); iqaProp("A_Amphorae", cx + 1.5, cz + .4, .95, -.7); if (decorInst("TFD_Urn", cx + .1, 0, cz + 1.6, .3, 1)) box3(cx + .1, .6, cz + 1.6, .65, 1.2, .65, null); xcoin("hay" + Math.round(cz), cx, 1.1, cz - 2.0); }
 function aMarket3(cx, cz) { iqaProp("A_MarketStall", cx - 2.2, cz, .95, 0); iqaProp("A_MarketStall", cx + 2.2, cz, .95, 0); iqaProp("A_Amphorae", cx, cz + 1.9, .8, 1); }
 function aBench3(cx, cz, rng) { iqaProp("A_Bench", cx - 1.5, cz - .8, 1, 0); iqaProp("A_Bench", cx + 1.5, cz + .8, 1, Math.PI); iqaProp("A_OliveTree", cx + 3.6, cz - 1, 1.2, rng ? rng() * 6 : 0); }
 /* пустельний острів */
-function dCamp3(cx, cz) { iqaProp("D_Campfire", cx, cz, 1.1, 0, false, .6); iqaProp("D_Barrels", cx + 3.2, cz + .6, .95, -.5); decorInst("TFD_Rug", cx - 2.2, 0, cz + 1.2, .35, .95); (W.lamps = W.lamps || []).push([cx, 1, cz]); }
+function dCamp3(cx, cz) { iqaProp("D_Campfire", cx, cz, 1.1, 0, false, .6); fire3(cx, .35, cz, 1.25); iqaProp("D_Barrels", cx + 3.2, cz + .6, .95, -.5); decorInst("TFD_Rug", cx - 2.2, 0, cz + 1.2, .35, .95); (W.lamps = W.lamps || []).push([cx, 1, cz]); }
 function dBazaar3(cx, cz) { iqaProp("D_BazaarStall", cx - 2.3, cz, .95, 0); iqaProp("D_BazaarStall", cx + 2.3, cz, .95, 0); iqaProp("D_Cargo", cx, cz + 2.4, .8, Math.PI); decorInst("TFD_Rug", cx, 0, cz - 1.5, 0, 1); if (decorInst("TFD_Urn", cx - 3.6, 0, cz + 1.1, .2, 1)) box3(cx - 3.6, .6, cz + 1.1, .65, 1.2, .65, null); }
 function dHut3(cx, cz, rng) { iqaProp("D_DomeHut", cx - 1.2, cz, .88, rng ? (rng() - .5) * .6 : 0); iqaProp("D_Cargo", cx + 2.6, cz + .3, .85, -.4); }
-function dCargo3(cx, cz) { iqaProp("D_Cargo", cx - 1.5, cz, 1, .2); iqaProp("D_Barrels", cx + 1.8, cz + .4, .95, -.6); if (decorInst("TFD_Brazier", cx - .2, 0, cz + 2.2, 0, .85)) box3(cx - .2, .7, cz + 2.2, 1.2, 1.4, 1.2, null); xcoin("hay" + Math.round(cz), cx, 1.1, cz - 2.2); }
+function dCargo3(cx, cz) { iqaProp("D_Cargo", cx - 1.5, cz, 1, .2); iqaProp("D_Barrels", cx + 1.8, cz + .4, .95, -.6); if (decorInst("TFD_Brazier", cx - .2, 0, cz + 2.2, 0, .85)) { box3(cx - .2, .7, cz + 2.2, 1.2, 1.4, 1.2, null); fire3(cx - .2, 1.38, cz + 2.2, .85); } xcoin("hay" + Math.round(cz), cx, 1.1, cz - 2.2); }
 function dOasis3(cx, cz) { W.noTree.push([cx, cz, 4.8]); shp("cyl", cx, .03, cz, 7.8, .06, 5.8, "#F2D9A0", { cast: false }); shp("cyl", cx, .05, cz, 6.4, .06, 4.4, "#3FB6D8", { cast: false }); shp("cyl", cx - .4, .06, cz + .2, 3.4, .06, 2.2, "#6FD0E8", { cast: false, lod: 1 });
   [[-3.9, -1.6, 1.4], [3.8, -1.2, 1.25], [3.2, 2.3, 1.5]].forEach(([dx, dz, sc], i) => { iqaPut("D_DatePalm", cx + dx, 0, cz + dz, i * 2.1, sc); box3(cx + dx, 1, cz + dz, .5, 2, .5, null); }); xcoin("pond" + Math.round(cz), cx, 1.1, cz); }
 function dRocks3(cx, cz) { iqaProp("D_Rocks", cx - 1.9, cz, 1.15, .4); iqaProp("D_Rocks", cx + 2.1, cz + .9, .85, 2.5); iqaProp("D_Cactus", cx + .3, cz + 2.6, 1, 1); if (decorInst("TFD_Sundial", cx + .2, 0, cz - .2, .4, .75)) box3(cx + .2, .8, cz - .2, 1.6, 1.6, 1.6, null);
@@ -7860,7 +7922,23 @@ function chapterBank(k, n) {
 /* ---- 3D: арена босса ---- */
 function bossFaceTex(D, n) {
   const ak = BOSS_ART_KEY[n - 1];
-  if (window.IQ_ART && IQ_ART[ak]) { const t = new THREE.TextureLoader().load(IQ_ART[ak]); t.encoding = THREE.sRGBEncoding; t.anisotropy = 4; return t; }
+  if (window.IQ_ART && IQ_ART[ak]) {
+    const cv = document.createElement("canvas"); cv.width = cv.height = 256;
+    const g = cv.getContext("2d"), tex = new THREE.CanvasTexture(cv); tex.encoding = THREE.sRGBEncoding; tex.anisotropy = 4;
+    const drawFrame = img => {
+      g.clearRect(0, 0, 256, 256);
+      g.save(); g.beginPath(); g.arc(128, 128, 114, 0, Math.PI * 2); g.closePath(); g.clip();
+      g.fillStyle = "#160A2E"; g.fillRect(0, 0, 256, 256);
+      if (img) g.drawImage(img, 4, 4, 248, 248);
+      g.restore();
+      g.beginPath(); g.arc(128, 128, 114, 0, Math.PI * 2); g.lineWidth = 14; g.strokeStyle = D.col || "#FFB82E"; g.stroke();
+      g.beginPath(); g.arc(128, 128, 106, 0, Math.PI * 2); g.lineWidth = 3; g.strokeStyle = "rgba(255,255,255,.55)"; g.stroke();
+      tex.needsUpdate = true;
+    };
+    drawFrame(null);
+    const img = new Image(); img.onload = () => drawFrame(img); img.src = IQ_ART[ak];
+    return tex;
+  }
   const r = seeded("bossface-" + n);
   return texText(256, 256, (g, w, h) => {
     g.fillStyle = "#14082A"; g.fillRect(0, 0, w, h);
@@ -8885,6 +8963,14 @@ function ukrFlag3(x, z, h) {
 const SCHOOL_S = 1.55;  /* задня стіна має лишитися перед стежкою до північного мосту (z > -21.7) */
 /* будівля школи: фасад до площі (+Z), годинник із справжнім часом поверх намальованого циферблата */
 function schoolModel(sx, sz) {
+  if (decorInst("StylizedSchool", sx, 0, sz - 2.2, 0, 1.0)) {
+    const z0 = sz - 2.2;
+    box3(sx, 4.5, z0 - .2, 9.2, 9, 6.8, null); box3(sx, 3.0, z0 - .5, 21.2, 6, 5.4, null);
+    [-1, 1].forEach(g => box3(sx + g * 1.65, 2.2, z0 + 4.22, .56, 4.4, .56, null));
+    clock3(sx, 7.65, z0 + 3.42, 2.05, 0);
+    bench3(sx - 4.6, z0 + 4.9, false); bench3(sx + 4.6, z0 + 4.9, false);
+    return;
+  }
   const S = SCHOOL_S, zf = sz + 1.7, z0 = zf - 1.58 * S;
   iqaPut("S_Building", sx, 0, z0, Math.PI, S);
   box3(sx, 4.5, (z0 - 4.03 * S + zf) / 2, 7.3 * S, 9, zf - (z0 - 4.03 * S), null); box3(sx, 4.5, z0 - 1.48 * S, 11.1 * S, 9, 4.9 * S, null);
@@ -8895,8 +8981,10 @@ function schoolModel(sx, sz) {
 function schoolLamp3(x, z) { iqaPut("S_StreetLamp", x, 0, z, 0, 1.05); box3(x, 1.25, z, .4, 2.5, .4, null); (W.lamps = W.lamps || []).push([x, 2.4, z]); }
 /* повітряна куля, що повільно пливе над центральним островом */
 function balloon3(x, y, z) {
-  const m = new THREE.Mesh(iqaGeo("S_HotAirBalloon"), iqaMat(IQA.m.S_HotAirBalloon.mats[0])); m.scale.setScalar(1.6); m.position.set(x, y, z); W.scene.add(m);
-  W.anim.push((dt, now) => { m.position.set(x + Math.sin(now * .05) * 14, y + Math.sin(now * .6) * .8, z + Math.cos(now * .04) * 6); m.rotation.y = now * .08; });
+  const m = decorMesh("StylizedBalloon", 1.55) || (IQA.m.S_HotAirBalloon ? (() => { const mm = new THREE.Mesh(iqaGeo("S_HotAirBalloon"), iqaMat(IQA.m.S_HotAirBalloon.mats[0])); mm.scale.setScalar(1.6); return mm; })() : null);
+  if (!m) return;
+  m.position.set(x, y, z); W.scene.add(m); W.deco.push(m);
+  W.anim.push((dt, now) => { m.position.set(x + Math.sin(now * .08) * 10, y + Math.sin(now * .75) * .85, z + Math.cos(now * .06) * 5); m.rotation.y = now * .12; });
 }
 function schoolExt(sx, sz) {
   if (IQA.m.S_Building) { schoolModel(sx, sz); return; }
@@ -9094,7 +9182,8 @@ function playground3(cx, cz) {
 function bus3(x, z) {
   W.noTree.push([x, z, 6.6]); const L1 = { lod: 1 };
   dbox(x, .03, z, 5.2, .06, 13, "#5B6470", { fx: "", cast: false }); [-4.5, -1.5, 1.5, 4.5].forEach(d => dbox(x + 2.45, .066, z + d, .12, .012, 1.6, "#FFFFFF", { fx: "", cast: false, lod: 1 }));
-  if (IQA.m.S_Bus) { iqaPut("S_Bus", x, 0, z, -Math.PI / 2, 1.55); box3(x, 1.55, z, 2.3, 3.1, 6.4, null); } else {
+  if (decorInst("StylizedSchoolBus", x, 0, z, 0, 1.0)) { box3(x, 1.4, z, 2.4, 2.8, 6.4, null); }
+  else if (IQA.m.S_Bus) { iqaPut("S_Bus", x, 0, z, -Math.PI / 2, 1.55); box3(x, 1.55, z, 2.3, 3.1, 6.4, null); } else {
   box3(x, 1.55, z, 2.3, 2.3, 6.4, "#FFC21A", "solid"); dbox(x, 2.78, z, 2.1, .16, 6, "#F5B400"); dbox(x, .62, z, 2.36, .22, 6.46, "#1E2433", { lod: 1, fx: "" });
   [-1, 1].forEach(s => { dbox(x + s * 1.16, 2.02, z - .3, .04, .72, 5, "#2B3A55", { fx: "" }); for (let i = 0; i < 4; i++) dbox(x + s * 1.17, 2.02, z - 2.2 + i * 1.25, .04, .76, .1, "#FFC21A", { fx: "", lod: 1 });
     [-2, 2].forEach(d => { shp("cyl", x + s * 1.06, .46, z + d, .92, .34, .92, "#212529", { r: [0, 0, Math.PI / 2] }); shp("cyl", x + s * 1.24, .46, z + d, .4, .04, .4, "#CED4DA", { r: [0, 0, Math.PI / 2], lod: 1 }); });
@@ -9153,8 +9242,7 @@ function camp3(cx, cz, rng) {
   if (!decorInst("CampFireRing", cx, 0, cz - 1.2, 0, 1.0)) {
     for (let i = 0; i < 7; i++) { const a = i / 7 * 6.283; shp("rock", cx + Math.cos(a) * .72, .12, cz - 1.2 + Math.sin(a) * .72, .34, .26, .34, "#868E96", { lod: 1, ry: a }); }
     [0, 1.05, 2.1].forEach(a => shp("cyl", cx, .2, cz - 1.2, .16, 1.1, .16, "#5C3B1E", { lod: 1, r: [Math.PI / 2 - .25, a, 0] })); }
-  const fl = fxSprite(W.dotTex, "#FF922B", true, .9); fl.position.set(cx, .65, cz - 1.2); fl.scale.setScalar(1.5); W.scene.add(fl); const f2 = fxSprite(W.dotTex, "#FFE066", true, .9); f2.position.set(cx, .5, cz - 1.2); f2.scale.setScalar(.8); W.scene.add(f2); W.deco.push(fl, f2);
-  W.anim.push((dt, now) => { const s = 1.35 + Math.sin(now * 11) * .16 + Math.sin(now * 17.3) * .1; fl.scale.set(s, s * 1.25, 1); fl.position.y = .62 + s * .08; f2.material.opacity = .7 + Math.sin(now * 23) * .2; });
+  fire3(cx, .32, cz - 1.2, 1.3);
   [[0, -3, 0], [-1.9, -1.9, 1], [1.9, -1.9, -1]].forEach(([dx, dz, t]) => { shp("cyl", cx + dx, .26, cz + dz, .5, 1.9, .5, "#8B5E3C", { r: [0, t * .8, Math.PI / 2] }); box3(cx + dx, .25, cz + dz, t ? 1.2 : 1.9, .5, t ? 1.2 : .5, null); });
   dbox(cx + 3.3, .25, cz - 1.6, .5, .5, .5, "#C9A26B", L1);
   if (decorInst("WinterLamp", cx - 3.4, 0, cz - 1.5, .6, .78)) (W.lamps = W.lamps || []).push([cx - 3.4, 1.8, cz - 1.5]);
@@ -9599,6 +9687,12 @@ function archLayout(L) {
 function bkPos(bk, j) { const s = Math.floor(j / bk.per), k = j % bk.per, north = k % 2 === 0, col = Math.floor(k / 2), Rz = bk.Rz0 + bk.zd * s * AR.SS;
   return { s, north, flip: north, Rz, px: bk.ox - bk.fsd * bk.half + bk.fsd * col * AR.SX, pz: north ? Rz - 8.5 : Rz + 6.0 }; }
 function fountain3(x, z) {
+  if (decorInst("StylizedFountain", x, 0, z, 0, 1.0)) {
+    W.noTree.push([x, z, 7.5]); box3(x, .5, z, 8.6, 1, 8.6, null); box3(x, 2.4, z, 2.2, 4.8, 2.2, null);
+    const sp = fxSprite(W.dotTex, "#9BEFFF", true, .62); sp.position.set(x, 4.55, z); sp.scale.setScalar(2.6); W.scene.add(sp); W.deco.push(sp);
+    W.anim.push((dt, now) => { sp.scale.setScalar(2.35 + Math.sin(now * 3.8) * .38); sp.material.opacity = .5 + Math.sin(now * 5.2) * .15; });
+    return;
+  }
   if (IQA.m.S_Fountain) { W.noTree.push([x, z, 7.5]); iqaPut("S_Fountain", x, 0, z, 0, 2.4); box3(x, .5, z, 8.6, 1, 8.6, null); box3(x, 3, z, 2.2, 6, 2.2, null); return; }
   W.noTree.push([x, z, 7.5]); const WT = "#7FD6F7", ST = "#D3D9E3";
   shp("cyl", x, .36, z, 10.4, .72, 10.4, ST); shp("cyl", x, .78, z, 8.8, .1, 8.8, WT, { cast: false }); box3(x, .35, z, 8.8, .7, 8.8, null);
@@ -9628,7 +9722,7 @@ function bridge3(x0, x1, z0, z1, bio) {
     if (bio === "E" && decorInst("DesertLamp", x, h, z, ry, .95)) { (W.lamps = W.lamps || []).push([x, h + 2.3, z]); }
     else if (bio === "W" && decorInst("WinterLamp", x, h, z, ry, .95)) { (W.lamps = W.lamps || []).push([x, h + 2.2, z]); }
     else if (bio === "S" && IQA.m.StoneLantern) { iqaPut("StoneLantern", x, h, z, ry, .72); (W.lamps = W.lamps || []).push([x, h + 1.5, z]); }
-    else if (bio === "N" && IQA.m.A_Brazier) { iqaPut("A_Brazier", x, h, z, ry, .68); (W.lamps = W.lamps || []).push([x, h + 1.8, z]); }
+    else if (bio === "N" && IQA.m.A_Brazier) { iqaPut("A_Brazier", x, h, z, ry, .68); fire3(x, h + 1.18, z, .78); (W.lamps = W.lamps || []).push([x, h + 1.8, z]); }
     else { box3(x, h + 1.4, z, .16, 2.4, .16, "#3D4A66", "deco"); box3(x, h + 2.7, z, .44, .5, .44, "#FFE08A", "deco", { basic: true, fx: "" }); (W.lamps = W.lamps || []).push([x, h + 2.7, z]); } }
 }
 /* один острів-район: дороги, будинки, галявини з об'єктами, ворота боса */
@@ -9638,7 +9732,7 @@ function blockBuild(bk, ctx) {
   const ccx = (bk.x0 + bk.x1) / 2, ccz = (bk.z0i + bk.z1i) / 2;
   /* лише речі, що пасують локації острова (docs/plan-ostrovy.md) */
   const feats = { W: [icePond3, nRocks3, nSnowmen3, (x, z) => nordicWell3(x, z), nSled3, camp3], S: [jTaiko3, jBamboo3, jLanterns3, pond3, hanami3, jSake3], E: [dCamp3, dBazaar3, dHut3, dCargo3, dOasis3, dRocks3], N: [aFountain3, aRuins3, aBraziers3, aAmph3, aMarket3, aBench3] }[bk.id];
-  const lamp = (x, z, ry = 0) => { if (bk.id === "N" && IQA.m.A_Brazier) { iqaPut("A_Brazier", x, 0, z, 0, .72); box3(x, .85, z, .8, 1.7, .8, null); (W.lamps = W.lamps || []).push([x, 1.8, z]); return; }
+  const lamp = (x, z, ry = 0) => { if (bk.id === "N" && IQA.m.A_Brazier) { iqaPut("A_Brazier", x, 0, z, 0, .72); fire3(x, 1.24, z, .84); box3(x, .85, z, .8, 1.7, .8, null); (W.lamps = W.lamps || []).push([x, 1.8, z]); return; }
     if (bk.id === "S" && IQA.m.StoneLantern) { iqaPut("StoneLantern", x, 0, z, 0, .75); box3(x, .95, z, .6, 1.9, .6, null); (W.lamps = W.lamps || []).push([x, 1.45, z]); return; }
     if (bk.id === "E" && decorInst("DesertLamp", x, 0, z, ry, 1.05)) { box3(x, 1.4, z, .45, 2.8, .45, null); (W.lamps = W.lamps || []).push([x, 2.4, z]); return; }
     if (bk.id === "W" && decorInst("WinterLamp", x, 0, z, ry, 1.05)) { box3(x, 1.4, z, .45, 2.8, .45, null); (W.lamps = W.lamps || []).push([x, 2.3, z]); return; }
@@ -9770,7 +9864,7 @@ function blockProp(ch, x, z, n, D) {
   const L1 = { lod: 1 };
   if (ch === 1) { if (decorInst("WinterCrystal", x, 0, z, n * 1.4, 1.0)) box3(x, .8, z, 1.2, 1.6, 1.2, null); else { dbox(x, .6, z, 1.2, 1.2, 1.2, mix(D.col, "#FFFFFF", .35), { fx: "b" }); dbox(x + .5, 1.5, z - .3, .8, .8, .8, mix(D.col, "#FFFFFF", .55), L1); } }
   else if (ch === 2) { if (decorInst("SakuraLanternPost", x, 0, z, n * .8, 1.0)) { box3(x, 1.1, z, .7, 2.2, .7, null); (W.lamps = W.lamps || []).push([x, 2.0, z]); } else { shp("cyl", x, .9, z, .12, 1.8, .12, "#6D4C41", L1); dbox(x, 1.9, z, .9, .55, .6, "#F783AC", { fx: "b" }); dbox(x + .55, 2.2, z, .08, .5, .08, "#E03131", L1); } }
-  else if (ch === 4) { const nm = ["TFD_Urn", "TFD_Brazier", "TFD_Altar"][n % 3]; if (decorInst(nm, x, 0, z, n * 1.1, nm === "TFD_Urn" ? 1.15 : .85)) box3(x, .7, z, .9, 1.4, .9, null); else { dbox(x, .5, z, 1, 1, 1, ["#FF6B6B", "#4DABF7", "#FFD43B", "#69DB7C"][n % 4], { fx: "b" }); dbox(x, .5, z, 1.04, 1.04, .16, "#FFFFFF", L1); dbox(x, .5, z, .16, 1.04, 1.04, "#FFFFFF", L1); } }
+  else if (ch === 4) { const nm = ["TFD_Urn", "TFD_Brazier", "TFD_Altar"][n % 3]; if (decorInst(nm, x, 0, z, n * 1.1, nm === "TFD_Urn" ? 1.15 : .85)) { box3(x, .7, z, .9, 1.4, .9, null); if (nm === "TFD_Brazier") fire3(x, 1.38, z, .82); } else { dbox(x, .5, z, 1, 1, 1, ["#FF6B6B", "#4DABF7", "#FFD43B", "#69DB7C"][n % 4], { fx: "b" }); dbox(x, .5, z, 1.04, 1.04, .16, "#FFFFFF", L1); dbox(x, .5, z, .16, 1.04, 1.04, "#FFFFFF", L1); } }
   else if (IQA.m.A_Cypress) iqaProp("A_Cypress", x, z, .8, n);
   else { dbox(x, 2.2, z, .35, 4.4, .35, "#3B2A5E", { fx: "b" }); dbox(x, 4.6, z, 1.2, .12, .12, "#3B2A5E", L1); dbox(x, 4.75, z, .3, .3, .3, "#FF3B1F", { basic: true, fx: "", lod: 1 }); }
 }
@@ -9779,7 +9873,7 @@ function bossGate3(n, gx, gz, id) {
   if (lmPut("Gate_" + { W: "Nordic", S: "Japanese", E: "Desert", N: "Ancient" }[id], gx, gz, Math.PI / 2, 1)) [-1, 1].forEach(s => { box3(gx, 3, gz + s * 2.7, 1.2, 6, 1.2, null); shp("sph", gx, 4.95, gz + s * 1.7, .62, .62, .62, col); });   /* ворота в стилі острова; ліхтарики показують стан боса */
   else { [-2.7, 2.7].forEach(s => { box3(gx, 3, gz + s, 1.0, 6, 1.0, "#2B1459", "solid", { fx: "b" }); shp("sph", gx, 6.5, gz + s, 1.1, 1.1, 1.1, col, L1); });
   dbox(gx, 6.2, gz, 1.14, .9, 6.8, "#3B1E8E", { fx: "b" }); dbox(gx, 6.8, gz, 1.3, .25, 7.2, col, L1); }
-  const m = new THREE.MeshBasicMaterial({ map: bossFaceTex(D, n) }); wallPlane(m, gx - .52, 6.2, gz, 1.4, 1.4, -Math.PI / 2); wallPlane(m, gx + .52, 6.2, gz, 1.4, 1.4, Math.PI / 2);
+  const m = new THREE.MeshBasicMaterial({ map: bossFaceTex(D, n), transparent: true, alphaTest: .05 }); wallPlane(m, gx - .78, 6.18, gz, 1.65, 1.65, -Math.PI / 2); wallPlane(m, gx + .78, 6.18, gz, 1.65, 1.65, Math.PI / 2);
   const txt = I.state === "done" ? "переможено" : I.state === "ready" ? "Битва!" : I.state === "keys" ? `ключів ${I.have}/${I.need}` : `спершу розділ ${n - 1}`;
   sprite3(signTex("БОС: " + D.n.toUpperCase(), txt, D.col), gx, 8.8, gz, 3.8, 1.9);
   if (I.state === "ready") { const gl = fxSprite(W.dotTex, D.col, true, .6); gl.position.set(gx, 3, gz); gl.scale.set(6, 6, 1); W.scene.add(gl); W.deco.push(gl); W.anim.push((dt, now) => { gl.material.opacity = .4 + Math.sin(now * 3) * .2; }); }
@@ -9830,7 +9924,7 @@ function plazaScene(k, ctx) {
     const col = CH_DEF[ci].col; dbox(x, 2, z, .12, 4, .12, "#E8ECF2"); dbox(x, 4.1, z, .28, .28, .28, "#FFD43B");
     dbox(x, 3.15, z, rot ? .9 : .06, 1.65, rot ? .06 : .9, col, { fx: "" }); dbox(x, 2.35, z, rot ? .96 : .08, .12, rot ? .08 : .96, "#FFFFFF", { fx: "" }); });
   hill3(-38, 34, CH_DEF[0].col, 0, ctx.rng); hill3(38, 34, CH_DEF[3].col, 1, ctx.rng); centerZones(k, ctx);
-  if (IQA.m.S_HotAirBalloon) balloon3(-14, 15, 26);
+  if (decorData() || IQA.m.S_HotAirBalloon) balloon3(14, 14.5, -13);
   /* пам'ятник Біту: золотий робот на п'єдесталі */
   if (IQA.m.S_RobotStatue) { const bx = 7.4, bz = cz + 7.6; W.noTree.push([bx, bz, 2.6]); iqaPut("S_RobotStatue", bx, 0, bz, Math.PI, 1.6); box3(bx, 1.2, bz, 2.4, 2.4, 2.0, null); sprite3(signTex("БІТ", "хранитель знань", "#B07419"), bx, 5.6, bz, 2.6, 1.3); }
   else { const bx = 7.4, bz = cz + 7.6; W.noTree.push([bx, bz, 2.6]); shp("cyl", bx, .3, bz, 3.4, .6, 3.4, "#B8C0CC"); shp("cyl", bx, .9, bz, 2.4, .6, 2.4, "#CED4DA"); box3(bx, .6, bz, 3, 1.2, 3, null);
