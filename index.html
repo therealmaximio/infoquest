@@ -5773,10 +5773,10 @@ function modelMat() { return M3("#FFFFFF", { vertexColors: true }); }
 function trees3(list, cast, rng, deco) {
   const tD = [], cD = [], tP = [], cP = [], sn = [], shad = [], palms = [], snowy = W.seas.snowy, cp = W.seas.crowns, pp = W.seas.pines, PAS = ["#F8A5C8", "#8FD3F4", "#A8E6A1", "#FFD98A"];
   list.forEach(([x, y, z, s, t, B]) => {
-    if (!B && !t && !W.seas.snowy && W.isl && islIn(W.isl[0], x, z, 0) && iqaPut(W.seas.crowns === SEAS.autumn.crowns || rng() < .22 ? "S_AutumnTree" : "S_AppleTree", x, y - .07, z, rng() * 6.28, 1.45 * s)) { shad.push([x, y + .018, z, 3.1 * s, 1, 3.1 * s, 0]); return; }
-    if (B === BIOME.E && iqaPut(t ? "D_Cactus" : "D_DatePalm", x, y, z, rng() * 6.28, (t ? 1.2 : 1.35) * s)) { shad.push([x, y + .018, z, 2.3 * s, 1, 2.3 * s, 0]); return; }
-    if (B && B.palm && !t) { palms.push([x, y, z, s * 1.15, s * 1.15, s * 1.15, rng() * 6]); shad.push([x, y + .018, z, 2.7 * s, 1, 2.7 * s, 0]); return; }
-    const ry = rng() * 6.28; shad.push([x, y + .018, z, (t ? 2.6 : 3.4) * s, 1, (t ? 2.6 : 3.4) * s, 0]);
+    if (!B && !t && !W.seas.snowy && W.isl && islIn(W.isl[0], x, z, 0) && iqaPut(W.seas.crowns === SEAS.autumn.crowns || rng() < .22 ? "S_AutumnTree" : "S_AppleTree", x, y, z, rng() * 6.28, 1.45 * s)) { if (W.tier <= 0) shad.push([x, y + .018, z, 3.1 * s, 1, 3.1 * s, 0]); return; }
+    if (B === BIOME.E && iqaPut(t ? "D_Cactus" : "D_DatePalm", x, y, z, rng() * 6.28, (t ? 1.2 : 1.35) * s)) { if (W.tier <= 0) shad.push([x, y + .018, z, 2.3 * s, 1, 2.3 * s, 0]); return; }
+    if (B && B.palm && !t) { palms.push([x, y, z, s * 1.15, s * 1.15, s * 1.15, rng() * 6]); if (W.tier <= 0) shad.push([x, y + .018, z, 2.7 * s, 1, 2.7 * s, 0]); return; }
+    const ry = rng() * 6.28; if (W.tier <= 0) shad.push([x, y + .018, z, (t ? 2.6 : 3.4) * s, 1, (t ? 2.6 : 3.4) * s, 0]);
     if (t && B === BIOME.W && iqaPut("FirTree", x, y, z, ry, 1.35 * s, null, deco)) return;
     if (!t && B === BIOME.W && iqaPut(["K_TreeSnowA", "K_TreeSnowB", "K_TreeSnowC"][Math.abs(Math.round(x * 3 + z * 7)) % 3], x, y, z, ry, 2.2 * s, null, deco)) return;
     if (B === BIOME.S && iqaPut(t ? "PineTree" : "CherryTree", x, y, z, ry, (t ? 1.25 : 1.45) * s, null, deco)) return;
@@ -6786,12 +6786,60 @@ function decorFlush() {
 }
 function kartLoad() { return iqaScript("iqa_kart.js", () => !!window.KART_SRC || KARTD !== null); }
 function kartData() { if (KARTD === null) { try { KARTD = window.KART_SRC ? JSON.parse(window.KART_SRC) : false; } catch (e) { KARTD = false; } window.KART_SRC = null; } return KARTD || null; }
+/* прибираємо вбудовані пласкі круглі «підставки» під деревами й обʼєктами біомів, щоб вони росли прямо з поверхні острова */
+const IQA_STRIP_DISC = {
+  S_AutumnTree: [.25, 1.5], S_AppleTree: [.22, 1.4], FirTree: [.18, .95], Snowman: [.16, 1.5],
+  Well: [.12, 2.2], Firewood: [.12, 1.5], Fence: [.16, 2.5], PineTree: [.28, 1.2], BambooGrove: [.22, 2.0],
+  D_DatePalm: [.20, 1.4], D_Cactus: [.18, 1.4], D_AdobeHouse: [.11, 5.5], D_Barrels: [.16, 2.2],
+  D_BazaarStall: [.12, 2.8], D_Campfire: [.10, 2.4], D_Cargo: [.10, 2.4], D_Rocks: [.10, 2.2],
+  D_Well: [.10, 2.4], D_RopeFence: [.16, 3.0], A_Cypress: [.26, 1.4]
+};
+function iqaStripDisc(id, P, rawIdx, groups) {
+  const rule = IQA_STRIP_DISC[id]; if (!rule) return { idx: rawIdx, groups };
+  const [maxY, minW] = rule, n = P.length / 3, keyId = new Map(), vcid = new Int32Array(n), par = [];
+  for (let i = 0; i < n; i++) {
+    const k = Math.round(P[i * 3] * 100) + "," + Math.round(P[i * 3 + 1] * 100) + "," + Math.round(P[i * 3 + 2] * 100);
+    let c = keyId.get(k); if (c == null) { c = par.length; par.push(c); keyId.set(k, c); } vcid[i] = c;
+  }
+  const find = x => { while (par[x] !== x) { par[x] = par[par[x]]; x = par[x]; } return x; };
+  for (let t = 0; t < rawIdx.length; t += 3) {
+    const a = find(vcid[rawIdx[t]]), b = find(vcid[rawIdx[t + 1]]), c = find(vcid[rawIdx[t + 2]]);
+    if (a !== b) par[b] = a; if (a !== c) par[c] = a;
+  }
+  const bb = new Map();
+  for (let i = 0; i < n; i++) {
+    const r = find(vcid[i]), x = P[i * 3], y = P[i * 3 + 1], z = P[i * 3 + 2];
+    let b = bb.get(r); if (!b) { b = [x, x, y, y, z, z]; bb.set(r, b); }
+    else { if (x < b[0]) b[0] = x; if (x > b[1]) b[1] = x; if (y < b[2]) b[2] = y; if (y > b[3]) b[3] = y; if (z < b[4]) b[4] = z; if (z > b[5]) b[5] = z; }
+  }
+  const drop = new Set();
+  bb.forEach((b, r) => { if (b[2] <= .08 && b[3] <= maxY && Math.max(b[1] - b[0], b[5] - b[4]) >= minW) drop.add(r); });
+  if (!drop.size) return { idx: rawIdx, groups };
+  const gs = groups && groups.length ? groups : [[0, rawIdx.length, 0]], out = [], newG = [];
+  let minY = 1e9;
+  gs.forEach(([st, cnt, mat]) => {
+    const g0 = out.length;
+    for (let t = st; t < st + cnt; t += 3) {
+      const i0 = rawIdx[t], i1 = rawIdx[t + 1], i2 = rawIdx[t + 2];
+      if (drop.has(find(vcid[i0]))) continue;
+      out.push(i0, i1, i2);
+      if (P[i0 * 3 + 1] < minY) minY = P[i0 * 3 + 1];
+      if (P[i1 * 3 + 1] < minY) minY = P[i1 * 3 + 1];
+      if (P[i2 * 3 + 1] < minY) minY = P[i2 * 3 + 1];
+    }
+    if (out.length > g0) newG.push([g0, out.length - g0, mat]);
+  });
+  if (!out.length) return { idx: rawIdx, groups };
+  if (minY > .005 && minY < .35) for (let i = 0; i < n; i++) P[i * 3 + 1] -= minY;
+  return { idx: rawIdx instanceof Uint32Array ? new Uint32Array(out) : new Uint16Array(out), groups: groups && groups.length ? newG : null };
+}
 function iqaGeo(id) {
   if (!IQA.m[id]) return null; const A = iqaSrc(id); if (A._g) return A._g;
   const n = A.verts, q = iqaArr(A.pos, Int16Array), nb = iqaArr(A.nrm, Int8Array), B = A.box, P = new Float32Array(n * 3), N = new Float32Array(n * 3);
   for (let i = 0; i < n * 3; i++) { const k = i % 3; P[i] = B[k] + (q[i] + 32767) / 65534 * (B[k + 3] - B[k]); N[i] = nb[i] / 127; }
+  const rawIdx = iqaArr(A.idx, A.i32 ? Uint32Array : Uint16Array), flt = iqaStripDisc(id, P, rawIdx, A.mats.length > 1 ? A.groups : null);
   const g = new THREE.BufferGeometry(); g.setAttribute("position", new THREE.BufferAttribute(P, 3)); g.setAttribute("normal", new THREE.BufferAttribute(N, 3)); g.setAttribute("uv", new THREE.BufferAttribute(iqaArr(A.uv, Float32Array), 2));
-  g.setIndex(new THREE.BufferAttribute(iqaArr(A.idx, A.i32 ? Uint32Array : Uint16Array), 1)); if (A.mats.length > 1) A.groups.forEach(([st, c, m]) => g.addGroup(st, c, m)); g.computeBoundingSphere(); return A._g = g;
+  g.setIndex(new THREE.BufferAttribute(flt.idx, 1)); if (flt.groups) flt.groups.forEach(([st, c, m]) => g.addGroup(st, c, m)); g.computeBoundingSphere(); return A._g = g;
 }
 function iqaTex(name) {
   if (!name || !IQA.tex[name]) return null; if (IQA_T[name]) return IQA_T[name];
@@ -9503,9 +9551,9 @@ function yardScene(k, rng) {
 /* площа з фонтаном і покажчиками на райони: жива камʼяна бруківка й логічні доріжки до крамниці, скрині та клубу */
 function plazaScene(k, ctx) {
   const P = AR.P, cz = 18, flat = (x, z, w, d) => { box3(x, .04, z, w, .06, d, "#DFD0AB", "deco", { fx: "t", cast: false }); W.roads.push([x - w / 2, x + w / 2, z - d / 2, z + d / 2]); };
-  /* восьмигранна міська площа з бордюром (без пласких "мішеней" і зайвих кілець) */
-  shp("cyl", 0, .025, cz, 29.2, .05, 29.2, "#E4D6B2", { cast: false, fx: "t" });
-  shp("cyl", 0, .048, cz, 12.8, .05, 12.8, "#D4C59E", { cast: false, lod: 1 });
+  /* рівна мощена бруківка площі без піднятих круглих «млинців» — усе стоїть прямо на землі */
+  box3(0, .02, cz, 26.4, .04, 24.4, "#DFD0AB", "deco", { fx: "t", cast: false });
+  W.roads.push([-13.2, 13.2, cz - 12.2, cz + 12.2]);
   W.noTree.push([0, cz, 15.5]);
   flat(0, -1.2, 3.2, 11.4); /* від воріт школи до площі */
   flat((P.x0 + (-14)) / 2, 16.6, -14 - P.x0, 3.0); flat((P.x1 + 14) / 2, 16.6, P.x1 - 14, 3.0); flat(0, (P.z1 + 31) / 2, 3.2, P.z1 - 31);
@@ -9601,7 +9649,6 @@ function meadowGrass3(rng, nearRoad, trees) {
   const ok = (ii, x, z) => {
     const I = W.isl[ii]; if (!islIn(I, x, z, 1.35) || nearRoad(x, z, 1.1)) return false;
     if (ii === 0) {
-      if (Math.hypot(x, z - 18) < 14.9) return false;
       if (Math.abs(x + 18) < 6.4 && Math.abs(z + 13.4) < 5.0) return false;
       if (Math.abs(x - 18.5) < 7.6 && Math.abs(z + 14.6) < 5.6) return false;
       if (Math.hypot(x - 32, z - 4) < 4.6) return false;
