@@ -79,7 +79,7 @@
 | M-B | Карточка **B** — боссы `Boss` | Claude-PC2 | | ⚪ свободно | |
 | M-F | Карточка **F** — животные `Animals` | Antigravity | | ⚪ свободно | |
 | M-G | Карточка **G** — башни, скалы под островами, указатели `Island` | Antigravity | | ⚪ свободно | |
-| M-H | Карточка **H** — побережье и интерактивные точки `Coast` | Antigravity | | ⚪ свободно | |
+| M-H | Карточка **H** — побережье и интерактивные точки `Coast` | Antigravity (Windows ПК) | | 🟢 готово 29.11 | `iqa_coast.js` (1 131 КБ, 22 моделі × 3 LOD: `Rowboat` + `_Oar_L/R`, `Sailboat`, `Pier` + `_COL`, `BeachUmbrella`, `Lounger`, `Kiosk`, `Aquarium` + `_Detail` рибки, `Chest` + `_Lid`, `Coin`, `Crystal`, `Flag`, `SledHill` + `_COL`, `TempleBell` + `_Bell`, `OasisWell` + `_Bucket/_Crank`, `WishFountain`, `BasketBall`; 0 відкритих ребер, tint band `V[0.875;1.0]`, Emission-вода/кристал/золото), скрипт `assets/incoming/Coast/coast_models.py`, 4 Cycles-превʼю й звіт `assets/incoming/Coast/REPORT.md` та `content/incoming/coast-m-h.md` |
 | M-C | Карточка **C** — визитки островов и ворота боссов `Landmark` | ChatGPT | | ⚪ свободно | |
 | M-I | Карточка **I** — компьютерный клуб `Club` | ChatGPT | | ⚪ свободно | |
 
