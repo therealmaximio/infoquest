@@ -144,6 +144,14 @@ h2.sec{font-family:var(--display);font-weight:800;font-size:20px;margin:30px 0 1
 .classes{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
 @media (max-width:640px){.classes{grid-template-columns:repeat(2,minmax(0,1fr))}}
 .ckey{display:flex;flex-direction:column;gap:10px;padding:16px;border-radius:20px;text-decoration:none;color:#fff;background:var(--c);box-shadow:0 7px 0 var(--ce);transition:transform .07s,box-shadow .07s,filter .15s;margin-bottom:7px;min-height:150px;position:relative;overflow:hidden}
+.ckey.mine{outline:3px solid #fff;outline-offset:2px;box-shadow:0 7px 0 var(--ce),0 0 26px color-mix(in srgb,var(--c) 55%,transparent)}
+.ckey .mine-tag{position:absolute;top:11px;right:12px;z-index:2;padding:3px 9px;border-radius:999px;background:rgba(15,23,42,.82);border:1px solid rgba(255,255,255,.35);color:#fff;font-size:11px;font-weight:800;letter-spacing:.02em;backdrop-filter:blur(6px)}
+.saved-bar{display:flex;align-items:center;gap:12px;flex-wrap:wrap;padding:12px 16px;margin:14px 0 -4px;border-radius:16px;background:var(--card);border:1.5px solid var(--line);box-shadow:0 6px 20px rgba(0,0,0,.08)}
+.saved-bar b{font-family:var(--display);font-size:15px}
+.saved-bar small{color:var(--muted);font-size:13px;display:block}
+.saved-bar .btn{margin-left:auto;padding:8px 14px;font-size:13px}
+.crumbs .sw-cls{margin-left:4px;padding:2px 8px;border-radius:999px;font-size:11.5px;font-weight:700;background:var(--soft);border:1px solid var(--line);color:var(--muted);text-decoration:none;transition:color .12s,border-color .12s}
+.crumbs .sw-cls:hover{color:var(--ink);border-color:var(--c)}
 @media (hover:hover) and (pointer:fine){.ckey:hover{filter:brightness(1.07)}}
 .ckey:active{transform:translateY(6px);box-shadow:0 1px 0 var(--ce)}
 .ckey .num{font-family:var(--display);font-weight:800;font-size:clamp(42px,7vw,60px);line-height:.9}
@@ -1674,6 +1682,138 @@ button.w3chip{border:1px solid rgba(255,255,255,.16);box-shadow:0 6px 18px rgba(
 .w3cfg-p.on{background:linear-gradient(180deg,#8B5CF6,#6D47DB);border-color:#C4B5FD;color:#fff;box-shadow:0 3px 0 #4828A8}
 .w3cfg-p svg{width:16px;height:16px}
 .w3cfg-keys{padding:11px 13px;border-radius:14px;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.1);font-size:13px;color:#C8D1F0;line-height:1.5;font-weight:700}
+
+/* 2026 Bento Redesign: Quick Play, Mini-Games, Big Games, Training & Menu Drawer */
+.games{grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:14px}
+.gkey{position:relative;overflow:hidden;border-radius:22px;padding:18px 18px 16px;gap:8px;border:1px solid var(--line);
+  transition:transform .16s cubic-bezier(.22,1,.36,1),box-shadow .16s ease,border-color .16s ease}
+.gkey.mini,.gkey.train{--gc:var(--k);--gce:var(--k-edge);padding-bottom:44px}
+.gkey.mini::before,.gkey.train::before{content:"";position:absolute;left:-32px;top:-32px;width:150px;height:150px;border-radius:50%;
+  background:radial-gradient(circle,color-mix(in srgb,var(--gc) 28%,transparent) 0%,transparent 70%);pointer-events:none;transition:opacity .2s,transform .25s}
+.gkey.mini .gi,.gkey.train .gi{position:relative;z-index:1;width:48px;height:48px;border-radius:15px;
+  background:linear-gradient(145deg,var(--gc),var(--gce));color:#fff;
+  box-shadow:0 8px 18px color-mix(in srgb,var(--gc) 36%,transparent),inset 0 1px 0 rgba(255,255,255,.35)}
+.gkey.mini b,.gkey.train b{position:relative;z-index:1;font-size:16px;letter-spacing:-.01em;margin-top:2px}
+.gkey.mini>span:not(.gi):not(.gtag):not(.rec):not(.gplay),.gkey.train>span:not(.gi):not(.gtag):not(.rec):not(.gplay){position:relative;z-index:1;font-size:13.5px;line-height:1.36}
+.gkey .gplay{position:absolute;right:14px;bottom:14px;z-index:1;width:28px;height:28px;border-radius:50%;display:grid;place-items:center;
+  background:color-mix(in srgb,var(--gc) 18%,transparent);border:1px solid color-mix(in srgb,var(--gc) 42%,transparent);
+  color:var(--gc);transition:transform .16s ease,background .16s ease,color .16s ease}
+.gkey .gplay svg{width:12px;height:12px;margin-left:1.5px}
+:root[data-theme="dark"] .gkey.mini,:root[data-theme="dark"] .gkey.train{
+  background:linear-gradient(165deg,rgba(30,34,62,.92) 0%,rgba(19,21,40,.96) 100%);
+  border-color:rgba(255,255,255,.1);box-shadow:0 12px 26px rgba(4,5,16,.36),inset 0 1px 0 rgba(255,255,255,.07)}
+@media (hover:hover) and (pointer:fine){
+  .gkey.mini:hover,.gkey.train:hover{transform:translateY(-4px);border-color:color-mix(in srgb,var(--gc) 65%,rgba(255,255,255,.2));
+    box-shadow:0 16px 32px rgba(4,5,18,.32),0 0 24px color-mix(in srgb,var(--gc) 22%,transparent)}
+  .gkey.mini:hover::before,.gkey.train:hover::before{transform:scale(1.25)}
+  .gkey.mini:hover .gplay,.gkey.train:hover .gplay{background:var(--gc);color:#fff;transform:scale(1.1)}
+}
+.gkey.mini.day{border-color:rgba(255,199,69,.58)!important;
+  box-shadow:0 14px 32px rgba(245,158,11,.2),0 0 0 1px rgba(255,199,69,.25),inset 0 1px 0 rgba(255,255,255,.14)!important}
+:root[data-theme="dark"] .gkey.mini.day{
+  background:linear-gradient(145deg,rgba(62,46,24,.88) 0%,rgba(28,24,46,.96) 62%,rgba(20,22,42,.98) 100%)}
+.gkey .gtag{top:14px;right:14px;padding:4px 10px;border-radius:999px;font-size:10.5px;letter-spacing:.06em;
+  background:linear-gradient(135deg,#22C55E,#10B981);color:#042414;box-shadow:0 4px 12px rgba(16,185,129,.35)}
+.gkey .gtag.day{background:linear-gradient(135deg,#FFD43B,#F59E0B);color:#2A1800;box-shadow:0 4px 14px rgba(245,158,11,.42)}
+.gkey .rec{font-family:var(--mono);font-size:11.5px;padding:3px 8px;border-radius:999px;background:color-mix(in srgb,var(--gold) 15%,transparent);width:max-content}
+.gkey.train .tcnt{display:inline-flex;align-items:center;padding:3px 9px;border-radius:999px;font-family:var(--mono);font-size:12px;font-weight:800;
+  background:color-mix(in srgb,var(--gc) 16%,transparent);color:var(--ink);margin-top:2px}
+:root[data-theme="dark"] .gkey.train .tcnt{color:#E8ECFF}
+
+/* Big Games: Sleek Bento Glass Feature Cards */
+.biggames{grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:14px}
+.bigg{border-radius:22px;padding:18px 20px;margin-bottom:0;border:1px solid color-mix(in srgb,var(--gc) 42%,rgba(255,255,255,.18));
+  background:linear-gradient(135deg,color-mix(in srgb,var(--gc) 88%,#161A36) 0%,color-mix(in srgb,var(--gce) 90%,#0E1124) 100%);
+  box-shadow:0 12px 28px rgba(6,8,24,.22),inset 0 1px 0 rgba(255,255,255,.28);
+  transition:transform .16s cubic-bezier(.22,1,.36,1),box-shadow .16s ease,border-color .16s ease}
+:root[data-theme="dark"] .bigg{
+  background:radial-gradient(240px 180px at 8% 15%,color-mix(in srgb,var(--gc) 36%,transparent),transparent 72%),
+    linear-gradient(145deg,color-mix(in srgb,var(--gc) 18%,#1A1E3A) 0%,rgba(17,20,38,.96) 100%);
+  border-color:color-mix(in srgb,var(--gc) 42%,rgba(255,255,255,.1));
+  box-shadow:0 14px 32px rgba(4,5,16,.44),inset 0 1px 0 rgba(255,255,255,.1)}
+.bigg::after{right:-22px;bottom:-28px;width:120px;height:120px;border-radius:50%;
+  background:radial-gradient(circle,color-mix(in srgb,var(--gc) 30%,transparent),transparent 70%);transform:none}
+.bigg .bgi{width:56px;height:56px;border-radius:17px;background:linear-gradient(145deg,var(--gc),var(--gce));
+  box-shadow:0 8px 20px color-mix(in srgb,var(--gc) 40%,transparent),inset 0 1px 0 rgba(255,255,255,.35)}
+.bigg>span:nth-child(2){flex:1;min-width:0;padding-right:34px}
+.bigg b{font-size:18px;letter-spacing:-.015em}
+.bigg small{font-size:13.5px;line-height:1.34;opacity:.88}
+.bigg .rec{right:14px;top:12px;border-radius:999px;padding:3px 9px;font-family:var(--mono);font-size:11px;
+  background:rgba(10,12,26,.55);border:1px solid rgba(255,255,255,.18);backdrop-filter:blur(6px)}
+.bigg::before{content:"▶";position:absolute;right:16px;bottom:16px;z-index:1;width:30px;height:30px;border-radius:50%;
+  display:grid;place-items:center;padding-left:2px;font-size:11px;color:#fff;
+  background:color-mix(in srgb,var(--gc) 35%,rgba(255,255,255,.14));border:1px solid rgba(255,255,255,.26);
+  transition:transform .16s ease,background .16s ease}
+@media (hover:hover) and (pointer:fine){
+  .bigg:hover{filter:none;transform:translateY(-4px);border-color:color-mix(in srgb,var(--gc) 75%,#fff);
+    box-shadow:0 18px 36px rgba(4,5,18,.42),0 0 28px color-mix(in srgb,var(--gc) 28%,transparent)}
+  .bigg:hover::before{transform:scale(1.12);background:var(--gc)}
+}
+.bigg:active{transform:translateY(1px);box-shadow:0 6px 16px rgba(4,5,18,.35)}
+
+/* Unified Bento Menu Drawer & Icons */
+.nav-bg{backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
+.nav-drawer{border-right:1px solid var(--line);box-shadow:18px 0 48px rgba(4,5,18,.45)}
+:root[data-theme="dark"] .nav-drawer{background:rgba(15,17,34,.94);-webkit-backdrop-filter:blur(20px);backdrop-filter:blur(20px);border-right-color:rgba(255,255,255,.12)}
+.nav-link{border-width:1px;border-radius:14px;padding:9px 11px;font-weight:800;transition:background .14s,border-color .14s,transform .1s}
+:root[data-theme="dark"] .nav-link{background:rgba(255,255,255,.04);border-color:rgba(255,255,255,.08)}
+:root[data-theme="dark"] .nav-link:hover{background:rgba(139,92,246,.16);border-color:rgba(167,139,250,.45)}
+.nav-link svg{width:30px;height:30px;padding:6px;border-radius:10px;background:color-mix(in srgb,var(--k) 15%,transparent);color:var(--k-text);opacity:1;box-sizing:border-box}
+:root[data-theme="dark"] .nav-link svg{background:rgba(139,92,246,.18);color:#C4B5FD}
+.nav-link.on svg,.nav-link.accent svg{background:rgba(255,255,255,.22);color:#fff}
+.nav-c{border-radius:12px!important;font-weight:900}
+.nav-body{padding-top:16px!important}
+
+/* Unified 2026 Bento Styling for ALL Subpages (Knowledge Map, Cards, Glossary, Profile, My Bit, Story, Quests) */
+.bot{filter:drop-shadow(0 6px 14px rgba(10,16,32,.28))}
+:root[data-theme="dark"] .bot{filter:drop-shadow(0 0 18px rgba(138,224,40,.28)) drop-shadow(0 8px 16px rgba(0,0,0,.45))}
+.band:not(.bento-band):not(.nyband){background:transparent;overflow:visible;padding:16px 0 4px}
+.band:not(.bento-band):not(.nyband)::after{display:none}
+.band:not(.bento-band):not(.nyband) .wrap{position:relative;overflow:hidden;border-radius:26px;padding:24px 28px;
+  background:radial-gradient(280px 220px at 8% 50%,rgba(138,224,40,.22),transparent 72%),
+    radial-gradient(360px 260px at 92% 20%,color-mix(in srgb,var(--k) 45%,transparent),transparent 72%),
+    linear-gradient(122deg,#14172E 0%,#1C2042 52%,color-mix(in srgb,var(--k) 34%,#241B4C) 100%);
+  border:1px solid rgba(255,255,255,.14);color:#F5F7FF;
+  box-shadow:0 20px 44px rgba(6,8,24,.34),inset 0 1px 0 rgba(255,255,255,.14)}
+.band:not(.bento-band):not(.nyband) .eyebrow{color:#B8C3F8;font-weight:900;opacity:1}
+.band:not(.bento-band):not(.nyband) h1{font-size:clamp(24px,3.8vw,36px);text-shadow:0 2px 14px rgba(0,0,0,.35)}
+.band:not(.bento-band):not(.nyband) p{color:rgba(224,232,255,.86)}
+.band:not(.bento-band):not(.nyband) .bot{width:84px;filter:drop-shadow(0 0 22px rgba(138,224,40,.42)) drop-shadow(0 10px 18px rgba(0,0,0,.45))}
+@media (max-width:600px){.band:not(.bento-band):not(.nyband) .wrap{padding:18px 18px;border-radius:22px}.band:not(.bento-band):not(.nyband) .bot{width:66px}}
+
+/* Sleek Bento Stat Tiles (.rtile — Knowledge Map, Term Cards, Results) */
+.rtiles{gap:12px!important}
+.rtile{position:relative;overflow:hidden;border-radius:20px!important;border:1px solid color-mix(in srgb,var(--c,var(--line)) 42%,rgba(255,255,255,.12))!important;
+  background:var(--surface)!important;padding:14px 16px!important;display:flex!important;flex-direction:column!important;gap:4px!important;
+  box-shadow:0 10px 24px rgba(4,5,16,.16)!important}
+:root[data-theme="dark"] .rtile{
+  background:radial-gradient(180px 120px at 0% 0%,color-mix(in srgb,var(--c,#8B5CF6) 24%,transparent),transparent 72%),
+    linear-gradient(165deg,rgba(28,32,58,.94),rgba(18,20,38,.97))!important;
+  box-shadow:0 12px 26px rgba(4,5,16,.38),inset 0 1px 0 rgba(255,255,255,.07)!important}
+.rtile span{background:transparent!important;color:var(--muted)!important;padding:0!important;font-size:11.5px!important;font-weight:900!important;
+  letter-spacing:.08em!important;text-transform:uppercase!important;display:inline-flex!important;align-items:center!important;gap:7px!important}
+.rtile span::before{content:"";width:9px;height:9px;border-radius:50%;background:var(--c,var(--k));box-shadow:0 0 10px var(--c,var(--k));flex:none}
+.rtile b{padding:2px 0 0!important;font-size:clamp(26px,3.6vw,34px)!important;color:var(--c,var(--ink))!important;line-height:1.1!important}
+
+/* Frosted Bento Speech Bubble, Knowledge Map Tiles, Term Cards, Achievement Badges, Bit Modules */
+.bubble{border-width:1px;border-radius:20px;padding:14px 18px;box-shadow:0 10px 24px rgba(4,5,16,.14)}
+:root[data-theme="dark"] .bubble{background:linear-gradient(165deg,rgba(30,34,62,.92),rgba(20,22,42,.96));border-color:rgba(255,255,255,.11);box-shadow:0 12px 28px rgba(4,5,16,.38),inset 0 1px 0 rgba(255,255,255,.07)}
+:root[data-theme="dark"] .bubble::before{background:#1B1F3B;border-color:rgba(255,255,255,.11)}
+.kmn{border-width:2px;border-radius:18px;box-shadow:0 8px 18px rgba(4,5,16,.18);transition:transform .14s ease,border-color .14s ease,box-shadow .14s ease}
+:root[data-theme="dark"] .kmn{background:linear-gradient(165deg,rgba(28,31,56,.9),rgba(19,21,40,.95))}
+:root[data-theme="dark"] .kmn.new{background:rgba(255,255,255,.03);border-color:rgba(255,255,255,.12)}
+@media (hover:hover) and (pointer:fine){.kmn:hover{transform:translateY(-3px);border-color:var(--c,rgba(167,139,250,.6));box-shadow:0 12px 24px rgba(4,5,18,.34)}}
+.tcard{border-width:1.5px;border-radius:18px;box-shadow:0 8px 20px rgba(4,5,16,.2)}
+:root[data-theme="dark"] .tcard{background:linear-gradient(165deg,rgba(28,31,56,.92),rgba(19,21,40,.96))}
+:root[data-theme="dark"] .tcard.lock{background:rgba(255,255,255,.025);border-color:rgba(255,255,255,.12)}
+.bdg,.bmod,.gli,.chp,.nrow,.rvrow{border-radius:20px;transition:transform .14s ease,border-color .14s ease,box-shadow .14s ease}
+@media (hover:hover) and (pointer:fine){.bdg:hover,.bmod:hover,.gli:hover,.chp:hover,.nrow:hover,.rvrow:hover{transform:translateY(-2px);border-color:rgba(167,139,250,.48)}}
+.bdg.on,.bmod.on{box-shadow:0 12px 26px rgba(4,5,16,.28),0 0 22px color-mix(in srgb,var(--c,var(--ok)) 18%,transparent)}
+.seg{border-radius:14px;padding:4px;gap:4px}
+:root[data-theme="dark"] .seg{background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.09)}
+.seg button{border-radius:11px}
+.ckey{border-radius:22px;border:1px solid rgba(255,255,255,.18);background:linear-gradient(145deg,var(--c) 0%,var(--ce) 100%);box-shadow:0 10px 24px rgba(4,5,18,.28),inset 0 1px 0 rgba(255,255,255,.26)}
+.ckey:active{transform:translateY(2px);box-shadow:0 4px 12px rgba(4,5,18,.28)}
 </style>
 
 <div id="app"></div>
@@ -1839,15 +1979,22 @@ function bot(mood = "idle", cls = "", skin, force) {
     think: '<path d="M52 72h14" stroke="var(--glow)" stroke-width="4" stroke-linecap="round"/>',
     wow: '<circle cx="60" cy="73" r="5" fill="var(--glow)"/>'
   }[mood] || "";
-  const cheeks = mood === "happy" ? '<circle cx="33" cy="68" r="5" fill="#FF7A9C" opacity=".8"/><circle cx="87" cy="68" r="5" fill="#FF7A9C" opacity=".8"/>' : "";
+  const cheeks = mood === "happy" ? '<circle cx="33" cy="68" r="5" fill="#FF7A9C" opacity=".85"/><circle cx="87" cy="68" r="5" fill="#FF7A9C" opacity=".85"/>' : "";
   return `<svg class="bot ${mood} ${cls}" viewBox="0 0 120 132" aria-hidden="true">
-    ${sk && sk.ant === 0 ? "" : '<g class="ant"><line x1="60" y1="8" x2="60" y2="24" stroke="var(--k-edge)" stroke-width="5" stroke-linecap="round"/><circle cx="60" cy="8" r="7" fill="var(--gold)"/></g>'}
-    <rect x="4" y="46" width="12" height="26" rx="6" fill="var(--k-edge)"/><rect x="104" y="46" width="12" height="26" rx="6" fill="var(--k-edge)"/>
-    <rect x="12" y="22" width="96" height="76" rx="24" fill="var(--k-edge)"/><rect x="12" y="20" width="96" height="72" rx="24" fill="var(--k)"/>
-    <rect x="23" y="31" width="74" height="52" rx="16" fill="var(--screen)"/>
+    <defs>
+      <linearGradient id="bitB" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#9EF038"/><stop offset="100%" stop-color="#52BE1E"/></linearGradient>
+      <linearGradient id="bitD" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#3E9E16"/><stop offset="100%" stop-color="#276B10"/></linearGradient>
+      <linearGradient id="bitS" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#1A223B"/><stop offset="100%" stop-color="#0D1122"/></linearGradient>
+    </defs>
+    ${sk && sk.ant === 0 ? "" : '<g class="ant"><line x1="60" y1="9" x2="60" y2="24" stroke="#36415E" stroke-width="5" stroke-linecap="round"/><circle cx="60" cy="8" r="7.5" fill="#FFD43B"/><circle cx="58" cy="6" r="2.2" fill="#FFF8D6" opacity=".9"/></g>'}
+    <rect x="4" y="46" width="12" height="26" rx="6" fill="#2A334E"/><rect x="104" y="46" width="12" height="26" rx="6" fill="#2A334E"/>
+    <rect x="12" y="23" width="96" height="75" rx="24" fill="url(#bitD)"/><rect x="12" y="20" width="96" height="72" rx="24" fill="url(#bitB)"/>
+    <path d="M26 24h68a14 14 0 0 1 12 8H14a14 14 0 0 1 12-8z" fill="#E6FF9E" opacity=".32"/>
+    <rect x="22" y="30" width="76" height="54" rx="17" fill="#232B44"/><rect x="24" y="32" width="72" height="50" rx="15" fill="url(#bitS)"/>
+    <path d="M28 36h44c-12 6-26 12-44 14V36z" fill="#fff" opacity=".06"/>
     ${cheeks}${eyes}${mouth}
-    <rect x="36" y="100" width="48" height="26" rx="11" fill="var(--k-edge)"/><rect x="36" y="98" width="48" height="23" rx="11" fill="var(--k)"/>
-    <rect x="52" y="104" width="16" height="9" rx="4" fill="var(--gold)"/>${sk ? `<g class="acc">${sk.svg}</g>` : ""}
+    <rect x="36" y="100" width="48" height="26" rx="11" fill="url(#bitD)"/><rect x="36" y="98" width="48" height="23" rx="11" fill="url(#bitB)"/>
+    <rect x="51" y="104" width="18" height="9" rx="4.5" fill="#FFD43B"/>${sk ? `<g class="acc">${sk.svg}</g>` : ""}
   </svg>`;
 }
 
@@ -1992,7 +2139,17 @@ function route() {
   else if ((m = h.match(/^k([2-9])-u(\d+)$/)) && lessonOf(+m[1], +m[2])) { S.view = "lesson"; S.k = +m[1]; S.u = +m[2]; renderLesson(); if (S.autoMini) { const am = S.autoMini; S.autoMini = null; if (am.k === S.k && am.u === S.u) { S.miniBack = am.back || null; startMini(am.kind); } } }
   else if ((m = h.match(/^k([2-9])$/)) && DATA[+m[1]]) { S.view = "class"; S.k = +m[1]; S.u = null; renderClass(); }
   else if (h === "zhurnal") { S.view = "journal"; S.k = null; renderJournal(); }
-  else { S.view = "home"; S.k = null; S.u = null; renderHome(); }
+  else if (h === "vsi" || h === "dom") { S.view = "home"; S.k = null; S.u = null; renderHome(); }
+  else {
+    const lk = +store.get("lastK");
+    if (!h && lk && DATA[lk]) {
+      try { history.replaceState(null, "", "#k" + lk); } catch (e) {}
+      S.view = "class"; S.k = lk; S.u = null; renderClass();
+    } else {
+      S.view = "home"; S.k = null; S.u = null; renderHome();
+    }
+  }
+  if (S.k && DATA[S.k]) store.set("lastK", S.k);
   renderTop(); window.scrollTo(0, 0);
 }
 window.addEventListener("hashchange", route);
@@ -2002,7 +2159,7 @@ function backTarget() {
   if (S.run || S.mini) return { quit: true, label: S.u ? `Урок ${S.u}` : S.view === "review" ? "Помилки" : S.view === "karta" ? "Карта знань" : "Назад" };
   const k = S.k, u = S.u;
   if (S.view === "home") return null;
-  if (S.view === "class") return { href: "#", label: "Головна" };
+  if (S.view === "class") return { href: "#vsi", label: "Усі класи" };
   if (S.view === "lesson") return { href: `#k${k}`, label: `${k} клас` };
   if (S.view === "practical" || S.view === "glossary") return { href: `#k${k}-u${u}`, label: `Урок ${u}` };
   if (S.view === "kod") return { href: `#k${k}-kod`, label: "Запрограмуй Біта" };
@@ -2011,7 +2168,8 @@ function backTarget() {
   if (S.view === "tu") return { href: `#k${k}-malyuy`, label: "Малюй з Бітом" };
   if (S.view === "liveplay" || S.view === "livehost") return { href: "#live", label: "Живий квіз" };
   if (k) return { href: `#k${k}`, label: `${k} клас` };
-  return { href: "#", label: "Головна" };
+  const lk = +store.get("lastK");
+  return lk && DATA[lk] ? { href: `#k${lk}`, label: `${lk} клас` } : { href: "#vsi", label: "Усі класи" };
 }
 function quitToView() {
   if (S.mini && S.miniBack) { stopMini(); location.hash = S.miniBack; return; }
@@ -2055,7 +2213,7 @@ function openMenu() {
       ${curBlock.length ? `<div class="nav-sec"><h4>Зараз</h4>${curBlock.join("")}</div>` : ""}
       <div class="nav-sec"><h4>Клас</h4><div class="nav-classes">${cls.map(c => `<a class="nav-c${c === k ? " on" : ""}" href="#k${c}" data-act="menu-go" style="--c:${COLORS[c]};--ce:${mix(COLORS[c], "#000000", .28)}">${c} кл</a>`).join("")}</div></div>
       <div class="nav-sec"><h4>Навчання · ${k} клас</h4>
-        ${lnk("#", IC.home, "Головна")}
+        ${lnk("#vsi", IC.home, "Усі класи · змінити")}
         ${lnk(`#k${k}`, IC.book, `Уроки ${k} класу`)}
         ${lnk(`#k${k}-karta`, IC.target, "Карта знань")}
         ${lnk(`#k${k}-istoriya`, IC.trophy, "Історія та боси")}
@@ -2098,7 +2256,10 @@ function renderTop() {
   let top = document.getElementById("top");
   if (!top) { top = document.createElement("header"); top.id = "top"; top.className = "top"; document.body.insertBefore(top, app); }
   const crumbs = [];
-  if (S.k) crumbs.push(`<a href="#k${S.k}">${S.k} клас</a>`);
+  if (S.k) {
+    crumbs.push(`<a href="#k${S.k}">${S.k} клас</a>`);
+    if (S.view === "class") crumbs.push(`<a class="sw-cls hide-s" href="#vsi" title="Змінити збережений клас">Змінити</a>`);
+  }
   if (S.u && S.view === "lesson") crumbs.push(`<span>· Урок ${S.u}</span>`);
   if (S.u && S.view === "practical") crumbs.push(`<a href="#k${S.k}-u${S.u}">· Урок ${S.u}</a>`, `<span>· Практична</span>`);
   if (S.u && S.view === "glossary") crumbs.push(`<a href="#k${S.k}-u${S.u}">· Урок ${S.u}</a>`, `<span>· Словничок</span>`);
@@ -2116,9 +2277,10 @@ function renderTop() {
   if (S.view === "kod" && K.lv) crumbs.push(`<a href="#k${S.k}-kod">· Запрограмуй Біта</a>`, `<span>· ${K.lv.id}</span>`);
   if (S.view === "profile") crumbs.push(`<span>Профіль</span>`);
   if (S.view === "journal") crumbs.push(`<span>Журнал</span>`);
-  const name = store.get("name", ""), snd = store.get("sound", true), dark = isDark(), bt = backTarget();
+  const name = store.get("name", ""), snd = store.get("sound", true), dark = isDark(), bt = backTarget(), lkTop = +store.get("lastK");
+  const brandHref = lkTop && DATA[lkTop] && S.view !== "class" ? `#k${lkTop}` : "#vsi";
   top.innerHTML = `<div class="wrap">
-    <a class="brand" href="#">${window.IQ_ART && IQ_ART.app_icon ? `<img class="brand-ico" src="${IQ_ART.app_icon}" alt="">` : bot("idle")}<span>ІнфоКвест</span></a>
+    <a class="brand" href="${brandHref}" title="${brandHref === "#vsi" ? "Усі класи · головна" : `Мій ${lkTop} клас`}">${window.IQ_ART && IQ_ART.app_icon ? `<img class="brand-ico" src="${IQ_ART.app_icon}" alt="">` : bot("idle")}<span>ІнфоКвест</span></a>
     <button class="icon-btn nav-menu-btn" data-act="menu" aria-label="Меню" title="Меню">${IC.menu}</button>
     ${bt ? `<button class="icon-btn nav-back-btn" data-act="back" aria-label="Назад: ${esc(bt.label)}" title="Назад: ${esc(bt.label)}">${IC.back}</button>` : ""}
     <nav class="crumbs">${crumbs.join("")}</nav>
@@ -2162,10 +2324,11 @@ function renderHome() {
     ${bkNudge()}
     ${rvHome(cls)}
     ${(lk => lk && DATA[lk] ? arcadeHtml(+lk, true) : "")(store.get("lastK"))}
+    ${(lk => lk && DATA[lk] ? `<div class="saved-bar" style="--c:${COLORS[lk]}"><div><b>Твій клас: ${lk} клас ✓</b><small>Він відкриватиметься одразу при вході. Обери інший нижче, щоб змінити.</small></div><a class="btn" href="#k${lk}" style="--c:${COLORS[lk]};--ce:${mix(COLORS[lk], "#000000", .28)}">Перейти у ${lk} клас →</a></div>` : "")(+store.get("lastK"))}
     <h2 class="sec">Твій клас</h2>
     <div class="classes">${cls.map(k => {
-      const n = lessons(k).length, d = completedCount(k), nl = nextLesson(k), c = COLORS[k];
-      return `<a class="ckey" href="#k${k}" style="--c:${c};--ce:${mix(c, "#000000", .28)}"><span class="num">${k}<small>клас</small></span>
+      const n = lessons(k).length, d = completedCount(k), nl = nextLesson(k), c = COLORS[k], isMine = +store.get("lastK") === k;
+      return `<a class="ckey${isMine ? " mine" : ""}" href="#k${k}" style="--c:${c};--ce:${mix(c, "#000000", .28)}">${isMine ? `<span class="mine-tag">Твій клас ✓</span>` : ""}<span class="num">${k}<small>клас</small></span>
         <span class="nx">${nl ? (isToday(nl.d) ? "Сьогодні" : "Далі") + ": " + esc(cleanTopic(nl.t)) : ""}</span>
         <span class="prog"><i style="width:${n ? d / n * 100 : 0}%"></i></span><span class="meta"><span>${d}/${n} ${plural(n, ["урок","уроки","уроків"])}</span><span>→</span></span></a>`;
     }).join("")}</div>
@@ -2321,8 +2484,8 @@ function dayMini(k, l) { const av = minisFor(pool(k, l)); return av.length ? av[
 function dayBonusLeft() { return store.get("dgame", "") !== dayStr(todayKey()); }
 function miniTile(m, rec, go, day) {
   const at = !go ? `data-act="mini" data-kind="${m.id}"` : go.w3 ? `data-w3="arcgo" data-kind="${m.id}" data-u="${go.u}"` : `data-act="gomini" data-kind="${m.id}" data-k="${go.k}" data-u="${go.u}"`;
-  const tag = day ? `<span class="gtag day">Гра дня<i> · +15 XP</i></span>` : m.nw && !miniSeen(m.id) ? `<span class="gtag">Нове</span>` : "";
-  return `<button class="gkey tile mini${day ? " day" : ""}" style="--gc:${m.c};--gce:${m.ce}" ${at}><span class="gi">${IC[m.ic]}</span>${tag}<b>${m.t}</b><span>${m.d}</span>${rec != null ? `<span class="rec">Рекорд: ${m.rec(rec)}</span>` : ""}</button>`;
+  const tag = day ? `<span class="gtag day">🔥 Гра дня<i> · +15 XP</i></span>` : m.nw && !miniSeen(m.id) ? `<span class="gtag">Нове</span>` : "";
+  return `<button class="gkey tile mini${day ? " day" : ""}" style="--gc:${m.c};--gce:${m.ce}" ${at}><span class="gi">${IC[m.ic]}</span>${tag}<b>${m.t}</b><span>${m.d}</span>${rec != null ? `<span class="rec">Рекорд: ${m.rec(rec)}</span>` : ""}<span class="gplay" aria-hidden="true">${IC.play}</span></button>`;
 }
 function miniTiles(k, l, go, skip, max) {
   const rec = store.get("rec", {})[`${k}-${l.n}`] || {}, dm = dayBonusLeft() ? dayMini(k, l) : "";
@@ -2361,7 +2524,8 @@ function renderLesson() {
   const list = lessons(k), idx = list.indexOf(l), prev = list[idx - 1], next = list[idx + 1];
   const total = buildRun(k, l, "all").length;
   const unit = (t, n) => t === "q" ? plural(n, ["питання","питання","питань"]) : t === "tf" ? plural(n, ["твердження","твердження","тверджень"]) : t === "p" ? plural(n, ["пара","пари","пар"]) : plural(n, ["завдання","завдання","завдань"]);
-  const tiles = ["q","tf","p","s","o"].filter(t => P[t].length).map(t => `<button class="gkey tile" data-act="start" data-kind="${t}"><span class="gi">${IC[t]}</span><b>${GNAME[t]}</b><span>${P[t].length} ${unit(t, P[t].length)}</span></button>`).join("");
+  const trCol = { q: ["#38BDF8", "#0284C7"], tf: ["#34D399", "#059669"], p: ["#A78BFA", "#7C3AED"], s: ["#FB923C", "#EA580C"], o: ["#F472B6", "#DB2777"] };
+  const tiles = ["q","tf","p","s","o"].filter(t => P[t].length).map(t => `<button class="gkey tile train" style="--gc:${trCol[t][0]};--gce:${trCol[t][1]}" data-act="start" data-kind="${t}"><span class="gi">${IC[t]}</span><b>${GNAME[t]}</b><span class="tcnt">${P[t].length} ${unit(t, P[t].length)}</span><span class="gplay" aria-hidden="true">${IC.play}</span></button>`).join("");
   const rec = store.get("rec", {})[lkey()] || {};
   const minis = miniTiles(k, l);
   const bigs = [
@@ -5490,7 +5654,7 @@ function stop3D() {
   document.body.classList.remove("w3d-on");
 }
 const lin = c => new THREE.Color(c).convertSRGBToLinear();
-const MG_FILES = { kart: [["mg_kart_data.js", "MG_DATA_KART"], ["mg_kart.js", "MG_KART"]], train: [["iqa_xmas.js", "XMAS_SRC"], ["mg_xmas_common.js", "XMAS"], ["mg_train.js", "MG_TRAIN"]], snow: [["iqa_xmas.js", "XMAS_SRC"], ["mg_xmas_common.js", "XMAS"], ["mg_snow.js", "MG_SNOW"]], td: [["iqa_td_field.js", "TD_FIELD"], ["mg_td_data.js", "MG_DATA_TD"], ["mg_td.js", "MG_TD"]], golf: [["mg_golf_data.js", "MG_DATA_GOLF"], ["mg_golf.js", "MG_GOLF"]], marble: [["mg_marble_data.js", "MG_DATA_MARBLE"], ["mg_marble.js", "MG_MARBLE"]] };  /* режим мапи → файли міні-гри [файл, глобальна змінна] */
+const MG_FILES = { kart: [["mg_kart_data.js", "MG_DATA_KART"], ["mg_kart.js", "MG_KART"]], train: [["iqa_xmas.js", "XMAS_SRC"], ["mg_xmas_common.js", "XMAS"], ["mg_train.js", "MG_TRAIN"]], snow: [["iqa_xmas.js", "XMAS_SRC"], ["mg_xmas_common.js", "XMAS"], ["mg_snow.js", "MG_SNOW"]], td: [["iqa_td_field.js", "TD_FIELD"], ["iqa_td.js", "TD_SRC"], ["mg_td_data.js", "MG_DATA_TD"], ["mg_td.js", "MG_TD"]], golf: [["iqa_golf.js", "GOLF_SRC"], ["mg_golf_data.js", "MG_DATA_GOLF"], ["mg_golf.js", "MG_GOLF"]], marble: [["iqa_golf.js", "GOLF_SRC"], ["mg_marble_data.js", "MG_DATA_MARBLE"], ["mg_marble.js", "MG_MARBLE"]] };  /* режим мапи → файли міні-гри [файл, глобальна змінна] */
 /* K-OBBY-M: пакети KayKit/Kenney у форматі IQA.m — iqa_forest.js (FR_*: дерева, кущі, камені) та iqa_obby.js (OB_*, OBK_*: модулі, пастки, пропи).
    kitUse() додає моделі в IQA.m і ставить текстуру теми острова (themes: school, winter, sakura, desert, ancient) замість шкільної. */
 const KIT = {}, KIT_TH = { nordic: "winter", japan: "sakura", ancient: "ancient", desert: "desert", winter: "winter", volcano: "desert" };
@@ -5564,8 +5728,11 @@ const FX_BODY = `
     { float n = fxN(vFxW.xz * 1.7 + vFxW.y) * .6 + fxN(vFxW.xz * 9.) * .4; diffuseColor.rgb *= mix(.86, 1.08, n); }
   #endif
   #ifdef FX_TILE
-    if (ftop) { vec2 p = vFxW.xz * .85; p.x += step(1., mod(floor(p.y), 2.)) * .5; vec2 f = fract(p), id = floor(p);
-      float m = min(min(f.x, 1. - f.x), min(f.y, 1. - f.y)); diffuseColor.rgb *= mix(.7, 1., smoothstep(.02, .07, m)) * (.9 + fxH(id) * .18); }
+    if (ftop) { vec2 p = vFxW.xz * .72; p.x += step(1., mod(floor(p.y), 2.)) * .5; vec2 f = fract(p), id = floor(p);
+      float mx = min(f.x, 1. - f.x), mz = min(f.y, 1. - f.y), m = min(mx, mz);
+      float hi = (1. - smoothstep(.04, .18, min(f.x, f.y))) * smoothstep(.02, .05, m) * .13;
+      float h = fxH(id); vec3 tint = mix(vec3(.92, .91, .90), vec3(1.07, 1.05, 1.01), h);
+      diffuseColor.rgb = diffuseColor.rgb * tint * mix(.62, 1.0, smoothstep(.025, .075, m)) + vec3(hi) * diffuseColor.rgb; }
   #endif
   #ifdef FX_CHECK
     { vec2 p = ftop ? vFxW.xz : vec2(vFxW.x + vFxW.z, vFxW.y); float c = mod(floor(p.x * 1.4) + floor(p.y * 1.4), 2.); diffuseColor.rgb *= mix(.07, 1., c); }
@@ -7076,7 +7243,7 @@ function outfitsProp(id, a) {
 }
 /* ---- Декор двору (iqa_decor.js): ліхтарі Пустелі й Зими, портальні пʼєдестали, декор Toon Deserted Temples ---- */
 let DECOR = null;
-function decorLoad() { return iqaScript("iqa_decor.js?v=4", () => !!window.DECOR_SRC || DECOR !== null); }
+function decorLoad() { return iqaScript("iqa_decor.js?v=5", () => !!window.DECOR_SRC || DECOR !== null); }
 function decorData() { if (DECOR === null) { try { DECOR = window.DECOR_SRC ? JSON.parse(window.DECOR_SRC) : false; } catch (e) { DECOR = false; } window.DECOR_SRC = null; } return DECOR || null; }
 function decorMat(texId, emisId) {
   const key = "decor|" + texId + "|" + (emisId || ""); if (W.mats[key]) return W.mats[key];
@@ -7098,14 +7265,48 @@ function decorMesh(id, s = 1) {
 }
 function decorFlush() {
   const L = W.decorL, D = decorData(); W.decorL = null; if (!L || !D) return;
-  const lv = W.tier >= 2 ? 0 : W.tier === 1 ? 1 : 2, dm = W.dm;
+  const lv = W.tier >= 2 ? 0 : W.tier === 1 ? 1 : 2, CH = 64, G = {};
   Object.keys(L).forEach(id => {
     const M = D.m[id], arr = L[id]; if (!M || !arr.length) return;
-    const g = iqaDec(M.lod[lv] || M.lod[0]), im = new THREE.InstancedMesh(g, decorMat(M.tex, M.emis), arr.length);
-    arr.forEach((a, i) => { dm.position.set(a[0], a[1], a[2]); dm.rotation.set(0, a[3], 0); dm.scale.setScalar(a[4]); dm.updateMatrix(); im.setMatrixAt(i, dm.matrix); });
-    im.instanceMatrix.needsUpdate = true; im.frustumCulled = false; im.castShadow = id !== "PortalPad" && id !== "TFD_Rug"; im.receiveShadow = true; W.scene.add(im);
+    const cast = id !== "PortalPad" && id !== "TFD_Rug", baseKey = [M.tex || "", M.emis || "", cast ? "c" : "n"].join("|");
+    arr.forEach(a => {
+      const ck = baseKey + "|" + Math.floor(a[0] / CH) + "," + Math.floor(a[2] / CH);
+      const gr = G[ck] = G[ck] || { tex: M.tex, emis: M.emis, cast, parts: {} };
+      (gr.parts[id] = gr.parts[id] || { id, M, list: [] }).list.push(a);
+    });
   });
-  dm.rotation.set(0, 0, 0); dm.scale.setScalar(1);
+  const m4 = new THREE.Matrix4(), nm = new THREE.Matrix3(), q = new THREE.Quaternion(), sc = new THREE.Vector3(), v = new THREE.Vector3(), Y = new THREE.Vector3(0, 1, 0);
+  W.iqaChunks = W.iqaChunks || [];
+  Object.values(G).forEach(gr => {
+    const parts = Object.values(gr.parts), src = parts.map(p => iqaDec(p.M.lod[lv] || p.M.lod[0]));
+    let nV = 0, nI = 0;
+    parts.forEach((p, i) => { const g = src[i], k = p.list.length; nV += g.attributes.position.count * k; nI += (g.index ? g.index.count : g.attributes.position.count) * k; });
+    const P = new Float32Array(nV * 3), N = new Float32Array(nV * 3), U = new Float32Array(nV * 2), I = new (nV > 65535 ? Uint32Array : Uint16Array)(nI);
+    let ov = 0, oi = 0;
+    parts.forEach((p, pi) => {
+      const g = src[pi], gp = g.attributes.position.array, gn = g.attributes.normal.array, gu = g.attributes.uv.array, n = gp.length / 3, gi = g.index ? g.index.array : null;
+      p.list.forEach(a => {
+        sc.setScalar(a[4]); m4.compose(v.set(a[0], a[1], a[2]), q.setFromAxisAngle(Y, a[3]), sc); nm.getNormalMatrix(m4);
+        for (let i = 0; i < n; i++) {
+          const o = ov + i;
+          v.fromArray(gp, i * 3).applyMatrix4(m4).toArray(P, o * 3);
+          v.fromArray(gn, i * 3).applyMatrix3(nm).normalize().toArray(N, o * 3);
+          U[o * 2] = gu[i * 2]; U[o * 2 + 1] = gu[i * 2 + 1];
+        }
+        if (gi) for (let i = 0; i < gi.length; i++) I[oi++] = gi[i] + ov; else for (let i = 0; i < n; i++) I[oi++] = i + ov;
+        ov += n;
+      });
+    });
+    const mg = new THREE.BufferGeometry();
+    mg.setAttribute("position", new THREE.BufferAttribute(P, 3));
+    mg.setAttribute("normal", new THREE.BufferAttribute(N, 3));
+    mg.setAttribute("uv", new THREE.BufferAttribute(U, 2));
+    mg.setIndex(new THREE.BufferAttribute(I, 1));
+    mg.computeBoundingSphere();
+    const mesh = new THREE.Mesh(mg, decorMat(gr.tex, gr.emis));
+    mesh.castShadow = gr.cast; mesh.receiveShadow = true;
+    W.scene.add(mesh); W.iqaChunks.push(mesh);
+  });
 }
 function kartLoad() { return iqaScript("iqa_kart.js", () => !!window.KART_SRC || KARTD !== null); }
 function kartData() { if (KARTD === null) { try { KARTD = window.KART_SRC ? JSON.parse(window.KART_SRC) : false; } catch (e) { KARTD = false; } window.KART_SRC = null; } return KARTD || null; }
@@ -7254,25 +7455,25 @@ function iqaCull(cam) {
 }
 /* альпійський будинок уроку (льодовий острів): модель + колізія + значок теми біля дверей */
 function alpineHouse(px, cz, flip, tint, id) {
-  const iz = cz - 1.98, v = Math.abs(Math.round(px * .3 + cz * .2)) % 2; box3(px, 2.2, cz, 4.8, 4.4, 4.0, null, "solid");
-  if (!decorInst(v ? "StylizedHouse_WinterB" : "StylizedHouse_Winter", px, 0, cz, flip ? 0 : Math.PI, 1.0)) iqaPut("Snowy_AlpineHouse", px, 0, cz, flip ? Math.PI : 0, 1.06, tint);
+  const iz = cz - 1.98, v = Math.abs(Math.round(px * .3 + cz * .2)) % 3, nm = ["StylizedHouse_Winter", "StylizedHouse_WinterB", "StylizedHouse_WinterC"][v]; box3(px, 2.2, cz, 4.8, 4.4, 4.0, null, "solid");
+  if (!decorInst(nm, px, 0, cz, flip ? 0 : Math.PI, 1.0)) iqaPut("Snowy_AlpineHouse", px, 0, cz, flip ? Math.PI : 0, 1.06, tint);
   (W.hIcons = W.hIcons || {})[id] = (W.hIcons[id] || []).concat([[px - 1.56, 1.88, flip ? 2 * cz - iz : iz, !!flip]]);
 }
 /* чайний будиночок уроку (острів сакури): модель + колізія + значок теми біля сьодзі */
 const TEA_OZ = .37;  /* стіни моделі зсунуті назад відносно центру (попереду — веранда) */
 function teaHouse(px, cz, flip, tint, id) {
-  const zc = cz + TEA_OZ, iz = cz - 1.98, v = Math.abs(Math.round(px * .3 + cz * .2)) % 2; box3(px, 2.2, zc, 5.0, 4.4, 3.8, null, "solid");
-  if (!decorInst(v ? "StylizedHouse_SakuraB" : "StylizedHouse_Sakura", px, 0, cz + (flip ? -.2 : .2), flip ? 0 : Math.PI, 1.0)) iqaPut("TeaHouse", px, 0, cz, flip ? Math.PI : 0, [1, 1.12, 1], tint);
+  const zc = cz + TEA_OZ, iz = cz - 1.98, v = Math.abs(Math.round(px * .3 + cz * .2)) % 3, nm = ["StylizedHouse_Sakura", "StylizedHouse_SakuraB", "StylizedHouse_SakuraC"][v]; box3(px, 2.2, zc, 5.0, 4.4, 3.8, null, "solid");
+  if (!decorInst(nm, px, 0, cz + (flip ? -.2 : .2), flip ? 0 : Math.PI, 1.0)) iqaPut("TeaHouse", px, 0, cz, flip ? Math.PI : 0, [1, 1.12, 1], tint);
   (W.hIcons = W.hIcons || {})[id] = (W.hIcons[id] || []).concat([[px - 1.62, 1.88, flip ? 2 * cz - iz : iz, !!flip]]);
 }
 /* пагода на набережній острова сакури (фасад до стежки) */
-function pagoda3(x, z, zd) { iqaPut("Pagoda", x, 0, z, zd > 0 ? 0 : Math.PI, 1); box3(x, 2.6, z, 4.8, 5.2, 4.8, null); W.noTree.push([x, z, 5]);
+function pagoda3(x, z, zd) { if (!decorInst("StylizedPagoda", x, 0, z, zd > 0 ? Math.PI : 0, 1.0)) iqaPut("Pagoda", x, 0, z, zd > 0 ? 0 : Math.PI, 1); box3(x, 2.6, z, 4.8, 5.2, 4.8, null); W.noTree.push([x, z, 5]);
   if (decorInst("PinkPostbox", x + 3.4, 0, z - zd * 2.2, zd > 0 ? Math.PI : 0, 1.0)) box3(x + 3.4, .85, z - zd * 2.2, .9, 1.7, .9, null);
   xcoin("tw" + Math.round(z) + "a", x - 3.4, 1.1, z); xcoin("tw" + Math.round(z) + "b", x + 3.4, 1.1, z); secret3("tower", x + 2.9, 1.0, z + zd * 3.0); ipTaiko(x - 2.9, z + zd * 3.5); }
 /* японський садок: бамбуковий фонтан, гай і кам'яний ліхтар */
-function japanGarden3(x, z) { W.koiAt = W.koiAt || [x, z]; if (W.koiAt[0] === x && W.koiAt[1] === z) ipAdd("koi", x + .4, z, 3.4, "КОРОПИ", "погодуй", "#E8590C", 3.5); iqaPut("Fountain", x, 0, z, 0, 1.1); scnKoi(x, z); box3(x, .5, z, 3.0, 1, 2.2, null); iqaPut("BambooGrove", x + 3.2, 0, z + 1.4, .4, 1, null, true); box3(x + 3.2, 1.4, z + 1.4, 2.2, 2.8, 1.6, null); iqaPut("StoneLantern", x - 3, 0, z + .8, 0, .95); box3(x - 3, 1, z + .8, .9, 2, .9, null); (W.lamps = W.lamps || []).push([x - 3, 1.5, z + .8]); W.noTree.push([x, z, 5.4]); }
+function japanGarden3(x, z) { W.koiAt = W.koiAt || [x, z]; if (W.koiAt[0] === x && W.koiAt[1] === z) ipAdd("koi", x + .4, z, 3.4, "КОРОПИ", "погодуй", "#E8590C", 3.5); if (!decorInst("StylizedSakuraFountain", x, 0, z, 0, 1.1)) iqaPut("Fountain", x, 0, z, 0, 1.1); scnKoi(x, z); box3(x, .5, z, 3.0, 1, 2.2, null); if (!decorInst("StylizedBamboo", x + 3.2, 0, z + 1.4, .4, 1.0)) iqaPut("BambooGrove", x + 3.2, 0, z + 1.4, .4, 1, null, true); box3(x + 3.2, 1.4, z + 1.4, 2.2, 2.8, 1.6, null); if (!decorInst("StylizedStoneLantern", x - 3, 0, z + .8, 0, .95)) iqaPut("StoneLantern", x - 3, 0, z + .8, 0, .95); box3(x - 3, 1, z + .8, .9, 2, .9, null); (W.lamps = W.lamps || []).push([x - 3, 1.5, z + .8]); W.noTree.push([x, z, 5.4]); }
 /* ворота торії на вході з мосту (прохід уздовж Z) */
-function torii3(x, z, col, label) { const s = 1.6; iqaPut("Torii", x, 0, z, 0, s); [-1, 1].forEach(g => box3(x + g * 1.35 * s, 1.9, z, .5 * s, 3.8, .5 * s, null)); if (label) sprite3(signTex(label, "", col), x, 7.6, z, 3.6, 1.8); W.noTree.push([x, z, 5]); }
+function torii3(x, z, col, label) { const s = 1.6; if (!decorInst("StylizedGate_Sakura", x, 0, z, 0, 1.0)) iqaPut("Torii", x, 0, z, 0, s); [-1, 1].forEach(g => box3(x + g * 1.35 * s, 1.9, z, .5 * s, 3.8, .5 * s, null)); if (label) sprite3(signTex(label, "", col), x, 7.6, z, 3.6, 1.8); W.noTree.push([x, z, 5]); }
 /* копія моделі + невидима колізія за її габаритами (повернутими) */
 function iqaProp(id, x, z, s, ry, deco, hMax = 2.4) {
   const A = IQA.m[id]; if (!A || !iqaPut(id, x, 0, z, ry || 0, s, null, deco)) return; const b = A.box, w = (b[3] - b[0]) * s * .8, d = (b[5] - b[2]) * s * .8, c = Math.abs(Math.cos(ry || 0)), sn = Math.abs(Math.sin(ry || 0)), h = Math.min(b[4] * s, hMax);
@@ -7294,7 +7495,7 @@ function nRocks3(cx, cz) {
 }
 function firGrove3(x, z) { [[-2.2, -1.2, 1.3], [2.1, -1.5, 1.15], [-1.5, 2, 1.05], [2.3, 1.8, 1.25]].forEach(([dx, dz, s], i) => { iqaPut("FirTree", x + dx, 0, z + dz, i * 1.7, s * 1.3); box3(x + dx, .9, z + dz, .6, 1.8, .6, null); });
   iqaProp("SledGifts", x, z, 1.2, .5); W.noTree.push([x, z, 4.2]); xcoin("th1", x + .6, 1.1, z + 2.6); xcoin("th2", x - .9, 1.1, z - 2.6); secret3("tree", x - .6, 1.0, z + .3); }
-function nSnowmen3(cx, cz, rng) { iqaProp("Snowman", cx - 1.6, cz, 1.2, (rng ? rng() : .5) * 6); scnSnow(cx, cz); iqaProp("Firewood", cx + 1.8, cz + .3, 1.1, .3); }
+function nSnowmen3(cx, cz, rng) { if (decorInst("StylizedSnowman", cx - 1.6, 0, cz, (rng ? rng() : .5) * 6, 1.05)) box3(cx - 1.6, .9, cz, 1.1, 1.8, 1.1, null); else iqaProp("Snowman", cx - 1.6, cz, 1.2, (rng ? rng() : .5) * 6); scnSnow(cx, cz); iqaProp("Firewood", cx + 1.8, cz + .3, 1.1, .3); }
 function nSled3(cx, cz) { iqaProp("SledGifts", cx - 1.4, cz, 1.2, 1.2); iqaProp("Firewood", cx + 1.7, cz - .2, 1.1, -.4); xcoin("hay" + Math.round(cz), cx, 1.1, cz - 2.2); }
 function icePond3(cx, cz, rng) { W.noTree.push([cx, cz, 4.6]);
   shp("cyl", cx, .03, cz, 7.6, .06, 5.6, "#FFFFFF", { cast: false }); shp("cyl", cx, .05, cz, 6.6, .06, 4.6, "#BFE6FA", { cast: false }); shp("cyl", cx + .6, .06, cz - .3, 3.6, .06, 2.2, "#E3F5FF", { cast: false, lod: 1 });
@@ -7303,14 +7504,14 @@ function icePond3(cx, cz, rng) { W.noTree.push([cx, cz, 4.6]);
 /* острів сакури */
 function jTaiko3(cx, cz) { iqaProp("TaikoDrum", cx - 1.4, cz, 1.15, .5); iqaProp("TaikoDrum", cx + 1.3, cz + .4, 1.0, -.6); iqaProp("SakeBarrels", cx + .1, cz + 2.2, 1, 0);
   xcoin("tw" + Math.round(cz) + "a", cx - .5, 1.1, cz - 1.8); xcoin("tw" + Math.round(cz) + "b", cx + .6, 1.1, cz - 1.8); secret3("tower", cx + 2.6, 1.0, cz + 2.0); }
-function jBamboo3(cx, cz) { iqaProp("BambooGrove", cx - 1.8, cz, 1, .3, true); iqaProp("BambooGrove", cx + 1.9, cz + .8, .9, 2.4, true); iqaProp("StoneLantern", cx + .1, cz - 1.9, .9, 0, true); (W.lamps = W.lamps || []).push([cx + .1, 1.5, cz - 1.9]); xcoin("hay" + Math.round(cz), cx, 1.1, cz + 2.6); }
-function jLanterns3(cx, cz) { [-1.8, 1.8].forEach(d => { iqaProp("StoneLantern", cx + d, cz - 1, .95, 0, true); (W.lamps = W.lamps || []).push([cx + d, 1.5, cz - 1]); }); iqaProp("CherryTree", cx, cz + 1.2, 1.4, .8); if (decorInst("PinkPostbox", cx + 2.8, 0, cz + 1.4, -.45, 1.0)) box3(cx + 2.8, .85, cz + 1.4, .9, 1.7, .9, null); }
+function jBamboo3(cx, cz) { if (decorInst("StylizedBamboo", cx - 1.8, 0, cz, .3, 1.0)) box3(cx - 1.8, 1.4, cz, 1.6, 2.8, 1.4, null); else iqaProp("BambooGrove", cx - 1.8, cz, 1, .3, true); if (decorInst("StylizedBamboo", cx + 1.9, 0, cz + .8, 2.4, .92)) box3(cx + 1.9, 1.3, cz + .8, 1.5, 2.6, 1.3, null); else iqaProp("BambooGrove", cx + 1.9, cz + .8, .9, 2.4, true); if (decorInst("StylizedStoneLantern", cx + .1, 0, cz - 1.9, 0, .9)) box3(cx + .1, .9, cz - 1.9, .8, 1.8, .8, null); else iqaProp("StoneLantern", cx + .1, cz - 1.9, .9, 0, true); (W.lamps = W.lamps || []).push([cx + .1, 1.5, cz - 1.9]); xcoin("hay" + Math.round(cz), cx, 1.1, cz + 2.6); }
+function jLanterns3(cx, cz) { [-1.8, 1.8].forEach(d => { if (decorInst("StylizedStoneLantern", cx + d, 0, cz - 1, 0, .95)) box3(cx + d, .95, cz - 1, .8, 1.9, .8, null); else iqaProp("StoneLantern", cx + d, cz - 1, .95, 0, true); (W.lamps = W.lamps || []).push([cx + d, 1.5, cz - 1]); }); if (!decorInst("StylizedTree_Sakura", cx, 0, cz + 1.2, .8, 1.15)) iqaProp("CherryTree", cx, cz + 1.2, 1.4, .8); else box3(cx, 1.2, cz + 1.2, 1.0, 2.4, 1.0, null); if (decorInst("PinkPostbox", cx + 2.8, 0, cz + 1.4, -.45, 1.0)) box3(cx + 2.8, .85, cz + 1.4, .9, 1.7, .9, null); }
 function jSake3(cx, cz) { iqaProp("SakeBarrels", cx - 1.6, cz, 1.05, .2); iqaProp("SakeBarrels", cx + 1.5, cz + .5, .95, -.3); iqaProp("TaikoDrum", cx, cz - 1.9, 1, 0); }
-function hanami3(cx, cz, rng) { picnic3(cx, cz, rng); iqaProp("CherryTree", cx + 4.4, cz - .4, 1.55, rng() * 6); iqaProp("CherryTree", cx - 4.4, cz + .5, 1.35, rng() * 6); }
+function hanami3(cx, cz, rng) { picnic3(cx, cz, rng); if (!decorInst("StylizedTree_Sakura", cx + 4.4, 0, cz - .4, rng() * 6, 1.25)) iqaProp("CherryTree", cx + 4.4, cz - .4, 1.55, rng() * 6); else box3(cx + 4.4, 1.2, cz - .4, 1.0, 2.4, 1.0, null); if (!decorInst("StylizedTree_SakuraB", cx - 4.4, 0, cz + .5, rng() * 6, 1.15)) iqaProp("CherryTree", cx - 4.4, cz + .5, 1.35, rng() * 6); else box3(cx - 4.4, 1.2, cz + .5, 1.0, 2.4, 1.0, null); }
 /* античний острів */
 function aFountain3(cx, cz) { iqaProp("A_Fountain", cx, cz, 1.2, 0, false, 1.2); ipAdd("wish", cx, cz, 3.9, "ФОНТАН БАЖАНЬ", "кинь монетку", "#1971C2", 4.7); xcoin("pond" + Math.round(cz), cx, 1.1, cz - 3.1); }
-function aRuins3(cx, cz) { iqaProp("A_Ruins", cx - 1.2, cz - .8, 1.15, .3); iqaProp("A_Cypress", cx + 3.2, cz - .8, .9, 0); if (decorInst("TrojanHorse", cx + .7, 0, cz + 1.8, -.55, .92)) box3(cx + .7, 1.6, cz + 1.8, 2.0, 3.2, 2.5, null); else if (decorInst("TFD_Altar", cx - 2.6, 0, cz + 1.4, .5, .9)) box3(cx - 2.6, .85, cz + 1.4, .9, 1.7, .6, null); xcoin("st" + Math.round(cz), cx, 1.8, cz - 2.6); secret3("stones", cx - 2.6, 1.0, cz + 1.4); }
-function aBraziers3(cx, cz) { [-1.8, 1.8].forEach(d => { iqaProp("A_Brazier", cx + d, cz, .85, 0, true); fire3(cx + d, 1.46, cz, .95); (W.lamps = W.lamps || []).push([cx + d, 2.1, cz]); }); iqaProp("A_Bench", cx, cz + 1.2, 1, Math.PI); }
+function aRuins3(cx, cz) { iqaProp("A_Ruins", cx - 1.2, cz - .8, 1.15, .3); if (!decorInst("StylizedTree_Cypress", cx + 3.2, 0, cz - .8, 0, 1.0)) iqaProp("A_Cypress", cx + 3.2, cz - .8, .9, 0); else box3(cx + 3.2, 1.2, cz - .8, .9, 2.4, .9, null); if (decorInst("TrojanHorse", cx + .7, 0, cz + 1.8, -.55, .92)) box3(cx + .7, 1.6, cz + 1.8, 2.0, 3.2, 2.5, null); else if (decorInst("TFD_Altar", cx - 2.6, 0, cz + 1.4, .5, .9)) box3(cx - 2.6, .85, cz + 1.4, .9, 1.7, .6, null); xcoin("st" + Math.round(cz), cx, 1.8, cz - 2.6); secret3("stones", cx - 2.6, 1.0, cz + 1.4); }
+function aBraziers3(cx, cz) { [-1.8, 1.8].forEach(d => { if (decorInst("StylizedBrazier", cx + d, 0, cz, 0, 1.0)) box3(cx + d, .8, cz, .9, 1.6, .9, null); else iqaProp("A_Brazier", cx + d, cz, .85, 0, true); fire3(cx + d, 1.52, cz, .95); (W.lamps = W.lamps || []).push([cx + d, 2.1, cz]); }); iqaProp("A_Bench", cx, cz + 1.2, 1, Math.PI); }
 function aAmph3(cx, cz) { iqaProp("A_Amphorae", cx - 1.4, cz, 1.1, .4); iqaProp("A_Amphorae", cx + 1.5, cz + .4, .95, -.7); if (decorInst("TFD_Urn", cx + .1, 0, cz + 1.6, .3, 1)) box3(cx + .1, .6, cz + 1.6, .65, 1.2, .65, null); xcoin("hay" + Math.round(cz), cx, 1.1, cz - 2.0); }
 function aMarket3(cx, cz) { iqaProp("A_MarketStall", cx - 2.2, cz, .95, 0); iqaProp("A_MarketStall", cx + 2.2, cz, .95, 0); iqaProp("A_Amphorae", cx, cz + 1.9, .8, 1); }
 function aBench3(cx, cz, rng) { iqaProp("A_Bench", cx - 1.5, cz - .8, 1, 0); iqaProp("A_Bench", cx + 1.5, cz + .8, 1, Math.PI); iqaProp("A_OliveTree", cx + 3.6, cz - 1, 1.2, rng ? rng() * 6 : 0); }
@@ -7320,7 +7521,7 @@ function dBazaar3(cx, cz) { iqaProp("D_BazaarStall", cx - 2.3, cz, .95, 0); iqaP
 function dHut3(cx, cz, rng) { iqaProp("D_DomeHut", cx - 1.2, cz, .88, rng ? (rng() - .5) * .6 : 0); iqaProp("D_Cargo", cx + 2.6, cz + .3, .85, -.4); }
 function dCargo3(cx, cz) { iqaProp("D_Cargo", cx - 1.5, cz, 1, .2); iqaProp("D_Barrels", cx + 1.8, cz + .4, .95, -.6); if (decorInst("TFD_Brazier", cx - .2, 0, cz + 2.2, 0, .85)) { box3(cx - .2, .7, cz + 2.2, 1.2, 1.4, 1.2, null); fire3(cx - .2, 1.38, cz + 2.2, .85); } xcoin("hay" + Math.round(cz), cx, 1.1, cz - 2.2); }
 function dOasis3(cx, cz) { W.noTree.push([cx, cz, 4.8]); shp("cyl", cx, .03, cz, 7.8, .06, 5.8, "#F2D9A0", { cast: false }); shp("cyl", cx, .05, cz, 6.4, .06, 4.4, "#1AD0EC", { cast: false }); shp("cyl", cx - .4, .06, cz + .2, 3.4, .06, 2.2, "#7AF0FF", { cast: false, lod: 1 });
-  [[-3.9, -1.6, 1.4], [3.8, -1.2, 1.25], [3.2, 2.3, 1.5]].forEach(([dx, dz, sc], i) => { iqaPut("D_DatePalm", cx + dx, 0, cz + dz, i * 2.1, sc); box3(cx + dx, 1, cz + dz, .5, 2, .5, null); });
+  [[-3.9, -1.6, 1.15], [3.8, -1.2, 1.05], [3.2, 2.3, 1.22]].forEach(([dx, dz, sc], i) => { if (!decorInst("StylizedTree_Palm", cx + dx, 0, cz + dz, i * 2.1, sc)) iqaPut("D_DatePalm", cx + dx, 0, cz + dz, i * 2.1, sc * 1.2); box3(cx + dx, 1, cz + dz, .5, 2, .5, null); });
   if (decorInst("FennecFox", cx - 2.6, 0, cz + 2.1, .68, 1.2)) box3(cx - 2.6, .6, cz + 2.1, .9, 1.2, .9, null);
   xcoin("pond" + Math.round(cz), cx, 1.1, cz); }
 function dRocks3(cx, cz) {
@@ -7331,30 +7532,30 @@ function dRocks3(cx, cz) {
   } else iqaProp("D_Rocks", cx - 1.9, cz, 1.15, .4);
   iqaProp("D_Rocks", cx + 2.1, cz + .9, .85, 2.5); iqaProp("D_Cactus", cx + .3, cz + 2.6, 1, 1); if (decorInst("TFD_Sundial", cx + .8, 0, cz - .6, .4, .75)) box3(cx + .8, .8, cz - .6, 1.6, 1.6, 1.6, null);
   xcoin("tw" + Math.round(cz) + "a", cx - .5, 1.1, cz - 2.4); xcoin("tw" + Math.round(cz) + "b", cx + .6, 1.1, cz - 2.4); secret3("tower", cx + 2.9, 1.0, cz - .8); }
-function dWell3(cx, cz) { iqaProp("D_Well", cx, cz, 1.25, 0); ipAdd("well", cx, cz, 3.4, "КОЛОДЯЗЬ", "заряд для Біта", "#E67700", 4); [[-3, .4, 1.35], [3.1, -.3, 1.2]].forEach(([dx, dz, sc], i) => { iqaPut("D_DatePalm", cx + dx, 0, cz + dz, i * 2.7, sc); box3(cx + dx, 1, cz + dz, .5, 2, .5, null); }); W.noTree.push([cx, cz, 5]); }
+function dWell3(cx, cz) { if (decorInst("StylizedWell_Desert", cx, 0, cz, 0, 1.15)) box3(cx, 1.1, cz, 2.4, 2.2, 2.4, null); else iqaProp("D_Well", cx, cz, 1.25, 0); ipAdd("well", cx, cz, 3.4, "КОЛОДЯЗЬ", "заряд для Біта", "#E67700", 4); [[-3, .4, 1.12], [3.1, -.3, 1.05]].forEach(([dx, dz, sc], i) => { if (!decorInst("StylizedTree_Palm", cx + dx, 0, cz + dz, i * 2.7, sc)) iqaPut("D_DatePalm", cx + dx, 0, cz + dz, i * 2.7, sc * 1.2); box3(cx + dx, 1, cz + dz, .5, 2, .5, null); }); W.noTree.push([cx, cz, 5]); }
 /* глинобитний будинок уроку: модель + колізія + значок біля входу */
 const ADOBE_S = [.94, 1.36, .94], ADOBE_OZ = 0;
 function adobeHouse(px, cz, flip, tint, id) {
-  const zm = cz + ADOBE_OZ, iz = cz - 2.02, v = Math.abs(Math.round(px * .3 + cz * .2)) % 2; box3(px - .08, 2.3, zm + .35, 4.9, 4.6, 4.0, null, "solid");
-  if (!decorInst(v ? "StylizedHouse_DesertB" : "StylizedHouse_Desert", px, 0, cz + (flip ? -.2 : .2), flip ? 0 : Math.PI, 1.0)) iqaPut("D_AdobeHouse", px, 0, flip ? cz - ADOBE_OZ : zm, flip ? Math.PI : 0, ADOBE_S, tint);
+  const zm = cz + ADOBE_OZ, iz = cz - 2.02, v = Math.abs(Math.round(px * .3 + cz * .2)) % 3, nm = ["StylizedHouse_Desert", "StylizedHouse_DesertB", "StylizedHouse_DesertC"][v]; box3(px - .08, 2.3, zm + .35, 4.9, 4.6, 4.0, null, "solid");
+  if (!decorInst(nm, px, 0, cz + (flip ? -.2 : .2), flip ? 0 : Math.PI, 1.0)) iqaPut("D_AdobeHouse", px, 0, flip ? cz - ADOBE_OZ : zm, flip ? Math.PI : 0, ADOBE_S, tint);
   (W.hIcons = W.hIcons || {})[id] = (W.hIcons[id] || []).concat([[flip ? px + 1.66 : px - 1.66, 2.05, flip ? 2 * cz - iz : iz, !!flip]]);
 }
 /* ворота-стіна з аркою на вході з мосту (прохід уздовж X); забор біля стіни не ставимо */
-function desertGate3(x, z, col, label) { const s = 1.72; iqaPut("D_Gate", x, 0, z, Math.PI / 2, s); [-1, 1].forEach(g => box3(x, 3, z + g * 4.4, 1.3, 6, 4.4, null)); if (label) sprite3(signTex(label, "", col), x, 8.1, z, 3.6, 1.8); W.noTree.push([x, z, 8.0]); (W.gaps = W.gaps || []).push([x, z, 8.0]); }
+function desertGate3(x, z, col, label) { const s = 1.72; if (!decorInst("StylizedGate_Desert", x, 0, z, Math.PI / 2, 1.05)) iqaPut("D_Gate", x, 0, z, Math.PI / 2, s); [-1, 1].forEach(g => box3(x, 3, z + g * 4.4, 1.3, 6, 4.4, null)); if (label) sprite3(signTex(label, "", col), x, 8.1, z, 3.6, 1.8); W.noTree.push([x, z, 8.0]); (W.gaps = W.gaps || []).push([x, z, 8.0]); }
 /* храм уроку (античний острів): модель + колізія целли й портика + значок біля дверей */
 const TEMPLE_S = [.92, .98, .92], TEMPLE_OZ = 1.0;  /* модель зсунута назад, щоб сходи портика не налазили на доріжку */
 function templeHouse(px, cz, flip, tint, id) {
-  const zm = cz + TEMPLE_OZ, iz = cz - 1.68, v = Math.abs(Math.round(px * .3 + cz * .2)) % 2; box3(px, 2.4, cz + (flip ? -.35 : .35), 5.0, 4.8, 4.4, null, "solid");
-  if (!decorInst(v ? "StylizedHouse_AntiqueB" : "StylizedHouse_Antique", px, 0, cz + (flip ? -.35 : .35), flip ? 0 : Math.PI, 1.0)) iqaPut("A_Temple", px, 0, flip ? cz - TEMPLE_OZ : zm, flip ? Math.PI : 0, TEMPLE_S, tint);
+  const zm = cz + TEMPLE_OZ, iz = cz - 1.68, v = Math.abs(Math.round(px * .3 + cz * .2)) % 4, nm = ["StylizedHouse_Antique", "StylizedHouse_AntiqueB", "StylizedHouse_AntiqueC", "StylizedHouse_AntiqueD"][v]; box3(px, 2.4, cz + (flip ? -.35 : .35), 5.0, 4.8, 4.4, null, "solid");
+  if (!decorInst(nm, px, 0, cz + (flip ? -.35 : .35), flip ? 0 : Math.PI, 1.0)) iqaPut("A_Temple", px, 0, flip ? cz - TEMPLE_OZ : zm, flip ? Math.PI : 0, TEMPLE_S, tint);
   (W.hIcons = W.hIcons || {})[id] = (W.hIcons[id] || []).concat([[px - 1.48, 1.82, flip ? 2 * cz - iz : iz, !!flip]]);
 }
 /* арка з мозаїкою на вході з мосту (прохід уздовж Z) */
-function ancientArch3(x, z, col, label) { const s = 1.85; iqaPut("A_Arch", x, 0, z, 0, s); [-1, 1].forEach(g => box3(x + g * 1.05 * s, 2.1, z, .62 * s, 4.2, .6 * s, null)); if (label) sprite3(signTex(label, "", col), x, 7.9, z, 3.6, 1.8); W.noTree.push([x, z, 5]); }
+function ancientArch3(x, z, col, label) { const s = 1.85; if (!decorInst("StylizedGate_Antique", x, 0, z, 0, 1.05)) iqaPut("A_Arch", x, 0, z, 0, s); [-1, 1].forEach(g => box3(x + g * 1.05 * s, 2.1, z, .62 * s, 4.2, .6 * s, null)); if (label) sprite3(signTex(label, "", col), x, 7.9, z, 3.6, 1.8); W.noTree.push([x, z, 5]); }
 /* криниця на набережній льодового острова */
-function nordicWell3(x, z) { iqaPut("Well", x, 0, z, 0, 1.4); box3(x, 1, z, 2.6, 2, 2.6, null); W.noTree.push([x, z, 3.2]); }
+function nordicWell3(x, z) { if (!decorInst("StylizedWell_Winter", x, 0, z, 0, 1.15)) iqaPut("Well", x, 0, z, 0, 1.4); box3(x, 1, z, 2.6, 2, 2.6, null); W.noTree.push([x, z, 3.2]); }
 /* ворота з ліхтарями на вході з мосту (прохід уздовж X) */
 function nordicGate3(x, z, col, label) {
-  const s = 1.75; iqaPut("Gate", x, 0, z, Math.PI / 2, s); [-1, 1].forEach(g => box3(x, 2.4, z + g * 2.0 * s, 1.0 * s, 4.8, 1.0 * s, null));
+  const s = 1.75; if (!decorInst("StylizedGate_Winter", x, 0, z, Math.PI / 2, 1.05)) iqaPut("Gate", x, 0, z, Math.PI / 2, s); [-1, 1].forEach(g => box3(x, 2.4, z + g * 2.0 * s, 1.0 * s, 4.8, 1.0 * s, null));
   if (label) sprite3(signTex(label, "", col), x, 7.8, z, 3.6, 1.8); W.noTree.push([x, z, 5.5]);
 }
 const BIOME = {
@@ -8969,6 +9170,8 @@ function win3(x, y, z, w, h, lit, ax) {
   P(0, -h / 2 - .1, w + .36, .1, .08, "#C9CED6", { lod: 1, cast: false });
 }
 function bench3(x, z, alongZ, ry) {
+  if (ry !== undefined && decorInst("StylizedBench", x, 0, z, ry, 1.05)) { box3(x, .45, z, 1.3, .9, 1.3, null); return; }
+  if (decorInst("StylizedBench", x, 0, z, alongZ ? Math.PI / 2 : 0, 1.05)) { box3(x, .45, z, alongZ ? .8 : 1.7, .9, alongZ ? 1.7 : .8, null); return; }
   if (IQA.m.S_Bench && ry !== undefined) { iqaPut("S_Bench", x, 0, z, ry, 1.0); box3(x, .45, z, 1.3, .9, 1.3, null); return; }
   if (IQA.m.S_Bench) { iqaPut("S_Bench", x, 0, z, alongZ ? Math.PI / 2 : Math.PI, 1.0); box3(x, .45, z, alongZ ? .8 : 1.7, .9, alongZ ? 1.7 : .8, null); return; }
   const w = alongZ ? .5 : 1.7, d = alongZ ? 1.7 : .5;
@@ -9007,7 +9210,7 @@ function schoolModel(sx, sz) {
   clock3(sx, 5.2 * S, zf + .04, 1.45 * S, 0);
   bench3(sx - 4.4, zf + .8, false); bench3(sx + 4.4, zf + .8, false);
 }
-function schoolLamp3(x, z) { iqaPut("S_StreetLamp", x, 0, z, 0, 1.05); box3(x, 1.25, z, .4, 2.5, .4, null); (W.lamps = W.lamps || []).push([x, 2.4, z]); }
+function schoolLamp3(x, z) { if (!decorInst("StylizedSchoolLamp", x, 0, z, 0, 1.0)) iqaPut("S_StreetLamp", x, 0, z, 0, 1.05); box3(x, 1.25, z, .4, 2.5, .4, null); (W.lamps = W.lamps || []).push([x, 3.0, z]); }
 /* повітряна куля, що повільно пливе над центральним островом */
 function balloon3(x, y, z) {
   const m = decorMesh("StylizedBalloon", 1.55) || (IQA.m.S_HotAirBalloon ? (() => { const mm = new THREE.Mesh(iqaGeo("S_HotAirBalloon"), iqaMat(IQA.m.S_HotAirBalloon.mats[0])); mm.scale.setScalar(1.6); return mm; })() : null);
@@ -9102,7 +9305,8 @@ function court3(cx, cz) {
   L(cx, cz - 3.9, 11, .1); L(cx, cz + 3.9, 11, .1); L(cx - 5.45, cz, .1, 8); L(cx + 5.45, cz, .1, 8); L(cx, cz, .1, 8);
   shp("cyl", cx, .066, cz, 2.6, .012, 2.6, "#FFFFFF", { lod: 1, cast: false }); shp("cyl", cx, .068, cz, 2.4, .012, 2.4, "#4F6D8A", { lod: 1, cast: false });
   [-1, 1].forEach(s => { const x = cx + s * 5.9;
-    if (IQA.m.S_BasketballHoop) { iqaPut("S_BasketballHoop", x, 0, cz, s > 0 ? Math.PI / 2 : -Math.PI / 2, 1.1); box3(x, 1.6, cz, .5, 3.2, .5, null); }
+    if (decorInst("StylizedHoop", x, 0, cz, s > 0 ? -Math.PI / 2 : Math.PI / 2, 1.05)) { box3(x, 1.6, cz, .5, 3.2, .5, null); }
+    else if (IQA.m.S_BasketballHoop) { iqaPut("S_BasketballHoop", x, 0, cz, s > 0 ? Math.PI / 2 : -Math.PI / 2, 1.1); box3(x, 1.6, cz, .5, 3.2, .5, null); }
     else { shp("cyl", x, 1.6, cz, .16, 3.2, .16, "#495057"); box3(x, 1.6, cz, .3, 3.2, .3, null); dbox(x - s * .3, 3.1, cz, .6, .1, .1, "#495057", L1);
     dbox(x - s * .62, 3.3, cz, .08, 1.1, 1.7, "#F8F9FA"); dbox(x - s * .67, 3.15, cz, .02, .5, .7, "#E8590C", { fx: "", lod: 1 });
     [.7, 1.34].forEach(d => dbox(x - s * d, 2.85, cz, .05, .05, .7, "#E8590C", L1)); [-.33, .33].forEach(d => dbox(x - s * 1.02, 2.85, cz + d, .64, .05, .05, "#E8590C", L1)); }
@@ -9183,8 +9387,8 @@ function playground3(cx, cz) {
   dbox(sbx + .5, .34, sbz - .4, .56, .4, .56, "#E3C98F", L1); shp("cone", sbx + .5, .72, sbz - .4, .46, .36, .46, "#E3C98F", L1); shp("tap", sbx - .7, .3, sbz + .6, .34, .3, .34, "#E03131", { lod: 1, r: [Math.PI, 0, 0] });
   // гірка: сходинка, майданчик, жолоб
   const gx = cx + 3.6, gz = cz + .2;
-  const SL = !!IQA.m.S_Slide;
-  if (SL) { iqaPut("S_Slide", gx, 0, gz + 1.2, -Math.PI / 2, 1.0); box3(gx, .4, gz - 1.5, 1.3, .8, 1.1, null, "solid"); box3(gx, .8, gz, 1.7, 1.6, 1.7, null, "solid"); }
+  if (decorInst("StylizedSlide", gx, 0, gz + 1.0, Math.PI, 1.08)) { box3(gx, .4, gz - 1.5, 1.3, .8, 1.1, null, "solid"); box3(gx, .8, gz, 1.7, 1.6, 1.7, null, "solid"); }
+  else if (IQA.m.S_Slide) { iqaPut("S_Slide", gx, 0, gz + 1.2, -Math.PI / 2, 1.0); box3(gx, .4, gz - 1.5, 1.3, .8, 1.1, null, "solid"); box3(gx, .8, gz, 1.7, 1.6, 1.7, null, "solid"); }
   else { box3(gx, .4, gz - 1.5, 1.3, .8, 1.1, "#4DABF7", "solid"); box3(gx, .8, gz, 1.7, 1.6, 1.7, "#FFD43B", "solid");
   [[-.78, -.78], [.78, -.78], [-.78, .78], [.78, .78]].forEach(([dx, dz]) => dbox(gx + dx, 2.3, gz + dz, .12, 1.4, .12, "#E03131", L1)); shp("pyr", gx, 3.42, gz, 2.2, .9, 2.2, "#E03131");
   dbox(gx, .86, gz + 2.35, 1.1, .12, 3.6, "#E03131", { r: [.44, 0, 0] }); [-.58, .58].forEach(dx => dbox(gx + dx, .98, gz + 2.35, .08, .3, 3.6, "#C92A2A", { r: [.44, 0, 0], lod: 1 })); }
@@ -9381,7 +9585,8 @@ function lighthouse3(x0, z, rng) {
   const ix = x0 - 14, L1 = { lod: 1 };
   [[-2.4, .5], [-5.4, -.6], [-8.3, .4]].forEach(([dx, dz]) => { box3(x0 + dx, -.6, z + dz, 1.7, 1.2, 1.7, null); shp("cyl", x0 + dx, -.55, z + dz, 2.3, 1.1, 2.3, "#9AA5B1"); });
   box3(ix, -.9, z, 6.8, 1.8, 6.8, null); shp("cyl", ix, -.5, z, 9.6, 1, 9.6, W.seas.grass); shp("cyl", ix, -.76, z, 11.6, .6, 11.6, "#EBD5A2", { cast: false }); shp("cone", ix, -3.4, z, 9.4, 5, 9.4, "#8D7B6A", { r: [Math.PI, 0, 0], cast: false });
-  if (IQA.m.S_Lighthouse) { iqaPut("S_Lighthouse", ix, 0, z, Math.PI / 2, 1.0); box3(ix, 3.6, z, 2.6, 7.2, 2.6, null); }
+  if (decorInst("StylizedLighthouse", ix, 0, z, Math.PI / 2, 1.0)) { box3(ix, 3.6, z, 2.6, 7.2, 2.6, null); }
+  else if (IQA.m.S_Lighthouse) { iqaPut("S_Lighthouse", ix, 0, z, Math.PI / 2, 1.0); box3(ix, 3.6, z, 2.6, 7.2, 2.6, null); }
   else { const g = new THREE.Group(); g.position.set(ix, 0, z); W.scene.add(g);
   for (let i = 0; i < 4; i++) { const r0 = 1.45 - i * .153, r1 = r0 - .153; dmesh(g, new THREE.CylinderGeometry(r1, r0, 1.8, 14), i % 2 ? "#E03131" : "#F8F9FA", 0, .9 + i * 1.8, 0, 1, 1, 1); }
   shp("cyl", ix, 7.29, z, 2.6, .18, 2.6, "#343A40"); dmesh(g, new THREE.CylinderGeometry(.62, .62, 1, 12), "#FFE9A8", 0, 7.9, 0, 1, 1, 1, { basic: true });
@@ -9756,6 +9961,8 @@ function bridge3(x0, x1, z0, z1, bio) {
     const ry = alongX ? (sd > 0 ? Math.PI : 0) : (sd > 0 ? -Math.PI / 2 : Math.PI / 2);
     if (bio === "E" && decorInst("DesertLamp", x, h, z, ry, .95)) { (W.lamps = W.lamps || []).push([x, h + 2.3, z]); }
     else if (bio === "W" && decorInst("WinterLamp", x, h, z, ry, .95)) { (W.lamps = W.lamps || []).push([x, h + 2.2, z]); }
+    else if (bio === "S" && decorInst("StylizedStoneLantern", x, h, z, ry, .88)) { (W.lamps = W.lamps || []).push([x, h + 1.5, z]); }
+    else if (bio === "N" && decorInst("StylizedBrazier", x, h, z, ry, .92)) { fire3(x, h + 1.48, z, .78); (W.lamps = W.lamps || []).push([x, h + 1.8, z]); }
     else if (bio === "S" && IQA.m.StoneLantern) { iqaPut("StoneLantern", x, h, z, ry, .72); (W.lamps = W.lamps || []).push([x, h + 1.5, z]); }
     else if (bio === "N" && IQA.m.A_Brazier) { iqaPut("A_Brazier", x, h, z, ry, .68); fire3(x, h + 1.18, z, .78); (W.lamps = W.lamps || []).push([x, h + 1.8, z]); }
     else { box3(x, h + 1.4, z, .16, 2.4, .16, "#3D4A66", "deco"); box3(x, h + 2.7, z, .44, .5, .44, "#FFE08A", "deco", { basic: true, fx: "" }); (W.lamps = W.lamps || []).push([x, h + 2.7, z]); } }
@@ -9763,11 +9970,15 @@ function bridge3(x0, x1, z0, z1, bio) {
 /* один острів-район: дороги, будинки, галявини з об'єктами, ворота боса */
 function blockBuild(bk, ctx) {
   const { SS, SX } = AR, { half, pad, C, fsd } = bk, D = CH_DEF[bk.ch - 1], rng = ctx.rng, ls = ctx.ls, L1 = { lod: 1 }, TF = W.treeFix;
-  const flat = (cx, cz, w, d) => { box3(cx, .04, cz, w, .06, d, "#DCCBA4", "deco", { fx: "t", cast: false }); W.roads.push([cx - w / 2, cx + w / 2, cz - d / 2, cz + d / 2]); };
+  const rCol = { W: "#C4DBEE", S: "#D6CEC0", E: "#E8C688", N: "#EAE4D4" }[bk.id] || "#DCCBA4";
+  const cCol = { W: "#EFF7FF", S: "#6E8578", E: "#C47D44", N: "#D4B46A" }[bk.id] || "#BFA77A";
+  const flat = (cx, cz, w, d) => { box3(cx, .04, cz, w, .06, d, rCol, "deco", { fx: "t", cast: false }); W.roads.push([cx - w / 2, cx + w / 2, cz - d / 2, cz + d / 2]); };
   const ccx = (bk.x0 + bk.x1) / 2, ccz = (bk.z0i + bk.z1i) / 2;
   /* лише речі, що пасують локації острова (docs/plan-ostrovy.md) */
   const feats = { W: [icePond3, nRocks3, nSnowmen3, (x, z) => nordicWell3(x, z), nSled3, camp3], S: [jTaiko3, jBamboo3, jLanterns3, pond3, hanami3, jSake3], E: [dCamp3, dBazaar3, dHut3, dCargo3, dOasis3, dRocks3], N: [aFountain3, aRuins3, aBraziers3, aAmph3, aMarket3, aBench3] }[bk.id];
-  const lamp = (x, z, ry = 0) => { if (bk.id === "N" && IQA.m.A_Brazier) { iqaPut("A_Brazier", x, 0, z, 0, .72); fire3(x, 1.24, z, .84); box3(x, .85, z, .8, 1.7, .8, null); (W.lamps = W.lamps || []).push([x, 1.8, z]); return; }
+  const lamp = (x, z, ry = 0) => { if (bk.id === "N" && decorInst("StylizedBrazier", x, 0, z, 0, .96)) { fire3(x, 1.52, z, .84); box3(x, .85, z, .8, 1.7, .8, null); (W.lamps = W.lamps || []).push([x, 1.8, z]); return; }
+    if (bk.id === "S" && decorInst("StylizedStoneLantern", x, 0, z, 0, .92)) { box3(x, .95, z, .6, 1.9, .6, null); (W.lamps = W.lamps || []).push([x, 1.55, z]); return; }
+    if (bk.id === "N" && IQA.m.A_Brazier) { iqaPut("A_Brazier", x, 0, z, 0, .72); fire3(x, 1.24, z, .84); box3(x, .85, z, .8, 1.7, .8, null); (W.lamps = W.lamps || []).push([x, 1.8, z]); return; }
     if (bk.id === "S" && IQA.m.StoneLantern) { iqaPut("StoneLantern", x, 0, z, 0, .75); box3(x, .95, z, .6, 1.9, .6, null); (W.lamps = W.lamps || []).push([x, 1.45, z]); return; }
     if (bk.id === "E" && decorInst("DesertLamp", x, 0, z, ry, 1.05)) { box3(x, 1.4, z, .45, 2.8, .45, null); (W.lamps = W.lamps || []).push([x, 2.4, z]); return; }
     if (bk.id === "W" && decorInst("WinterLamp", x, 0, z, ry, 1.05)) { box3(x, 1.4, z, .45, 2.8, .45, null); (W.lamps = W.lamps || []).push([x, 2.3, z]); return; }
@@ -9775,7 +9986,7 @@ function blockBuild(bk, ctx) {
   for (let st = 0; st < bk.streets; st++) {
     const Rz = bk.Rz0 + bk.zd * st * SS, a = ls[bk.i0 + st * bk.per], b = ls[Math.min(bk.i1, bk.i0 + (st + 1) * bk.per) - 1];
     flat(bk.ox, Rz, 2 * pad, 5.2); ctx.segs.push({ x0: bk.ox - half, x1: bk.ox + half, z: Rz });
-    [-2.68, 2.68].forEach(d => dbox(bk.ox, .05, Rz + d, 2 * pad, .1, .16, "#BFA77A", { lod: 1, fx: "", cast: false }));
+    [-2.68, 2.68].forEach(d => dbox(bk.ox, .06, Rz + d, 2 * pad, .12, .22, cCol, { lod: 1, fx: "b", cast: false }));
     for (let x = bk.ox - half; x <= bk.ox + half; x += 3.5) if (rng() < .45) { const c = coin3(x + 1.75, 1.1, Rz + (Math.round(x) % 2 ? .9 : -.9)); c.id = `${bk.id}${st}:${Math.round(x)}`; }
     for (let c = 0; c < C - 1; c++) { const x = bk.ox - half + c * SX + SX / 2; [-3.05, 3.05].forEach(dz => { if (Math.hypot(x - ctx.spawn.x, Rz + dz - ctx.spawn.z) >= 1.5) lamp(x, Rz + dz, dz < 0 ? 0 : Math.PI); }); }
     if (st < bk.streets - 1) { flat(bk.ox + fsd * pad, Rz + bk.zd * SS / 2, 2.8, SS + 2.8); const zc = Rz + bk.zd * SS / 2; feats[(st * 2) % feats.length](bk.ox - 13, zc, rng); feats[(st * 2 + 1) % feats.length](bk.ox + 13, zc, rng); }
@@ -9784,7 +9995,7 @@ function blockBuild(bk, ctx) {
     for (let c = -1; c < C; c++) { const x = bk.ox - half + c * SX + SX / 2, z = Rz - bk.zd * 12.7; if (!ctx.nearRoad(x, z, 2.4) && Math.abs(x - bk.ox) < half + 12) TF.push([x, z, .72, null]); }
   }
   /* набережна за останньою вулицею: оглядова вежа біля входу, розваги вздовж стежки, візитівка острова біля воріт боса */
-  const zd = bk.zd, Rl = bk.lastR, pzP = Rl + zd * 11.9, fz = Rl + zd * 16.9, pth = (x, z, w, d) => { box3(x, .03, z, w, .06, d, "#E6D8B4", "deco", { fx: "t", cast: false }); W.roads.push([x - w / 2, x + w / 2, z - d / 2, z + d / 2]); };
+  const zd = bk.zd, Rl = bk.lastR, pzP = Rl + zd * 11.9, fz = Rl + zd * 16.9, pth = (x, z, w, d) => { box3(x, .03, z, w, .06, d, rCol, "deco", { fx: "t", cast: false }); W.roads.push([x - w / 2, x + w / 2, z - d / 2, z + d / 2]); };
   pth(bk.ox, pzP, bk.x1 - bk.x0 - 7, 2); [-1, 1].forEach(sg => pth(bk.ox + sg * pad, (Rl + pzP) / 2, 2.2, Math.abs(pzP - Rl)));
   { const m = clamp(Math.floor((2 * half - 1) / 11) + 1, 2, 5), sp = (2 * half - 1) / (m - 1), list = { W: [nRocks3, sledGrove3, (x, z) => nordicWell3(x, z), nSnowmen3, camp3], S: [(x, z) => pagoda3(x, z, zd), jBamboo3, japanGarden3, jSake3, pond3], E: [dRocks3, dOasis3, dWell3, dCamp3, dBazaar3], N: [aRuins3, aFountain3, aBraziers3, aAmph3, aMarket3] }[bk.id].slice(0, m);
     const order = m === 5 ? [2, 0, 3, 1, 4] : m === 4 ? [2, 0, 1, 3] : m === 3 ? [1, 0, 2] : [0, 1];
@@ -9921,7 +10132,8 @@ function blockProp(ch, x, z, n, D) {
 }
 function bossGate3(n, gx, gz, id) {
   const k = W.k, D = CH_DEF[n - 1], I = chInfo(k, n), col = I.state === "done" ? "#40C057" : I.state === "ready" ? D.col : "#868E96", L1 = { lod: 1 };
-  if (lmPut("Gate_" + { W: "Nordic", S: "Japanese", E: "Desert", N: "Ancient" }[id], gx, gz, Math.PI / 2, 1)) [-1, 1].forEach(s => { box3(gx, 3, gz + s * 2.7, 1.2, 6, 1.2, null); shp("sph", gx, 4.95, gz + s * 1.7, .62, .62, .62, col); });   /* ворота в стилі острова; ліхтарики показують стан боса */
+  if (decorInst("StylizedBossGate", gx, 0, gz, Math.PI / 2, 1.0)) [-1, 1].forEach(s => { box3(gx, 3, gz + s * 2.7, 1.2, 6, 1.2, null); shp("sph", gx, 4.95, gz + s * 1.7, .52, .52, .52, col); });
+  else if (lmPut("Gate_" + { W: "Nordic", S: "Japanese", E: "Desert", N: "Ancient" }[id], gx, gz, Math.PI / 2, 1)) [-1, 1].forEach(s => { box3(gx, 3, gz + s * 2.7, 1.2, 6, 1.2, null); shp("sph", gx, 4.95, gz + s * 1.7, .62, .62, .62, col); });   /* ворота в стилі острова; ліхтарики показують стан боса */
   else { [-2.7, 2.7].forEach(s => { box3(gx, 3, gz + s, 1.0, 6, 1.0, "#2B1459", "solid", { fx: "b" }); shp("sph", gx, 6.5, gz + s, 1.1, 1.1, 1.1, col, L1); });
   dbox(gx, 6.2, gz, 1.14, .9, 6.8, "#3B1E8E", { fx: "b" }); dbox(gx, 6.8, gz, 1.3, .25, 7.2, col, L1); }
   const m = new THREE.MeshBasicMaterial({ map: bossFaceTex(D, n), transparent: true, alphaTest: .05 }); wallPlane(m, gx - .78, 6.18, gz, 1.65, 1.65, -Math.PI / 2); wallPlane(m, gx + .78, 6.18, gz, 1.65, 1.65, Math.PI / 2);
@@ -9978,7 +10190,8 @@ function plazaScene(k, ctx) {
   hill3(-38, 34, CH_DEF[0].col, 0, ctx.rng); hill3(38, 34, CH_DEF[3].col, 1, ctx.rng); centerZones(k, ctx);
   if (decorData() || IQA.m.S_HotAirBalloon) balloon3(14, 14.5, -13);
   /* пам'ятник Біту: на окремому почесному майданчику на північному заході площі, обличчям до фонтана */
-  if (IQA.m.S_RobotStatue) { const bx = -10.0, bz = 10.0; W.noTree.push([bx, bz, 3.0]); iqaPut("S_RobotStatue", bx, 0, bz, Math.PI * .25, 1.6); box3(bx, 1.2, bz, 2.4, 2.4, 2.2, null); sprite3(signTex("БІТ", "хранитель знань", "#F59F00"), bx, 5.6, bz, 2.6, 1.3); }
+  if (decorInst("StylizedBitStatue", -10.0, 0, 10.0, Math.PI * .25, 1.12)) { const bx = -10.0, bz = 10.0; W.noTree.push([bx, bz, 3.0]); box3(bx, 1.2, bz, 2.4, 2.4, 2.2, null); sprite3(signTex("БІТ", "хранитель знань", "#F59F00"), bx, 5.4, bz, 2.6, 1.3); }
+  else if (IQA.m.S_RobotStatue) { const bx = -10.0, bz = 10.0; W.noTree.push([bx, bz, 3.0]); iqaPut("S_RobotStatue", bx, 0, bz, Math.PI * .25, 1.6); box3(bx, 1.2, bz, 2.4, 2.4, 2.2, null); sprite3(signTex("БІТ", "хранитель знань", "#F59F00"), bx, 5.6, bz, 2.6, 1.3); }
   else { const bx = -10.0, bz = 10.0; W.noTree.push([bx, bz, 3.0]); shp("cyl", bx, .3, bz, 3.4, .6, 3.4, "#B8C0CC"); shp("cyl", bx, .9, bz, 2.4, .6, 2.4, "#CED4DA"); box3(bx, .6, bz, 3, 1.2, 3, null);
     const G = "#FFD34D", G2 = "#F0A81C";
     dbox(bx, 2.0, bz, 1.2, 1.2, .8, G); dbox(bx, 1.8, bz + .41, .6, .5, .04, "#FFF3B0", { fx: "" }); dbox(bx, 3.05, bz, 1.0, .9, .9, G2); dbox(bx - .22, 3.12, bz + .46, .2, .2, .04, "#243056", { fx: "" }); dbox(bx + .22, 3.12, bz + .46, .2, .2, .04, "#243056", { fx: "" });

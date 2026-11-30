@@ -42,7 +42,24 @@
 
   const LENGTH = 1.65, DROP = .27, TOP = 2.65, RADIUS = .25;
   const colors = ["#39ABA3", "#FFBC60", "#658AD2", "#D990AB", "#8EBE7B", "#AD8EC8"];
-  let game;
+  let game, MFD = null;
+  function mData() { if (MFD === null) { try { MFD = window.GOLF_SRC ? JSON.parse(window.GOLF_SRC) : false; } catch (e) { MFD = false; } } return MFD || null; }
+  function mGeo(id) {
+    const D = mData(); if (!D || !D.m || !D.m[id]) return null;
+    const M = D.m[id], lv = W.tier >= 2 ? 0 : W.tier === 1 ? 1 : 2;
+    return iqaDec((lv > 0 && M.lod && M.lod[String(lv)]) ? M.lod[String(lv)] : M);
+  }
+  function mMat() {
+    const key = "golf|" + (W.tier <= 0 ? "s" : "h");
+    if (W.mats[key]) return W.mats[key];
+    const D = mData(), m = M3("#FFFFFF", { name: key });
+    const small = W.tier <= 0 && D && D.texS;
+    const bcU = small ? D.texS.T_Golf_BC : (D && D.tex && D.tex.T_Golf_BC);
+    const emU = small ? D.texS.T_Golf_E : (D && D.tex && D.tex.T_Golf_E);
+    if (bcU) { const t = new THREE.TextureLoader().load(bcU); t.encoding = THREE.sRGBEncoding; m.map = t; }
+    if (emU && m.emissive) { const t = new THREE.TextureLoader().load(emU); t.encoding = THREE.sRGBEncoding; m.emissiveMap = t; m.emissive.setRGB(1, 1, 1); }
+    return W.mats[key] = m;
+  }
 
   function part(parent, geo, color, x, y, z) {
     const m = new THREE.Mesh(geo, M3(color, null, "b"));
@@ -184,16 +201,29 @@
     if (!tasks.length) tasks = challenges([{ t: "Порядок дій", o: ORD_FB }]);
     const track = new THREE.Group();
     world.scene.add(track);
-    box3(0, -.25, 0, 16, .5, 8, "#83AD99");
+    box3(0, -.25, 0, 16, .5, 8, "#4CB872");
+    if (typeof decorInst === "function") {
+      [[-7.2,-3.2],[7.2,-3.1],[-6.8,3.2],[6.9,3.1]].forEach(([tx,tz],i) => decorInst(i % 2 ? "StylizedTree_LushB" : "StylizedTree_Lush", tx, 0, tz, i * 1.5, .72));
+      if (typeof decorFlush === "function") decorFlush();
+    }
     const parts = Array.from({ length: 6 }, (_, id) => segment(track, id));
     const ball = new THREE.Group();
     track.add(ball);
-    part(ball, new THREE.SphereGeometry(RADIUS, 16, 12), "#57DDD2", 0, 0, 0);
-    for (const x of [-.082, .082]) part(ball, new THREE.SphereGeometry(.033, 8, 6), "#182E42", x, .035, .226);
-    const start = part(track, new THREE.BoxGeometry(.56 * LENGTH, .2, 1.04), "#405E71", 0, 0, 0);
-    const cup = part(track, new THREE.CylinderGeometry(.55, .39, .16, 20), "#EDB64F", 0, 0, 0);
-    const rim = part(cup, new THREE.TorusGeometry(.46, .06, 8, 20), "#FFCF64", 0, .09, 0);
-    rim.rotation.x = Math.PI / 2;
+    const bGeo = mGeo("Golf_BitBall"), sGeo = mGeo("Golf_MarbleStart"), cGeo = mGeo("Golf_MarbleCup"), gm = (bGeo || sGeo || cGeo) ? mMat() : null;
+    if (bGeo) { const bm = new THREE.Mesh(bGeo, gm); bm.scale.setScalar(1.12); bm.castShadow = true; ball.add(bm); }
+    else {
+      part(ball, new THREE.SphereGeometry(RADIUS, 16, 12), "#57DDD2", 0, 0, 0);
+      for (const x of [-.082, .082]) part(ball, new THREE.SphereGeometry(.033, 8, 6), "#182E42", x, .035, .226);
+    }
+    let start, cup;
+    if (sGeo) { start = new THREE.Mesh(sGeo, gm); start.castShadow = true; track.add(start); }
+    else start = part(track, new THREE.BoxGeometry(.56 * LENGTH, .2, 1.04), "#405E71", 0, 0, 0);
+    if (cGeo) { cup = new THREE.Mesh(cGeo, gm); cup.castShadow = true; track.add(cup); }
+    else {
+      cup = part(track, new THREE.CylinderGeometry(.55, .39, .16, 20), "#EDB64F", 0, 0, 0);
+      const rim = part(cup, new THREE.TorusGeometry(.46, .06, 8, 20), "#FFCF64", 0, .09, 0);
+      rim.rotation.x = Math.PI / 2;
+    }
     world.p.pos.set(0, 0, 1.6);
     world.cp = world.p.pos.clone();
     world.speed = world.jumpV = 0;

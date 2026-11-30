@@ -136,6 +136,7 @@ PAL = {
     "lime_bright": (4, 7, (0.48, 0.88, 0.22), (0.0, 0.0, 0.0)),
     "teal_roof":   (5, 7, (0.14, 0.44, 0.50), (0.0, 0.0, 0.0)),
     "olive_leaf":  (6, 7, (0.36, 0.64, 0.20), (0.0, 0.0, 0.0)),
+    "obsidian":    (7, 7, (0.11, 0.09, 0.16), (0.02, 0.01, 0.04)),
 }
 
 def make_palette_textures():
@@ -1424,6 +1425,432 @@ def build_stylized_house_antique_b():
     add_box(P, (1.18, 0.24, 2.12), (0, -1.76, 1.54), "tent_blue", bevel=0.02)
     return merge_parts(P, "StylizedHouse_AntiqueB", flat=True)
 
+# ---- Extra House Variants (C/D per biome — Claude Art Blueprint) ----
+def build_stylized_house_winter_c():
+    """Nordic Stave Lodge: dark tar-wood walls, stepped double-gable snow roof, dragon finials & amber windows."""
+    P = []
+    add_box(P, (5.2, 4.2, 0.42), (0, 0, 0.21), "stone_mid", bevel=0.04)
+    add_box(P, (4.7, 3.7, 2.60), (0, 0, 1.72), "wood_dark", bevel=0.04)
+    # Corner timber trim posts
+    for sx in (-2.28, 2.28):
+        for sy in (-1.78, 1.78):
+            add_box(P, (0.28, 0.28, 2.70), (sx, sy, 1.76), "wood_warm", bevel=0.02)
+    # Lower steep snow-capped gable roof
+    for sg in (-1, 1):
+        add_box(P, (3.1, 4.7, 0.26), (sg * 1.38, 0, 3.68), "wood_dark", rot=(0, sg * math.radians(40), 0), bevel=0.03)
+        add_box(P, (3.15, 4.82, 0.22), (sg * 1.40, 0, 3.88), "snow", rot=(0, sg * math.radians(40), 0), bevel=0.04)
+    # Upper stave turret gable
+    add_box(P, (2.4, 2.2, 1.10), (0, 0.2, 4.45), "wood_dark", bevel=0.03)
+    for sg in (-1, 1):
+        add_box(P, (1.65, 2.75, 0.22), (sg * 0.68, 0.2, 5.25), "snow", rot=(0, sg * math.radians(44), 0), bevel=0.03)
+    # Dragon-head gold ridge finials
+    for sy in (-1.25, 1.65):
+        add_box(P, (0.20, 0.48, 0.36), (0, sy, 5.82), "gold", rot=(math.radians(-22 if sy < 0 else 22), 0, 0), bevel=0.02)
+    # Door & warm glowing windows (-Y front)
+    add_box(P, (1.24, 0.22, 2.05), (0, -1.86, 1.44), "wood_warm", bevel=0.03)
+    add_box(P, (0.98, 0.26, 1.82), (0, -1.88, 1.36), "bronze_dark", bevel=0.02)
+    add_box(P, (0.86, 0.22, 0.64), (0, -0.92, 4.45), "amber_glow")
+    for sg in (-1, 1):
+        add_box(P, (0.82, 0.18, 0.90), (sg * 1.48, -1.86, 1.88), "ice_trim", bevel=0.02)
+        add_box(P, (0.62, 0.22, 0.70), (sg * 1.48, -1.88, 1.88), "amber_glow")
+    return merge_parts(P, "StylizedHouse_WinterC", flat=True)
+
+def build_stylized_house_sakura_c():
+    """Machiya Two-Storey Townhouse: slate kawara roofs, wood lattice facade, pink noren doorway & bonsai."""
+    P = []
+    add_box(P, (5.2, 4.2, 0.38), (0, 0, 0.19), "stone_dark", bevel=0.03)
+    # Ground floor + narrower upper floor
+    add_box(P, (4.7, 3.7, 2.25), (0, 0.05, 1.50), "cream", bevel=0.04)
+    add_box(P, (4.4, 3.4, 1.85), (0, 0.15, 3.65), "wood_dark", bevel=0.04)
+    # Lower eaves awning & upper slate kawara roof
+    add_box(P, (5.3, 1.15, 0.20), (0, -2.05, 2.66), "iron", rot=(math.radians(16), 0, 0), bevel=0.03)
+    add_box(P, (5.5, 4.5, 0.32), (0, 0.15, 4.68), "club_wall", bevel=0.05)
+    add_box(P, (4.5, 3.5, 0.50), (0, 0.15, 5.06), "iron", bevel=0.06)
+    add_box(P, (3.8, 0.28, 0.24), (0, 0.15, 5.42), "gold", bevel=0.02)
+    # Recessed pink noren curtains over doorway (-Y)
+    add_box(P, (1.56, 0.20, 2.08), (-0.75, -1.80, 1.42), "wood_dark", bevel=0.02)
+    add_box(P, (1.32, 0.24, 1.88), (-0.75, -1.82, 1.36), "amber_glow")
+    for k in range(3):
+        add_box(P, (0.40, 0.08, 0.68), (-1.18 + k * 0.43, -1.98, 2.02), "fl_pink", bevel=0.01)
+    # Slatted wooden lattice window + upper glowing shoji
+    add_box(P, (1.65, 0.18, 1.30), (1.18, -1.80, 1.58), "amber_glow")
+    for k in range(5):
+        add_box(P, (0.09, 0.24, 1.34), (0.48 + k * 0.35, -1.84, 1.58), "wood_warm")
+    add_box(P, (2.60, 0.20, 1.05), (0, -1.56, 3.65), "amber_glow")
+    add_box(P, (0.10, 0.24, 1.08), (0, -1.58, 3.65), "wood_dark")
+    # Cute balcony bonsai pot
+    add_box(P, (0.46, 0.40, 0.30), (1.72, -1.96, 2.94), "terracotta", bevel=0.02)
+    add_ico(P, 1, 0.34, (1.72, -1.96, 3.36), "sakura_blm", scale=(1.1, 0.9, 0.8))
+    return merge_parts(P, "StylizedHouse_SakuraC", flat=True)
+
+def build_stylized_house_desert_c():
+    """Desert Courtyard Riad: crenellated sandstone parapet, offset turquoise-domed turret & arched tile entry."""
+    P = []
+    add_box(P, (5.2, 4.2, 0.40), (0, 0, 0.20), "sand_dark", bevel=0.04)
+    add_box(P, (4.8, 3.8, 3.15), (0, 0, 1.98), "sand_base", bevel=0.08)
+    # Crenellated parapet crenellations
+    for sx in (-2.0, -0.68, 0.68, 2.0):
+        add_box(P, (0.68, 0.34, 0.38), (sx, -1.78, 3.74), "sand_dark", bevel=0.02)
+        add_box(P, (0.68, 0.34, 0.38), (sx, 1.78, 3.74), "sand_dark", bevel=0.02)
+    # Offset octagonal minaret turret + glowing cyan/turquoise dome
+    add_cyl(P, 8, 1.05, 0.98, 2.05, (1.42, 0.65, 4.20), "sand_base")
+    add_cyl(P, 8, 1.12, 1.12, 0.24, (1.42, 0.65, 5.26), "teal_roof")
+    add_sphere(P, 8, 5, 0.96, (1.42, 0.65, 5.58), "water_cyan", scale=(1.0, 1.0, 0.95))
+    add_cyl(P, 6, 0.14, 0.03, 0.65, (1.42, 0.65, 6.62), "gold")
+    # Turquoise-tiled doorway arch (-Y front)
+    add_box(P, (1.76, 0.24, 2.52), (-0.35, -1.90, 1.66), "teal_roof", bevel=0.04)
+    add_box(P, (1.24, 0.28, 2.12), (-0.35, -1.93, 1.48), "wood_dark", bevel=0.03)
+    add_sphere(P, 8, 4, 0.62, (-0.35, -1.93, 2.48), "water_cyan", scale=(1.0, 0.45, 0.72))
+    # Glowing amber side window & hanging copper lantern
+    add_box(P, (0.94, 0.20, 1.08), (1.38, -1.90, 2.10), "teal_roof", bevel=0.03)
+    add_box(P, (0.70, 0.24, 0.84), (1.38, -1.92, 2.10), "amber_glow")
+    add_cyl(P, 6, 0.18, 0.14, 0.38, (-1.65, -2.18, 2.65), "amber_glow")
+    add_cyl(P, 6, 0.24, 0.08, 0.18, (-1.65, -2.18, 2.92), "copper")
+    return merge_parts(P, "StylizedHouse_DesertC", flat=True)
+
+def build_stylized_house_antique_c():
+    """Peristyle Greek Villa: 4-column marble portico, terracotta triangular pediment roof & amphorae."""
+    P = []
+    add_box(P, (5.4, 4.4, 0.26), (0, 0, 0.13), "stone_mid", bevel=0.02)
+    add_box(P, (5.1, 4.1, 0.24), (0, 0, 0.38), "stone_light", bevel=0.02)
+    add_box(P, (4.6, 3.1, 3.10), (0, 0.45, 2.05), "cream", bevel=0.04)
+    # 4 fluted marble portico columns (-Y front)
+    for cx in (-1.95, -0.72, 0.72, 1.95):
+        add_cyl(P, 8, 0.20, 0.17, 2.96, (cx, -1.68, 1.98), "cream")
+        add_box(P, (0.46, 0.46, 0.18), (cx, -1.68, 3.52), "gold", bevel=0.02)
+    # Entablature + crisp triangular terracotta pediment roof
+    add_box(P, (5.2, 4.3, 0.32), (0, 0.08, 3.76), "stone_light", bevel=0.03)
+    add_box(P, (5.28, 4.36, 0.16), (0, 0.08, 3.98), "gold", bevel=0.01)
+    for sg in (-1, 1):
+        add_box(P, (2.95, 4.55, 0.26), (sg * 1.32, 0.08, 4.56), "terracotta", rot=(0, sg * math.radians(24), 0), bevel=0.03)
+    add_box(P, (4.3, 3.7, 0.72), (0, 0.08, 4.38), "cream", bevel=0.03)
+    add_cyl(P, 6, 0.36, 0.36, 0.26, (0, -1.88, 4.52), "gold", rot=(math.pi / 2, 0, 0))
+    # Doorway & terracotta amphorae
+    add_box(P, (1.36, 0.20, 2.28), (0, -1.10, 1.64), "gold", bevel=0.02)
+    add_box(P, (1.10, 0.24, 2.08), (0, -1.12, 1.54), "tent_blue", bevel=0.02)
+    for sg in (-1, 1):
+        add_sphere(P, 8, 5, 0.26, (sg * 1.35, -1.96, 0.78), "terracotta", scale=(0.9, 0.9, 1.3))
+    return merge_parts(P, "StylizedHouse_AntiqueC", flat=True)
+
+def build_stylized_house_antique_d():
+    """Round Tholos House: 8-sided marble drum, colonnade, gold laurel band & conical bronze-copper dome."""
+    P = []
+    add_cyl(P, 8, 2.55, 2.55, 0.28, (0, 0, 0.14), "stone_mid")
+    add_cyl(P, 8, 2.38, 2.38, 0.24, (0, 0, 0.40), "stone_light")
+    # Main octagonal marble drum
+    add_cyl(P, 8, 1.92, 1.92, 3.15, (0, 0, 2.10), "cream")
+    # 6 perimeter columns (leaving front -Y doorway open)
+    for k in range(6):
+        ang = math.radians(30 + k * 60)
+        cx, cy = math.cos(ang) * 2.14, math.sin(ang) * 2.14
+        if cy < -1.6 and abs(cx) < 0.9:
+            continue
+        add_cyl(P, 8, 0.16, 0.14, 3.05, (cx, cy, 2.04), "cream")
+        add_box(P, (0.38, 0.38, 0.16), (cx, cy, 3.60), "gold", bevel=0.02)
+    # Laurel frieze & conical faceted bronze-copper roof + amber oculus finial
+    add_cyl(P, 8, 2.42, 2.42, 0.30, (0, 0, 3.82), "stone_light")
+    add_cyl(P, 8, 2.48, 2.48, 0.16, (0, 0, 4.04), "gold")
+    add_cyl(P, 8, 2.56, 0.48, 1.55, (0, 0, 4.86), "copper")
+    add_cyl(P, 8, 0.56, 0.42, 0.36, (0, 0, 5.76), "gold")
+    add_ico(P, 1, 0.30, (0, 0, 6.14), "amber_glow")
+    # Front arched doorway (-Y)
+    add_box(P, (1.42, 0.36, 2.26), (0, -1.88, 1.65), "gold", bevel=0.03)
+    add_box(P, (1.14, 0.42, 2.02), (0, -1.92, 1.54), "tent_blue", bevel=0.02)
+    return merge_parts(P, "StylizedHouse_AntiqueD", flat=True)
+
+# ---- All 4 Biome Entry Gates + Boss Gate (walkway along Y, pillars at +-X) ----
+def build_stylized_gate_winter():
+    """Nordic timber & snowstone gate with glowing ice-blue rune keystone (clear width >= 4.8m)."""
+    P = []
+    for sg in (-1, 1):
+        px = sg * 3.10
+        add_box(P, (1.35, 1.35, 0.50), (px, 0, 0.25), "stone_dark", bevel=0.05)
+        add_box(P, (1.05, 1.05, 4.40), (px, 0, 2.65), "wood_dark", bevel=0.05)
+        add_box(P, (1.28, 1.28, 0.30), (px, 0, 4.95), "stone_mid", bevel=0.04)
+        # Snow-capped Nordic gable topper on each pillar
+        add_cyl(P, 4, 0.92, 0.14, 1.10, (px, 0, 5.65), "snow", rot=(0, 0, math.pi / 4))
+        add_box(P, (0.36, 0.36, 0.48), (px - sg * 0.62, 0, 3.65), "ice_glow", bevel=0.03)
+    # Crossbeam lintel & ice-blue glowing rune keystone
+    add_box(P, (6.80, 0.88, 0.72), (0, 0, 4.82), "wood_warm", bevel=0.05)
+    add_box(P, (7.05, 1.02, 0.32), (0, 0, 5.32), "snow", bevel=0.05)
+    add_ico(P, 1, 0.56, (0, 0, 5.65), "ice_glow", scale=(0.85, 0.55, 1.15))
+    return merge_parts(P, "StylizedGate_Winter", flat=True)
+
+def build_stylized_gate_sakura():
+    """Vermilion Japanese Torii gate with dark curved kasagi beam, gold plaque & hanging lanterns."""
+    P = []
+    for sg in (-1, 1):
+        px = sg * 2.45
+        add_cyl(P, 8, 0.56, 0.48, 0.58, (px, 0, 0.29), "charcoal")
+        add_cyl(P, 8, 0.34, 0.29, 4.95, (px, 0, 3.04), "lacquer_red")
+        # Hanging lantern inside each pillar
+        add_sphere(P, 8, 5, 0.28, (sg * 1.92, 0, 3.72), "amber_glow", scale=(0.88, 0.88, 1.22))
+        add_cyl(P, 8, 0.22, 0.22, 0.10, (sg * 1.92, 0, 4.06), "charcoal")
+    # Lower nuki tie-beam & upper sweeping kasagi lintel
+    add_box(P, (6.10, 0.34, 0.38), (0, 0, 4.35), "lacquer_red", bevel=0.03)
+    add_box(P, (6.70, 0.58, 0.46), (0, 0, 5.38), "lacquer_red", bevel=0.04)
+    add_box(P, (7.25, 0.76, 0.34), (0, 0, 5.76), "charcoal", bevel=0.05)
+    for sg in (-1, 1):
+        add_box(P, (0.95, 0.76, 0.34), (sg * 3.65, 0, 5.95), "charcoal", rot=(0, sg * math.radians(-18), 0), bevel=0.04)
+    # Center golden plaque
+    add_box(P, (0.68, 0.42, 0.86), (0, 0, 4.86), "gold", bevel=0.03)
+    return merge_parts(P, "StylizedGate_Sakura", flat=True)
+
+def build_stylized_gate_desert():
+    """Arabian sandstone fortress gate with twin towers, turquoise horseshoe arch & gold sun crest."""
+    P = []
+    for sg in (-1, 1):
+        px = sg * 3.80
+        add_box(P, (2.20, 1.60, 0.46), (px, 0, 0.23), "sand_dark", bevel=0.04)
+        add_box(P, (1.95, 1.40, 5.20), (px, 0, 3.04), "sand_base", bevel=0.08)
+        # Crenellated tower crown + turquoise band
+        add_box(P, (2.06, 1.50, 0.28), (px, 0, 5.20), "water_cyan", bevel=0.03)
+        for mx in (-0.65, 0.65):
+            for my in (-0.48, 0.48):
+                add_box(P, (0.48, 0.42, 0.46), (px + mx, my, 5.86), "sand_dark", bevel=0.03)
+        add_cyl(P, 6, 0.22, 0.16, 0.42, (px - sg * 1.06, 0, 3.70), "amber_glow")
+    # Arch connecting beam + gold sun glyph
+    add_box(P, (5.80, 1.18, 1.10), (0, 0, 4.95), "sand_base", bevel=0.06)
+    add_box(P, (5.40, 1.24, 0.24), (0, 0, 4.50), "teal_roof", bevel=0.02)
+    add_box(P, (5.85, 1.24, 0.26), (0, 0, 5.60), "sand_dark", bevel=0.03)
+    add_ico(P, 1, 0.50, (0, 0, 5.15), "gold", scale=(1.0, 0.55, 1.0))
+    return merge_parts(P, "StylizedGate_Desert", flat=True)
+
+def build_stylized_gate_antique():
+    """Greek marble triumphal arch with fluted piers, gold frieze & terracotta pediment crown."""
+    P = []
+    for sg in (-1, 1):
+        px = sg * 2.40
+        add_box(P, (1.35, 1.25, 0.48), (px, 0, 0.24), "stone_mid", bevel=0.03)
+        add_box(P, (1.06, 1.00, 4.25), (px, 0, 2.58), "cream", bevel=0.04)
+        add_cyl(P, 8, 0.22, 0.20, 4.10, (px - sg * 0.48, 0, 2.52), "stone_light")
+        add_box(P, (1.26, 1.20, 0.28), (px, 0, 4.82), "gold", bevel=0.02)
+    # Marble architrave + golden frieze + terracotta pediment
+    add_box(P, (6.20, 1.18, 0.68), (0, 0, 5.26), "cream", bevel=0.04)
+    add_box(P, (6.36, 1.24, 0.20), (0, 0, 5.66), "gold", bevel=0.02)
+    for sg in (-1, 1):
+        add_box(P, (3.35, 1.32, 0.24), (sg * 1.50, 0, 6.24), "terracotta", rot=(0, sg * math.radians(18), 0), bevel=0.03)
+    add_cyl(P, 8, 0.44, 0.44, 0.34, (0, 0, 5.95), "gold", rot=(math.pi / 2, 0, 0))
+    return merge_parts(P, "StylizedGate_Antique", flat=True)
+
+def build_stylized_boss_gate():
+    """Obsidian faceted Boss Battle Arch with glowing magenta energy crystals (clear frame at z=6.18 for boss face)."""
+    P = []
+    for sg in (-1, 1):
+        px = sg * 2.85
+        add_box(P, (1.50, 1.50, 0.56), (px, 0, 0.28), "charcoal", bevel=0.06)
+        add_box(P, (1.12, 1.12, 5.25), (px, 0, 3.16), "obsidian", bevel=0.06)
+        # Glowing vertical energy veins & shoulder crystal spikes
+        add_box(P, (0.24, 1.18, 4.20), (px, 0, 3.10), "pink_glow")
+        add_ico(P, 1, 0.48, (px, 0, 6.28), "violet_glow", scale=(0.85, 0.85, 1.45))
+        add_ico(P, 1, 0.36, (px - sg * 0.62, 0, 4.85), "pink_glow", scale=(0.7, 0.7, 1.1))
+    # Crown beam bridging pillars
+    add_box(P, (6.65, 1.04, 0.78), (0, 0, 6.12), "obsidian", bevel=0.06)
+    add_box(P, (6.85, 1.14, 0.20), (0, 0, 6.58), "pink_glow", bevel=0.02)
+    add_box(P, (5.40, 1.12, 0.16), (0, 0, 5.66), "violet_glow")
+    return merge_parts(P, "StylizedBossGate", flat=True)
+
+# ---- All 14 Unified Surrounding World Props (replacing legacy mismatched iqaPut models) ----
+def build_stylized_bench():
+    """Park bench: warm timber slats + dark navy-iron armrests & faceted legs."""
+    P = []
+    for sx in (-0.70, 0.70):
+        add_box(P, (0.12, 0.54, 0.44), (sx, 0, 0.22), "iron", bevel=0.01)
+        add_box(P, (0.12, 0.10, 0.54), (sx, 0.24, 0.66), "iron", rot=(math.radians(-12), 0, 0), bevel=0.01)
+        add_box(P, (0.12, 0.48, 0.08), (sx, 0.02, 0.62), "club_trim", bevel=0.01)
+    for sy in (-0.18, 0.02, 0.20):
+        add_box(P, (1.66, 0.15, 0.07), (0, sy, 0.46), "wood_warm", bevel=0.01)
+    for sz, sy in ((0.68, 0.26), (0.86, 0.30)):
+        add_box(P, (1.66, 0.07, 0.14), (0, sy, sz), "wood_light", rot=(math.radians(-12), 0, 0), bevel=0.01)
+    return merge_parts(P, "StylizedBench", flat=True)
+
+def build_stylized_school_lamp():
+    """Stylized school courtyard street lamp: octagonal navy-iron post, golden collar & glowing amber hood."""
+    P = []
+    add_cyl(P, 6, 0.28, 0.22, 0.38, (0, 0, 0.19), "stone_mid")
+    add_cyl(P, 6, 0.14, 0.09, 2.38, (0, 0, 1.56), "club_wall")
+    add_cyl(P, 6, 0.18, 0.18, 0.14, (0, 0, 2.66), "school_yellow")
+    add_cyl(P, 6, 0.22, 0.32, 0.52, (0, 0, 2.98), "amber_glow")
+    add_cyl(P, 6, 0.42, 0.08, 0.26, (0, 0, 3.36), "club_wall")
+    add_ico(P, 1, 0.10, (0, 0, 3.54), "school_yellow")
+    return merge_parts(P, "StylizedSchoolLamp", flat=True)
+
+def build_stylized_slide():
+    """Vibrant school playground slide: navy frame, bright yellow deck & sleek cyan-blue chute."""
+    P = []
+    # Support tower & platform
+    for sx in (-0.52, 0.52):
+        for sy in (-1.15, -0.35):
+            add_cyl(P, 6, 0.08, 0.08, 1.95, (sx, sy, 0.98), "club_wall")
+    add_box(P, (1.20, 0.96, 0.16), (0, -0.75, 1.65), "school_yellow", bevel=0.02)
+    # Ladder steps at back (-Y)
+    for k in range(5):
+        add_box(P, (0.96, 0.12, 0.08), (0, -1.25 - k * 0.16, 1.40 - k * 0.28), "fl_coral", bevel=0.01)
+    # Side guard rails
+    for sx in (-0.56, 0.56):
+        add_box(P, (0.08, 0.96, 0.46), (sx, -0.75, 1.96), "fl_coral", bevel=0.01)
+    # Sloped slide chute (+Y)
+    add_box(P, (0.94, 2.35, 0.12), (0, 0.72, 0.92), "tent_blue", rot=(math.radians(-35), 0, 0), bevel=0.02)
+    for sx in (-0.48, 0.48):
+        add_box(P, (0.10, 2.38, 0.24), (sx, 0.72, 1.00), "school_yellow", rot=(math.radians(-35), 0, 0), bevel=0.02)
+    return merge_parts(P, "StylizedSlide", flat=True)
+
+def build_stylized_hoop():
+    """Stylized basketball hoop: navy stanchion, crisp cream/blue backboard, coral rim & faceted net."""
+    P = []
+    add_box(P, (0.58, 0.58, 0.26), (0, 0, 0.13), "stone_mid", bevel=0.02)
+    add_cyl(P, 6, 0.11, 0.09, 2.95, (0, 0, 1.68), "club_wall")
+    add_box(P, (0.12, 0.52, 0.12), (0, -0.26, 2.98), "club_wall", bevel=0.01)
+    add_box(P, (1.62, 0.10, 1.08), (0, -0.52, 3.16), "cream", bevel=0.02)
+    add_box(P, (1.46, 0.12, 0.92), (0, -0.53, 3.16), "tent_blue")
+    add_box(P, (0.58, 0.14, 0.44), (0, -0.54, 3.04), "cream")
+    add_cyl(P, 8, 0.28, 0.28, 0.07, (0, -0.84, 2.78), "fl_coral")
+    add_cyl(P, 8, 0.24, 0.15, 0.42, (0, -0.84, 2.54), "snow")
+    return merge_parts(P, "StylizedHoop", flat=True)
+
+def build_stylized_lighthouse():
+    """Iconic striped coastal lighthouse: red & cream octagonal tiers, iron gallery & glowing beacon."""
+    P = []
+    add_cyl(P, 8, 1.85, 1.72, 0.55, (0, 0, 0.28), "stone_mid")
+    bands = [(0.55, 1.70, 1.56, 1.38, "cream"), (1.70, 2.95, 1.38, 1.22, "lacquer_red"),
+             (2.95, 4.20, 1.22, 1.08, "cream"), (4.20, 5.45, 1.08, 0.94, "lacquer_red")]
+    for z0, z1, r1, r2, sw in bands:
+        add_cyl(P, 8, r1, r2, z1 - z0, (0, 0, (z0 + z1) / 2), sw)
+    # Balcony gallery, glowing glass beacon & domed red cap
+    add_cyl(P, 8, 1.32, 1.22, 0.26, (0, 0, 5.58), "iron")
+    add_cyl(P, 8, 0.84, 0.84, 1.08, (0, 0, 6.24), "amber_glow")
+    add_cyl(P, 8, 1.18, 0.12, 0.95, (0, 0, 7.22), "lacquer_red")
+    add_ico(P, 1, 0.18, (0, 0, 7.80), "gold")
+    add_box(P, (0.76, 0.28, 1.35), (0, -1.52, 1.18), "wood_dark", bevel=0.02)
+    return merge_parts(P, "StylizedLighthouse", flat=True)
+
+def build_stylized_well_winter():
+    """Nordic stone-and-log well with overhanging snow-draped gable roof."""
+    P = []
+    add_cyl(P, 8, 1.05, 0.98, 0.92, (0, 0, 0.46), "stone_mid")
+    add_cyl(P, 8, 0.82, 0.82, 0.12, (0, 0, 0.82), "ice_crystal")
+    for sg in (-1, 1):
+        add_box(P, (0.16, 0.16, 1.65), (sg * 0.86, 0, 1.62), "wood_dark", bevel=0.01)
+        add_box(P, (1.28, 1.62, 0.16), (sg * 0.52, 0, 2.52), "wood_warm", rot=(0, sg * math.radians(34), 0), bevel=0.02)
+        add_box(P, (1.32, 1.72, 0.16), (sg * 0.52, 0, 2.68), "snow", rot=(0, sg * math.radians(34), 0), bevel=0.03)
+    add_cyl(P, 6, 0.16, 0.14, 0.30, (0, 0, 1.48), "wood_warm")
+    return merge_parts(P, "StylizedWell_Winter", flat=True)
+
+def build_stylized_well_desert():
+    """Sandstone & turquoise tiled desert well with brass canopy & glowing oasis water."""
+    P = []
+    add_cyl(P, 8, 1.12, 1.06, 0.88, (0, 0, 0.44), "sand_base")
+    add_cyl(P, 8, 1.16, 1.16, 0.16, (0, 0, 0.92), "water_cyan")
+    add_cyl(P, 8, 0.88, 0.88, 0.10, (0, 0, 0.84), "cyan_glow")
+    for sg in (-1, 1):
+        add_cyl(P, 6, 0.10, 0.10, 1.55, (sg * 0.92, 0, 1.68), "copper")
+    add_box(P, (2.25, 1.45, 0.18), (0, 0, 2.48), "teal_roof", bevel=0.04)
+    add_sphere(P, 8, 4, 0.65, (0, 0, 2.66), "gold", scale=(1.1, 0.8, 0.55))
+    return merge_parts(P, "StylizedWell_Desert", flat=True)
+
+def build_stylized_pagoda():
+    """Three-tier vermilion & teal faceted Japanese pagoda with golden spire."""
+    P = []
+    add_box(P, (4.4, 4.4, 0.42), (0, 0, 0.21), "stone_mid", bevel=0.04)
+    tiers = [(0.42, 1.85, 3.3, 4.4), (2.20, 1.55, 2.5, 3.6), (3.70, 1.30, 1.8, 2.8)]
+    for z0, h, wb, wr in tiers:
+        add_box(P, (wb, wb, h), (0, 0, z0 + h / 2), "cream", bevel=0.03)
+        for sx in (-wb / 2, wb / 2):
+            for sy in (-wb / 2, wb / 2):
+                add_cyl(P, 6, 0.12, 0.12, h, (sx, sy, z0 + h / 2), "lacquer_red")
+        add_box(P, (wr, wr, 0.28), (0, 0, z0 + h + 0.12), "teal_roof", bevel=0.05)
+        add_box(P, (wr * 0.78, wr * 0.78, 0.26), (0, 0, z0 + h + 0.36), "teal_roof", bevel=0.05)
+    # Golden spire finial + warm shoji door
+    add_cyl(P, 6, 0.16, 0.04, 1.35, (0, 0, 6.08), "gold")
+    add_box(P, (1.10, 0.16, 1.55), (0, -1.68, 1.22), "amber_glow")
+    return merge_parts(P, "StylizedPagoda", flat=True)
+
+def build_stylized_stone_lantern():
+    """Sculpted Japanese Toro stone lantern with warm glowing amber core."""
+    P = []
+    add_cyl(P, 6, 0.46, 0.38, 0.26, (0, 0, 0.13), "stone_dark")
+    add_cyl(P, 6, 0.20, 0.17, 0.92, (0, 0, 0.72), "stone_mid")
+    add_cyl(P, 6, 0.44, 0.36, 0.20, (0, 0, 1.24), "stone_mid")
+    add_cyl(P, 6, 0.28, 0.28, 0.42, (0, 0, 1.54), "amber_glow")
+    add_cyl(P, 6, 0.62, 0.14, 0.34, (0, 0, 1.92), "stone_dark")
+    add_ico(P, 1, 0.12, (0, 0, 2.14), "stone_mid")
+    return merge_parts(P, "StylizedStoneLantern", flat=True)
+
+def build_stylized_brazier():
+    """Sculpted bronze & gold tripod brazier bowl (pairs with live 3D fire3)."""
+    P = []
+    add_cyl(P, 6, 0.52, 0.42, 0.20, (0, 0, 0.10), "stone_mid")
+    for k in range(3):
+        a = k * math.tau / 3
+        add_cyl(P, 6, 0.08, 0.07, 1.05, (math.cos(a) * 0.30, math.sin(a) * 0.30, 0.68), "bronze_dark")
+    add_cyl(P, 8, 0.34, 0.58, 0.46, (0, 0, 1.32), "bronze_dark")
+    add_cyl(P, 8, 0.62, 0.62, 0.10, (0, 0, 1.56), "gold")
+    add_cyl(P, 8, 0.48, 0.48, 0.10, (0, 0, 1.52), "ember_glow")
+    return merge_parts(P, "StylizedBrazier", flat=True)
+
+def build_stylized_snowman():
+    """Cute faceted 3-tier snowman with carrot nose, blue scarf, coal buttons & top hat."""
+    P = []
+    add_ico(P, 1, 0.62, (0, 0, 0.56), "snow", scale=(1.05, 1.05, 0.92))
+    add_ico(P, 1, 0.46, (0, 0, 1.24), "snow")
+    add_ico(P, 1, 0.34, (0, 0, 1.78), "snow")
+    # Blue scarf + carrot nose + top hat
+    add_cyl(P, 8, 0.38, 0.38, 0.14, (0, 0, 1.54), "tent_blue")
+    add_cyl(P, 6, 0.08, 0.01, 0.34, (0, -0.44, 1.78), "pumpkin", rot=(math.pi / 2, 0, 0))
+    add_cyl(P, 8, 0.42, 0.42, 0.08, (0, 0, 2.08), "charcoal")
+    add_cyl(P, 8, 0.26, 0.28, 0.38, (0, 0, 2.30), "charcoal")
+    add_cyl(P, 8, 0.28, 0.28, 0.09, (0, 0, 2.15), "lacquer_red")
+    for bz in (1.06, 1.26, 1.42):
+        add_ico(P, 0, 0.06, (0, -0.45, bz), "charcoal")
+    return merge_parts(P, "StylizedSnowman", flat=True)
+
+def build_stylized_bit_statue():
+    """Heroic golden faceted Bit statue on a 2-tier marble-and-gold honor pedestal."""
+    P = []
+    # Two-tier marble & gold honor pedestal
+    add_cyl(P, 8, 1.35, 1.25, 0.38, (0, 0, 0.19), "stone_light")
+    add_cyl(P, 8, 1.06, 0.98, 0.44, (0, 0, 0.60), "stone_mid")
+    add_cyl(P, 8, 1.04, 1.04, 0.10, (0, 0, 0.85), "gold")
+    # Legs & boots
+    for sg in (-1, 1):
+        add_box(P, (0.34, 0.46, 0.36), (sg * 0.32, 0, 1.08), "copper", bevel=0.04)
+    # Torso + glowing chest emblem
+    add_box(P, (1.08, 0.78, 1.05), (0, 0, 1.76), "gold", bevel=0.08)
+    add_box(P, (0.48, 0.12, 0.44), (0, -0.40, 1.76), "cyan_glow", bevel=0.02)
+    # Waving arms (left down, right raised!)
+    add_box(P, (0.28, 0.28, 0.82), (-0.74, 0, 1.68), "copper", rot=(0, math.radians(14), 0), bevel=0.04)
+    add_box(P, (0.28, 0.28, 0.88), (0.76, -0.08, 2.14), "copper", rot=(math.radians(-18), math.radians(-30), 0), bevel=0.04)
+    # Iconic Bit monitor head + glowing cyan eyes + antenna orb
+    add_box(P, (1.16, 0.92, 0.96), (0, 0, 2.82), "gold", bevel=0.09)
+    add_box(P, (0.94, 0.12, 0.68), (0, -0.45, 2.82), "glass_dark", bevel=0.02)
+    for sg in (-1, 1):
+        add_box(P, (0.18, 0.14, 0.24), (sg * 0.22, -0.47, 2.86), "cyan_glow")
+    add_cyl(P, 6, 0.05, 0.05, 0.48, (0, 0, 3.52), "stone_light")
+    add_ico(P, 1, 0.19, (0, 0, 3.84), "amber_glow")
+    return merge_parts(P, "StylizedBitStatue", flat=True)
+
+def build_stylized_bamboo():
+    """Faceted segmented emerald bamboo grove cluster."""
+    P = []
+    stalks = [(-0.48, -0.18, 3.4, 0.08, 0.06), (0.05, 0.12, 3.9, -0.05, 0.05),
+              (0.52, -0.14, 3.1, -0.09, -0.06), (-0.18, 0.42, 2.8, 0.06, -0.08),
+              (0.36, 0.34, 3.5, -0.06, 0.07)]
+    for sx, sy, h, rx, ry in stalks:
+        add_cyl(P, 6, 0.09, 0.07, h, (sx, sy, h / 2), "leaf_bright", rot=(rx, ry, 0))
+        add_ico(P, 1, 0.42, (sx + ry * 1.4, sy - rx * 1.4, h - 0.15), "lime_bright", scale=(1.2, 0.9, 0.55))
+    return merge_parts(P, "StylizedBamboo", flat=True)
+
+def build_stylized_sakura_fountain():
+    """Zen stone basin fountain with bamboo spout, glowing turquoise water & floating sakura petals."""
+    P = []
+    add_cyl(P, 8, 1.38, 1.32, 0.42, (0, 0, 0.21), "stone_mid")
+    add_cyl(P, 8, 1.18, 1.18, 0.14, (0, 0, 0.42), "water_cyan")
+    add_cyl(P, 6, 0.32, 0.26, 0.85, (0, 0.78, 0.66), "stone_dark")
+    add_cyl(P, 6, 0.07, 0.06, 0.72, (0, 0.45, 0.98), "leaf_bright", rot=(math.radians(72), 0, 0))
+    for px, py in ((-0.45, -0.35), (0.52, -0.18), (0.12, 0.22)):
+        add_ico(P, 0, 0.16, (px, py, 0.52), "sakura_blm", scale=(1.1, 1.1, 0.25))
+    return merge_parts(P, "StylizedSakuraFountain", flat=True)
+
 def transform_to_game_space(obj):
     # Apply modifiers first so Edge Split normals are baked cleanly!
     dg = bpy.context.evaluated_depsgraph_get()
@@ -1540,6 +1967,30 @@ CUSTOM_MODELS = [
     ("StylizedHouse_SakuraB", build_stylized_house_sakura_b),
     ("StylizedHouse_DesertB", build_stylized_house_desert_b),
     ("StylizedHouse_AntiqueB",build_stylized_house_antique_b),
+    ("StylizedHouse_WinterC", build_stylized_house_winter_c),
+    ("StylizedHouse_SakuraC", build_stylized_house_sakura_c),
+    ("StylizedHouse_DesertC", build_stylized_house_desert_c),
+    ("StylizedHouse_AntiqueC",build_stylized_house_antique_c),
+    ("StylizedHouse_AntiqueD",build_stylized_house_antique_d),
+    ("StylizedGate_Winter",   build_stylized_gate_winter),
+    ("StylizedGate_Sakura",   build_stylized_gate_sakura),
+    ("StylizedGate_Desert",   build_stylized_gate_desert),
+    ("StylizedGate_Antique",  build_stylized_gate_antique),
+    ("StylizedBossGate",      build_stylized_boss_gate),
+    ("StylizedBench",         build_stylized_bench),
+    ("StylizedSchoolLamp",    build_stylized_school_lamp),
+    ("StylizedSlide",         build_stylized_slide),
+    ("StylizedHoop",          build_stylized_hoop),
+    ("StylizedLighthouse",    build_stylized_lighthouse),
+    ("StylizedWell_Winter",   build_stylized_well_winter),
+    ("StylizedWell_Desert",   build_stylized_well_desert),
+    ("StylizedPagoda",        build_stylized_pagoda),
+    ("StylizedStoneLantern",  build_stylized_stone_lantern),
+    ("StylizedBrazier",       build_stylized_brazier),
+    ("StylizedSnowman",       build_stylized_snowman),
+    ("StylizedBitStatue",     build_stylized_bit_statue),
+    ("StylizedBamboo",        build_stylized_bamboo),
+    ("StylizedSakuraFountain",build_stylized_sakura_fountain),
 ]
 for name, fn in CUSTOM_MODELS:
     clear_scene()

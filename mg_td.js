@@ -103,7 +103,30 @@
 
   const CELL = 1.35;
   const X = x => (x - 5.5) * CELL, Z = z => (z - 3.5) * CELL;
-  let game;
+  let game, TDD = null;
+  function tdData() { if (TDD === null) { try { TDD = window.TD_SRC ? JSON.parse(window.TD_SRC) : false; } catch (e) { TDD = false; } } return TDD || null; }
+  function tdGeo(id) {
+    const D = tdData(); if (!D || !D.m || !D.m[id]) return null;
+    const M = D.m[id], lv = W.tier >= 2 ? 0 : W.tier === 1 ? 1 : 2;
+    return iqaDec((lv > 0 && M.lod && M.lod[String(lv)]) ? M.lod[String(lv)] : M);
+  }
+  function tdTex(name) {
+    const D = tdData(); if (!D || !name) return null;
+    D._t = D._t || {}; const small = W.tier <= 0 && D.texS && D.texS[name], key = name + (small ? "_s" : "");
+    if (D._t[key]) return D._t[key];
+    const url = small ? D.texS[name] : (D.tex && D.tex[name]); if (!url) return null;
+    const t = new THREE.TextureLoader().load(url); t.encoding = THREE.sRGBEncoding; t.anisotropy = 4;
+    return D._t[key] = t;
+  }
+  function tdMat() {
+    const key = "td|" + (W.tier <= 0 ? "s" : "h");
+    if (W.mats[key]) return W.mats[key];
+    const m = M3("#FFFFFF", { name: key });
+    const bc = tdTex("T_TD_BC"), em = tdTex("T_TD_E");
+    if (bc) m.map = bc;
+    if (em && m.emissive) { m.emissiveMap = em; m.emissive.setRGB(1, 1, 1); }
+    return W.mats[key] = m;
+  }
   function mesh(parent, geo, color, x, y, z) {
     const obj = new THREE.Mesh(geo,M3(color,null,"b"));
     obj.position.set(x,y,z);
@@ -136,29 +159,75 @@
       world.scene.add(tiles);
     });
     box3(0,-.33,0,12*CELL,.65,8*CELL,null);
-    const core = mesh(world.scene,new THREE.BoxGeometry(1,1.65,.9),"#26465B",X(11),.88,Z(2));
-    for(let i=0;i<3;i++) mesh(core,new THREE.BoxGeometry(.72,.10,.04),"#7EE8C0",0,i*.34-.35,.47);
+    /* Stylized floating island surround so decorative trees stand solidly on lush green ground */
+    const islandCol = world.map === "winter" ? "#E4F5FF" : "#6BD458";
+    const islRim = new THREE.Mesh(new THREE.BoxGeometry(22.4, .55, 16.4), M3(islandCol, { flat: true }));
+    islRim.position.set(0, -.58, 0); islRim.receiveShadow = true; world.scene.add(islRim);
+    const islCliff = new THREE.Mesh(new THREE.ConeGeometry(13.2, 6.2, 8).rotateX(Math.PI), M3(world.map === "winter" ? "#8FC3E4" : "#9E6B43", { flat: true }));
+    islCliff.position.set(0, -3.9, 0); world.scene.add(islCliff);
+    /* Stylized low-poly backdrop trees around the TD arena */
+    if (typeof decorInst === "function") {
+      const trIds = world.map === "winter" ? ["StylizedTree_PineSnow", "StylizedTree_PineSnowB"] : ["StylizedTree_Lush", "StylizedTree_LushB"];
+      [[-9.5,-5.8],[-9.8,1.4],[-9.4,5.8],[9.5,-5.6],[9.8,5.6],[-4.2,-6.7],[3.6,-6.9],[-3.8,6.7],[4.4,6.6]].forEach(([tx,tz],i) => {
+        decorInst(trIds[i % trIds.length], tx, -.32, tz, i * 1.4, .82 + (i % 3) * .12);
+      });
+      if (typeof decorFlush === "function") decorFlush();
+    }
+    const coreGeo = tdGeo("TD_ServerCore");
+    if (coreGeo) {
+      const core = new THREE.Mesh(coreGeo, tdMat());
+      core.position.set(X(11), .12, Z(2)); core.castShadow = true; core.receiveShadow = true;
+      world.scene.add(core);
+      const gl = fxSprite(world.dotTex, "#5CE8FF", true, .55); gl.position.set(X(11), 1.8, Z(2)); gl.scale.setScalar(3.2); world.scene.add(gl);
+    } else {
+      const core = mesh(world.scene,new THREE.BoxGeometry(1,1.65,.9),"#26465B",X(11),.88,Z(2));
+      for(let i=0;i<3;i++) mesh(core,new THREE.BoxGeometry(.72,.10,.04),"#7EE8C0",0,i*.34-.35,.47);
+    }
+    const padGeo = tdGeo("TD_Pad"), tmat = padGeo ? tdMat() : null;
     return pads.map(([x,z],i) => {
       const g = new THREE.Group();
       g.position.set(X(x),.12,Z(z));
       world.scene.add(g);
-      mesh(g,new THREE.CylinderGeometry(.53,.64,.23,8),"#435A6D",0,.10,0);
-      sprite3(letterTex(String(i+1),"#39546D"),X(x),1.65,Z(z),.66,.66);
-      const beam = mesh(world.scene,new THREE.CylinderGeometry(.04,.04,1,6),"#FFDB76",0,0,0);
+      if (padGeo) {
+        const pm = new THREE.Mesh(padGeo, tmat); pm.receiveShadow = true; pm.castShadow = true; g.add(pm);
+      } else mesh(g,new THREE.CylinderGeometry(.53,.64,.23,8),"#435A6D",0,.10,0);
+      sprite3(letterTex(String(i+1),"#39546D"),X(x),2.15,Z(z),.66,.66);
+      const beam = mesh(world.scene,new THREE.CylinderGeometry(.045,.045,1,6),"#62F2C6",0,0,0);
       beam.visible = false;
-      return { g, beam, flash: 0 };
+      return { g, turret: null, beam, flash: 0 };
     });
   }
   function upgradeVisual(slot) {
     const { type, level } = game.s.slots[slot], pad = game.visuals[slot];
+    const D = tdData(), ids = D && D.meta && D.meta.towers && D.meta.towers[type];
+    const geo = ids && tdGeo(ids[Math.min(level - 1, ids.length - 1)]);
+    if (geo) {
+      if (pad.turret) pad.g.remove(pad.turret);
+      const m = new THREE.Mesh(geo, tdMat()); m.position.y = .18; m.castShadow = true; m.receiveShadow = true;
+      pad.g.add(m); pad.turret = m;
+      return;
+    }
     if (level === 1) {
-      const geo = type === "wall" ? new THREE.BoxGeometry(.85,.64,.48) :
+      const g0 = type === "wall" ? new THREE.BoxGeometry(.85,.64,.48) :
         type === "scanner" ? new THREE.ConeGeometry(.4,.73,6) : new THREE.OctahedronGeometry(.46);
-      mesh(pad.g,geo,towers[type].color,0,.57,0);
+      mesh(pad.g,g0,towers[type].color,0,.57,0);
     } else mesh(pad.g,new THREE.TorusGeometry(.41,.055,6,12),"#FFE89B",0,.30+level*.13,0).rotation.x = Math.PI/2;
   }
   function virus(kind) {
-    const g = new THREE.Group();
+    const g = new THREE.Group(), D = tdData(), vd = D && D.meta && D.meta.viruses && D.meta.viruses[kind];
+    const bGeo = vd && tdGeo(vd.id);
+    if (bGeo) {
+      const tmat = tdMat(), body = new THREE.Mesh(bGeo, tmat); body.castShadow = true; g.add(body);
+      const parts = [];
+      (vd.parts || []).forEach(p => {
+        const pg = tdGeo(p.id); if (!pg) return;
+        const pm = new THREE.Mesh(pg, tmat); pm.position.set(p.pos[0], p.pos[1], p.pos[2]); pm.castShadow = true;
+        g.add(pm); parts.push({ m: pm, anim: p.anim });
+      });
+      g.userData = { hd: true, parts, ph: Math.random() * 6.28 };
+      game.world.scene.add(g);
+      return g;
+    }
     const geo = [() => new THREE.IcosahedronGeometry(.36), () => new THREE.BoxGeometry(.74,.45,.24),
       () => new THREE.BoxGeometry(.54,.54,.54), () => new THREE.OctahedronGeometry(.46)][kind]();
     mesh(g,geo,["#82C951","#FFB75C","#D06766","#B488D7"][kind],0,0,0);
@@ -174,15 +243,22 @@
       const i = enemy.kind + 4 * used[enemy.kind]++;
       const unit = units[i] || (units[i] = virus(enemy.kind));
       unit.visible = true;
-      unit.position.set(X(enemy.pos[0]),.52,Z(enemy.pos[1]));
+      const nx = X(enemy.pos[0]), nz = Z(enemy.pos[1]);
+      if (unit.userData && unit.userData.hd) {
+        const prev = unit.userData.prev;
+        if (prev && (Math.abs(nx - prev[0]) + Math.abs(nz - prev[1])) > 1e-4) unit.rotation.y = Math.atan2(nx - prev[0], nz - prev[1]);
+        unit.userData.prev = [nx, nz];
+        unit.position.set(nx, .14, nz);
+      } else unit.position.set(nx, .52, nz);
     }
     visuals.forEach(p => {
       p.flash -= dt;
       p.beam.visible = p.flash > 0;
     });
     for (const shot of s.shots) {
-      const p = visuals[shot.slot], from = p.g.position.clone(), to = new THREE.Vector3(X(shot.pos[0]),.52,Z(shot.pos[1]));
-      from.y += .8;
+      const p = visuals[shot.slot], from = p.g.position.clone(), to = new THREE.Vector3(X(shot.pos[0]),.68,Z(shot.pos[1]));
+      from.y += 1.15;
+      if (p.turret) p.turret.rotation.y = Math.atan2(to.x - from.x, to.z - from.z);
       const dir = to.clone().sub(from);
       p.beam.position.copy(from).lerp(to,.5);
       p.beam.scale.y = dir.length();
@@ -310,9 +386,22 @@
     question();
     hud3D();
   }
-  function anim(dt) {
+  function anim(dt, now) {
     if (!game || game.world.paused) return;
-    for (const unit of game.units) if (unit?.visible) unit.rotation.y += dt * 1.6;
+    const t = now || performance.now() * .001;
+    for (const unit of game.units) {
+      if (!unit?.visible) continue;
+      if (unit.userData && unit.userData.hd) {
+        const ph = unit.userData.ph || 0;
+        for (const p of unit.userData.parts) {
+          if (p.anim === "wiggle") p.m.rotation.z = Math.sin(t * 14 + ph) * .18;
+          else if (p.anim === "flapL") p.m.rotation.z = Math.sin(t * 10 + ph) * .45;
+          else if (p.anim === "flapR") p.m.rotation.z = -Math.sin(t * 10 + ph) * .45;
+          else if (p.anim === "spin") p.m.rotation.x += dt * 7;
+          else if (p.anim === "orbit") p.m.rotation.y += dt * 2.4;
+        }
+      } else unit.rotation.y += dt * 1.6;
+    }
   }
   window.MG_TD = { build, tick, anim, stats };
 })();
