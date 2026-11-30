@@ -40,7 +40,7 @@
 
 ## Библиотека новых моделей (этап 2, 30.11.2026)
 
-Восемнадцать наборов закрывают пробелы из таблицы выше. Они лежат в `assets/library/<набор>/` и **в игру ещё не встроены**: `index.html` не менялся.
+Девятнадцать наборов закрывают пробелы из таблицы выше. Они лежат в `assets/library/<набор>/` и **в игру ещё не встроены**: `index.html` не менялся.
 
 | Набор | Категория | Моделей | Треуг. LOD0 / 1 / 2 | Пакет | Превью | Отчёт |
 |---|---|---|---|---|---|---|
@@ -54,6 +54,7 @@
 | `Track` | картинг | 14 | 7 796 / 3 764 / 1 344 | `track.json`, 432 КБ | [сценка](../assets/library/track/preview_scene.jpg) · [LOD](../assets/library/track/preview_lods.jpg) | `content/incoming/library-track.md` |
 | `Bridges` | паркур / обби | 10 | 10 856 / 5 084 / 1 496 | `bridges.json`, 564 КБ | [сценка](../assets/library/bridges/preview_scene.jpg) · [LOD](../assets/library/bridges/preview_lods.jpg) | `content/incoming/library-bridges.md` |
 | `Kids` | боссы и персонажи | 36 (6 персонажей × 6 частей) | 15 416 / 7 604 / 2 820 | `kids.json`, 753 КБ | [сценка](../assets/library/kids/preview_scene.jpg) · [LOD](../assets/library/kids/preview_lods.jpg) | `content/incoming/library-kids.md` |
+| `ObbyKids` | боссы и персонажи | 36 (6 персонажей × 6 частей) | 18 700 / 7 692 / 1 496 | `obbykids.json`, 790 КБ | [сценка](../assets/library/obbykids/preview_scene.jpg) · [LOD](../assets/library/obbykids/preview_lods.jpg) | `content/incoming/library-obbykids.md` |
 | `Fest` | праздничные | 20 | 15 472 / 7 656 / 2 780 | `fest.json`, 790 КБ | [сценка](../assets/library/fest/preview_scene.jpg) · [LOD](../assets/library/fest/preview_lods.jpg) | `content/incoming/library-fest.md` |
 | `NordicIsle` | острова · Зима | 28 | 19 284 / 9 428 / 3 264 | `nordicisle.json`, 953 КБ | [сценка](../assets/library/nordicisle/preview_scene.jpg) · [LOD](../assets/library/nordicisle/preview_lods.jpg) | `content/incoming/library-nordicisle.md` |
 | `SakuraIsle` | острова · Сакура | 28 | 18 928 / 8 676 / 3 152 | `sakuraisle.json`, 946 КБ | [сценка](../assets/library/sakuraisle/preview_scene.jpg) · [LOD](../assets/library/sakuraisle/preview_lods.jpg) | `content/incoming/library-sakuraisle.md` |
@@ -66,6 +67,7 @@
 - **Стиль** — «пухлый» мультяшный лоу-поли: толстые округлые формы, крупные скосы, шары на столбиках, сочные цвета.
 - **Исходники** — `assets/src/<набор>_props.py` и общий каркас `assets/src/iqkit.py` (атлас, детали, уровни детализации, превью). Экспорт — существующим `tools/iqa_export.py`; команды есть в каждом отчёте.
 - **Острова:** у каждого из четырёх наборов 15 основных моделей, 5 вторых вариантов (`_B`) и 8 дополнительных для расстановки.
+- **Единый стиль всей игры:** рецепт света, неба и материала, таблица замен по локациям и порядок работ — `docs/plan-style.md`; стенд на three.js с переключением «аркада / как в игре» — `assets/library/style/demo.html`.
 - **Картинг в «аркадном» стиле:** из чего складывается вид, как собрать трассу и откуда ещё брать модели (локальные наборы Kenney, CC0-источники, что брать нельзя) — `docs/plan-kart-style.md`.
 - **«Смертельная дорожка»:** кроме моделей есть данные для игры — `assets/library/deathrun/deathrun_course.json` (ловушки, шаблоны участков, правила сборки) и описание `docs/plan-deathrun.md`.
 - **Проверка стыков:** `tools/library/check_joints.py` ищет зазоры между частями тела у животных и персонажей.

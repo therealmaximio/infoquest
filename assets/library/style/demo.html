@@ -1,0 +1,153 @@
+<!doctype html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ІнфоКвест · стенд стилю</title>
+<style>
+  html, body { margin: 0; height: 100%; overflow: hidden; background: #bfe9ff; font-family: Nunito, "Segoe UI", sans-serif; }
+  canvas { display: block; touch-action: none; }
+  #hud { position: fixed; left: 12px; top: 12px; padding: 10px 14px; border-radius: 18px; background: #fff; color: #1b2a4a; font-size: 15px; line-height: 1.6; border: 4px solid #1b2a4a; box-shadow: 0 6px 0 #1b2a4a; }
+  #hud b { color: #e8372c; }
+  select, button { font: inherit; font-weight: 800; border: 3px solid #1b2a4a; border-radius: 12px; padding: 4px 10px; background: #ffd43b; color: #1b2a4a; box-shadow: 0 4px 0 #1b2a4a; cursor: pointer; }
+  button:active { transform: translateY(3px); box-shadow: 0 1px 0 #1b2a4a; }
+  #help { position: fixed; left: 12px; bottom: 12px; padding: 8px 12px; border-radius: 12px; background: rgba(255, 255, 255, .85); color: #1b2a4a; font-size: 13px; }
+  #err { position: fixed; inset: 0; display: none; align-items: center; justify-content: center; background: #1b2a4a; color: #fff; font-size: 18px; padding: 24px; text-align: center; }
+</style>
+</head>
+<body>
+<div id="hud">
+  <label>Сцена: <select id="pick"></select></label>
+  <button id="look" type="button"></button><br>
+  <span id="info"></span>
+</div>
+<div id="help">Миша або палець — обертати · колесо — наближати · адреса: ?loc=yard або ?set=kartpark, ?look=arcade | game, ?lod=0 | 1 | 2</div>
+<div id="err"></div>
+<script src="../../../three.min.js"></script>
+<script>
+/* Стенд стилю: показує набори бібліотеки (assets/library/<набір>/<набір>.json) і зібрані локації (assets/library/locations/*.json)
+   у three.js із двома варіантами вигляду: «arcade» (градієнтне небо, ступінчасте освітлення, яскраве сонце) і «game» (світло, як зараз у грі).
+   У гру не підключений. Відкривати через сервер із кореня репозиторію: /assets/library/style/demo.html */
+(async function () {
+  const err = t => { const e = document.getElementById("err"); e.style.display = "flex"; e.textContent = t; };
+  if (!window.THREE) return err("Не завантажився three.min.js. Відкрийте сторінку через сервер із кореня репозиторію.");
+  const LOCS = ["heroes", "yard", "yard_fest", "track", "obby", "class", "hall", "gym", "server"];
+  const SETS = ["kartpark", "track", "yard", "flora", "fest", "bridges", "deathrun", "nordicisle", "sakuraisle", "desertisle", "ancientisle", "classroom", "hall", "gym", "server"];
+  const q = new URLSearchParams(location.search), lod = +(q.get("lod") || 0);
+  const want = q.get("set") ? "set:" + q.get("set") : "loc:" + (q.get("loc") || "yard");
+  let look = q.get("look") === "game" ? "game" : "arcade";
+  const pick = document.getElementById("pick");
+  LOCS.forEach(n => pick.add(new Option("локація · " + n, "loc:" + n))); SETS.forEach(n => pick.add(new Option("набір · " + n, "set:" + n)));
+  pick.value = want; pick.onchange = () => { const [k, v] = pick.value.split(":"); location.search = "?" + k + "=" + v + "&look=" + look + (lod ? "&lod=" + lod : ""); };
+
+  /* ---- декодер IQA: той самий, що в mg_deathrun.js ---- */
+  function bytes(b64) { const s = atob(b64), u = new Uint8Array(s.length); for (let i = 0; i < s.length; i++) u[i] = s.charCodeAt(i); return u.buffer; }
+  function geo(A) {
+    const p = new Int16Array(bytes(A.pos)), n8 = new Int8Array(bytes(A.nrm)), B = A.box, n = A.verts;
+    const pos = new Float32Array(n * 3), nrm = new Float32Array(n * 3);
+    for (let i = 0; i < n * 3; i++) { const k = i % 3; pos[i] = B[k] + (p[i] + 32767) / 65534 * (B[k + 3] - B[k]); nrm[i] = n8[i] / 127; }
+    const g = new THREE.BufferGeometry();
+    g.setAttribute("position", new THREE.BufferAttribute(pos, 3)); g.setAttribute("normal", new THREE.BufferAttribute(nrm, 3));
+    g.setAttribute("uv", new THREE.BufferAttribute(new Float32Array(bytes(A.uv)), 2));
+    g.setIndex(new THREE.BufferAttribute(A.i32 ? new Uint32Array(bytes(A.idx)) : new Uint16Array(bytes(A.idx)), 1));
+    g.computeBoundingBox(); return g;
+  }
+  const ramp = new THREE.DataTexture(new Uint8Array([150, 150, 150, 255, 205, 205, 205, 255, 255, 255, 255, 255, 255, 255, 255, 255]), 4, 1, THREE.RGBAFormat);
+  ramp.minFilter = ramp.magFilter = THREE.NearestFilter; ramp.needsUpdate = true;              /* три сходинки світла: тінь, півтінь, світло */
+  const packs = {}, mats = [];
+  async function pack(name) {
+    if (!packs[name]) packs[name] = fetch("../" + name + "/" + name + ".json").then(r => { if (!r.ok) throw new Error("немає пакета " + name); return r.json(); }).then(J => {
+      const T = {}, tex = k => { if (!T[k]) { T[k] = new THREE.TextureLoader().load(J.tex[k]); T[k].encoding = THREE.sRGBEncoding; T[k].anisotropy = 4; } return T[k]; };
+      const A0 = Object.values(J.m)[0].mats[0], mk = C => { const m = new C({ map: tex(A0.map) }); if (A0.emis) { m.emissiveMap = tex(A0.emis); m.emissive = new THREE.Color(0xffffff); m.emissiveIntensity = A0.emisK || 1; } return m; };
+      const P = { J, geos: {}, arcade: mk(THREE.MeshToonMaterial), game: mk(THREE.MeshLambertMaterial) }; P.arcade.gradientMap = ramp; mats.push(P); return P;
+    });
+    return packs[name];
+  }
+  let tris = 0;
+  async function mesh(id) {
+    const P = await pack(id.split("_")[0].toLowerCase()), A = P.J.m[id]; if (!A) throw new Error("немає моделі " + id);
+    if (!P.geos[id]) P.geos[id] = geo(lod && A.lod && A.lod[lod] ? A.lod[lod] : A);
+    const m = new THREE.Mesh(P.geos[id], P[look]); m.userData.P = P; m.castShadow = m.receiveShadow = true; tris += P.geos[id].index.count / 3; return m;
+  }
+  const PIV = { Body: [0, .4, 0], Head: [0, 1.52, 0], ArmL: [-.29, .9, 0], ArmR: [.29, .9, 0], LegL: [-.155, .44, 0], LegR: [.155, .44, 0] };   /* шарніри Біта */
+  async function item(it) {
+    const g = new THREE.Group();
+    if (it.character) for (const k in PIV) { const m = await mesh(it.id + "_" + k); m.position.fromArray(PIV[k]); g.add(m); }
+    else g.add(await mesh(it.id));
+    g.position.set(it.x, it.y || 0, it.z); g.rotation.y = it.ry || 0; g.scale.setScalar(it.s || 1); return g;
+  }
+
+  /* ---- сцена ---- */
+  const R = new THREE.WebGLRenderer({ antialias: true }); R.outputEncoding = THREE.sRGBEncoding; R.shadowMap.enabled = true; R.shadowMap.type = THREE.PCFSoftShadowMap; R.setPixelRatio(Math.min(2, devicePixelRatio)); document.body.appendChild(R.domElement);
+  const S = new THREE.Scene(), cam = new THREE.PerspectiveCamera(50, 1, .1, 600), root = new THREE.Group(); S.add(root);
+  const sky = new THREE.Mesh(new THREE.SphereGeometry(400, 24, 12), new THREE.ShaderMaterial({ side: THREE.BackSide, depthWrite: false, fog: false,
+    uniforms: { top: { value: new THREE.Color(0x2f8fff) }, low: { value: new THREE.Color(0xc8efff) } },
+    vertexShader: "varying float h; void main(){ h = normalize(position).y; gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0); }",
+    fragmentShader: "uniform vec3 top; uniform vec3 low; varying float h; void main(){ gl_FragColor = vec4(mix(low, top, smoothstep(-0.05, 0.35, h)), 1.0); }" }));
+  S.add(sky);
+  const hemi = new THREE.HemisphereLight(), sun = new THREE.DirectionalLight(); sun.castShadow = true; sun.shadow.mapSize.set(2048, 2048); sun.shadow.bias = -.0005; S.add(hemi, sun, sun.target);
+  function applyLook() {
+    const a = look === "arcade";
+    hemi.color.set(a ? 0xffffff : 0xEAF4FF); hemi.groundColor.set(a ? 0xa8e07a : 0x8FA667); hemi.intensity = a ? .8 : .56;
+    sun.color.set(a ? 0xfff3d6 : 0xFFEBC4); sun.intensity = a ? 1.0 : .8;
+    sky.visible = a; S.background = a ? null : new THREE.Color(0xCFE9FF); S.fog = a ? new THREE.Fog(0xc8efff, 90, 320) : new THREE.Fog(0xCFE9FF, 55, 190);
+    root.traverse(o => { if (o.isMesh && o.userData.P) o.material = o.userData.P[look]; });
+    document.getElementById("look").textContent = a ? "Вигляд: аркада" : "Вигляд: як у грі";
+  }
+  document.getElementById("look").onclick = () => { look = look === "arcade" ? "game" : "arcade"; applyLook(); };
+
+  let title = "", indoor = false;
+  try {
+    const [kind, name] = want.split(":");
+    if (kind === "loc") {
+      const HEROES = ["ObbyKids_Hero", "ObbyKids_Mia", "ObbyKids_Max", "ObbyKids_Zoe", "ObbyKids_Rob", "ObbyKids_Leo", "Kids_Boy_A", "Kids_Girl_A", "Kids_Boy_B", "Kids_Girl_B", "Kids_Teacher_W", "Kids_Teacher_M"];
+      const L = name === "heroes" ? { title: "Персонажі: «обі» (ближній ряд) і учні з учителями", items: HEROES.map((id, i) => ({ id, x: (i % 6) * 1.6 - 4, z: i < 6 ? -1.5 : 1.5, ry: 0, character: true })) }   /* персонажі, зібрані з частин */
+        : await fetch("../locations/" + name + ".json").then(r => { if (!r.ok) throw new Error("немає локації " + name); return r.json(); });
+      title = L.title; indoor = L.items.some(i => i.id.startsWith("Rooms_"));
+      for (const it of L.items) if (!/_Ceiling$/.test(it.id)) root.add(await item(it));       /* стелю не показуємо, щоб зазирнути в кімнату */
+    } else {
+      const P = await pack(name), ids = Object.keys(P.J.m); title = "набір " + name + " (" + ids.length + ")";
+      let x = 0, z = 0, row = 0;                                                               /* усі моделі набору рядами */
+      for (const id of ids) {
+        const m = await mesh(id), b = m.geometry.boundingBox, w = b.max.x - b.min.x + 1.5;
+        if (x + w > 44) { x = 0; z += row + 2; row = 0; }
+        m.position.set(x - b.min.x, Math.max(0, -b.min.y), z - b.min.z); x += w; row = Math.max(row, b.max.z - b.min.z); root.add(m);
+      }
+    }
+  } catch (e) { return err("Помилка: " + e.message); }
+  const box = new THREE.Box3().setFromObject(root), c = box.getCenter(new THREE.Vector3()), size = box.getSize(new THREE.Vector3()), rad = Math.max(size.x, size.z) / 2 + 2;
+  if (!indoor) {                                                                               /* надворі: трава в клітинку, море й хмари з KartPark */
+    const cv = document.createElement("canvas"); cv.width = cv.height = 64; const x2 = cv.getContext("2d");
+    x2.fillStyle = "#58c93f"; x2.fillRect(0, 0, 64, 64); x2.fillStyle = "#6ad64c"; x2.fillRect(0, 0, 32, 32); x2.fillRect(32, 32, 32, 32);
+    const gt = new THREE.CanvasTexture(cv); gt.wrapS = gt.wrapT = THREE.RepeatWrapping; gt.repeat.setScalar((rad + 10) / 4); gt.encoding = THREE.sRGBEncoding; gt.magFilter = THREE.NearestFilter;
+    const ground = new THREE.Mesh(new THREE.CircleGeometry(rad + 10, 48), new THREE.MeshLambertMaterial({ map: gt })); ground.rotation.x = -Math.PI / 2; ground.position.set(c.x, -.02, c.z); ground.receiveShadow = true; S.add(ground);
+    const sea = new THREE.Mesh(new THREE.PlaneGeometry(1200, 1200), new THREE.MeshLambertMaterial({ color: 0x2f9fe8 })); sea.rotation.x = -Math.PI / 2; sea.position.y = -.6; S.add(sea);
+  }
+  const clouds = [];
+  if (!indoor) try { for (let i = 0; i < 7; i++) { const m = await mesh(i % 2 ? "KartPark_Cloud_A" : "KartPark_Cloud_B"); m.castShadow = false; m.scale.setScalar(2 + i % 3); m.position.set(c.x + Math.cos(i * 1.7) * (rad + 20), 22 + i * 3, c.z + Math.sin(i * 1.7) * (rad + 20)); root.add(m); clouds.push(m); } } catch (e) { /* без хмар теж працює */ }
+  Object.assign(sun.shadow.camera, { left: -rad - 4, right: rad + 4, top: rad + 4, bottom: -rad - 4, far: rad * 4 + 80 }); sun.shadow.camera.updateProjectionMatrix();
+  sun.position.set(c.x - rad, rad * 1.6 + 10, c.z - rad * .7); sun.target.position.copy(c);
+  applyLook();
+  document.getElementById("info").innerHTML = `<b>${title}</b> · трикутників: <b>${Math.round(tris).toLocaleString("uk")}</b> · рівень: <b>LOD${lod}</b>`;
+
+  /* ---- камера: обертання довкола центру ---- */
+  let az = want === "loc:heroes" ? 3.6 : .7, el = indoor ? .9 : .38, dist = rad * (indoor ? 1.5 : want[0] === "s" ? 1.9 : 1.25), drag = null, idle = 0;
+  R.domElement.addEventListener("pointerdown", e => { drag = [e.clientX, e.clientY]; idle = 4; });
+  addEventListener("pointerup", () => { drag = null; });
+  addEventListener("pointermove", e => { if (!drag) return; az -= (e.clientX - drag[0]) * .006; el = Math.max(.08, Math.min(1.5, el + (e.clientY - drag[1]) * .005)); drag = [e.clientX, e.clientY]; idle = 4; });
+  addEventListener("wheel", e => { dist = Math.max(4, Math.min(rad * 5, dist * (1 + Math.sign(e.deltaY) * .1))); }, { passive: true });
+  function resize() { R.setSize(innerWidth, innerHeight); cam.aspect = innerWidth / innerHeight; cam.updateProjectionMatrix(); }
+  addEventListener("resize", resize); resize();
+  let last = performance.now();
+  window.STYLE = { root, packs, get tris() { return tris; }, get look() { return look; } };                /* для перевірки з консолі */
+  (function frame(now) {
+    const dt = Math.min(.05, (now - last) / 1000); last = now;
+    if (idle > 0) idle -= dt; else az += dt * .12;
+    clouds.forEach((m, i) => { m.position.x += dt * (.6 + i * .1); if (m.position.x > c.x + rad + 60) m.position.x = c.x - rad - 60; });
+    cam.position.set(c.x + Math.sin(az) * Math.cos(el) * dist, Math.max(1, c.y * .3 + Math.sin(el) * dist), c.z + Math.cos(az) * Math.cos(el) * dist); cam.lookAt(c.x, size.y * .25, c.z);
+    R.render(S, cam); requestAnimationFrame(frame);
+  })(last);
+})();
+</script>
+</body>
+</html>
