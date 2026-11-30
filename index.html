@@ -13865,7 +13865,7 @@ function modeFail(why) {
   }, 1100);
 }
 /* список мап і режимів у діалозі */
-const MMODE_ART = { parkour: "mode_obby", lava: "mode_lava", kart: "mode_kart", td: "mode_td", golf: "mode_golf", marble: "mode_marble", train: "mode_newyear", snow: "mode_newyear" };
+const MMODE_ART = { parkour: "mode_obby", lava: "mode_lava", kart: "mode_kart", td: "mode_td", golf: "mode_golf", marble: "mode_marble", train: "mode_newyear", snow: "mode_newyear", glass: "mode_glass", zones: "mode_zones", words: "mode_words" };
 function mapsListHtml(k) {
   const rec = store.get("maprec", {}) || {}, A = window.IQ_ART || {};
   return `<div class="mapl">${MAPS.map(M => { const op = mapOpen(k, M.id), need = M.un ? MIS.find(m => m.id === M.un) : null;

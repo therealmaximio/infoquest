@@ -6,8 +6,8 @@ android {
         applicationId 'ua.infoquest.app'
         minSdk 23
         targetSdk 34
-        versionCode 11000
-        versionName '1.10.0'
+        versionCode 11001
+        versionName '1.10.1'
     }
     compileOptions { sourceCompatibility JavaVersion.VERSION_17; targetCompatibility JavaVersion.VERSION_17 }
     lint { abortOnError false; checkReleaseBuilds false }

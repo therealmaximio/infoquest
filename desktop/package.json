@@ -1,7 +1,7 @@
 {
   "name": "infoquest",
   "productName": "InfoQuest",
-  "version": "1.10.0",
+  "version": "1.10.1",
   "description": "ІнфоКвест — навчальна гра з інформатики",
   "main": "main.js",
   "author": "ІнфоКвест",
