@@ -5139,7 +5139,7 @@ async function open3D(mode) {
   app.innerHTML = `<div class="w3d" id="w3d"><div class="w3load">${bot("think")}<b>Біт будує світ…</b></div></div>`;
   if (!webglOk()) return w3dFail(mode, "Цей пристрій не показує 3D: у браузері вимкнено WebGL або відеокарта застаріла.");
   try { await loadThree(); } catch (e) { return w3dFail(mode, "Не вдалося завантажити 3D-рушій. Перевір інтернет або відкрий ІнфоКвест на комп’ютері."); }
-  await Promise.all([iqaHiLoad(), bitLoad(), outfitsLoad(), aniLoad(), nyLoad(), clubLoad(), bossLoad(), wldLoad(), kayLoad(), mode === "obby" ? kitLoad() : null, view === "map" && S.mmode === "kart" ? kartLoad() : null, ...(view === "map" && MG_FILES[S.mmode] ? MG_FILES[S.mmode].map(([f, g]) => iqaScript(f, () => !!window[g] || (g === "XMAS_SRC" && !!window.XMAS_OK))) : [])]);  /* міні-ігри окремими файлами mg_*.js — вантажаться лише для свого режиму */
+  await Promise.all([iqaHiLoad(), bitLoad(), outfitsLoad(), aniLoad(), nyLoad(), clubLoad(), bossLoad(), wldLoad(), kayLoad(), iqaScript("mg_finale.js", () => !!window.MG_FINALE), mode === "obby" ? kitLoad() : null, view === "map" && S.mmode === "kart" ? kartLoad() : null, ...(view === "map" && MG_FILES[S.mmode] ? MG_FILES[S.mmode].map(([f, g]) => iqaScript(f, () => !!window[g] || (g === "XMAS_SRC" && !!window.XMAS_OK))) : [])]);  /* міні-ігри окремими файлами mg_*.js — вантажаться лише для свого режиму */
   if (S.view !== view || S.k !== k || S.u !== u) return;
   try { start3D(mode); } catch (e) { console.error(e); stop3D(); w3dFail(mode, "3D не запустилося на цьому пристрої."); }
 }
@@ -7378,7 +7378,7 @@ function bossWin(ms) {
   let items = []; if (first) { addXP(rw.xp); walletAdd(rw.coins); stat("chdone", 1); [rw.item, rw.item2].forEach(id => { if (id) { ownGive(id); items.push(itemName(id)); } }); } else { addXP(25); walletAdd(10); }
   stat("games", 1); sheetSend({ k, u: 0, topic: "Історія", game: `Бос «${D.n}»`, res: fmtMs(ms) + ` · життів ${lives}`, stars: first ? 3 : 0 });
   const all4 = [1, 2, 3, 4].every(i => mine[i]), name = store.get("name", ""), stars = lives >= 3 ? 3 : lives === 2 ? 2 : 1;
-  const ws0 = W; setTimeout(() => {
+  const ws0 = W; finaleGate({ kick: `Розділ ${n} · ${D.t}`, title: `${D.n} переможено!`, sub: D.win, stars, rec: rec && !!was, xp: first ? rw.xp : 25, coins: first ? rw.coins : 10, rows: [["Час", fmtMs(ms), D.col], ["Життів лишилось", lives, "#FF7A8A"]] }, () => {
     if (S.view !== "boss" || W !== ws0) return; stop3D(); app.className = "";
     app.innerHTML = `<div class="wrap stage" style="padding-bottom:40px"><div class="result">${bot("happy")}<h2>${esc(D.n)} переможено!</h2><div class="note">${k} клас · розділ ${n} · ${esc(D.t)}</div>${starsHtml(stars)}
       <p class="bubble" style="margin:10px auto;max-width:560px">${esc(D.win)}</p>
@@ -7389,7 +7389,7 @@ function bossWin(ms) {
       ${rec && was ? `<p class="grade"><b>Новий рекорд!</b> Було ${fmtMs(was)}</p>` : ""}${missesHtml(misses)}
       <div class="res-actions"><a class="btn g" href="#k${k}-istoriya">${IC.bug} До історії</a><button class="btn ghost" data-act="bossagain">${IC.repeat} Ще раз</button><a class="btn ghost" href="#k${k}">Усі уроки</a></div></div></div>`;
     if (stars === 3) burst(); window.scrollTo(0, 0);
-  }, 1200);
+  });
 }
 function storyClick(a, el) {
   if (a === "storyintro") storyIntro(S.k);
@@ -8132,6 +8132,8 @@ function gateWrong(g) {
   dlgExplain(it, "Ці двері вели в прірву!");
   W.dlg.onClose = () => { gateSet(g, W.custom ? (g.item.own ? g.item : takeItem(g.n) || g.item) : takeItem(g.n)); msg3D("Нове питання на воротах", ""); };
 }
+/* фінальна катсцена (mg_finale.js); без файлу — одразу звична сторінка результату */
+function finaleGate(o, next) { if (window.MG_FINALE && W) MG_FINALE.show(o, next); else setTimeout(next, 1300); }
 function obbyFinish() {
   if (W.done) return; W.done = true; W.paused = true; document.getElementById("w3q").hidden = true;
   beep("win"); burst3D(W.p.pos.x, W.p.pos.y + 2, W.p.pos.z, ["#FFD43B", "#FF6B6B", "#4DABF7", "#20C997", "#9775FA"]); W.av.cheer = 2;
@@ -8147,7 +8149,7 @@ function obbyFinish() {
   addXP(30 + W.coinsN); stat("games", 1); stat("obby", 1); misEvent("obby", 1); walletAdd(W.coinsN + 10);
   sheetSend({ k: W.k, u: W.u, game: "Обби 3D", res: fmtMs(ms) + (W.wrong ? ` · помилок ${W.wrong}` : ""), code: obbyCode(W.k, W.u, ms), stars: firstOb ? 2 : 0 });
   const o = { k: W.k, u: W.u, ms, coins: W.coinsN, wrong: W.wrong, falls: W.falls, right: W.right, gates: W.gates.length, misses: W.misses, at, list, recNew, gh: gf.gh };
-  setTimeout(() => { if (S.view === "obby") obbyResult(o); }, 1300);
+  finaleGate({ kick: "Обби уроку", title: o.wrong ? "Фініш!" : "Фініш без жодної помилки!", sub: `${o.k} клас · урок ${o.u}`, stars: o.wrong === 0 ? 3 : o.wrong <= 2 ? 2 : 1, rec: recNew, xp: S.gain, coins: o.coins + 10, rows: [["Час", fmtMs(ms), "#3DDC84"], ["Монети", o.coins, "#FFC93D"], ["Помилки", o.wrong, "#FF7A8A"], ["Падіння", Math.max(0, o.falls - o.wrong), "#62C8FA"]] }, () => { if (S.view === "obby") obbyResult(o); });
 }
 function obbyResult(o) {
   stop3D(); app.className = "";
@@ -10700,7 +10702,7 @@ function makerFinish(ms) {
   const recs = store.get("mkrec", {}) || {}, rk = w.gid || hid(mkEnc(Object.assign({}, w, { mine: undefined, gid: undefined, author: undefined, likes: undefined, from: undefined }))), was = recs[rk], isRec = !was || ms < was;
   if (isRec) { recs[rk] = ms; store.set("mkrec", recs); }
   if (w.gid && !w.mine) sheetSend({ k, u: 0, topic: "Конструктор обби", game: `Світ «${w.t}» (${w.gid})${w.author ? " · автор " + w.author : ""}`, res: fmtMs(ms), stars: was ? 0 : 1 });
-  const ws0 = W; setTimeout(() => {
+  const ws0 = W; finaleGate({ kick: "Конструктор обби", title: wrong ? "Фініш!" : "Фініш без жодної помилки!", sub: `Світ «${w.t}»`, stars: wrong === 0 ? 3 : wrong <= 2 ? 2 : 1, rec: isRec && !!was, xp: 20 + coins, coins: coins + 5, rows: [["Час", fmtMs(ms), "#B9A2FF"], ["Монети", coins, "#FFC93D"], ["Хибні двері", wrong, "#FF7A8A"], ["Падіння", Math.max(0, falls - wrong), "#62C8FA"]] }, () => {
     if (S.view !== "makerplay" || W !== ws0) return; stop3D(); app.className = "";
     const liked = w.gid && (store.get("mkliked", []) || []).includes(w.gid);
     app.innerHTML = `<div class="wrap stage" style="padding-bottom:40px"><div class="result">${bot("happy")}<h2>${wrong ? "Фініш!" : "Фініш без жодної помилки!"}</h2><div class="note">Світ «${esc(w.t)}»${w.author ? " · автор " + esc(w.author) : ""}</div>
@@ -10709,7 +10711,7 @@ function makerFinish(ms) {
       ${w.mine ? `<p class="note">${SHEET_URL ? "Світ перевірено — тепер його можна опублікувати в галерею класу." : "Світ перевірено! Поділися кодом з однокласниками."}</p>` : ""}
       <div class="res-actions"><button class="btn g" data-act="mkagain">${IC.cube} Ще раз</button>${w.gid && !w.mine ? `<button class="btn" data-act="mklike" ${liked ? "disabled" : ""} style="--c:#E64980;--ce:#B02A5E">${IC.heart} ${liked ? "Сподобалось" : "Подобається"}</button>` : ""}<a class="btn ghost" href="#k${k}-maker">До конструктора</a></div></div></div>`;
     window.scrollTo(0, 0);
-  }, 1300);
+  });
 }
 
 /* ---------- Живий квіз: учитель на дошці, учні з телефонів (через скрипт Google Таблиці) ---------- */
@@ -11076,7 +11078,7 @@ function mapFinish(ms) {
   const rec = store.get("maprec", {}) || {}, key = mapRecKey(k, id, mode), was = rec[key], isRec = !was || ms < was;
   if (isRec) { rec[key] = ms; store.set("maprec", rec); }
   sheetSend({ k, u: 0, topic: "Пригоди 3D", game: `Мапа «${M.n}» · ${MD.n}`, res: fmtMs(ms) + (wrong ? ` · помилок ${wrong}` : ""), stars: was ? 0 : 2 });
-  const ws0 = W; setTimeout(() => {
+  const ws0 = W; finaleGate({ kick: `Мапа «${M.n}» · ${MD.n}`, title: mode === "parkour" ? "Мапу пройдено!" : `«${MD.n}» пройдено!`, sub: `${k} клас`, stars: wrong === 0 ? 3 : wrong <= 2 ? 2 : 1, rec: isRec && !!was, xp: 30 + coins, coins: coins + 15, rows: [["Час", fmtMs(ms), M.c], ["Монети", coins, "#FFC93D"]].concat(tiles) }, () => {
     if (S.view !== "map" || W !== ws0) return; stop3D(); app.className = ""; const st = wrong === 0 ? 3 : wrong <= 2 ? 2 : 1;
     app.innerHTML = `<div class="wrap stage" style="padding-bottom:40px"><div class="result">${bot("happy")}<h2>${mode === "parkour" ? `Мапу «${esc(M.n)}» пройдено!` : `«${esc(MD.n)}» пройдено!`}</h2><div class="note">${k} клас · мапа «${esc(M.n)}» · ${esc(MD.n)}</div>${starsHtml(st)}
       <div class="rtiles"><div class="rtile" style="--c:${M.c}"><span>Час</span><b>${fmtMs(ms)}</b></div><div class="rtile" style="--c:var(--gold-edge)"><span>Монети</span><b>${coins}</b></div>${tiles.map(([t, v, c]) => `<div class="rtile" style="--c:${c}"><span>${esc(t)}</span><b>${v}</b></div>`).join("")}</div>
@@ -11086,7 +11088,7 @@ function mapFinish(ms) {
       <p class="note" style="margin-top:16px">Інші завдання на цій мапі:</p><div class="mapm" style="--mc:${M.c};max-width:640px;margin:6px auto 0">${mmodesNow().map(md => { const r = rec[mapRecKey(k, id, md.id)]; return md.id === mode ? `<button class="mm" data-act="mapagain">${IC.repeat}<b>${esc(md.n)}</b><small>ще раз</small></button>` : `<a class="mm" href="#k${k}-mapa-${id}${md.id === "parkour" ? "" : "-" + md.id}">${IC[md.ic]}<b>${esc(md.n)}</b><small>${r ? fmtMs(r) : "новий"}</small></a>`; }).join("")}</div>
       <div class="res-actions"><a class="btn g" href="#k${k}-klas">${IC.users} До класу</a><button class="btn" data-act="mapagain" style="--c:${M.c};--ce:${M.ce}">${IC.repeat} Ще раз</button><a class="btn ghost" href="#k${k}-svit">${IC.cube} Школа</a></div></div></div>`;
     if (st === 3) burst(); window.scrollTo(0, 0);
-  }, 1300);
+  });
 }
 
 /* ---------- Клас 3D: учитель біля дошки, місії, дошка з питаннями ---------- */
