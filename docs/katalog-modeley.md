@@ -40,7 +40,7 @@
 
 ## Библиотека новых моделей (этап 2, 30.11.2026)
 
-Семнадцать наборов закрывают пробелы из таблицы выше. Они лежат в `assets/library/<набор>/` и **в игру ещё не встроены**: `index.html` не менялся.
+Восемнадцать наборов закрывают пробелы из таблицы выше. Они лежат в `assets/library/<набор>/` и **в игру ещё не встроены**: `index.html` не менялся.
 
 | Набор | Категория | Моделей | Треуг. LOD0 / 1 / 2 | Пакет | Превью | Отчёт |
 |---|---|---|---|---|---|---|
@@ -60,11 +60,13 @@
 | `DesertIsle` | острова · Пустыня | 28 | 17 976 / 8 956 / 3 192 | `desertisle.json`, 936 КБ | [сценка](../assets/library/desertisle/preview_scene.jpg) · [LOD](../assets/library/desertisle/preview_lods.jpg) | `content/incoming/library-desertisle.md` |
 | `AncientIsle` | острова · Античный | 28 | 21 436 / 10 056 / 3 712 | `ancientisle.json`, 1063 КБ | [сценка](../assets/library/ancientisle/preview_scene.jpg) · [LOD](../assets/library/ancientisle/preview_lods.jpg) | `content/incoming/library-ancientisle.md` |
 | `Zoo` | животные | 70 (10 животных × 7 частей) | 16 316 / 7 736 / 2 976 | `zoo.json`, 797 КБ | [сценка](../assets/library/zoo/preview_scene.jpg) · [LOD](../assets/library/zoo/preview_lods.jpg) | `content/incoming/library-zoo.md` |
+| `KartPark` | картинг | 29 | 22 756 / 10 640 / 3 292 | `kartpark.json`, 1145 КБ | [сценка](../assets/library/kartpark/preview_scene.jpg) · [LOD](../assets/library/kartpark/preview_lods.jpg) | `content/incoming/library-kartpark.md` |
 | `Deathrun` | паркур / обби | 46 | 15 040 / 7 372 / 2 760 | `deathrun.json`, 855 КБ | [сценка](../assets/library/deathrun/preview_scene.jpg) · [LOD](../assets/library/deathrun/preview_lods.jpg) | `content/incoming/library-deathrun.md` |
 
 - **Стиль** — «пухлый» мультяшный лоу-поли: толстые округлые формы, крупные скосы, шары на столбиках, сочные цвета.
 - **Исходники** — `assets/src/<набор>_props.py` и общий каркас `assets/src/iqkit.py` (атлас, детали, уровни детализации, превью). Экспорт — существующим `tools/iqa_export.py`; команды есть в каждом отчёте.
 - **Острова:** у каждого из четырёх наборов 15 основных моделей, 5 вторых вариантов (`_B`) и 8 дополнительных для расстановки.
+- **Картинг в «аркадном» стиле:** из чего складывается вид, как собрать трассу и откуда ещё брать модели (локальные наборы Kenney, CC0-источники, что брать нельзя) — `docs/plan-kart-style.md`.
 - **«Смертельная дорожка»:** кроме моделей есть данные для игры — `assets/library/deathrun/deathrun_course.json` (ловушки, шаблоны участков, правила сборки) и описание `docs/plan-deathrun.md`.
 - **Проверка стыков:** `tools/library/check_joints.py` ищет зазоры между частями тела у животных и персонажей.
 - **Собранные локации школы:** `assets/library/locations/` — файлы расстановки и черновые рендеры восьми локаций (`tools/library/build_locations.py`).
@@ -76,14 +78,14 @@
 | Деревья и растения | 26 | 22 | 55334 / 20932 / 3123 |
 | Школа снаружи (центральный остров) | 15 | 15 | 72624 / 29978 / 5855 |
 | Школа внутри (классы, клуб) | 15 | 15 | 3816 / 3816 / 3816 |
-| Декорации островов | 80 | 77 | 232457 / 97959 / 35538 |
+| Декорации островов | 126 | 91 | 247497 / 105203 / 38170 |
 | Картинг | 11 | 10 | 11356 / 5082 / 1836 |
 | Паркур / обби | 93 | 8 | 42949 / 2476 / 1468 |
 | Боссы и персонажи | 39 | 39 | 83852 / 40477 / 15325 |
 | Животные | 17 | 17 | 29648 / 17260 / 11208 |
 | Праздничные | 42 | 38 | 40599 / 9764 / 7052 |
 | Прочее (мини-игры) | 4 | 2 | 192 / 0 / 0 |
-| **Всего** | **342** | **243** | |
+| **Всего** | **388** | **257** | |
 
 ### Деревья и растения
 
@@ -97,7 +99,7 @@
 | `K_TreeSnowC` | IQA | Зима | 234 / — / — | 1.19 × 1.92 × 1.19 | ✔ index.html:5568 | tools/kenney_import.py (GLB Kenney, E:\3D\3D) |
 | `FR_Bush_1_A_Color1` | iqa_forest.js | картинг и мапы, 5 тем палитры | 72 / — / — | 0.27 × 0.23 × 0.23 | ✖ не используется | tools/build_obby_pack.py (GLB KayKit Forest вне репозитория) |
 | `FR_Bush_2_A_Color1` | iqa_forest.js | картинг и мапы, 5 тем палитры | 44 / — / — | 0.53 × 0.53 × 0.53 | ✔ mg_kart.js:107 | tools/build_obby_pack.py (GLB KayKit Forest вне репозитория) |
-| `FR_Bush_3_A_Color1` | iqa_forest.js | картинг и мапы, 5 тем палитры | 208 / — / — | 1.03 × 0.49 × 1.03 | ✔ index.html:11758 | tools/build_obby_pack.py (GLB KayKit Forest вне репозитория) |
+| `FR_Bush_3_A_Color1` | iqa_forest.js | картинг и мапы, 5 тем палитры | 208 / — / — | 1.03 × 0.49 × 1.03 | ✔ index.html:11760 | tools/build_obby_pack.py (GLB KayKit Forest вне репозитория) |
 | `FR_Bush_4_A_Color1` | iqa_forest.js | картинг и мапы, 5 тем палитры | 44 / — / — | 0.58 × 0.43 × 0.58 | ✖ не используется | tools/build_obby_pack.py (GLB KayKit Forest вне репозитория) |
 | `FR_Grass_1_A_Color1` | iqa_forest.js | картинг и мапы, 5 тем палитры | 44 / — / — | 0.34 × 0.56 × 0.15 | ✖ не используется | tools/build_obby_pack.py (GLB KayKit Forest вне репозитория) |
 | `FR_Grass_2_A_Color1` | iqa_forest.js | картинг и мапы, 5 тем палитры | 44 / — / — | 0.15 × 0.92 × 0.25 | ✖ не используется | tools/build_obby_pack.py (GLB KayKit Forest вне репозитория) |
@@ -106,13 +108,13 @@
 | `FR_Tree_3_A_Color1` | iqa_forest.js | картинг и мапы, 5 тем палитры | 978 / — / — | 3.09 × 3.51 × 3.09 | ✔ mg_kart.js:105 | tools/build_obby_pack.py (GLB KayKit Forest вне репозитория) |
 | `FR_Tree_4_A_Color1` | iqa_forest.js | картинг и мапы, 5 тем палитры | 404 / — / — | 2.01 × 5.27 × 2 | ✔ mg_kart.js:105 | tools/build_obby_pack.py (GLB KayKit Forest вне репозитория) |
 | `FR_Tree_Bare_1_A_Color1` | iqa_forest.js | картинг и мапы, 5 тем палитры | 324 / — / — | 1.13 × 2.86 × 1.03 | ✔ mg_kart.js:105 | tools/build_obby_pack.py (GLB KayKit Forest вне репозитория) |
-| `FR_Tree_Bare_2_A_Color1` | iqa_forest.js | картинг и мапы, 5 тем палитры | 404 / — / — | 1.2 × 3.84 × 0.6 | ✔ index.html:11757 | tools/build_obby_pack.py (GLB KayKit Forest вне репозитория) |
+| `FR_Tree_Bare_2_A_Color1` | iqa_forest.js | картинг и мапы, 5 тем палитры | 404 / — / — | 1.2 × 3.84 × 0.6 | ✔ index.html:11759 | tools/build_obby_pack.py (GLB KayKit Forest вне репозитория) |
 | `D_Cactus` | IQA + lod0/1 | Пустыня | 3092 / 1235 / 226 | 2.13 × 2.44 × 1.89 | ✔ index.html:5564 | assets/src/desert_props.py |
 | `D_DatePalm` | IQA + lod0/1 | Пустыня | 3882 / 1552 / 168 | 2.65 × 3.08 × 2.7 | ✔ index.html:5564 | assets/src/desert_props.py |
 | `BambooGrove` | IQA + lod0/1 | Сакура | 7208 / 2882 / 244 | 3.77 × 2.95 × 2.68 | ✔ index.html:5592 | assets/src/japanese_props.py |
 | `CherryTree` | IQA + lod0/1 | Сакура | 5014 / 2027 / 346 | 2.9 × 3.14 × 2.3 | ✔ index.html:5569 | assets/src/japanese_props.py |
 | `PineTree` | IQA + lod0/1 | Сакура | 7523 / 3009 / 392 | 3.42 × 3.42 × 1.63 | ✔ index.html:5569 | assets/src/japanese_props.py |
-| `K_TreeDecorated` | IQA | Центр, новогодний двор | 810 / — / — | 1.25 × 2.29 × 1.25 | ✔ index.html:9272 | tools/kenney_import.py (GLB Kenney, E:\3D\3D) |
+| `K_TreeDecorated` | IQA | Центр, новогодний двор | 810 / — / — | 1.25 × 2.29 × 1.25 | ✔ index.html:9274 | tools/kenney_import.py (GLB Kenney, E:\3D\3D) |
 | `S_AppleTree` | IQA + lod0/1 | Центр | 3522 / 1714 / 396 | 2.22 × 2.82 × 1.96 | ✔ index.html:5563 | assets/src/school_props.py |
 | `S_AutumnTree` | IQA + lod0/1 | Центр | 2858 / 1712 / 356 | 2.36 × 3.04 × 2.25 | ✔ index.html:5563 | assets/src/school_props.py |
 
@@ -120,8 +122,8 @@
 
 | id | Пакет | Остров / режим | Треуг. LOD0 / 1 / 2 | Размер Ш×В×Г, м | В игре | Исходник |
 |---|---|---|---|---|---|---|
-| `S_BasketballHoop` | IQA + lod0/1 | Центр | 3388 / 1462 / 316 | 1.78 × 3.35 × 1.67 | ✔ index.html:8337 | assets/src/school_props.py |
-| `S_Bench` | IQA + lod0/1 | Центр | 3532 / 1410 / 256 | 1.78 × 1.32 × 0.88 | ✔ index.html:8227 | assets/src/school_props.py |
+| `S_BasketballHoop` | IQA + lod0/1 | Центр | 3388 / 1462 / 316 | 1.78 × 3.35 × 1.67 | ✔ index.html:8339 | assets/src/school_props.py |
+| `S_Bench` | IQA + lod0/1 | Центр | 3532 / 1410 / 256 | 1.78 × 1.32 × 0.88 | ✔ index.html:8229 | assets/src/school_props.py |
 | `S_Building` | IQA + lod0/1 | Центр | 10624 / 4249 / 622 | 11.2 × 8.35 × 8.05 | ✔ index.html:5613 | assets/src/school_buildings.py |
 | `S_Bus` | IQA + lod0/1 | Центр | 3536 / 1414 / 222 | 4.14 × 2.05 × 1.74 | ✔ index.html:5613 | assets/src/school_props.py |
 | `S_CandyStall` | IQA + lod0/1 | Центр | 6400 / 2560 / 394 | 4.06 × 2.67 × 1.63 | ✔ index.html:5613 | assets/src/school_props.py |
@@ -134,7 +136,7 @@
 | `S_PopcornCart` | IQA + lod0/1 | Центр | 4920 / 1968 / 302 | 2.49 × 2.34 × 1.35 | ✔ index.html:5613 | assets/src/school_props.py |
 | `S_RobotStatue` | IQA + lod0/1 | Центр | 5146 / 2125 / 456 | 1.8 × 2.8 × 1.52 | ✔ index.html:5613 | assets/src/school_props.py |
 | `S_Slide` | IQA + lod0/1 | Центр | 3904 / 1560 / 396 | 4.89 × 3.9 × 2.92 | ✔ index.html:5613 | assets/src/school_props.py |
-| `S_StreetLamp` | IQA + lod0/1 | Центр | 5260 / 2104 / 370 | 1.25 × 2.58 × 1.25 | ✔ index.html:8256 | assets/src/school_props.py |
+| `S_StreetLamp` | IQA + lod0/1 | Центр | 5260 / 2104 / 370 | 1.25 × 2.58 × 1.25 | ✔ index.html:8258 | assets/src/school_props.py |
 
 ### Школа внутри (классы, клуб)
 
@@ -171,15 +173,15 @@
 | `A_Ruins` | IQA + lod0/1 | Античный | 2687 / 1365 / 289 | 3.71 × 1.94 × 2.56 | ✔ index.html:5592 | assets/src/ancient_props.py |
 | `A_Temple` | IQA + lod0/1 | Античный | 9062 / 3623 / 770 | 5.64 × 5.24 × 7.34 | ✔ index.html:5613 | assets/src/ancient_temple.py |
 | `A_Tholos` | IQA + lod0/1 | Античный | 9910 / 4380 / 1222 | 6.7 × 5.67 × 6.7 | ✔ index.html:5613 | assets/src/ancient_tholos.py |
-| `Gate_Ancient` | iqa_bosses.js | Античный | 552 / 552 / 552 | 8.1 × 8.06 × 1.4 | ✔ (id собирается в коде) index.html:9095 | нет в репозитории (Game asset) |
-| `Lookout_Ancient` | iqa_world.js | Античный | 1560 / 1560 / 1560 | 6.66 × 12.78 × 6.68 | ✔ (id собирается в коде) index.html:9015 | нет в репозитории (Game asset) |
+| `Gate_Ancient` | iqa_bosses.js | Античный | 552 / 552 / 552 | 8.1 × 8.06 × 1.4 | ✔ (id собирается в коде) index.html:9097 | нет в репозитории (Game asset) |
+| `Lookout_Ancient` | iqa_world.js | Античный | 1560 / 1560 / 1560 | 6.66 × 12.78 × 6.68 | ✔ (id собирается в коде) index.html:9017 | нет в репозитории (Game asset) |
 | `Rock_Ancient_1` | iqa_world.js | Античный | 428 / 428 / 428 | 2.07 × 1 × 2.04 | ✔ (id собирается в коде) index.html:6692 | нет в репозитории (Game asset) |
 | `Rock_Ancient_2` | iqa_world.js | Античный | 428 / 428 / 428 | 2.08 × 1 × 2.13 | ✔ (id собирается в коде) index.html:6692 | нет в репозитории (Game asset) |
 | `Rock_Ancient_3` | iqa_world.js | Античный | 428 / 428 / 428 | 2.1 × 1 × 2.04 | ✔ (id собирается в коде) index.html:6692 | нет в репозитории (Game asset) |
-| `Beach` | iqa_world.js | все острова | 1124 / 876 / 748 | 5.53 × 2.92 × 5 | ✔ index.html:8616 | нет в репозитории (Game asset) |
-| `Boat` | iqa_world.js | все острова | 244 / 244 / 244 | 2.92 × 0.82 × 3.8 | ✔ index.html:8580 | нет в репозитории (Game asset) |
-| `Kiosk` | iqa_world.js | все острова | 710 / 710 / 710 | 2.8 × 3.48 × 1.78 | ✔ index.html:9290 | нет в репозитории (Game asset) |
-| `Signpost` | iqa_world.js | все острова | 256 / 256 / 256 | 1 × 4.8 × 1 | ✔ index.html:8948 | нет в репозитории (Game asset) |
+| `Beach` | iqa_world.js | все острова | 1124 / 876 / 748 | 5.53 × 2.92 × 5 | ✔ index.html:8618 | нет в репозитории (Game asset) |
+| `Boat` | iqa_world.js | все острова | 244 / 244 / 244 | 2.92 × 0.82 × 3.8 | ✔ index.html:8582 | нет в репозитории (Game asset) |
+| `Kiosk` | iqa_world.js | все острова | 710 / 710 / 710 | 2.8 × 3.48 × 1.78 | ✔ index.html:9292 | нет в репозитории (Game asset) |
+| `Signpost` | iqa_world.js | все острова | 256 / 256 / 256 | 1 × 4.8 × 1 | ✔ index.html:8950 | нет в репозитории (Game asset) |
 | `Fence` | IQA + lod0/1 | Зима | 3676 / 1522 / 346 | 4.06 × 1.62 × 0.95 | ✔ index.html:6707 | assets/src/nordic_props.py |
 | `Firewood` | IQA + lod0/1 | Зима | 1994 / 1196 / 314 | 3.21 × 1.36 × 1.92 | ✔ index.html:5592 | assets/src/nordic_props.py |
 | `Gate` | IQA + lod0/1 | Зима | 3486 / 2090 / 574 | 5.87 × 3.44 × 1.61 | ✔ index.html:5613 | assets/src/nordic_props.py |
@@ -188,22 +190,22 @@
 | `Snowman` | IQA + lod0/1 | Зима | 2909 / 1745 / 400 | 1.96 × 2.5 × 2.02 | ✔ index.html:5592 | assets/src/nordic_props.py |
 | `Snowy_AlpineHouse` | IQA + lod0/1 | Зима | 7585 / 3891 / 941 | 6 × 5.01 × 5.04 | ✔ index.html:5613 | assets/src/nordic_house.py |
 | `Well` | IQA + lod0/1 | Зима | 5538 / 2215 / 484 | 3.04 × 2.3 × 2.81 | ✔ index.html:5592 | assets/src/nordic_props.py |
-| `Gate_Nordic` | iqa_bosses.js | Зима | 732 / 732 / 732 | 8.2 × 7.56 × 1.64 | ✔ (id собирается в коде) index.html:9095 | нет в репозитории (Game asset) |
-| `GlitchTower` | iqa_bosses.js | Зима | 668 / 668 / 668 | 6.6 × 12.03 × 6.6 | ✔ index.html:9045 | нет в репозитории (Game asset) |
-| `Lookout_Nordic` | iqa_world.js | Зима | 1240 / 1240 / 1240 | 6.64 × 12.44 × 6.66 | ✔ (id собирается в коде) index.html:9015 | нет в репозитории (Game asset) |
+| `Gate_Nordic` | iqa_bosses.js | Зима | 732 / 732 / 732 | 8.2 × 7.56 × 1.64 | ✔ (id собирается в коде) index.html:9097 | нет в репозитории (Game asset) |
+| `GlitchTower` | iqa_bosses.js | Зима | 668 / 668 / 668 | 6.6 × 12.03 × 6.6 | ✔ index.html:9047 | нет в репозитории (Game asset) |
+| `Lookout_Nordic` | iqa_world.js | Зима | 1240 / 1240 / 1240 | 6.64 × 12.44 × 6.66 | ✔ (id собирается в коде) index.html:9017 | нет в репозитории (Game asset) |
 | `Rock_Nordic_1` | iqa_world.js | Зима | 428 / 428 / 428 | 2.07 × 1 × 2.04 | ✔ (id собирается в коде) index.html:6692 | нет в репозитории (Game asset) |
 | `Rock_Nordic_2` | iqa_world.js | Зима | 428 / 428 / 428 | 2.07 × 1 × 2.05 | ✔ (id собирается в коде) index.html:6692 | нет в репозитории (Game asset) |
 | `Rock_Nordic_3` | iqa_world.js | Зима | 428 / 428 / 428 | 2.09 × 1 × 2.08 | ✔ (id собирается в коде) index.html:6692 | нет в репозитории (Game asset) |
 | `FR_Rock_1_A_Color1` | iqa_forest.js | картинг и мапы, 5 тем палитры | 48 / — / — | 0.58 × 0.54 × 0.61 | ✖ не используется | tools/build_obby_pack.py (GLB KayKit Forest вне репозитория) |
 | `FR_Rock_1_C_Color1` | iqa_forest.js | картинг и мапы, 5 тем палитры | 48 / — / — | 0.52 × 0.54 × 0.6 | ✖ не используется | tools/build_obby_pack.py (GLB KayKit Forest вне репозитория) |
 | `FR_Rock_2_A_Color1` | iqa_forest.js | картинг и мапы, 5 тем палитры | 12 / — / — | 0.22 × 0.22 × 0.22 | ✖ не используется | tools/build_obby_pack.py (GLB KayKit Forest вне репозитория) |
-| `FR_Rock_2_D_Color1` | iqa_forest.js | картинг и мапы, 5 тем палитры | 108 / — / — | 1.71 × 1.74 × 1.71 | ✔ index.html:11759 | tools/build_obby_pack.py (GLB KayKit Forest вне репозитория) |
-| `FR_Rock_3_A_Color1` | iqa_forest.js | картинг и мапы, 5 тем палитры | 84 / — / — | 0.96 × 0.86 × 0.81 | ✔ index.html:11760 | tools/build_obby_pack.py (GLB KayKit Forest вне репозитория) |
-| `FR_Rock_3_F_Color1` | iqa_forest.js | картинг и мапы, 5 тем палитры | 84 / — / — | 1.09 × 1.18 × 1.19 | ✔ index.html:11757 | tools/build_obby_pack.py (GLB KayKit Forest вне репозитория) |
+| `FR_Rock_2_D_Color1` | iqa_forest.js | картинг и мапы, 5 тем палитры | 108 / — / — | 1.71 × 1.74 × 1.71 | ✔ index.html:11761 | tools/build_obby_pack.py (GLB KayKit Forest вне репозитория) |
+| `FR_Rock_3_A_Color1` | iqa_forest.js | картинг и мапы, 5 тем палитры | 84 / — / — | 0.96 × 0.86 × 0.81 | ✔ index.html:11762 | tools/build_obby_pack.py (GLB KayKit Forest вне репозитория) |
+| `FR_Rock_3_F_Color1` | iqa_forest.js | картинг и мапы, 5 тем палитры | 84 / — / — | 1.09 × 1.18 × 1.19 | ✔ index.html:11759 | tools/build_obby_pack.py (GLB KayKit Forest вне репозитория) |
 | `K_Lantern` | IQA | мапы (glass / zones / words) | 172 / — / — | 0.53 × 1.74 × 0.45 | ✔ index.html:5613 | tools/kenney_import.py (GLB Kenney, E:\3D\3D) |
-| `K_RockTallA` | IQA | мапы (glass / zones / words) | 136 / — / — | 0.98 × 1 × 0.68 | ✔ index.html:11755 | tools/kenney_import.py (GLB Kenney, E:\3D\3D) |
-| `K_RockTallB` | IQA | мапы (glass / zones / words) | 172 / — / — | 0.76 × 0.88 × 0.77 | ✔ index.html:11755 | tools/kenney_import.py (GLB Kenney, E:\3D\3D) |
-| `K_RockTallC` | IQA | мапы (glass / zones / words) | 37 / — / — | 0.46 × 0.78 × 0.44 | ✔ index.html:11755 | tools/kenney_import.py (GLB Kenney, E:\3D\3D) |
+| `K_RockTallA` | IQA | мапы (glass / zones / words) | 136 / — / — | 0.98 × 1 × 0.68 | ✔ index.html:11757 | tools/kenney_import.py (GLB Kenney, E:\3D\3D) |
+| `K_RockTallB` | IQA | мапы (glass / zones / words) | 172 / — / — | 0.76 × 0.88 × 0.77 | ✔ index.html:11757 | tools/kenney_import.py (GLB Kenney, E:\3D\3D) |
+| `K_RockTallC` | IQA | мапы (glass / zones / words) | 37 / — / — | 0.46 × 0.78 × 0.44 | ✔ index.html:11757 | tools/kenney_import.py (GLB Kenney, E:\3D\3D) |
 | `D_AdobeHouse` | IQA + lod0/1 | Пустыня | 5117 / 3047 / 755 | 7.34 × 3.57 × 7.93 | ✔ index.html:5613 | assets/src/desert_adobe_house.py |
 | `D_Barrels` | IQA + lod0/1 | Пустыня | 3574 / 1428 / 248 | 3.43 × 1.49 × 2.73 | ✔ index.html:5592 | assets/src/desert_props.py |
 | `D_BazaarStall` | IQA + lod0/1 | Пустыня | 5062 / 2024 / 416 | 4.87 × 2.9 × 3.61 | ✔ index.html:6630 | assets/src/desert_props.py |
@@ -214,13 +216,13 @@
 | `D_Rocks` | IQA + lod0/1 | Пустыня | 4230 / 1692 / 274 | 3.63 × 1.48 × 2.68 | ✔ index.html:5592 | assets/src/desert_props.py |
 | `D_RopeFence` | IQA + lod0/1 | Пустыня | 3486 / 2082 / 376 | 4.17 × 1.55 × 1.11 | ✔ index.html:6707 | assets/src/desert_props.py |
 | `D_Well` | IQA + lod0/1 | Пустыня | 1708 / 1022 / 274 | 3.62 × 1.85 × 2.99 | ✔ index.html:6637 | assets/src/desert_props.py |
-| `Gate_Desert` | iqa_bosses.js | Пустыня | 596 / 596 / 596 | 6.9 × 7.42 × 1.9 | ✔ (id собирается в коде) index.html:9095 | нет в репозитории (Game asset) |
-| `TrojanHorse` | iqa_bosses.js | Пустыня | 752 / 752 / 752 | 8.94 × 8.6 × 4.74 | ✔ index.html:9051 | нет в репозитории (Game asset) |
-| `Lookout_Desert` | iqa_world.js | Пустыня | 1132 / 1132 / 1132 | 6.64 × 10.97 × 6.66 | ✔ (id собирается в коде) index.html:9015 | нет в репозитории (Game asset) |
+| `Gate_Desert` | iqa_bosses.js | Пустыня | 596 / 596 / 596 | 6.9 × 7.42 × 1.9 | ✔ (id собирается в коде) index.html:9097 | нет в репозитории (Game asset) |
+| `TrojanHorse` | iqa_bosses.js | Пустыня | 752 / 752 / 752 | 8.94 × 8.6 × 4.74 | ✔ index.html:9053 | нет в репозитории (Game asset) |
+| `Lookout_Desert` | iqa_world.js | Пустыня | 1132 / 1132 / 1132 | 6.64 × 10.97 × 6.66 | ✔ (id собирается в коде) index.html:9017 | нет в репозитории (Game asset) |
 | `Rock_Desert_1` | iqa_world.js | Пустыня | 268 / 268 / 268 | 2.07 × 1 × 2.04 | ✔ (id собирается в коде) index.html:6692 | нет в репозитории (Game asset) |
 | `Rock_Desert_2` | iqa_world.js | Пустыня | 268 / 268 / 268 | 2.07 × 1 × 2.04 | ✔ (id собирается в коде) index.html:6692 | нет в репозитории (Game asset) |
 | `Rock_Desert_3` | iqa_world.js | Пустыня | 268 / 268 / 268 | 2.07 × 1 × 2.04 | ✔ (id собирается в коде) index.html:6692 | нет в репозитории (Game asset) |
-| `BambooFence` | IQA + lod0/1 | Сакура | 10234 / 4093 / 576 | 5.2 × 2.69 × 1.05 | ✔ index.html:8823 | assets/src/japanese_props.py |
+| `BambooFence` | IQA + lod0/1 | Сакура | 10234 / 4093 / 576 | 5.2 × 2.69 × 1.05 | ✔ index.html:8825 | assets/src/japanese_props.py |
 | `Bridge` | IQA + lod0/1 | Сакура | 3420 / 2052 / 588 | 4.69 × 1.92 × 1.9 | ✔ index.html:5618 | assets/src/japanese_props.py |
 | `Fountain` | IQA + lod0/1 | Сакура | 4020 / 1701 / 150 | 3.39 × 1.75 × 2.55 | ✔ index.html:5618 | assets/src/japanese_props.py |
 | `Fountain_W` | IQA | Сакура | 194 / — / — | 3.39 × 1.75 × 2.55 | ✔ (id собирается в коде) index.html:6500 | assets/src/japanese_props.py |
@@ -231,12 +233,58 @@
 | `TaikoDrum` | IQA + lod0/1 | Сакура | 3812 / 1524 / 244 | 1.17 × 1.74 × 1.04 | ✔ index.html:5592 | assets/src/japanese_props.py |
 | `TeaHouse` | IQA + lod0/1 | Сакура | 22191 / 4499 / 1177 | 6.7 × 4.59 × 6.36 | ✔ index.html:5613 | assets/src/japanese_tea_house.py |
 | `Torii` | IQA + lod0/1 | Сакура | 2370 / 1422 / 448 | 4.4 × 3.82 × 1.08 | ✔ index.html:5613 | assets/src/japanese_props.py |
-| `Gate_Japanese` | iqa_bosses.js | Сакура | 716 / 716 / 716 | 9.31 × 7.6 × 1.17 | ✔ (id собирается в коде) index.html:9095 | нет в репозитории (Game asset) |
-| `SpamMailbox` | iqa_bosses.js | Сакура | 732 / 732 / 732 | 7.61 × 6.66 × 8.29 | ✔ index.html:9050 | нет в репозитории (Game asset) |
-| `Lookout_Japanese` | iqa_world.js | Сакура | 1504 / 1504 / 1504 | 6.73 × 13.12 × 6.72 | ✔ (id собирается в коде) index.html:9015 | нет в репозитории (Game asset) |
+| `Gate_Japanese` | iqa_bosses.js | Сакура | 716 / 716 / 716 | 9.31 × 7.6 × 1.17 | ✔ (id собирается в коде) index.html:9097 | нет в репозитории (Game asset) |
+| `SpamMailbox` | iqa_bosses.js | Сакура | 732 / 732 / 732 | 7.61 × 6.66 × 8.29 | ✔ index.html:9052 | нет в репозитории (Game asset) |
+| `Lookout_Japanese` | iqa_world.js | Сакура | 1504 / 1504 / 1504 | 6.73 × 13.12 × 6.72 | ✔ (id собирается в коде) index.html:9017 | нет в репозитории (Game asset) |
 | `Rock_Japanese_1` | iqa_world.js | Сакура | 348 / 348 / 348 | 2.07 × 1 × 2.04 | ✔ (id собирается в коде) index.html:6692 | нет в репозитории (Game asset) |
 | `Rock_Japanese_2` | iqa_world.js | Сакура | 348 / 348 / 348 | 2.07 × 1 × 2.04 | ✔ (id собирается в коде) index.html:6692 | нет в репозитории (Game asset) |
 | `Rock_Japanese_3` | iqa_world.js | Сакура | 348 / 348 / 348 | 2.07 × 1 × 2.04 | ✔ (id собирается в коде) index.html:6692 | нет в репозитории (Game asset) |
+| `Deathrun_ArrowSign` | iqa_deathrun.js | Центр, новогодний двор | 156 / 80 / 40 | 1 × 2.25 × 0.48 | ✔ mg_deathrun.js:216 | tools/kenney_import.py (GLB Kenney, E:\3D\3D) |
+| `Deathrun_Barrier` | iqa_deathrun.js | Центр, новогодний двор | 324 / 132 / 36 | 3 × 1 × 0.4 | ✖ не используется | tools/kenney_import.py (GLB Kenney, E:\3D\3D) |
+| `Deathrun_Bouncer` | iqa_deathrun.js | Центр, новогодний двор | 368 / 180 / 72 | 2.14 × 0.7 × 2.2 | ✖ не используется | tools/kenney_import.py (GLB Kenney, E:\3D\3D) |
+| `Deathrun_Cannon` | iqa_deathrun.js | Центр, новогодний двор | 384 / 204 / 116 | 1.6 × 1.66 × 2.28 | ✖ не используется | tools/kenney_import.py (GLB Kenney, E:\3D\3D) |
+| `Deathrun_Cannon_Ball` | iqa_deathrun.js | Центр, новогодний двор | 232 / 136 / 64 | 0.8 × 0.8 × 0.8 | ✖ не используется | tools/kenney_import.py (GLB Kenney, E:\3D\3D) |
+| `Deathrun_Check_Flag` | iqa_deathrun.js | Центр, новогодний двор | 24 / 24 / 12 | 0.9 × 0.6 × 0.05 | ✔ mg_deathrun.js:208 | tools/kenney_import.py (GLB Kenney, E:\3D\3D) |
+| `Deathrun_Coin` | iqa_deathrun.js | Центр, новогодний двор | 96 / 64 / 28 | 0.68 × 0.7 × 0.12 | ✔ mg_deathrun.js:207 | tools/kenney_import.py (GLB Kenney, E:\3D\3D) |
+| `Deathrun_Conveyor` | iqa_deathrun.js | Центр, новогодний двор | 288 / 144 / 64 | 2.3 × 0.62 × 4.2 | ✖ не используется | tools/kenney_import.py (GLB Kenney, E:\3D\3D) |
+| `Deathrun_Fan_Base` | iqa_deathrun.js | Центр, новогодний двор | 480 / 240 / 112 | 0.8 × 2.67 × 2.43 | ✖ не используется | tools/kenney_import.py (GLB Kenney, E:\3D\3D) |
+| `Deathrun_Fan_Blades` | iqa_deathrun.js | Центр, новогодний двор | 208 / 108 / 80 | 0.3 × 1.57 × 1.73 | ✖ не используется | tools/kenney_import.py (GLB Kenney, E:\3D\3D) |
+| `Deathrun_FireJet_Base` | iqa_deathrun.js | Центр, новогодний двор | 172 / 92 / 48 | 1 × 0.32 × 1 | ✖ не используется | tools/kenney_import.py (GLB Kenney, E:\3D\3D) |
+| `Deathrun_FireJet_Flame` | iqa_deathrun.js | Центр, новогодний двор | 120 / 76 / 32 | 0.65 × 2.41 × 0.65 | ✖ не используется | tools/kenney_import.py (GLB Kenney, E:\3D\3D) |
+| `Deathrun_Gantry` | iqa_deathrun.js | Центр, новогодний двор | 784 / 328 / 100 | 4.8 × 5.4 × 0.7 | ✖ не используется | tools/kenney_import.py (GLB Kenney, E:\3D\3D) |
+| `Deathrun_Hammer_Arm` | iqa_deathrun.js | Центр, новогодний двор | 204 / 132 / 72 | 2 × 4.36 × 1.32 | ✔ (id собирается в коде) index.html:7293 | tools/kenney_import.py (GLB Kenney, E:\3D\3D) |
+| `Deathrun_IcePatch` | iqa_deathrun.js | Центр, новогодний двор | 108 / — / — | 2 × 0.06 × 4 | ✖ не используется | tools/kenney_import.py (GLB Kenney, E:\3D\3D) |
+| `Deathrun_Laser_Beam` | iqa_deathrun.js | Центр, новогодний двор | 20 / — / — | 3.1 × 0.1 × 0.12 | ✖ не используется | tools/kenney_import.py (GLB Kenney, E:\3D\3D) |
+| `Deathrun_Laser_Posts` | iqa_deathrun.js | Центр, новогодний двор | 1208 / 512 / 88 | 3.9 × 2.66 × 0.5 | ✖ не используется | tools/kenney_import.py (GLB Kenney, E:\3D\3D) |
+| `Deathrun_Lava` | iqa_deathrun.js | Центр, новогодний двор | 204 / 120 / 12 | 4 × 0.35 × 4 | ✔ mg_deathrun.js:224 | tools/kenney_import.py (GLB Kenney, E:\3D\3D) |
+| `Deathrun_Platform_Check` | iqa_deathrun.js | Центр, новогодний двор | 496 / 248 / 76 | 4 × 3.78 × 4 | ✔ mg_deathrun.js:208 | tools/kenney_import.py (GLB Kenney, E:\3D\3D) |
+| `Deathrun_Platform_Crumble` | iqa_deathrun.js | Центр, новогодний двор | 168 / 104 / 12 | 2 × 0.55 × 2 | ✖ не используется | tools/kenney_import.py (GLB Kenney, E:\3D\3D) |
+| `Deathrun_Platform_Finish` | iqa_deathrun.js | Центр, новогодний двор | 1200 / 552 / 176 | 6 × 4.7 × 6 | ✔ mg_deathrun.js:235 | tools/kenney_import.py (GLB Kenney, E:\3D\3D) |
+| `Deathrun_Platform_Long` | iqa_deathrun.js | Центр, новогодний двор | 324 / 132 / 24 | 2 × 0.6 × 6 | ✔ mg_deathrun.js:218 | tools/kenney_import.py (GLB Kenney, E:\3D\3D) |
+| `Deathrun_Platform_Round` | iqa_deathrun.js | Центр, новогодний двор | 120 / 88 / 56 | 3 × 0.6 × 3 | ✖ не используется | tools/kenney_import.py (GLB Kenney, E:\3D\3D) |
+| `Deathrun_Platform_Small` | iqa_deathrun.js | Центр, новогодний двор | 324 / 132 / 24 | 2 × 0.6 × 2 | ✔ mg_deathrun.js:213 | tools/kenney_import.py (GLB Kenney, E:\3D\3D) |
+| `Deathrun_Platform_Start` | iqa_deathrun.js | Центр, новогодний двор | 848 / 360 / 108 | 6 × 4.7 × 6 | ✔ mg_deathrun.js:211 | tools/kenney_import.py (GLB Kenney, E:\3D\3D) |
+| `Deathrun_Platform_Wide` | iqa_deathrun.js | Центр, новогодний двор | 324 / 132 / 24 | 4 × 0.6 × 4 | ✔ mg_deathrun.js:223 | tools/kenney_import.py (GLB Kenney, E:\3D\3D) |
+| `Deathrun_Press_Head` | iqa_deathrun.js | Центр, новогодний двор | 244 / 108 / 40 | 2.9 × 3.7 × 2.3 | ✖ не используется | tools/kenney_import.py (GLB Kenney, E:\3D\3D) |
+| `Deathrun_Pusher_Piston` | iqa_deathrun.js | Центр, новогодний двор | 244 / 108 / 40 | 3.37 × 1.24 × 1.24 | ✖ не используется | tools/kenney_import.py (GLB Kenney, E:\3D\3D) |
+| `Deathrun_Pusher_Wall` | iqa_deathrun.js | Центр, новогодний двор | 216 / 88 / 24 | 1.27 × 2.2 × 2 | ✖ не используется | tools/kenney_import.py (GLB Kenney, E:\3D\3D) |
+| `Deathrun_Rail` | iqa_deathrun.js | Центр, новогодний двор | 100 / 80 / 48 | 3 × 0.91 × 0.1 | ✖ не используется | tools/kenney_import.py (GLB Kenney, E:\3D\3D) |
+| `Deathrun_Roller` | iqa_deathrun.js | Центр, новогодний двор | 332 / 180 / 60 | 3 × 1.49 × 1.48 | ✖ не используется | tools/kenney_import.py (GLB Kenney, E:\3D\3D) |
+| `Deathrun_Saw_Blade` | iqa_deathrun.js | Центр, новогодний двор | 240 / 160 / 120 | 1.77 × 1.77 × 0.14 | ✖ не используется | tools/kenney_import.py (GLB Kenney, E:\3D\3D) |
+| `Deathrun_Saw_Rail` | iqa_deathrun.js | Центр, новогодний двор | 324 / 132 / 36 | 3.8 × 0.3 × 0.6 | ✖ не используется | tools/kenney_import.py (GLB Kenney, E:\3D\3D) |
+| `Deathrun_Spikes_Base` | iqa_deathrun.js | Центр, новогодний двор | 216 / 88 / 12 | 2.1 × 0.1 × 2.1 | ✖ не используется | tools/kenney_import.py (GLB Kenney, E:\3D\3D) |
+| `Deathrun_Spikes_Tips` | iqa_deathrun.js | Центр, новогодний двор | 252 / 180 / 48 | 1.6 × 0.7 × 1.6 | ✖ не используется | tools/kenney_import.py (GLB Kenney, E:\3D\3D) |
+| `Deathrun_Spinner_Bar` | iqa_deathrun.js | Центр, новогодний двор | 416 / 208 / 88 | 5.17 × 0.6 × 0.6 | ✖ не используется | tools/kenney_import.py (GLB Kenney, E:\3D\3D) |
+| `Deathrun_Spinner_Bar_Cross` | iqa_deathrun.js | Центр, новогодний двор | 832 / 416 / 176 | 5.17 × 0.6 × 5.17 | ✖ не используется | tools/kenney_import.py (GLB Kenney, E:\3D\3D) |
+| `Deathrun_Spinner_Base` | iqa_deathrun.js | Центр, новогодний двор | 280 / 164 / 100 | 4.92 × 1.46 × 5 | ✖ не используется | tools/kenney_import.py (GLB Kenney, E:\3D\3D) |
+| `Deathrun_Star` | iqa_deathrun.js | Центр, новогодний двор | 124 / 96 / 80 | 0.92 × 0.87 × 0.23 | ✔ mg_deathrun.js:207 | tools/kenney_import.py (GLB Kenney, E:\3D\3D) |
+| `Deathrun_Tilt_Base` | iqa_deathrun.js | Центр, новогодний двор | 172 / 96 / 60 | 1.2 × 1.42 × 1.2 | ✖ не используется | tools/kenney_import.py (GLB Kenney, E:\3D\3D) |
+| `Deathrun_Tilt_Top` | iqa_deathrun.js | Центр, новогодний двор | 216 / 88 / 12 | 4 × 0.34 × 3 | ✖ не используется | tools/kenney_import.py (GLB Kenney, E:\3D\3D) |
+| `Deathrun_Trapdoor_Frame` | iqa_deathrun.js | Центр, новогодний двор | 432 / 176 / 48 | 2.4 × 0.24 × 2.4 | ✖ не используется | tools/kenney_import.py (GLB Kenney, E:\3D\3D) |
+| `Deathrun_Trapdoor_Leaf` | iqa_deathrun.js | Центр, новогодний двор | 108 / 44 / 12 | 1 × 0.12 × 2 | ✖ не используется | tools/kenney_import.py (GLB Kenney, E:\3D\3D) |
+| `Deathrun_WarningSign` | iqa_deathrun.js | Центр, новогодний двор | 156 / 80 / 40 | 1 × 2.25 × 0.48 | ✔ mg_deathrun.js:212 | tools/kenney_import.py (GLB Kenney, E:\3D\3D) |
+| `Deathrun_Weight` | iqa_deathrun.js | Центр, новогодний двор | 264 / 124 / 36 | 1.66 × 2.1 × 1.66 | ✖ не используется | tools/kenney_import.py (GLB Kenney, E:\3D\3D) |
+| `Deathrun_WreckBall_Arm` | iqa_deathrun.js | Центр, новогодний двор | 688 / 308 / 76 | 1.64 × 4.42 × 1.64 | ✔ (id собирается в коде) index.html:7293 | tools/kenney_import.py (GLB Kenney, E:\3D\3D) |
 | `Rock_School_1` | iqa_world.js | Центр | 348 / 348 / 348 | 2.07 × 1 × 2.04 | ✔ (id собирается в коде) index.html:6692 | нет в репозитории (Game asset) |
 | `Rock_School_2` | iqa_world.js | Центр | 348 / 348 / 348 | 2.07 × 1 × 2.04 | ✔ (id собирается в коде) index.html:6692 | нет в репозитории (Game asset) |
 | `Rock_School_3` | iqa_world.js | Центр | 348 / 348 / 348 | 2.07 × 1 × 2.04 | ✔ (id собирается в коде) index.html:6692 | нет в репозитории (Game asset) |
@@ -262,8 +310,8 @@
 | id | Пакет | Остров / режим | Треуг. LOD0 / 1 / 2 | Размер Ш×В×Г, м | В игре | Исходник |
 |---|---|---|---|---|---|---|
 | `CheckpointBase` | iqa_world.js | все острова | 480 / 480 / 480 | 2.44 × 0.57 × 2.5 | ✔ index.html:8014 | нет в репозитории (Game asset) |
-| `Chest` | iqa_world.js | все острова | 148 / 148 / 148 | 1.48 × 0.82 × 0.97 | ✔ index.html:9262 | нет в репозитории (Game asset) |
-| `ChestLid` | iqa_world.js | все острова | 348 / 348 / 240 | 1.32 × 0.54 × 1.01 | ✔ index.html:9264 | нет в репозитории (Game asset) |
+| `Chest` | iqa_world.js | все острова | 148 / 148 / 148 | 1.48 × 0.82 × 0.97 | ✔ index.html:9264 | нет в репозитории (Game asset) |
+| `ChestLid` | iqa_world.js | все острова | 348 / 348 / 240 | 1.32 × 0.54 × 1.01 | ✔ index.html:9266 | нет в репозитории (Game asset) |
 | `OB_arch_blue` | iqa_obby.js | паркур / обби, 5 тем палитры | 936 / — / — | 3.75 × 3.7 × 0.75 | ✖ не используется | tools/build_obby_pack.py (GLB KayKit/Kenney вне репозитория) |
 | `OB_arch_green` | iqa_obby.js | паркур / обби, 5 тем палитры | 936 / — / — | 3.75 × 3.7 × 0.75 | ✖ не используется | tools/build_obby_pack.py (GLB KayKit/Kenney вне репозитория) |
 | `OB_arch_red` | iqa_obby.js | паркур / обби, 5 тем палитры | 936 / — / — | 3.75 × 3.7 × 0.75 | ✖ не используется | tools/build_obby_pack.py (GLB KayKit/Kenney вне репозитория) |
@@ -353,7 +401,7 @@
 | `props/Checkpoint` | iqa_animals.js | паркур мап | 220 / — / — | 2.35 × 2.85 × 1.8 | ✖ не используется | нет в репозитории (Game asset) |
 | `props/ClimbCrate` | iqa_animals.js | паркур мап | 240 / — / — | 4 × 3.33 × 3.16 | ✔ (id собирается в коде) index.html:7526 | нет в репозитории (Game asset) |
 | `props/SlideGate` | iqa_animals.js | паркур мап | 228 / — / — | 5.02 × 4.5 × 1.12 | ✔ (id собирается в коде) index.html:7519 | нет в репозитории (Game asset) |
-| `props/Trampoline` | iqa_animals.js | паркур мап | 336 / — / — | 2.6 × 0.58 × 2.6 | ✔ (id собирается в коде) index.html:11782 | нет в репозитории (Game asset) |
+| `props/Trampoline` | iqa_animals.js | паркур мап | 336 / — / — | 2.6 × 0.58 × 2.6 | ✔ (id собирается в коде) index.html:11784 | нет в репозитории (Game asset) |
 
 ### Боссы и персонажи
 
@@ -447,15 +495,15 @@
 | `XM_train_tender_presents_A` | iqa_xmas.js | мини-игры «Поїзд» и «Сніжки» | 1412 / — / — | 0.45 × 0.71 × 0.64 | ✔ (id собирается в коде) mg_train.js:98 | assets/src/kaykit_xmas.py + tools/xmas_pack.py (GLB KayKit вне репозитория) |
 | `XM_train_wagon` | iqa_xmas.js | мини-игры «Поїзд» и «Сніжки» | 1596 / — / — | 0.43 × 0.55 × 0.98 | ✔ (id собирается в коде) mg_train.js:99 | assets/src/kaykit_xmas.py + tools/xmas_pack.py (GLB KayKit вне репозитория) |
 | `XM_wreath` | iqa_xmas.js | мини-игры «Поїзд» и «Сніжки» | 2454 / — / — | 1.31 × 1.34 × 0.5 | ✖ не используется | assets/src/kaykit_xmas.py + tools/xmas_pack.py (GLB KayKit вне репозитория) |
-| `K_CandyCane` | IQA | Центр, новогодний двор | 84 / — / — | 0.3 × 0.45 × 0.1 | ✔ index.html:9285 | tools/kenney_import.py (GLB Kenney, E:\3D\3D) |
-| `K_CandyCaneG` | IQA | Центр, новогодний двор | 84 / — / — | 0.3 × 0.45 × 0.1 | ✔ index.html:9285 | tools/kenney_import.py (GLB Kenney, E:\3D\3D) |
-| `K_Nutcracker` | IQA | Центр, новогодний двор | 812 / — / — | 0.55 × 1.08 × 0.35 | ✔ index.html:9285 | tools/kenney_import.py (GLB Kenney, E:\3D\3D) |
-| `K_PresentA` | IQA | Центр, новогодний двор | 238 / — / — | 0.45 × 0.57 × 0.45 | ✔ index.html:9273 | tools/kenney_import.py (GLB Kenney, E:\3D\3D) |
-| `K_PresentB` | IQA | Центр, новогодний двор | 238 / — / — | 0.55 × 0.47 × 0.55 | ✔ index.html:9273 | tools/kenney_import.py (GLB Kenney, E:\3D\3D) |
-| `K_PresentC` | IQA | Центр, новогодний двор | 238 / — / — | 0.65 × 0.42 × 0.45 | ✔ index.html:9273 | tools/kenney_import.py (GLB Kenney, E:\3D\3D) |
-| `K_Reindeer` | IQA | Центр, новогодний двор | 870 / — / — | 0.63 × 1.12 × 1.07 | ✔ index.html:9286 | tools/kenney_import.py (GLB Kenney, E:\3D\3D) |
-| `K_Sled` | IQA | Центр, новогодний двор | 236 / — / — | 0.63 × 0.38 × 1 | ✔ index.html:9286 | tools/kenney_import.py (GLB Kenney, E:\3D\3D) |
-| `K_SnowmanHat` | IQA | Центр, новогодний двор | 555 / — / — | 1.08 × 1.36 × 0.69 | ✔ index.html:9287 | tools/kenney_import.py (GLB Kenney, E:\3D\3D) |
+| `K_CandyCane` | IQA | Центр, новогодний двор | 84 / — / — | 0.3 × 0.45 × 0.1 | ✔ index.html:9287 | tools/kenney_import.py (GLB Kenney, E:\3D\3D) |
+| `K_CandyCaneG` | IQA | Центр, новогодний двор | 84 / — / — | 0.3 × 0.45 × 0.1 | ✔ index.html:9287 | tools/kenney_import.py (GLB Kenney, E:\3D\3D) |
+| `K_Nutcracker` | IQA | Центр, новогодний двор | 812 / — / — | 0.55 × 1.08 × 0.35 | ✔ index.html:9287 | tools/kenney_import.py (GLB Kenney, E:\3D\3D) |
+| `K_PresentA` | IQA | Центр, новогодний двор | 238 / — / — | 0.45 × 0.57 × 0.45 | ✔ index.html:9275 | tools/kenney_import.py (GLB Kenney, E:\3D\3D) |
+| `K_PresentB` | IQA | Центр, новогодний двор | 238 / — / — | 0.55 × 0.47 × 0.55 | ✔ index.html:9275 | tools/kenney_import.py (GLB Kenney, E:\3D\3D) |
+| `K_PresentC` | IQA | Центр, новогодний двор | 238 / — / — | 0.65 × 0.42 × 0.45 | ✔ index.html:9275 | tools/kenney_import.py (GLB Kenney, E:\3D\3D) |
+| `K_Reindeer` | IQA | Центр, новогодний двор | 870 / — / — | 0.63 × 1.12 × 1.07 | ✔ index.html:9288 | tools/kenney_import.py (GLB Kenney, E:\3D\3D) |
+| `K_Sled` | IQA | Центр, новогодний двор | 236 / — / — | 0.63 × 0.38 × 1 | ✔ index.html:9288 | tools/kenney_import.py (GLB Kenney, E:\3D\3D) |
+| `K_SnowmanHat` | IQA | Центр, новогодний двор | 555 / — / — | 1.08 × 1.36 × 0.69 | ✔ index.html:9289 | tools/kenney_import.py (GLB Kenney, E:\3D\3D) |
 | `Arch` | iqa_newyear.js | Центр, новогодний двор | 2764 / 2540 / 1804 | 6.99 × 8.02 × 0.96 | ✔ index.html:5663 | нет в репозитории (Game asset) |
 | `Garland` | iqa_newyear.js | Центр, новогодний двор | 788 / 788 / 544 | 4.33 × 3.32 × 0.64 | ✔ index.html:5660 | нет в репозитории (Game asset) |
 | `Gift1` | iqa_newyear.js | Центр, новогодний двор | 200 / 200 / 200 | 0.82 × 1 × 0.82 | ✔ index.html:5657 | нет в репозитории (Game asset) |
