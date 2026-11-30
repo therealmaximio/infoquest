@@ -1,6 +1,6 @@
 /* ІнфоКвест HD · «Смертельна доріжка» — пробний модуль паркуру з пастками й розвилкою (docs/plan-deathrun.md).
    Самодостатній: потребує лише THREE, пакет iqa_deathrun.js (window.DEATHRUN_SRC) і дані mg_deathrun_data.js (window.MG_DATA_DEATHRUN).
-   У гру ще НЕ підключений: стенд — assets/library/deathrun/demo.html. Реєструється як window.MG_DEATHRUN.
+   У грі — режим мапи «deathrun» (buildDeath/deathTick в index.html); стенд — assets/library/deathrun/demo.html. Реєструється як window.MG_DEATHRUN.
    Усередині: декодер моделей формату IQA, спільний «двигун» пасток за motion.type, колізії з коробок _COL,
    гравець із фізикою гри (швидкість 6,2 м/с, стрибок 10,2, тяжіння 20), чекпойнти й одна пробна траса з розвилкою.
    Спрощення стенда: гравець стоїть лише на верхах платформ (стін і стовпів не відчуває); зони ураження — це габарити

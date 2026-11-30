@@ -2286,7 +2286,7 @@ function route() {
   else if ((m = h.match(/^k([2-9])-world-(.+)$/)) && DATA[+m[1]]) { S.view = "maker"; S.k = +m[1]; S.u = null; MK.tab = "mine"; renderMaker(); const kk = m[1]; mkOpenCode(decodeURIComponent(m[2])).then(ok => { if (!ok && S.view === "maker") location.replace(`#k${kk}-maker`); }); }
   else if ((m = h.match(/^k([2-9])-klub$/)) && DATA[+m[1]]) { S.view = "club"; S.k = +m[1]; S.u = null; open3D("obby"); }
   else if ((m = h.match(/^k([2-9])-klas$/)) && DATA[+m[1]]) { S.view = "room"; S.k = +m[1]; S.u = null; S.spawn = "class"; open3D("room"); }
-  else if ((m = h.match(/^k([2-9])-mapa-([a-z]+)(?:-(glass|zones|words|lava|kart|train|snow|td|golf|marble))?$/)) && DATA[+m[1]] && mapOf(m[2])) { if (!mapOpen(+m[1], m[2])) { location.replace(`#k${m[1]}-klas`); return; } S.view = "map"; S.k = +m[1]; S.u = null; S.map = m[2]; S.mmode = m[3] || "parkour"; open3D("obby"); }
+  else if ((m = h.match(/^k([2-9])-mapa-([a-z]+)(?:-(glass|zones|words|lava|kart|deathrun|train|snow|td|golf|marble))?$/)) && DATA[+m[1]] && mapOf(m[2])) { if (!mapOpen(+m[1], m[2])) { location.replace(`#k${m[1]}-klas`); return; } S.view = "map"; S.k = +m[1]; S.u = null; S.map = m[2]; S.mmode = m[3] || "parkour"; open3D("obby"); }
   else if (h === "live-host") { S.view = "livehost"; S.k = null; S.u = null; liveHostOpen(); }
   else if (h === "live-play") { S.view = "liveplay"; S.k = null; S.u = null; livePlayOpen(); }
   else if ((m = h.match(/^live(?:-(\d{5}))?$/))) { S.view = "live"; S.k = null; S.u = null; liveJoinRender(m[1]); }
@@ -5818,7 +5818,7 @@ function stop3D() {
   document.body.classList.remove("w3d-on");
 }
 const lin = c => new THREE.Color(c).convertSRGBToLinear();
-const MG_FILES = { kart: [["mg_kart_data.js", "MG_DATA_KART"], ["mg_kart.js", "MG_KART"]], train: [["iqa_xmas.js", "XMAS_SRC"], ["mg_xmas_common.js", "XMAS"], ["mg_train.js", "MG_TRAIN"]], snow: [["iqa_xmas.js", "XMAS_SRC"], ["mg_xmas_common.js", "XMAS"], ["mg_snow.js", "MG_SNOW"]], td: [["iqa_td_field.js", "TD_FIELD"], ["iqa_td.js", "TD_SRC"], ["mg_td_data.js", "MG_DATA_TD"], ["mg_td.js", "MG_TD"]], golf: [["iqa_golf.js", "GOLF_SRC"], ["mg_golf_data.js", "MG_DATA_GOLF"], ["mg_golf.js", "MG_GOLF"]], marble: [["iqa_golf.js", "GOLF_SRC"], ["mg_marble_data.js", "MG_DATA_MARBLE"], ["mg_marble.js", "MG_MARBLE"]] };  /* режим мапи → файли міні-гри [файл, глобальна змінна] */
+const MG_FILES = { deathrun: [["iqa_deathrun.js", "DEATHRUN_SRC"], ["mg_deathrun_data.js", "MG_DATA_DEATHRUN"], ["mg_deathrun.js", "MG_DEATHRUN"]], kart: [["mg_kart_data.js", "MG_DATA_KART"], ["mg_kart.js", "MG_KART"]], train: [["iqa_xmas.js", "XMAS_SRC"], ["mg_xmas_common.js", "XMAS"], ["mg_train.js", "MG_TRAIN"]], snow: [["iqa_xmas.js", "XMAS_SRC"], ["mg_xmas_common.js", "XMAS"], ["mg_snow.js", "MG_SNOW"]], td: [["iqa_td_field.js", "TD_FIELD"], ["iqa_td.js", "TD_SRC"], ["mg_td_data.js", "MG_DATA_TD"], ["mg_td.js", "MG_TD"]], golf: [["iqa_golf.js", "GOLF_SRC"], ["mg_golf_data.js", "MG_DATA_GOLF"], ["mg_golf.js", "MG_GOLF"]], marble: [["iqa_golf.js", "GOLF_SRC"], ["mg_marble_data.js", "MG_DATA_MARBLE"], ["mg_marble.js", "MG_MARBLE"]] };  /* режим мапи → файли міні-гри [файл, глобальна змінна] */
 /* K-OBBY-M: пакети KayKit/Kenney у форматі IQA.m — iqa_forest.js (FR_*: дерева, кущі, камені) та iqa_obby.js (OB_*, OBK_*: модулі, пастки, пропи).
    kitUse() додає моделі в IQA.m і ставить текстуру теми острова (themes: school, winter, sakura, desert, ancient) замість шкільної. */
 const KIT = {}, KIT_TH = { nordic: "winter", japan: "sakura", ancient: "ancient", desert: "desert", winter: "winter", volcano: "desert" };
@@ -13475,6 +13475,7 @@ const MMODES = [
   { id: "words", n: "Збери слово", d: "Знайди літери терміна й збери їх по порядку", ic: "cards" },
   { id: "lava", n: "Лава", d: "Стань на платформу з правильною відповіддю — вона підніме тебе над лавою, решта потоне", ic: "flame" },
   { id: "kart", n: "Картинг", d: "Мчи трасою й проїжджай ворота з правильною відповіддю — отримаєш турбо!", ic: "bolt" },
+  { id: "deathrun", n: "Смертельна доріжка", d: "Пили, молоти, преси й лава: дійди до фінішу, обираючи легкий чи короткий шлях", ic: "flame" },
   { id: "train", n: "Новорічний потяг", d: "Переводь стрілку на колію з правильною відповіддю — там на станції чекають подарунки!", ic: "chest", ny: 1 },
   { id: "snow", n: "Сніжки знань", d: "Влуч сніжком у сніговика з правильною відповіддю!", ic: "target", ny: 1 },
   { id: "td", n: "Захисти сервер", d: "Відповідай, будуй башти й зупини віруси, поки вони не дісталися шкільного сервера!", ic: "bug" },
@@ -13485,7 +13486,7 @@ const mmodesNow = () => MMODES.filter(m => !m.ny || xmasOn());  /* новорі�
 const modeOf = id => MMODES.find(m => m.id === id) || MMODES[0];
 const mapRecKey = (k, id, mode) => k + ":" + id + (mode && mode !== "parkour" ? ":" + mode : "");
 const padCol = id => id === "winter" ? "#F8F9FA" : id === "volcano" ? "#5C4033" : id === "city" ? "#2B2F55" : id === "space" ? "#495057" : "#4DB85F";
-function buildMode() { const m = W.mmode; if (m === "glass") buildGlass(); else if (m === "zones") buildZones(); else if (m === "lava") buildLava(); else if (window["MG_" + m.toUpperCase()]) window["MG_" + m.toUpperCase()].build(); else buildWords(); hud3D(); }
+function buildMode() { const m = W.mmode; if (m === "glass") buildGlass(); else if (m === "zones") buildZones(); else if (m === "lava") buildLava(); else if (m === "deathrun") buildDeath(); else if (window["MG_" + m.toUpperCase()]) window["MG_" + m.toUpperCase()].build(); else buildWords(); hud3D(); }
 /* оформлення мап моделями біомів: острів — античний, зимова гора — північний, вулкан — пустельний */
 const MAPBIO = { island: { tall: ["A_Cypress", 1.1], lamp: ["A_Brazier", .9], small: [["A_Amphorae", 1], ["A_Ruins", .8], ["A_Bench", 1], ["A_Brazier", .8]] },
   winter: { tall: ["FirTree", 1.2], lamp: ["K_Lantern", 1.45], small: [["Snowman", 1.1], ["SledGifts", 1.1], ["Firewood", 1.1], ["Well", .9]] },
@@ -13850,6 +13851,32 @@ function wordDone() {
   hud3D();
 }
 function wordsAnim(dt, now) { if (!W.wd) return; W.wd.items.forEach((o, i) => { if (o.got) return; o.s.position.y = o.y + Math.sin(now * 2.4 + i) * .15; if (o.glow) { o.glow.position.y = o.s.position.y; o.glow.material.opacity = .55 + Math.sin(now * 6) * .25; } }); }
+/* «Смертельна доріжка»: трасу, пастки й фізику веде модуль mg_deathrun.js, гра дає керування, Біта, камеру й підсумок */
+function buildDeath() {
+  const id = W.map, k = W.k, M = mapOf(id);
+  const G = W.dr = MG_DEATHRUN.create(THREE, W.scene, { tier: k <= 4 ? "easy" : k <= 7 ? "normal" : "hard", lod: W.tier > 0 ? 0 : 1 });
+  G.body.visible = false; W.drSeen = { d: 0, c: 0 };
+  W.p.pos.copy(G.player.pos); W.cp = W.p.pos.clone(); W.yaw = 0; W.pitch = .5; W.dist = 9;
+  sprite3(signTex(M.n.toUpperCase(), `Смертельна доріжка · ${k} клас`, M.c), -4.2, 3.4, -12, 3.2, 1.6);
+  W.mtick = deathTick;
+  W.msub = () => `Чекпойнт ${G.cpN} з 1 · спроб: ${G.deaths} · зірок: ${G.stars}`;
+  W.mstats = () => [["Спроб", G.deaths, "var(--bad)"], ["Зірок", G.stars, "#FFD43B"]];
+  mapEnv([{ x: 0, y: 0, z: -12 }, { x: 7, y: 0, z: 16 }, { x: -6, y: 0, z: 16 }, { x: 0, y: 0, z: 56 }], { x: 0, y: 0, z: 56 }, id, k);
+  W.killY = -1e9; W.waterY = null;                                                        /* падіння рахує сам модуль */
+}
+function deathTick() {
+  const G = W.dr, P = W.p, Q = G.player, I = Q.input; if (W.done) return;
+  let ix = (W.keys.r ? 1 : 0) - (W.keys.l ? 1 : 0) + W.joy.x, iz = (W.keys.f ? 1 : 0) - (W.keys.b ? 1 : 0) + W.joy.y;
+  const sy = Math.sin(W.yaw), cy = Math.cos(W.yaw); I.x = sy * iz - cy * ix; I.z = cy * iz + sy * ix;
+  I.jump = !!Q.ground && P.vy > 3;                                                        /* стрибок щойно запустила фізика гри (step3D) */
+  G.step(1 / 60);
+  P.pos.copy(Q.pos); P.vx = Q.vel.x; P.vz = Q.vel.z; P.vy = Q.ground ? 0 : Q.vel.y; P.ground = !!Q.ground;
+  const S2 = W.drSeen, c = G.coinsN + G.stars * 5, died = G.deaths > S2.d;
+  if (died) { S2.d = G.deaths; W.falls++; W.shake = .3; beep("bad"); }
+  if (c > S2.c) { W.coinsN += c - S2.c; S2.c = c; beep("coin"); sparkle3(P.pos.x, P.pos.y + 1, P.pos.z, "#FFE066", 6); }
+  if (G.msg) { msg3D(G.msg, died ? "bad" : "ok"); G.msg = ""; hud3D(); }
+  if (G.finished) obbyFinish();
+}
 /* програш (Кольорові зони: життя закінчилися) */
 function modeFail(why) {
   if (W.done) return; W.done = true; W.paused = true; document.getElementById("w3q").hidden = true; beep("bad");
