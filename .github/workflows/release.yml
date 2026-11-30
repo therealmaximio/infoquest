@@ -23,7 +23,9 @@ jobs:
       - name: Prepare app files
         shell: bash
         run: |
-          cp index.html three.min.js desktop/
+          cp index.html desktop/
+          # three.min.js у репозиторії немає (гра бере локальний файл, а CDN — запасний): кладемо r128 поруч
+          curl -fsSL -o desktop/three.min.js https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js
           cp iqa_*.js mg_*.js snd_*.js music_*.ogg desktop/
           # усі пакети, які вантажить гра: бракує хоч одного — збірка зупиняється
           for f in iqa_bit iqa_outfits iqa_anim iqa_kart iqa_obby iqa_forest iqa_xmas iqa_td_field iqa_animals iqa_bosses iqa_club iqa_newyear iqa_world iqa_lod0 iqa_lod1 \
@@ -60,7 +62,9 @@ jobs:
         run: |
           A=android/app/src/main
           mkdir -p $A/assets $A/res/drawable
-          cp index.html three.min.js iqa_*.js mg_*.js snd_*.js music_*.ogg $A/assets/
+          cp index.html iqa_*.js mg_*.js snd_*.js music_*.ogg $A/assets/
+          curl -fsSL -o $A/assets/three.min.js https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js
+          test "$(wc -c < $A/assets/three.min.js)" -gt 500000
           if [ -d assets/hq ]; then mkdir -p $A/assets/assets && cp -r assets/hq $A/assets/assets/; fi
           cp desktop/build/icon.png $A/res/drawable/icon.png
           # сталий ключ підпису (секрет ANDROID_DEBUG_KEYSTORE_B64 — debug.keystore у base64): тоді нову версію можна ставити поверх старої без втрати прогресу
