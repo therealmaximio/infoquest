@@ -1,0 +1,318 @@
+{
+"name": "obby",
+"title": "Паркур: пʼять островів",
+"tris": [
+37196,
+17392,
+5828
+],
+"items": [
+{
+"id": "Bridges_Platform_School",
+"x": 7.0,
+"y": 0.0,
+"z": 9.0,
+"ry": 0.0,
+"s": 1.0
+},
+{
+"id": "Bridges_Platform_School",
+"x": -0.0,
+"y": 0.0,
+"z": 9.0,
+"ry": 0.0,
+"s": 1.0
+},
+{
+"id": "Bridges_Platform_School",
+"x": -7.0,
+"y": 0.0,
+"z": 9.0,
+"ry": 0.0,
+"s": 1.0
+},
+{
+"id": "Bridges_Bridge_School",
+"x": 3.5,
+"y": 0.0,
+"z": 9.0,
+"ry": 0.0,
+"s": 1.0
+},
+{
+"id": "Bridges_Bridge_School",
+"x": -3.5,
+"y": 0.0,
+"z": 9.0,
+"ry": 0.0,
+"s": 1.0
+},
+{
+"id": "Bridges_Platform_Nordic",
+"x": 7.0,
+"y": 0.0,
+"z": 4.4,
+"ry": 0.0,
+"s": 1.0
+},
+{
+"id": "Bridges_Platform_Nordic",
+"x": -0.0,
+"y": 0.0,
+"z": 4.4,
+"ry": 0.0,
+"s": 1.0
+},
+{
+"id": "Bridges_Platform_Nordic",
+"x": -7.0,
+"y": 0.0,
+"z": 4.4,
+"ry": 0.0,
+"s": 1.0
+},
+{
+"id": "Bridges_Bridge_Nordic",
+"x": 3.5,
+"y": 0.0,
+"z": 4.4,
+"ry": 0.0,
+"s": 1.0
+},
+{
+"id": "Bridges_Bridge_Nordic",
+"x": -3.5,
+"y": 0.0,
+"z": 4.4,
+"ry": 0.0,
+"s": 1.0
+},
+{
+"id": "Bridges_Platform_Japanese",
+"x": 7.0,
+"y": 0.0,
+"z": -0.2,
+"ry": 0.0,
+"s": 1.0
+},
+{
+"id": "Bridges_Platform_Japanese",
+"x": -0.0,
+"y": 0.0,
+"z": -0.2,
+"ry": 0.0,
+"s": 1.0
+},
+{
+"id": "Bridges_Platform_Japanese",
+"x": -7.0,
+"y": 0.0,
+"z": -0.2,
+"ry": 0.0,
+"s": 1.0
+},
+{
+"id": "Bridges_Bridge_Japanese",
+"x": 3.5,
+"y": 0.0,
+"z": -0.2,
+"ry": 0.0,
+"s": 1.0
+},
+{
+"id": "Bridges_Bridge_Japanese",
+"x": -3.5,
+"y": 0.0,
+"z": -0.2,
+"ry": 0.0,
+"s": 1.0
+},
+{
+"id": "Bridges_Platform_Desert",
+"x": 7.0,
+"y": 0.0,
+"z": -4.8,
+"ry": 0.0,
+"s": 1.0
+},
+{
+"id": "Bridges_Platform_Desert",
+"x": -0.0,
+"y": 0.0,
+"z": -4.8,
+"ry": 0.0,
+"s": 1.0
+},
+{
+"id": "Bridges_Platform_Desert",
+"x": -7.0,
+"y": 0.0,
+"z": -4.8,
+"ry": 0.0,
+"s": 1.0
+},
+{
+"id": "Bridges_Bridge_Desert",
+"x": 3.5,
+"y": 0.0,
+"z": -4.8,
+"ry": 0.0,
+"s": 1.0
+},
+{
+"id": "Bridges_Bridge_Desert",
+"x": -3.5,
+"y": 0.0,
+"z": -4.8,
+"ry": 0.0,
+"s": 1.0
+},
+{
+"id": "Bridges_Platform_Ancient",
+"x": 7.0,
+"y": 0.0,
+"z": -9.4,
+"ry": 0.0,
+"s": 1.0
+},
+{
+"id": "Bridges_Platform_Ancient",
+"x": -0.0,
+"y": 0.0,
+"z": -9.4,
+"ry": 0.0,
+"s": 1.0
+},
+{
+"id": "Bridges_Platform_Ancient",
+"x": -7.0,
+"y": 0.0,
+"z": -9.4,
+"ry": 0.0,
+"s": 1.0
+},
+{
+"id": "Bridges_Bridge_Ancient",
+"x": 3.5,
+"y": 0.0,
+"z": -9.4,
+"ry": 0.0,
+"s": 1.0
+},
+{
+"id": "Bridges_Bridge_Ancient",
+"x": -3.5,
+"y": 0.0,
+"z": -9.4,
+"ry": 0.0,
+"s": 1.0
+},
+{
+"id": "Flora_Bush_A",
+"x": 7.0,
+"y": 0.6,
+"z": 9.0,
+"ry": 0.0,
+"s": 1.0
+},
+{
+"id": "Flora_Flowers_A",
+"x": -7.4,
+"y": 0.6,
+"z": 9.4,
+"ry": 0.0,
+"s": 1.0
+},
+{
+"id": "Flora_Birch_Summer",
+"x": -7.0,
+"y": 0.6,
+"z": 9.0,
+"ry": 0.5236,
+"s": 0.6
+},
+{
+"id": "Flora_Birch_Winter",
+"x": 7.0,
+"y": 0.6,
+"z": 4.4,
+"ry": 0.0,
+"s": 0.6
+},
+{
+"id": "Flora_Oak_Autumn",
+"x": -7.0,
+"y": 0.6,
+"z": -0.2,
+"ry": 0.0,
+"s": 0.5
+},
+{
+"id": "Flora_Flowers_B",
+"x": 7.4,
+"y": 0.6,
+"z": -0.4,
+"ry": 0.0,
+"s": 1.0
+},
+{
+"id": "Fest_Sheaf",
+"x": 7.0,
+"y": 0.6,
+"z": -4.8,
+"ry": 0.0,
+"s": 1.0
+},
+{
+"id": "Fest_Pumpkin",
+"x": -7.2,
+"y": 0.6,
+"z": -4.6,
+"ry": 0.0,
+"s": 1.0
+},
+{
+"id": "Fest_Pysanka_A",
+"x": -0.6,
+"y": 0.6,
+"z": -9.2,
+"ry": 0.0,
+"s": 1.0
+},
+{
+"id": "Fest_Sunflower",
+"x": 7.2,
+"y": 0.6,
+"z": -9.2,
+"ry": 0.0,
+"s": 1.0
+},
+{
+"id": "Kids_Girl_A",
+"x": -0.0,
+"y": 0.6,
+"z": 9.0,
+"ry": 3.1416,
+"s": 1.0,
+"character": true
+},
+{
+"id": "Kids_Boy_B",
+"x": 3.5,
+"y": 0.86,
+"z": -0.2,
+"ry": 1.5708,
+"s": 1.0,
+"character": true
+},
+{
+"id": "Kids_Boy_A",
+"x": -7.0,
+"y": 0.6,
+"z": -9.4,
+"ry": 3.4907,
+"s": 1.0,
+"character": true
+}
+]
+}

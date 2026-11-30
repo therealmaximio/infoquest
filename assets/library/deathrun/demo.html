@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ІнфоКвест · стенд «Смертельна доріжка»</title>
+<style>
+  html, body { margin: 0; height: 100%; overflow: hidden; background: #8fd8ff; font-family: Nunito, "Segoe UI", sans-serif; }
+  canvas { display: block; }
+  #hud { position: fixed; left: 12px; top: 12px; padding: 10px 14px; border-radius: 14px; background: rgba(20, 32, 64, .78); color: #fff; font-size: 15px; line-height: 1.5; }
+  #hud b { color: #ffd43b; }
+  #help { position: fixed; left: 12px; bottom: 12px; padding: 8px 12px; border-radius: 12px; background: rgba(255, 255, 255, .85); color: #1b2a4a; font-size: 13px; }
+  #msg { position: fixed; left: 50%; top: 18%; transform: translateX(-50%); padding: 10px 22px; border-radius: 16px; background: #fff; color: #1b2a4a; font-weight: 800; font-size: 22px; opacity: 0; transition: opacity .3s; }
+  #err { position: fixed; inset: 0; display: none; align-items: center; justify-content: center; background: #1b2a4a; color: #fff; font-size: 18px; padding: 24px; text-align: center; }
+</style>
+</head>
+<body>
+<div id="hud"></div>
+<div id="msg"></div>
+<div id="help">Рух: W A S D або стрілки · стрибок: пробіл · R — на чекпойнт · адреса: ?tier=easy | normal | hard, ?lod=0 | 1 | 2</div>
+<div id="err"></div>
+<script src="../../../three.min.js"></script>
+<script src="../../../iqa_deathrun.js"></script>
+<script src="../../../mg_deathrun_data.js"></script>
+<script src="../../../mg_deathrun.js"></script>
+<script>
+/* Стенд для перевірки модуля mg_deathrun.js поза грою: сцена, світло, камера за гравцем, клавіатура. */
+(function () {
+  const err = t => { const e = document.getElementById("err"); e.style.display = "flex"; e.textContent = t; };
+  if (!window.THREE || !window.DEATHRUN_SRC || !window.MG_DATA_DEATHRUN || !window.MG_DEATHRUN) return err("Не завантажились файли. Відкрийте сторінку через сервер із кореня репозиторію: /assets/library/deathrun/demo.html");
+  const q = new URLSearchParams(location.search), tier = q.get("tier") || "normal", lod = +(q.get("lod") || 0);
+  const R = new THREE.WebGLRenderer({ antialias: true }); R.outputEncoding = THREE.sRGBEncoding; R.shadowMap.enabled = true; R.setPixelRatio(Math.min(2, devicePixelRatio)); document.body.appendChild(R.domElement);
+  const S = new THREE.Scene(); S.background = new THREE.Color(0x8fd8ff); S.fog = new THREE.Fog(0x8fd8ff, 60, 140);
+  const cam = new THREE.PerspectiveCamera(55, 1, .1, 300);
+  S.add(new THREE.HemisphereLight(0xdcefff, 0x6fa8d8, .85));
+  const sun = new THREE.DirectionalLight(0xfff2d8, .95); sun.position.set(-18, 30, -14); sun.castShadow = true; sun.shadow.mapSize.set(2048, 2048);
+  Object.assign(sun.shadow.camera, { left: -30, right: 30, top: 30, bottom: -30, far: 120 }); S.add(sun, sun.target);
+  const sea = new THREE.Mesh(new THREE.PlaneGeometry(600, 600), new THREE.MeshLambertMaterial({ color: 0x2f9fe8 })); sea.rotation.x = -Math.PI / 2; sea.position.y = -9; S.add(sea);
+  let G;
+  try { G = window.MG_DEATHRUN.create(THREE, S, { tier, lod }); } catch (e) { return err("Помилка збирання траси: " + e.message); }
+  window.DR = G;                                              /* для перевірки з консолі */
+  const keys = {};
+  addEventListener("keydown", e => { keys[e.code] = true; if (e.code === "KeyR") G.respawn(false); if (e.code === "Space") e.preventDefault(); });
+  addEventListener("keyup", e => { keys[e.code] = false; });
+  function resize() { R.setSize(innerWidth, innerHeight); cam.aspect = innerWidth / innerHeight; cam.updateProjectionMatrix(); }
+  addEventListener("resize", resize); resize();
+  const hud = document.getElementById("hud"), msg = document.getElementById("msg");
+  let last = performance.now(), shown = "", shownAt = 0;
+  function frame(now) {
+    const dt = Math.min(.05, (now - last) / 1000); last = now;
+    const I = G.player.input;
+    I.x = (keys.KeyA || keys.ArrowLeft ? 1 : 0) - (keys.KeyD || keys.ArrowRight ? 1 : 0);     /* камера дивиться вздовж +Z, тому «ліворуч» на екрані = +X */
+    I.z = (keys.KeyW || keys.ArrowUp ? 1 : 0) - (keys.KeyS || keys.ArrowDown ? 1 : 0);
+    I.jump = !!keys.Space;
+    if (!window.DR_PAUSE) G.step(dt);
+    const p = G.player.pos;
+    cam.position.lerp(new THREE.Vector3(p.x * .6, Math.max(p.y, 0) + 7.5, p.z - 10.5), .12); cam.lookAt(p.x * .8, Math.max(p.y, 0) + 1.2, p.z + 4);
+    sun.position.set(p.x - 18, 30, p.z - 14); sun.target.position.set(p.x, 0, p.z + 6);
+    hud.innerHTML = `Рівень: <b>${tier}</b> · час: <b>${G.time.toFixed(1)} с</b><br>Спроб: <b>${G.deaths}</b> · монет: <b>${G.coinsN}</b> · зірок: <b>${G.stars}</b> · чекпойнт: <b>${G.cpN}</b>`;
+    if (G.msg && (G.msg !== shown || now - shownAt > 2500)) { shown = G.msg; shownAt = now; msg.textContent = G.msg; msg.style.opacity = 1; G.msg = ""; setTimeout(() => { msg.style.opacity = 0; }, 1300); }
+    R.render(S, cam); requestAnimationFrame(frame);
+  }
+  requestAnimationFrame(frame);
+})();
+</script>
+</body>
+</html>

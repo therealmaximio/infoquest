@@ -1,0 +1,7989 @@
+[
+ {
+  "id": "A_Amphorae",
+  "pack": "index.html (IQA)",
+  "tris": [
+   5360,
+   2144,
+   400
+  ],
+  "tex": [
+   "T_Ancient_Props_BaseColor"
+  ],
+  "hi": [
+   "iqa_lod0.js",
+   "iqa_lod1.js"
+  ],
+  "refs": [
+   "index.html:5592",
+   "index.html:6625",
+   "index.html:6626",
+   "index.html:8019",
+   "index.html:8823",
+   "index.html:11753",
+   "index.html:11759"
+  ],
+  "size": [
+   2.22,
+   1.33,
+   1.7
+  ],
+  "src": "assets/src/ancient_props.py",
+  "where": "Античный",
+  "cat": "islands"
+ },
+ {
+  "id": "A_Arch",
+  "pack": "index.html (IQA)",
+  "tris": [
+   1628,
+   914,
+   220
+  ],
+  "tex": [
+   "T_Ancient_Props_BaseColor"
+  ],
+  "hi": [
+   "iqa_lod0.js",
+   "iqa_lod1.js"
+  ],
+  "refs": [
+   "index.html:5613",
+   "index.html:5618",
+   "index.html:6655"
+  ],
+  "size": [
+   2.96,
+   3.42,
+   0.8
+  ],
+  "src": "assets/src/ancient_props.py",
+  "where": "Античный",
+  "cat": "islands"
+ },
+ {
+  "id": "A_Balustrade",
+  "pack": "index.html (IQA)",
+  "tris": [
+   6148,
+   2458,
+   596
+  ],
+  "tex": [
+   "T_Ancient_Props_BaseColor"
+  ],
+  "hi": [
+   "iqa_lod0.js",
+   "iqa_lod1.js"
+  ],
+  "refs": [
+   "index.html:6707"
+  ],
+  "size": [
+   3.68,
+   1.65,
+   0.66
+  ],
+  "src": "assets/src/ancient_props.py",
+  "where": "Античный",
+  "cat": "islands"
+ },
+ {
+  "id": "A_Bench",
+  "pack": "index.html (IQA)",
+  "tris": [
+   840,
+   504,
+   212
+  ],
+  "tex": [
+   "T_Ancient_Props_BaseColor"
+  ],
+  "hi": [
+   "iqa_lod0.js",
+   "iqa_lod1.js"
+  ],
+  "refs": [
+   "index.html:5592",
+   "index.html:6624",
+   "index.html:6627",
+   "index.html:8823",
+   "index.html:11753"
+  ],
+  "size": [
+   2.5,
+   0.66,
+   0.86
+  ],
+  "src": "assets/src/ancient_props.py",
+  "where": "Античный",
+  "cat": "islands"
+ },
+ {
+  "id": "A_Brazier",
+  "pack": "index.html (IQA)",
+  "tris": [
+   3994,
+   1750,
+   386
+  ],
+  "tex": [
+   "T_Ancient_Props_BaseColor"
+  ],
+  "hi": [
+   "iqa_lod0.js",
+   "iqa_lod1.js"
+  ],
+  "refs": [
+   "index.html:5592",
+   "index.html:6624",
+   "index.html:8019",
+   "index.html:8968",
+   "index.html:11753",
+   "index.html:11759"
+  ],
+  "size": [
+   1.85,
+   2.4,
+   1.3
+  ],
+  "src": "assets/src/ancient_props.py",
+  "where": "Античный",
+  "cat": "islands"
+ },
+ {
+  "id": "A_Cypress",
+  "pack": "index.html (IQA)",
+  "tris": [
+   5185,
+   2073,
+   307
+  ],
+  "tex": [
+   "T_Ancient_Props_BaseColor"
+  ],
+  "hi": [
+   "iqa_lod0.js",
+   "iqa_lod1.js"
+  ],
+  "refs": [
+   "index.html:5570",
+   "index.html:5613",
+   "index.html:6623",
+   "index.html:11753",
+   "index.html:11759"
+  ],
+  "size": [
+   1.91,
+   3.7,
+   1.87
+  ],
+  "src": "assets/src/ancient_props.py",
+  "where": "Античный",
+  "cat": "trees"
+ },
+ {
+  "id": "A_Fountain",
+  "pack": "index.html (IQA)",
+  "tris": [
+   2304,
+   1282,
+   284
+  ],
+  "tex": [
+   "T_Ancient_Props_BaseColor"
+  ],
+  "hi": [
+   "iqa_lod0.js",
+   "iqa_lod1.js"
+  ],
+  "refs": [
+   "index.html:5618",
+   "index.html:6622",
+   "index.html:11759"
+  ],
+  "size": [
+   3.9,
+   2.64,
+   3.9
+  ],
+  "src": "assets/src/ancient_props.py",
+  "where": "Античный",
+  "cat": "islands"
+ },
+ {
+  "id": "A_Fountain_W",
+  "pack": "index.html (IQA)",
+  "tris": [
+   558,
+   0,
+   0
+  ],
+  "tex": [
+   "T_Ancient_Props_BaseColor"
+  ],
+  "refs": [
+   "index.html:6500",
+   "index.html:6539",
+   "index.html:6548",
+   "index.html:11764"
+  ],
+  "built": true,
+  "size": [
+   3.9,
+   2.64,
+   3.9
+  ],
+  "src": "assets/src/ancient_props.py",
+  "where": "Античный",
+  "cat": "islands"
+ },
+ {
+  "id": "A_MarketStall",
+  "pack": "index.html (IQA)",
+  "tris": [
+   4338,
+   2316,
+   504
+  ],
+  "tex": [
+   "T_Ancient_Props_BaseColor"
+  ],
+  "hi": [
+   "iqa_lod0.js",
+   "iqa_lod1.js"
+  ],
+  "refs": [
+   "index.html:6626"
+  ],
+  "size": [
+   3.77,
+   2.65,
+   2.02
+  ],
+  "src": "assets/src/ancient_props.py",
+  "where": "Античный",
+  "cat": "islands"
+ },
+ {
+  "id": "A_OliveTree",
+  "pack": "index.html (IQA)",
+  "tris": [
+   7076,
+   2830,
+   372
+  ],
+  "tex": [
+   "T_Ancient_Props_BaseColor"
+  ],
+  "hi": [
+   "iqa_lod0.js",
+   "iqa_lod1.js"
+  ],
+  "refs": [
+   "index.html:5570",
+   "index.html:5613",
+   "index.html:6627"
+  ],
+  "size": [
+   3.05,
+   2.68,
+   1.4
+  ],
+  "src": "assets/src/ancient_props.py",
+  "where": "Античный",
+  "cat": "trees"
+ },
+ {
+  "id": "A_Ruins",
+  "pack": "index.html (IQA)",
+  "tris": [
+   2687,
+   1365,
+   289
+  ],
+  "tex": [
+   "T_Ancient_Props_BaseColor"
+  ],
+  "hi": [
+   "iqa_lod0.js",
+   "iqa_lod1.js"
+  ],
+  "refs": [
+   "index.html:5592",
+   "index.html:6623",
+   "index.html:8823",
+   "index.html:11753",
+   "index.html:11759"
+  ],
+  "size": [
+   3.71,
+   1.94,
+   2.56
+  ],
+  "src": "assets/src/ancient_props.py",
+  "where": "Античный",
+  "cat": "islands"
+ },
+ {
+  "id": "A_Temple",
+  "pack": "index.html (IQA)",
+  "tris": [
+   9062,
+   3623,
+   770
+  ],
+  "tex": [
+   "T_AncientTemple_BaseColor"
+  ],
+  "hi": [
+   "iqa_lod0.js",
+   "iqa_lod1.js"
+  ],
+  "refs": [
+   "index.html:5613",
+   "index.html:5618",
+   "index.html:6651",
+   "index.html:11759"
+  ],
+  "size": [
+   5.64,
+   5.24,
+   7.34
+  ],
+  "src": "assets/src/ancient_temple.py",
+  "where": "Античный",
+  "cat": "islands"
+ },
+ {
+  "id": "A_Tholos",
+  "pack": "index.html (IQA)",
+  "tris": [
+   9910,
+   4380,
+   1222
+  ],
+  "tex": [
+   "T_AncientTholos_BaseColor"
+  ],
+  "hi": [
+   "iqa_lod0.js",
+   "iqa_lod1.js"
+  ],
+  "refs": [
+   "index.html:5613",
+   "index.html:5618",
+   "index.html:9070",
+   "index.html:11759"
+  ],
+  "size": [
+   6.7,
+   5.67,
+   6.7
+  ],
+  "src": "assets/src/ancient_tholos.py",
+  "where": "Античный",
+  "cat": "islands"
+ },
+ {
+  "id": "BambooFence",
+  "pack": "index.html (IQA)",
+  "tris": [
+   10234,
+   4093,
+   576
+  ],
+  "tex": [
+   "T_Japanese_Props_BaseColor"
+  ],
+  "hi": [
+   "iqa_lod0.js",
+   "iqa_lod1.js"
+  ],
+  "refs": [
+   "index.html:8823"
+  ],
+  "size": [
+   5.2,
+   2.69,
+   1.05
+  ],
+  "src": "assets/src/japanese_props.py",
+  "where": "Сакура",
+  "cat": "islands"
+ },
+ {
+  "id": "BambooGrove",
+  "pack": "index.html (IQA)",
+  "tris": [
+   7208,
+   2882,
+   244
+  ],
+  "tex": [
+   "T_Japanese_Props_BaseColor"
+  ],
+  "hi": [
+   "iqa_lod0.js",
+   "iqa_lod1.js"
+  ],
+  "refs": [
+   "index.html:5592",
+   "index.html:6595",
+   "index.html:6617",
+   "index.html:8823",
+   "index.html:11758"
+  ],
+  "size": [
+   3.77,
+   2.95,
+   2.68
+  ],
+  "src": "assets/src/japanese_props.py",
+  "where": "Сакура",
+  "cat": "trees"
+ },
+ {
+  "id": "Bridge",
+  "pack": "index.html (IQA)",
+  "tris": [
+   3420,
+   2052,
+   588
+  ],
+  "tex": [
+   "T_Japanese_Props_BaseColor"
+  ],
+  "hi": [
+   "iqa_lod0.js",
+   "iqa_lod1.js"
+  ],
+  "refs": [
+   "index.html:5618",
+   "index.html:8484"
+  ],
+  "size": [
+   4.69,
+   1.92,
+   1.9
+  ],
+  "src": "assets/src/japanese_props.py",
+  "where": "Сакура",
+  "cat": "islands"
+ },
+ {
+  "id": "CherryTree",
+  "pack": "index.html (IQA)",
+  "tris": [
+   5014,
+   2027,
+   346
+  ],
+  "tex": [
+   "T_Japanese_Props_BaseColor"
+  ],
+  "hi": [
+   "iqa_lod0.js",
+   "iqa_lod1.js"
+  ],
+  "refs": [
+   "index.html:5569",
+   "index.html:5613",
+   "index.html:6618",
+   "index.html:6620",
+   "index.html:11758"
+  ],
+  "size": [
+   2.9,
+   3.14,
+   2.3
+  ],
+  "src": "assets/src/japanese_props.py",
+  "where": "Сакура",
+  "cat": "trees"
+ },
+ {
+  "id": "D_AdobeHouse",
+  "pack": "index.html (IQA)",
+  "tris": [
+   5117,
+   3047,
+   755
+  ],
+  "tex": [
+   "T_DesertAdobe_BaseColor"
+  ],
+  "hi": [
+   "iqa_lod0.js",
+   "iqa_lod1.js"
+  ],
+  "refs": [
+   "index.html:5613",
+   "index.html:5618",
+   "index.html:6642",
+   "index.html:11760"
+  ],
+  "size": [
+   7.34,
+   3.57,
+   7.93
+  ],
+  "src": "assets/src/desert_adobe_house.py",
+  "where": "Пустыня",
+  "cat": "islands"
+ },
+ {
+  "id": "D_Barrels",
+  "pack": "index.html (IQA)",
+  "tris": [
+   3574,
+   1428,
+   248
+  ],
+  "tex": [
+   "T_Desert_Props_BaseColor"
+  ],
+  "hi": [
+   "iqa_lod0.js",
+   "iqa_lod1.js"
+  ],
+  "refs": [
+   "index.html:5592",
+   "index.html:6629",
+   "index.html:6632",
+   "index.html:8019",
+   "index.html:8823",
+   "index.html:11760"
+  ],
+  "size": [
+   3.43,
+   1.49,
+   2.73
+  ],
+  "src": "assets/src/desert_props.py",
+  "where": "Пустыня",
+  "cat": "islands"
+ },
+ {
+  "id": "D_BazaarStall",
+  "pack": "index.html (IQA)",
+  "tris": [
+   5062,
+   2024,
+   416
+  ],
+  "tex": [
+   "T_Desert_Props_BaseColor"
+  ],
+  "hi": [
+   "iqa_lod0.js",
+   "iqa_lod1.js"
+  ],
+  "refs": [
+   "index.html:6630"
+  ],
+  "size": [
+   4.87,
+   2.9,
+   3.61
+  ],
+  "src": "assets/src/desert_props.py",
+  "where": "Пустыня",
+  "cat": "islands"
+ },
+ {
+  "id": "D_Cactus",
+  "pack": "index.html (IQA)",
+  "tris": [
+   3092,
+   1235,
+   226
+  ],
+  "tex": [
+   "T_Desert_Props_BaseColor"
+  ],
+  "hi": [
+   "iqa_lod0.js",
+   "iqa_lod1.js"
+  ],
+  "refs": [
+   "index.html:5564",
+   "index.html:5592",
+   "index.html:5613",
+   "index.html:6635",
+   "index.html:8019",
+   "index.html:8823",
+   "index.html:11760"
+  ],
+  "size": [
+   2.13,
+   2.44,
+   1.89
+  ],
+  "src": "assets/src/desert_props.py",
+  "where": "Пустыня",
+  "cat": "trees"
+ },
+ {
+  "id": "D_Campfire",
+  "pack": "index.html (IQA)",
+  "tris": [
+   4191,
+   2025,
+   380
+  ],
+  "tex": [
+   "T_Desert_Props_BaseColor"
+  ],
+  "hi": [
+   "iqa_lod0.js",
+   "iqa_lod1.js"
+  ],
+  "refs": [
+   "index.html:5592",
+   "index.html:6629",
+   "index.html:8019",
+   "index.html:11755",
+   "index.html:11760"
+  ],
+  "size": [
+   3.13,
+   1.26,
+   3.22
+  ],
+  "src": "assets/src/desert_props.py",
+  "where": "Пустыня",
+  "cat": "islands"
+ },
+ {
+  "id": "D_Cargo",
+  "pack": "index.html (IQA)",
+  "tris": [
+   5792,
+   2316,
+   384
+  ],
+  "tex": [
+   "T_Desert_Props_BaseColor"
+  ],
+  "hi": [
+   "iqa_lod0.js",
+   "iqa_lod1.js"
+  ],
+  "refs": [
+   "index.html:6630",
+   "index.html:6631",
+   "index.html:6632",
+   "index.html:8823"
+  ],
+  "size": [
+   4.2,
+   1.21,
+   2.85
+  ],
+  "src": "assets/src/desert_props.py",
+  "where": "Пустыня",
+  "cat": "islands"
+ },
+ {
+  "id": "D_DatePalm",
+  "pack": "index.html (IQA)",
+  "tris": [
+   3882,
+   1552,
+   168
+  ],
+  "tex": [
+   "T_Desert_Props_BaseColor"
+  ],
+  "hi": [
+   "iqa_lod0.js",
+   "iqa_lod1.js"
+  ],
+  "refs": [
+   "index.html:5564",
+   "index.html:5613",
+   "index.html:6634",
+   "index.html:6637",
+   "index.html:11760"
+  ],
+  "size": [
+   2.65,
+   3.08,
+   2.7
+  ],
+  "src": "assets/src/desert_props.py",
+  "where": "Пустыня",
+  "cat": "trees"
+ },
+ {
+  "id": "D_DomeHut",
+  "pack": "index.html (IQA)",
+  "tris": [
+   4190,
+   1676,
+   462
+  ],
+  "tex": [
+   "T_DesertDomeHut_BaseColor"
+  ],
+  "hi": [
+   "iqa_lod0.js",
+   "iqa_lod1.js"
+  ],
+  "refs": [
+   "index.html:5613",
+   "index.html:5618",
+   "index.html:6631",
+   "index.html:11760"
+  ],
+  "size": [
+   4.34,
+   4.43,
+   5.25
+  ],
+  "src": "assets/src/desert_dome_hut.py",
+  "where": "Пустыня",
+  "cat": "islands"
+ },
+ {
+  "id": "D_Gate",
+  "pack": "index.html (IQA)",
+  "tris": [
+   5802,
+   2320,
+   562
+  ],
+  "tex": [
+   "T_Desert_Props_BaseColor"
+  ],
+  "hi": [
+   "iqa_lod0.js",
+   "iqa_lod1.js"
+  ],
+  "refs": [
+   "index.html:5613",
+   "index.html:5618",
+   "index.html:6646"
+  ],
+  "size": [
+   7.68,
+   3.8,
+   1.97
+  ],
+  "src": "assets/src/desert_props.py",
+  "where": "Пустыня",
+  "cat": "islands"
+ },
+ {
+  "id": "D_Rocks",
+  "pack": "index.html (IQA)",
+  "tris": [
+   4230,
+   1692,
+   274
+  ],
+  "tex": [
+   "T_Desert_Props_BaseColor"
+  ],
+  "hi": [
+   "iqa_lod0.js",
+   "iqa_lod1.js"
+  ],
+  "refs": [
+   "index.html:5592",
+   "index.html:6635",
+   "index.html:8823",
+   "index.html:11755"
+  ],
+  "size": [
+   3.63,
+   1.48,
+   2.68
+  ],
+  "src": "assets/src/desert_props.py",
+  "where": "Пустыня",
+  "cat": "islands"
+ },
+ {
+  "id": "D_RopeFence",
+  "pack": "index.html (IQA)",
+  "tris": [
+   3486,
+   2082,
+   376
+  ],
+  "tex": [
+   "T_Desert_Props_BaseColor"
+  ],
+  "hi": [
+   "iqa_lod0.js",
+   "iqa_lod1.js"
+  ],
+  "refs": [
+   "index.html:6707"
+  ],
+  "size": [
+   4.17,
+   1.55,
+   1.11
+  ],
+  "src": "assets/src/desert_props.py",
+  "where": "Пустыня",
+  "cat": "islands"
+ },
+ {
+  "id": "D_Well",
+  "pack": "index.html (IQA)",
+  "tris": [
+   1708,
+   1022,
+   274
+  ],
+  "tex": [
+   "T_Desert_Props_BaseColor"
+  ],
+  "hi": [
+   "iqa_lod0.js",
+   "iqa_lod1.js"
+  ],
+  "refs": [
+   "index.html:6637",
+   "index.html:11760"
+  ],
+  "size": [
+   3.62,
+   1.85,
+   2.99
+  ],
+  "src": "assets/src/desert_props.py",
+  "where": "Пустыня",
+  "cat": "islands"
+ },
+ {
+  "id": "Fence",
+  "pack": "index.html (IQA)",
+  "tris": [
+   3676,
+   1522,
+   346
+  ],
+  "tex": [
+   "T_Nordic_Props_BaseColor"
+  ],
+  "hi": [
+   "iqa_lod0.js",
+   "iqa_lod1.js"
+  ],
+  "refs": [
+   "index.html:6707"
+  ],
+  "size": [
+   4.06,
+   1.62,
+   0.95
+  ],
+  "src": "assets/src/nordic_props.py",
+  "where": "Зима",
+  "cat": "islands"
+ },
+ {
+  "id": "Firewood",
+  "pack": "index.html (IQA)",
+  "tris": [
+   1994,
+   1196,
+   314
+  ],
+  "tex": [
+   "T_Nordic_Props_BaseColor"
+  ],
+  "hi": [
+   "iqa_lod0.js",
+   "iqa_lod1.js"
+  ],
+  "refs": [
+   "index.html:5592",
+   "index.html:6608",
+   "index.html:6609",
+   "index.html:8019",
+   "index.html:8823",
+   "index.html:11754",
+   "index.html:11757"
+  ],
+  "size": [
+   3.21,
+   1.36,
+   1.92
+  ],
+  "src": "assets/src/nordic_props.py",
+  "where": "Зима",
+  "cat": "islands"
+ },
+ {
+  "id": "FirTree",
+  "pack": "index.html (IQA)",
+  "tris": [
+   4746,
+   1898,
+   316
+  ],
+  "tex": [
+   "T_Nordic_Props_BaseColor"
+  ],
+  "hi": [
+   "iqa_lod0.js",
+   "iqa_lod1.js"
+  ],
+  "refs": [
+   "index.html:5567",
+   "index.html:5613",
+   "index.html:6069",
+   "index.html:6606",
+   "index.html:11754",
+   "index.html:11757"
+  ],
+  "size": [
+   1.95,
+   3.18,
+   1.95
+  ],
+  "src": "assets/src/nordic_props.py",
+  "where": "Зима",
+  "cat": "trees"
+ },
+ {
+  "id": "Fountain",
+  "pack": "index.html (IQA)",
+  "tris": [
+   4020,
+   1701,
+   150
+  ],
+  "tex": [
+   "T_Japanese_Props_BaseColor"
+  ],
+  "hi": [
+   "iqa_lod0.js",
+   "iqa_lod1.js"
+  ],
+  "refs": [
+   "index.html:5618",
+   "index.html:6595"
+  ],
+  "size": [
+   3.39,
+   1.75,
+   2.55
+  ],
+  "src": "assets/src/japanese_props.py",
+  "where": "Сакура",
+  "cat": "islands"
+ },
+ {
+  "id": "Fountain_W",
+  "pack": "index.html (IQA)",
+  "tris": [
+   194,
+   0,
+   0
+  ],
+  "tex": [
+   "T_Japanese_Props_BaseColor"
+  ],
+  "refs": [
+   "index.html:6500",
+   "index.html:6539",
+   "index.html:6548",
+   "index.html:11764"
+  ],
+  "built": true,
+  "size": [
+   3.39,
+   1.75,
+   2.55
+  ],
+  "src": "assets/src/japanese_props.py",
+  "where": "Сакура",
+  "cat": "islands"
+ },
+ {
+  "id": "Gate",
+  "pack": "index.html (IQA)",
+  "tris": [
+   3486,
+   2090,
+   574
+  ],
+  "tex": [
+   "T_Nordic_Props_BaseColor"
+  ],
+  "hi": [
+   "iqa_lod0.js",
+   "iqa_lod1.js"
+  ],
+  "refs": [
+   "index.html:5613",
+   "index.html:5618",
+   "index.html:6660"
+  ],
+  "size": [
+   5.87,
+   3.44,
+   1.61
+  ],
+  "src": "assets/src/nordic_props.py",
+  "where": "Зима",
+  "cat": "islands"
+ },
+ {
+  "id": "K_CandyCane",
+  "pack": "index.html (IQA)",
+  "tris": [
+   84,
+   0,
+   0
+  ],
+  "tex": [
+   "K_HolidayKit_colormap"
+  ],
+  "refs": [
+   "index.html:9285"
+  ],
+  "size": [
+   0.3,
+   0.45,
+   0.1
+  ],
+  "src": "tools/kenney_import.py (GLB Kenney, E:\\3D\\3D)",
+  "where": "Центр, новогодний двор",
+  "cat": "holiday"
+ },
+ {
+  "id": "K_CandyCaneG",
+  "pack": "index.html (IQA)",
+  "tris": [
+   84,
+   0,
+   0
+  ],
+  "tex": [
+   "K_HolidayKit_colormap"
+  ],
+  "refs": [
+   "index.html:9285"
+  ],
+  "size": [
+   0.3,
+   0.45,
+   0.1
+  ],
+  "src": "tools/kenney_import.py (GLB Kenney, E:\\3D\\3D)",
+  "where": "Центр, новогодний двор",
+  "cat": "holiday"
+ },
+ {
+  "id": "K_Lantern",
+  "pack": "index.html (IQA)",
+  "tris": [
+   172,
+   0,
+   0
+  ],
+  "tex": [
+   "K_HolidayKit_colormap"
+  ],
+  "refs": [
+   "index.html:5613",
+   "index.html:11754"
+  ],
+  "size": [
+   0.53,
+   1.74,
+   0.45
+  ],
+  "src": "tools/kenney_import.py (GLB Kenney, E:\\3D\\3D)",
+  "where": "мапы (glass / zones / words)",
+  "cat": "islands"
+ },
+ {
+  "id": "K_Nutcracker",
+  "pack": "index.html (IQA)",
+  "tris": [
+   812,
+   0,
+   0
+  ],
+  "tex": [
+   "K_HolidayKit_colormap"
+  ],
+  "refs": [
+   "index.html:9285"
+  ],
+  "size": [
+   0.55,
+   1.08,
+   0.35
+  ],
+  "src": "tools/kenney_import.py (GLB Kenney, E:\\3D\\3D)",
+  "where": "Центр, новогодний двор",
+  "cat": "holiday"
+ },
+ {
+  "id": "K_PresentA",
+  "pack": "index.html (IQA)",
+  "tris": [
+   238,
+   0,
+   0
+  ],
+  "tex": [
+   "K_HolidayKit_colormap"
+  ],
+  "refs": [
+   "index.html:9273"
+  ],
+  "size": [
+   0.45,
+   0.57,
+   0.45
+  ],
+  "src": "tools/kenney_import.py (GLB Kenney, E:\\3D\\3D)",
+  "where": "Центр, новогодний двор",
+  "cat": "holiday"
+ },
+ {
+  "id": "K_PresentB",
+  "pack": "index.html (IQA)",
+  "tris": [
+   238,
+   0,
+   0
+  ],
+  "tex": [
+   "K_HolidayKit_colormap"
+  ],
+  "refs": [
+   "index.html:9273"
+  ],
+  "size": [
+   0.55,
+   0.47,
+   0.55
+  ],
+  "src": "tools/kenney_import.py (GLB Kenney, E:\\3D\\3D)",
+  "where": "Центр, новогодний двор",
+  "cat": "holiday"
+ },
+ {
+  "id": "K_PresentC",
+  "pack": "index.html (IQA)",
+  "tris": [
+   238,
+   0,
+   0
+  ],
+  "tex": [
+   "K_HolidayKit_colormap"
+  ],
+  "refs": [
+   "index.html:9273"
+  ],
+  "size": [
+   0.65,
+   0.42,
+   0.45
+  ],
+  "src": "tools/kenney_import.py (GLB Kenney, E:\\3D\\3D)",
+  "where": "Центр, новогодний двор",
+  "cat": "holiday"
+ },
+ {
+  "id": "K_Reindeer",
+  "pack": "index.html (IQA)",
+  "tris": [
+   870,
+   0,
+   0
+  ],
+  "tex": [
+   "K_HolidayKit_colormap"
+  ],
+  "refs": [
+   "index.html:9286"
+  ],
+  "size": [
+   0.63,
+   1.12,
+   1.07
+  ],
+  "src": "tools/kenney_import.py (GLB Kenney, E:\\3D\\3D)",
+  "where": "Центр, новогодний двор",
+  "cat": "holiday"
+ },
+ {
+  "id": "K_RockTallA",
+  "pack": "index.html (IQA)",
+  "tris": [
+   136,
+   0,
+   0
+  ],
+  "tex": [
+   "K_RockTallA_pal"
+  ],
+  "refs": [
+   "index.html:11755"
+  ],
+  "size": [
+   0.98,
+   1,
+   0.68
+  ],
+  "src": "tools/kenney_import.py (GLB Kenney, E:\\3D\\3D)",
+  "where": "мапы (glass / zones / words)",
+  "cat": "islands"
+ },
+ {
+  "id": "K_RockTallB",
+  "pack": "index.html (IQA)",
+  "tris": [
+   172,
+   0,
+   0
+  ],
+  "tex": [
+   "K_RockTallB_pal"
+  ],
+  "refs": [
+   "index.html:11755"
+  ],
+  "size": [
+   0.76,
+   0.88,
+   0.77
+  ],
+  "src": "tools/kenney_import.py (GLB Kenney, E:\\3D\\3D)",
+  "where": "мапы (glass / zones / words)",
+  "cat": "islands"
+ },
+ {
+  "id": "K_RockTallC",
+  "pack": "index.html (IQA)",
+  "tris": [
+   37,
+   0,
+   0
+  ],
+  "tex": [
+   "K_RockTallC_pal"
+  ],
+  "refs": [
+   "index.html:11755"
+  ],
+  "size": [
+   0.46,
+   0.78,
+   0.44
+  ],
+  "src": "tools/kenney_import.py (GLB Kenney, E:\\3D\\3D)",
+  "where": "мапы (glass / zones / words)",
+  "cat": "islands"
+ },
+ {
+  "id": "K_Sled",
+  "pack": "index.html (IQA)",
+  "tris": [
+   236,
+   0,
+   0
+  ],
+  "tex": [
+   "K_HolidayKit_colormap"
+  ],
+  "refs": [
+   "index.html:9286"
+  ],
+  "size": [
+   0.63,
+   0.38,
+   1
+  ],
+  "src": "tools/kenney_import.py (GLB Kenney, E:\\3D\\3D)",
+  "where": "Центр, новогодний двор",
+  "cat": "holiday"
+ },
+ {
+  "id": "K_SnowmanHat",
+  "pack": "index.html (IQA)",
+  "tris": [
+   555,
+   0,
+   0
+  ],
+  "tex": [
+   "K_HolidayKit_colormap"
+  ],
+  "refs": [
+   "index.html:9287"
+  ],
+  "size": [
+   1.08,
+   1.36,
+   0.69
+  ],
+  "src": "tools/kenney_import.py (GLB Kenney, E:\\3D\\3D)",
+  "where": "Центр, новогодний двор",
+  "cat": "holiday"
+ },
+ {
+  "id": "K_TreeDecorated",
+  "pack": "index.html (IQA)",
+  "tris": [
+   810,
+   0,
+   0
+  ],
+  "tex": [
+   "K_HolidayKit_colormap"
+  ],
+  "refs": [
+   "index.html:9272"
+  ],
+  "size": [
+   1.25,
+   2.29,
+   1.25
+  ],
+  "src": "tools/kenney_import.py (GLB Kenney, E:\\3D\\3D)",
+  "where": "Центр, новогодний двор",
+  "cat": "trees"
+ },
+ {
+  "id": "K_TreeSnowA",
+  "pack": "index.html (IQA)",
+  "tris": [
+   378,
+   0,
+   0
+  ],
+  "tex": [
+   "K_HolidayKit_colormap"
+  ],
+  "refs": [
+   "index.html:5568",
+   "index.html:5613"
+  ],
+  "size": [
+   1.19,
+   1.92,
+   1.19
+  ],
+  "src": "tools/kenney_import.py (GLB Kenney, E:\\3D\\3D)",
+  "where": "Зима",
+  "cat": "trees"
+ },
+ {
+  "id": "K_TreeSnowB",
+  "pack": "index.html (IQA)",
+  "tris": [
+   374,
+   0,
+   0
+  ],
+  "tex": [
+   "K_HolidayKit_colormap"
+  ],
+  "refs": [
+   "index.html:5568",
+   "index.html:5613"
+  ],
+  "size": [
+   1.25,
+   1.97,
+   1.25
+  ],
+  "src": "tools/kenney_import.py (GLB Kenney, E:\\3D\\3D)",
+  "where": "Зима",
+  "cat": "trees"
+ },
+ {
+  "id": "K_TreeSnowC",
+  "pack": "index.html (IQA)",
+  "tris": [
+   234,
+   0,
+   0
+  ],
+  "tex": [
+   "K_HolidayKit_colormap"
+  ],
+  "refs": [
+   "index.html:5568",
+   "index.html:5613"
+  ],
+  "size": [
+   1.19,
+   1.92,
+   1.19
+  ],
+  "src": "tools/kenney_import.py (GLB Kenney, E:\\3D\\3D)",
+  "where": "Зима",
+  "cat": "trees"
+ },
+ {
+  "id": "Pagoda",
+  "pack": "index.html (IQA)",
+  "tris": [
+   34284,
+   4499,
+   1418
+  ],
+  "tex": [
+   "T_JapanesePagoda_BaseColor"
+  ],
+  "hi": [
+   "iqa_lod0.js",
+   "iqa_lod1.js"
+  ],
+  "refs": [
+   "index.html:5613",
+   "index.html:5618",
+   "index.html:6592",
+   "index.html:11758"
+  ],
+  "size": [
+   6.37,
+   7.54,
+   6.74
+  ],
+  "src": "assets/src/japanese_pagoda.py",
+  "where": "Сакура",
+  "cat": "islands"
+ },
+ {
+  "id": "PineTree",
+  "pack": "index.html (IQA)",
+  "tris": [
+   7523,
+   3009,
+   392
+  ],
+  "tex": [
+   "T_Japanese_Props_BaseColor"
+  ],
+  "hi": [
+   "iqa_lod0.js",
+   "iqa_lod1.js"
+  ],
+  "refs": [
+   "index.html:5569",
+   "index.html:5613"
+  ],
+  "size": [
+   3.42,
+   3.42,
+   1.63
+  ],
+  "src": "assets/src/japanese_props.py",
+  "where": "Сакура",
+  "cat": "trees"
+ },
+ {
+  "id": "PlainBambooFence",
+  "pack": "index.html (IQA)",
+  "tris": [
+   652,
+   0,
+   0
+  ],
+  "tex": [
+   "T_Japanese_Props_BaseColor"
+  ],
+  "refs": [
+   "index.html:6707"
+  ],
+  "size": [
+   5.24,
+   2.23,
+   0.42
+  ],
+  "src": "assets/src/japanese_fence_plain.py",
+  "where": "Сакура",
+  "cat": "islands"
+ },
+ {
+  "id": "Rocks",
+  "pack": "index.html (IQA)",
+  "tris": [
+   3420,
+   1440,
+   240
+  ],
+  "tex": [
+   "T_Nordic_Props_BaseColor"
+  ],
+  "hi": [
+   "iqa_lod0.js",
+   "iqa_lod1.js"
+  ],
+  "refs": [
+   "index.html:5592",
+   "index.html:6605",
+   "index.html:8823",
+   "index.html:11757"
+  ],
+  "size": [
+   2.83,
+   1.94,
+   2.13
+  ],
+  "src": "assets/src/nordic_props.py",
+  "where": "Зима",
+  "cat": "islands"
+ },
+ {
+  "id": "S_AppleTree",
+  "pack": "index.html (IQA)",
+  "tris": [
+   3522,
+   1714,
+   396
+  ],
+  "tex": [
+   "T_School_Props_BaseColor"
+  ],
+  "hi": [
+   "iqa_lod0.js",
+   "iqa_lod1.js"
+  ],
+  "refs": [
+   "index.html:5563",
+   "index.html:5613"
+  ],
+  "size": [
+   2.22,
+   2.82,
+   1.96
+  ],
+  "src": "assets/src/school_props.py",
+  "where": "Центр",
+  "cat": "trees"
+ },
+ {
+  "id": "S_AutumnTree",
+  "pack": "index.html (IQA)",
+  "tris": [
+   2858,
+   1712,
+   356
+  ],
+  "tex": [
+   "T_School_Props_BaseColor"
+  ],
+  "hi": [
+   "iqa_lod0.js",
+   "iqa_lod1.js"
+  ],
+  "refs": [
+   "index.html:5563",
+   "index.html:5613"
+  ],
+  "size": [
+   2.36,
+   3.04,
+   2.25
+  ],
+  "src": "assets/src/school_props.py",
+  "where": "Центр",
+  "cat": "trees"
+ },
+ {
+  "id": "S_BasketballHoop",
+  "pack": "index.html (IQA)",
+  "tris": [
+   3388,
+   1462,
+   316
+  ],
+  "tex": [
+   "T_School_Props_BaseColor"
+  ],
+  "hi": [
+   "iqa_lod0.js",
+   "iqa_lod1.js"
+  ],
+  "refs": [
+   "index.html:8337"
+  ],
+  "size": [
+   1.78,
+   3.35,
+   1.67
+  ],
+  "src": "assets/src/school_props.py",
+  "where": "Центр",
+  "cat": "school_out"
+ },
+ {
+  "id": "S_Bench",
+  "pack": "index.html (IQA)",
+  "tris": [
+   3532,
+   1410,
+   256
+  ],
+  "tex": [
+   "T_School_Props_BaseColor"
+  ],
+  "hi": [
+   "iqa_lod0.js",
+   "iqa_lod1.js"
+  ],
+  "refs": [
+   "index.html:8227",
+   "index.html:8228"
+  ],
+  "size": [
+   1.78,
+   1.32,
+   0.88
+  ],
+  "src": "assets/src/school_props.py",
+  "where": "Центр",
+  "cat": "school_out"
+ },
+ {
+  "id": "S_Building",
+  "pack": "index.html (IQA)",
+  "tris": [
+   10624,
+   4249,
+   622
+  ],
+  "tex": [
+   "T_School_Buildings_BaseColor"
+  ],
+  "hi": [
+   "iqa_lod0.js",
+   "iqa_lod1.js"
+  ],
+  "refs": [
+   "index.html:5613",
+   "index.html:5618",
+   "index.html:8250"
+  ],
+  "size": [
+   11.2,
+   8.35,
+   8.05
+  ],
+  "src": "assets/src/school_buildings.py",
+  "where": "Центр",
+  "cat": "school_out"
+ },
+ {
+  "id": "S_Bus",
+  "pack": "index.html (IQA)",
+  "tris": [
+   3536,
+   1414,
+   222
+  ],
+  "tex": [
+   "T_School_Props_BaseColor"
+  ],
+  "hi": [
+   "iqa_lod0.js",
+   "iqa_lod1.js"
+  ],
+  "refs": [
+   "index.html:5613",
+   "index.html:5618",
+   "index.html:8445"
+  ],
+  "size": [
+   4.14,
+   2.05,
+   1.74
+  ],
+  "src": "assets/src/school_props.py",
+  "where": "Центр",
+  "cat": "school_out"
+ },
+ {
+  "id": "S_CandyStall",
+  "pack": "index.html (IQA)",
+  "tris": [
+   6400,
+   2560,
+   394
+  ],
+  "tex": [
+   "T_School_Props_BaseColor"
+  ],
+  "hi": [
+   "iqa_lod0.js",
+   "iqa_lod1.js"
+  ],
+  "refs": [
+   "index.html:5613",
+   "index.html:9163"
+  ],
+  "size": [
+   4.06,
+   2.67,
+   1.63
+  ],
+  "src": "assets/src/school_props.py",
+  "where": "Центр",
+  "cat": "school_out"
+ },
+ {
+  "id": "S_Fountain",
+  "pack": "index.html (IQA)",
+  "tris": [
+   3002,
+   1742,
+   524
+  ],
+  "tex": [
+   "T_School_Props_BaseColor"
+  ],
+  "hi": [
+   "iqa_lod0.js",
+   "iqa_lod1.js"
+  ],
+  "refs": [
+   "index.html:5613",
+   "index.html:5618",
+   "index.html:8941"
+  ],
+  "size": [
+   4.1,
+   2.93,
+   4.1
+  ],
+  "src": "assets/src/school_props.py",
+  "where": "Центр",
+  "cat": "school_out"
+ },
+ {
+  "id": "S_Fountain_W",
+  "pack": "index.html (IQA)",
+  "tris": [
+   1248,
+   0,
+   0
+  ],
+  "tex": [
+   "T_School_Props_BaseColor"
+  ],
+  "refs": [
+   "index.html:6500",
+   "index.html:6539",
+   "index.html:6548",
+   "index.html:11764"
+  ],
+  "built": true,
+  "size": [
+   4.1,
+   2.93,
+   4.1
+  ],
+  "src": "assets/src/school_props.py",
+  "where": "Центр",
+  "cat": "school_out"
+ },
+ {
+  "id": "S_HotAirBalloon",
+  "pack": "index.html (IQA)",
+  "tris": [
+   8388,
+   3354,
+   522
+  ],
+  "tex": [
+   "T_School_Props_BaseColor"
+  ],
+  "hi": [
+   "iqa_lod0.js",
+   "iqa_lod1.js"
+  ],
+  "refs": [
+   "index.html:5618",
+   "index.html:8259",
+   "index.html:11774"
+  ],
+  "size": [
+   4.94,
+   6.95,
+   4.94
+  ],
+  "src": "assets/src/school_props.py",
+  "where": "Центр",
+  "cat": "school_out"
+ },
+ {
+  "id": "S_Lighthouse",
+  "pack": "index.html (IQA)",
+  "tris": [
+   3608,
+   2164,
+   807
+  ],
+  "tex": [
+   "T_School_Buildings_BaseColor"
+  ],
+  "hi": [
+   "iqa_lod0.js",
+   "iqa_lod1.js"
+  ],
+  "refs": [
+   "index.html:5613",
+   "index.html:5618",
+   "index.html:8600"
+  ],
+  "size": [
+   5.97,
+   9.34,
+   5.8
+  ],
+  "src": "assets/src/school_buildings.py",
+  "where": "Центр",
+  "cat": "school_out"
+ },
+ {
+  "id": "S_MerryGoRound",
+  "pack": "index.html (IQA)",
+  "tris": [
+   5868,
+   2346,
+   364
+  ],
+  "tex": [
+   "T_School_Props_BaseColor"
+  ],
+  "hi": [
+   "iqa_lod0.js",
+   "iqa_lod1.js"
+  ],
+  "refs": [
+   "index.html:5618",
+   "index.html:8432"
+  ],
+  "size": [
+   3.02,
+   1.29,
+   3.02
+  ],
+  "src": "assets/src/school_props.py",
+  "where": "Центр",
+  "cat": "school_out"
+ },
+ {
+  "id": "S_Podium",
+  "pack": "index.html (IQA)",
+  "tris": [
+   3800,
+   1520,
+   304
+  ],
+  "tex": [
+   "T_School_Props_BaseColor"
+  ],
+  "hi": [
+   "iqa_lod0.js",
+   "iqa_lod1.js"
+  ],
+  "refs": [
+   "index.html:5618",
+   "index.html:8344"
+  ],
+  "size": [
+   2.76,
+   1.79,
+   0.92
+  ],
+  "src": "assets/src/school_props.py",
+  "where": "Центр",
+  "cat": "school_out"
+ },
+ {
+  "id": "S_PopcornCart",
+  "pack": "index.html (IQA)",
+  "tris": [
+   4920,
+   1968,
+   302
+  ],
+  "tex": [
+   "T_School_Props_BaseColor"
+  ],
+  "hi": [
+   "iqa_lod0.js",
+   "iqa_lod1.js"
+  ],
+  "refs": [
+   "index.html:5613",
+   "index.html:9163"
+  ],
+  "size": [
+   2.49,
+   2.34,
+   1.35
+  ],
+  "src": "assets/src/school_props.py",
+  "where": "Центр",
+  "cat": "school_out"
+ },
+ {
+  "id": "S_RobotStatue",
+  "pack": "index.html (IQA)",
+  "tris": [
+   5146,
+   2125,
+   456
+  ],
+  "tex": [
+   "T_School_Props_BaseColor"
+  ],
+  "hi": [
+   "iqa_lod0.js",
+   "iqa_lod1.js"
+  ],
+  "refs": [
+   "index.html:5613",
+   "index.html:5618",
+   "index.html:9141"
+  ],
+  "size": [
+   1.8,
+   2.8,
+   1.52
+  ],
+  "src": "assets/src/school_props.py",
+  "where": "Центр",
+  "cat": "school_out"
+ },
+ {
+  "id": "S_Slide",
+  "pack": "index.html (IQA)",
+  "tris": [
+   3904,
+   1560,
+   396
+  ],
+  "tex": [
+   "T_School_Props_BaseColor"
+  ],
+  "hi": [
+   "iqa_lod0.js",
+   "iqa_lod1.js"
+  ],
+  "refs": [
+   "index.html:5613",
+   "index.html:5618",
+   "index.html:8418"
+  ],
+  "size": [
+   4.89,
+   3.9,
+   2.92
+  ],
+  "src": "assets/src/school_props.py",
+  "where": "Центр",
+  "cat": "school_out"
+ },
+ {
+  "id": "S_StreetLamp",
+  "pack": "index.html (IQA)",
+  "tris": [
+   5260,
+   2104,
+   370
+  ],
+  "tex": [
+   "T_School_Props_BaseColor"
+  ],
+  "hi": [
+   "iqa_lod0.js",
+   "iqa_lod1.js"
+  ],
+  "refs": [
+   "index.html:8256"
+  ],
+  "size": [
+   1.25,
+   2.58,
+   1.25
+  ],
+  "src": "assets/src/school_props.py",
+  "where": "Центр",
+  "cat": "school_out"
+ },
+ {
+  "id": "SakeBarrels",
+  "pack": "index.html (IQA)",
+  "tris": [
+   7472,
+   2988,
+   384
+  ],
+  "tex": [
+   "T_Japanese_Props_BaseColor"
+  ],
+  "hi": [
+   "iqa_lod0.js",
+   "iqa_lod1.js"
+  ],
+  "refs": [
+   "index.html:5592",
+   "index.html:6615",
+   "index.html:6619",
+   "index.html:8019",
+   "index.html:8823",
+   "index.html:11758"
+  ],
+  "size": [
+   1.95,
+   1.74,
+   1.95
+  ],
+  "src": "assets/src/japanese_props.py",
+  "where": "Сакура",
+  "cat": "islands"
+ },
+ {
+  "id": "SledGifts",
+  "pack": "index.html (IQA)",
+  "tris": [
+   4092,
+   1636,
+   324
+  ],
+  "tex": [
+   "T_Nordic_Props_BaseColor"
+  ],
+  "hi": [
+   "iqa_lod0.js",
+   "iqa_lod1.js"
+  ],
+  "refs": [
+   "index.html:5592",
+   "index.html:6607",
+   "index.html:6609",
+   "index.html:8019",
+   "index.html:8823",
+   "index.html:11754",
+   "index.html:11757"
+  ],
+  "size": [
+   0.98,
+   1.34,
+   2.06
+  ],
+  "src": "assets/src/nordic_props.py",
+  "where": "Зима",
+  "cat": "islands"
+ },
+ {
+  "id": "Snowman",
+  "pack": "index.html (IQA)",
+  "tris": [
+   2909,
+   1745,
+   400
+  ],
+  "tex": [
+   "T_Nordic_Props_BaseColor"
+  ],
+  "hi": [
+   "iqa_lod0.js",
+   "iqa_lod1.js"
+  ],
+  "refs": [
+   "index.html:5592",
+   "index.html:6608",
+   "index.html:8019",
+   "index.html:8821",
+   "index.html:11754",
+   "index.html:11757"
+  ],
+  "size": [
+   1.96,
+   2.5,
+   2.02
+  ],
+  "src": "assets/src/nordic_props.py",
+  "where": "Зима",
+  "cat": "islands"
+ },
+ {
+  "id": "Snowy_AlpineHouse",
+  "pack": "index.html (IQA)",
+  "tris": [
+   7585,
+   3891,
+   941
+  ],
+  "tex": [
+   "T_SnowyHouse_BaseColor"
+  ],
+  "hi": [
+   "iqa_lod0.js",
+   "iqa_lod1.js"
+  ],
+  "refs": [
+   "index.html:5613",
+   "index.html:5618",
+   "index.html:6581",
+   "index.html:11757"
+  ],
+  "size": [
+   6,
+   5.01,
+   5.04
+  ],
+  "src": "assets/src/nordic_house.py",
+  "where": "Зима",
+  "cat": "islands"
+ },
+ {
+  "id": "StoneLantern",
+  "pack": "index.html (IQA)",
+  "tris": [
+   2248,
+   1348,
+   314
+  ],
+  "tex": [
+   "T_Japanese_Props_BaseColor"
+  ],
+  "hi": [
+   "iqa_lod0.js",
+   "iqa_lod1.js"
+  ],
+  "refs": [
+   "index.html:5592",
+   "index.html:6595",
+   "index.html:6617",
+   "index.html:6618",
+   "index.html:8019",
+   "index.html:8823",
+   "index.html:8969",
+   "index.html:11758"
+  ],
+  "size": [
+   1.6,
+   2.46,
+   1.6
+  ],
+  "src": "assets/src/japanese_props.py",
+  "where": "Сакура",
+  "cat": "islands"
+ },
+ {
+  "id": "TaikoDrum",
+  "pack": "index.html (IQA)",
+  "tris": [
+   3812,
+   1524,
+   244
+  ],
+  "tex": [
+   "T_Japanese_Props_BaseColor"
+  ],
+  "hi": [
+   "iqa_lod0.js",
+   "iqa_lod1.js"
+  ],
+  "refs": [
+   "index.html:5592",
+   "index.html:5994",
+   "index.html:6615",
+   "index.html:6619",
+   "index.html:8019",
+   "index.html:8823",
+   "index.html:11758"
+  ],
+  "size": [
+   1.17,
+   1.74,
+   1.04
+  ],
+  "src": "assets/src/japanese_props.py",
+  "where": "Сакура",
+  "cat": "islands"
+ },
+ {
+  "id": "TeaHouse",
+  "pack": "index.html (IQA)",
+  "tris": [
+   22191,
+   4499,
+   1177
+  ],
+  "tex": [
+   "T_JapaneseHouse_BaseColor"
+  ],
+  "hi": [
+   "iqa_lod0.js",
+   "iqa_lod1.js"
+  ],
+  "refs": [
+   "index.html:5613",
+   "index.html:5618",
+   "index.html:6588",
+   "index.html:11758"
+  ],
+  "size": [
+   6.7,
+   4.59,
+   6.36
+  ],
+  "src": "assets/src/japanese_tea_house.py",
+  "where": "Сакура",
+  "cat": "islands"
+ },
+ {
+  "id": "Torii",
+  "pack": "index.html (IQA)",
+  "tris": [
+   2370,
+   1422,
+   448
+  ],
+  "tex": [
+   "T_Japanese_Props_BaseColor"
+  ],
+  "hi": [
+   "iqa_lod0.js",
+   "iqa_lod1.js"
+  ],
+  "refs": [
+   "index.html:5613",
+   "index.html:5618",
+   "index.html:6597"
+  ],
+  "size": [
+   4.4,
+   3.82,
+   1.08
+  ],
+  "src": "assets/src/japanese_props.py",
+  "where": "Сакура",
+  "cat": "islands"
+ },
+ {
+  "id": "Well",
+  "pack": "index.html (IQA)",
+  "tris": [
+   5538,
+   2215,
+   484
+  ],
+  "tex": [
+   "T_Nordic_Props_BaseColor"
+  ],
+  "hi": [
+   "iqa_lod0.js",
+   "iqa_lod1.js"
+  ],
+  "refs": [
+   "index.html:5592",
+   "index.html:6657",
+   "index.html:11754",
+   "index.html:11757"
+  ],
+  "size": [
+   3.04,
+   2.3,
+   2.81
+  ],
+  "src": "assets/src/nordic_props.py",
+  "where": "Зима",
+  "cat": "islands"
+ },
+ {
+  "id": "ArcticFox",
+  "pack": "iqa_animals.js",
+  "tris": [
+   1800,
+   1140,
+   776
+  ],
+  "tex": [],
+  "biome": "nordic",
+  "refs": [
+   "index.html:5914",
+   "index.html:5925"
+  ],
+  "size": [
+   0.51,
+   1.44,
+   1.32
+  ],
+  "cat": "animals",
+  "where": "Зима",
+  "src": "нет в репозитории (Game asset)"
+ },
+ {
+  "id": "Camel",
+  "pack": "iqa_animals.js",
+  "tris": [
+   2616,
+   1408,
+   860
+  ],
+  "tex": [],
+  "biome": "desert",
+  "refs": [
+   "index.html:5913",
+   "index.html:5914",
+   "index.html:5928",
+   "index.html:6424",
+   "index.html:6430",
+   "index.html:11772"
+  ],
+  "size": [
+   0.86,
+   4.56,
+   2.6
+  ],
+  "cat": "animals",
+  "where": "Пустыня",
+  "src": "нет в репозитории (Game asset)"
+ },
+ {
+  "id": "Cat",
+  "pack": "iqa_animals.js",
+  "tris": [
+   2088,
+   1240,
+   812
+  ],
+  "tex": [],
+  "biome": "school",
+  "refs": [
+   "index.html:5914",
+   "index.html:5924",
+   "index.html:6424",
+   "index.html:6430",
+   "index.html:6438"
+  ],
+  "size": [
+   0.48,
+   1.25,
+   1.06
+  ],
+  "cat": "animals",
+  "where": "Центр",
+  "src": "нет в репозитории (Game asset)"
+ },
+ {
+  "id": "Crane",
+  "pack": "iqa_animals.js",
+  "tris": [
+   1152,
+   752,
+   540
+  ],
+  "tex": [],
+  "biome": "japan",
+  "refs": [
+   "index.html:5900",
+   "index.html:5926",
+   "index.html:5943",
+   "index.html:5945"
+  ],
+  "size": [
+   0.4,
+   2.38,
+   1.22
+  ],
+  "cat": "animals",
+  "where": "Сакура",
+  "src": "нет в репозитории (Game asset)"
+ },
+ {
+  "id": "Dog",
+  "pack": "iqa_animals.js",
+  "tris": [
+   2600,
+   1384,
+   844
+  ],
+  "tex": [],
+  "biome": "school",
+  "refs": [
+   "index.html:5924"
+  ],
+  "size": [
+   0.67,
+   1.68,
+   1.31
+  ],
+  "cat": "animals",
+  "where": "Центр",
+  "src": "нет в репозитории (Game asset)"
+ },
+ {
+  "id": "Dove",
+  "pack": "iqa_animals.js",
+  "tris": [
+   1088,
+   716,
+   520
+  ],
+  "tex": [],
+  "biome": "ancient",
+  "refs": [
+   "index.html:5929"
+  ],
+  "size": [
+   0.22,
+   0.4,
+   0.46
+  ],
+  "cat": "animals",
+  "where": "Античный",
+  "src": "нет в репозитории (Game asset)"
+ },
+ {
+  "id": "Fennec",
+  "pack": "iqa_animals.js",
+  "tris": [
+   1800,
+   1140,
+   776
+  ],
+  "tex": [],
+  "biome": "desert",
+  "refs": [
+   "index.html:5914",
+   "index.html:5928"
+  ],
+  "size": [
+   0.49,
+   1.07,
+   0.97
+  ],
+  "cat": "animals",
+  "where": "Пустыня",
+  "src": "нет в репозитории (Game asset)"
+ },
+ {
+  "id": "Fox",
+  "pack": "iqa_animals.js",
+  "tris": [
+   2088,
+   1240,
+   812
+  ],
+  "tex": [],
+  "biome": "japan",
+  "refs": [
+   "index.html:5914",
+   "index.html:5926",
+   "index.html:6424",
+   "index.html:6430",
+   "index.html:6438",
+   "index.html:11772"
+  ],
+  "size": [
+   0.51,
+   1.44,
+   1.32
+  ],
+  "cat": "animals",
+  "where": "Сакура",
+  "src": "нет в репозитории (Game asset)"
+ },
+ {
+  "id": "Goat",
+  "pack": "iqa_animals.js",
+  "tris": [
+   2432,
+   1384,
+   884
+  ],
+  "tex": [],
+  "biome": "ancient",
+  "refs": [
+   "index.html:5929",
+   "index.html:6430",
+   "index.html:11772"
+  ],
+  "size": [
+   0.61,
+   2.07,
+   1.47
+  ],
+  "cat": "animals",
+  "where": "Античный",
+  "src": "нет в репозитории (Game asset)"
+ },
+ {
+  "id": "Koi1",
+  "pack": "iqa_animals.js",
+  "tris": [
+   768,
+   472,
+   312
+  ],
+  "tex": [],
+  "biome": "japan",
+  "refs": [
+   "index.html:5927"
+  ],
+  "size": [
+   0.33,
+   0.34,
+   0.58
+  ],
+  "cat": "animals",
+  "where": "Сакура",
+  "src": "нет в репозитории (Game asset)"
+ },
+ {
+  "id": "Koi2",
+  "pack": "iqa_animals.js",
+  "tris": [
+   768,
+   472,
+   312
+  ],
+  "tex": [],
+  "biome": "japan",
+  "refs": [
+   "index.html:5927"
+  ],
+  "size": [
+   0.33,
+   0.34,
+   0.58
+  ],
+  "cat": "animals",
+  "where": "Сакура",
+  "src": "нет в репозитории (Game asset)"
+ },
+ {
+  "id": "Koi3",
+  "pack": "iqa_animals.js",
+  "tris": [
+   768,
+   472,
+   312
+  ],
+  "tex": [],
+  "biome": "japan",
+  "refs": [
+   "index.html:5927"
+  ],
+  "size": [
+   0.33,
+   0.34,
+   0.58
+  ],
+  "cat": "animals",
+  "where": "Сакура",
+  "src": "нет в репозитории (Game asset)"
+ },
+ {
+  "id": "Lizard",
+  "pack": "iqa_animals.js",
+  "tris": [
+   1560,
+   980,
+   672
+  ],
+  "tex": [],
+  "biome": "desert",
+  "refs": [
+   "index.html:5915",
+   "index.html:5928",
+   "index.html:5943"
+  ],
+  "size": [
+   0.29,
+   0.46,
+   1.43
+  ],
+  "cat": "animals",
+  "where": "Пустыня",
+  "src": "нет в репозитории (Game asset)"
+ },
+ {
+  "id": "Owl",
+  "pack": "iqa_animals.js",
+  "tris": [
+   1752,
+   968,
+   616
+  ],
+  "tex": [],
+  "biome": "ancient",
+  "refs": [
+   "index.html:5905",
+   "index.html:5906",
+   "index.html:5930"
+  ],
+  "size": [
+   0.4,
+   1.03,
+   0.45
+  ],
+  "cat": "animals",
+  "where": "Античный",
+  "src": "нет в репозитории (Game asset)"
+ },
+ {
+  "id": "Penguin",
+  "pack": "iqa_animals.js",
+  "tris": [
+   2032,
+   960,
+   536
+  ],
+  "tex": [],
+  "biome": "nordic",
+  "refs": [
+   "index.html:5900",
+   "index.html:5943"
+  ],
+  "size": [
+   0.6,
+   1.6,
+   0.62
+  ],
+  "cat": "animals",
+  "where": "Зима",
+  "src": "нет в репозитории (Game asset)"
+ },
+ {
+  "id": "Pigeon",
+  "pack": "iqa_animals.js",
+  "tris": [
+   1216,
+   788,
+   560
+  ],
+  "tex": [],
+  "biome": "school",
+  "refs": [
+   "index.html:5924"
+  ],
+  "size": [
+   0.23,
+   0.41,
+   0.46
+  ],
+  "cat": "animals",
+  "where": "Центр",
+  "src": "нет в репозитории (Game asset)"
+ },
+ {
+  "id": "props/Checkpoint",
+  "pack": "iqa_animals.js",
+  "tris": [
+   220,
+   0,
+   0
+  ],
+  "tex": [],
+  "refs": [],
+  "size": [
+   2.35,
+   2.85,
+   1.8
+  ],
+  "cat": "obby",
+  "where": "паркур мап",
+  "src": "нет в репозитории (Game asset)"
+ },
+ {
+  "id": "props/ClimbCrate",
+  "pack": "iqa_animals.js",
+  "tris": [
+   240,
+   0,
+   0
+  ],
+  "tex": [],
+  "refs": [
+   "index.html:7526"
+  ],
+  "built": true,
+  "size": [
+   4,
+   3.33,
+   3.16
+  ],
+  "cat": "obby",
+  "where": "паркур мап",
+  "src": "нет в репозитории (Game asset)"
+ },
+ {
+  "id": "props/SlideGate",
+  "pack": "iqa_animals.js",
+  "tris": [
+   228,
+   0,
+   0
+  ],
+  "tex": [],
+  "refs": [
+   "index.html:7519"
+  ],
+  "built": true,
+  "size": [
+   5.02,
+   4.5,
+   1.12
+  ],
+  "cat": "obby",
+  "where": "паркур мап",
+  "src": "нет в репозитории (Game asset)"
+ },
+ {
+  "id": "props/Trampoline",
+  "pack": "iqa_animals.js",
+  "tris": [
+   336,
+   0,
+   0
+  ],
+  "tex": [],
+  "refs": [
+   "index.html:11782"
+  ],
+  "built": true,
+  "size": [
+   2.6,
+   0.58,
+   2.6
+  ],
+  "cat": "obby",
+  "where": "паркур мап",
+  "src": "нет в репозитории (Game asset)"
+ },
+ {
+  "id": "Reindeer",
+  "pack": "iqa_animals.js",
+  "tris": [
+   3120,
+   1744,
+   1064
+  ],
+  "tex": [],
+  "biome": "nordic",
+  "refs": [
+   "index.html:5914",
+   "index.html:5925",
+   "index.html:6424",
+   "index.html:6430",
+   "index.html:11772"
+  ],
+  "size": [
+   2.02,
+   3.6,
+   2.28
+  ],
+  "cat": "animals",
+  "where": "Зима",
+  "src": "нет в репозитории (Game asset)"
+ },
+ {
+  "id": "BIT",
+  "pack": "iqa_bit.js",
+  "tris": [
+   5798,
+   2470,
+   592
+  ],
+  "tex": [],
+  "refs": [
+   "index.html:6442",
+   "index.html:6443"
+  ],
+  "built": true,
+  "size": [
+   1.32,
+   1.29,
+   0.93
+  ],
+  "cat": "chars",
+  "where": "Біт и его шапки",
+  "src": "нет в репозитории (Game asset)"
+ },
+ {
+  "id": "hats/AstronautHelmet",
+  "pack": "iqa_bit.js",
+  "tris": [
+   3926,
+   1570,
+   260
+  ],
+  "tex": [],
+  "refs": [
+   "index.html:6458"
+  ],
+  "size": [
+   1.54,
+   1.38,
+   1.29
+  ],
+  "cat": "chars",
+  "where": "Біт и его шапки",
+  "src": "нет в репозитории (Game asset)"
+ },
+ {
+  "id": "hats/Beanie",
+  "pack": "iqa_bit.js",
+  "tris": [
+   2862,
+   1144,
+   264
+  ],
+  "tex": [],
+  "refs": [
+   "index.html:6457"
+  ],
+  "size": [
+   1.3,
+   1.15,
+   1.33
+  ],
+  "cat": "chars",
+  "where": "Біт и его шапки",
+  "src": "нет в репозитории (Game asset)"
+ },
+ {
+  "id": "hats/BowTie",
+  "pack": "iqa_bit.js",
+  "tris": [
+   1060,
+   572,
+   108
+  ],
+  "tex": [],
+  "refs": [
+   "index.html:6457",
+   "index.html:6461"
+  ],
+  "size": [
+   0.59,
+   0.45,
+   0.15
+  ],
+  "cat": "chars",
+  "where": "Біт и его шапки",
+  "src": "нет в репозитории (Game asset)"
+ },
+ {
+  "id": "hats/ChefHat",
+  "pack": "iqa_bit.js",
+  "tris": [
+   2880,
+   1264,
+   332
+  ],
+  "tex": [],
+  "refs": [
+   "index.html:6458"
+  ],
+  "size": [
+   1.29,
+   1.06,
+   1.3
+  ],
+  "cat": "chars",
+  "where": "Біт и его шапки",
+  "src": "нет в репозитории (Game asset)"
+ },
+ {
+  "id": "hats/CowboyHat",
+  "pack": "iqa_bit.js",
+  "tris": [
+   2536,
+   1014,
+   146
+  ],
+  "tex": [],
+  "refs": [
+   "index.html:6458"
+  ],
+  "size": [
+   1.92,
+   0.7,
+   1.56
+  ],
+  "cat": "chars",
+  "where": "Біт и его шапки",
+  "src": "нет в репозитории (Game asset)"
+ },
+ {
+  "id": "hats/Crown",
+  "pack": "iqa_bit.js",
+  "tris": [
+   6336,
+   2533,
+   238
+  ],
+  "tex": [],
+  "refs": [
+   "index.html:6457",
+   "index.html:6458"
+  ],
+  "size": [
+   1.26,
+   0.92,
+   1.31
+  ],
+  "cat": "chars",
+  "where": "Біт и его шапки",
+  "src": "нет в репозитории (Game asset)"
+ },
+ {
+  "id": "hats/CyberVisor",
+  "pack": "iqa_bit.js",
+  "tris": [
+   1252,
+   520,
+   136
+  ],
+  "tex": [],
+  "refs": [
+   "index.html:6458"
+  ],
+  "size": [
+   1.23,
+   0.37,
+   1.05
+  ],
+  "cat": "chars",
+  "where": "Біт и его шапки",
+  "src": "нет в репозитории (Game asset)"
+ },
+ {
+  "id": "hats/HardHat",
+  "pack": "iqa_bit.js",
+  "tris": [
+   2992,
+   1196,
+   174
+  ],
+  "tex": [],
+  "refs": [
+   "index.html:6457"
+  ],
+  "size": [
+   1.21,
+   0.76,
+   1.45
+  ],
+  "cat": "chars",
+  "where": "Біт и его шапки",
+  "src": "нет в репозитории (Game asset)"
+ },
+ {
+  "id": "hats/Headphones",
+  "pack": "iqa_bit.js",
+  "tris": [
+   3276,
+   1310,
+   216
+  ],
+  "tex": [],
+  "refs": [
+   "index.html:6457"
+  ],
+  "size": [
+   1.46,
+   1.24,
+   0.49
+  ],
+  "cat": "chars",
+  "where": "Біт и его шапки",
+  "src": "нет в репозитории (Game asset)"
+ },
+ {
+  "id": "hats/NerdGlasses",
+  "pack": "iqa_bit.js",
+  "tris": [
+   2604,
+   1040,
+   156
+  ],
+  "tex": [],
+  "refs": [
+   "index.html:6457"
+  ],
+  "size": [
+   1.33,
+   0.57,
+   1.06
+  ],
+  "cat": "chars",
+  "where": "Біт и его шапки",
+  "src": "нет в репозитории (Game asset)"
+ },
+ {
+  "id": "hats/PartyHat",
+  "pack": "iqa_bit.js",
+  "tris": [
+   1982,
+   792,
+   174
+  ],
+  "tex": [],
+  "refs": [
+   "index.html:6458"
+  ],
+  "size": [
+   1.08,
+   1.27,
+   1.07
+  ],
+  "cat": "chars",
+  "where": "Біт и его шапки",
+  "src": "нет в репозитории (Game asset)"
+ },
+ {
+  "id": "hats/PirateHat",
+  "pack": "iqa_bit.js",
+  "tris": [
+   3748,
+   1498,
+   204
+  ],
+  "tex": [],
+  "refs": [
+   "index.html:6458"
+  ],
+  "size": [
+   1.39,
+   0.96,
+   1.43
+  ],
+  "cat": "chars",
+  "where": "Біт и его шапки",
+  "src": "нет в репозитории (Game asset)"
+ },
+ {
+  "id": "hats/PropellerCap",
+  "pack": "iqa_bit.js",
+  "tris": [
+   1908,
+   763,
+   186
+  ],
+  "tex": [],
+  "refs": [
+   "index.html:6458"
+  ],
+  "size": [
+   1,
+   0.94,
+   1.29
+  ],
+  "cat": "chars",
+  "where": "Біт и его шапки",
+  "src": "нет в репозитории (Game asset)"
+ },
+ {
+  "id": "hats/RedCap",
+  "pack": "iqa_bit.js",
+  "tris": [
+   1766,
+   706,
+   148
+  ],
+  "tex": [],
+  "refs": [
+   "index.html:6457"
+  ],
+  "size": [
+   1.03,
+   0.7,
+   1.29
+  ],
+  "cat": "chars",
+  "where": "Біт и его шапки",
+  "src": "нет в репозитории (Game asset)"
+ },
+ {
+  "id": "hats/SantaHat",
+  "pack": "iqa_bit.js",
+  "tris": [
+   2284,
+   912,
+   188
+  ],
+  "tex": [],
+  "refs": [
+   "index.html:6457"
+  ],
+  "size": [
+   1.4,
+   1.03,
+   1.26
+  ],
+  "cat": "chars",
+  "where": "Біт и его шапки",
+  "src": "нет в репозитории (Game asset)"
+ },
+ {
+  "id": "hats/Sunglasses",
+  "pack": "iqa_bit.js",
+  "tris": [
+   2336,
+   934,
+   112
+  ],
+  "tex": [],
+  "refs": [
+   "index.html:6458"
+  ],
+  "size": [
+   1.33,
+   0.49,
+   1.01
+  ],
+  "cat": "chars",
+  "where": "Біт и его шапки",
+  "src": "нет в репозитории (Game asset)"
+ },
+ {
+  "id": "hats/Ushanka",
+  "pack": "iqa_bit.js",
+  "tris": [
+   3730,
+   1492,
+   182
+  ],
+  "tex": [],
+  "refs": [
+   "index.html:6458"
+  ],
+  "size": [
+   1.3,
+   1.38,
+   1.31
+  ],
+  "cat": "chars",
+  "where": "Біт и его шапки",
+  "src": "нет в репозитории (Game asset)"
+ },
+ {
+  "id": "hats/VikingHelmet",
+  "pack": "iqa_bit.js",
+  "tris": [
+   4090,
+   1900,
+   396
+  ],
+  "tex": [],
+  "refs": [
+   "index.html:6458"
+  ],
+  "size": [
+   2.04,
+   1.12,
+   1.18
+  ],
+  "cat": "chars",
+  "where": "Біт и его шапки",
+  "src": "нет в репозитории (Game asset)"
+ },
+ {
+  "id": "Gate_Ancient",
+  "pack": "iqa_bosses.js",
+  "tris": [
+   552,
+   552,
+   552
+  ],
+  "tex": [],
+  "refs": [
+   "index.html:9095"
+  ],
+  "built": true,
+  "size": [
+   8.1,
+   8.06,
+   1.4
+  ],
+  "cat": "islands",
+  "where": "Античный",
+  "src": "нет в репозитории (Game asset)"
+ },
+ {
+  "id": "Gate_Desert",
+  "pack": "iqa_bosses.js",
+  "tris": [
+   596,
+   596,
+   596
+  ],
+  "tex": [],
+  "refs": [
+   "index.html:9095"
+  ],
+  "built": true,
+  "size": [
+   6.9,
+   7.42,
+   1.9
+  ],
+  "cat": "islands",
+  "where": "Пустыня",
+  "src": "нет в репозитории (Game asset)"
+ },
+ {
+  "id": "Gate_Japanese",
+  "pack": "iqa_bosses.js",
+  "tris": [
+   716,
+   716,
+   716
+  ],
+  "tex": [],
+  "refs": [
+   "index.html:9095"
+  ],
+  "built": true,
+  "size": [
+   9.31,
+   7.6,
+   1.17
+  ],
+  "cat": "islands",
+  "where": "Сакура",
+  "src": "нет в репозитории (Game asset)"
+ },
+ {
+  "id": "Gate_Nordic",
+  "pack": "iqa_bosses.js",
+  "tris": [
+   732,
+   732,
+   732
+  ],
+  "tex": [],
+  "refs": [
+   "index.html:9095"
+  ],
+  "built": true,
+  "size": [
+   8.2,
+   7.56,
+   1.64
+  ],
+  "cat": "islands",
+  "where": "Зима",
+  "src": "нет в репозитории (Game asset)"
+ },
+ {
+  "id": "Glitch",
+  "pack": "iqa_bosses.js",
+  "tris": [
+   720,
+   720,
+   720
+  ],
+  "tex": [],
+  "refs": [
+   "index.html:5791"
+  ],
+  "size": [
+   10,
+   8.5,
+   5.2
+  ],
+  "cat": "chars",
+  "where": "бой с боссом",
+  "src": "нет в репозитории (Game asset)"
+ },
+ {
+  "id": "Glitch_Arm",
+  "pack": "iqa_bosses.js",
+  "tris": [
+   108,
+   108,
+   108
+  ],
+  "tex": [],
+  "refs": [
+   "index.html:7293"
+  ],
+  "built": true,
+  "size": [
+   1.5,
+   5.77,
+   1.5
+  ],
+  "cat": "chars",
+  "where": "бой с боссом",
+  "src": "нет в репозитории (Game asset)"
+ },
+ {
+  "id": "GlitchTower",
+  "pack": "iqa_bosses.js",
+  "tris": [
+   668,
+   668,
+   668
+  ],
+  "tex": [],
+  "refs": [
+   "index.html:9045"
+  ],
+  "size": [
+   6.6,
+   12.03,
+   6.6
+  ],
+  "cat": "islands",
+  "where": "Зима",
+  "src": "нет в репозитории (Game asset)"
+ },
+ {
+  "id": "Spamilla",
+  "pack": "iqa_bosses.js",
+  "tris": [
+   1096,
+   1096,
+   1096
+  ],
+  "tex": [],
+  "refs": [
+   "index.html:5791"
+  ],
+  "size": [
+   16.92,
+   8.05,
+   3.38
+  ],
+  "cat": "chars",
+  "where": "бой с боссом",
+  "src": "нет в репозитории (Game asset)"
+ },
+ {
+  "id": "Spamilla_Arm",
+  "pack": "iqa_bosses.js",
+  "tris": [
+   212,
+   212,
+   212
+  ],
+  "tex": [],
+  "refs": [
+   "index.html:7293"
+  ],
+  "built": true,
+  "size": [
+   1.96,
+   5.95,
+   1.5
+  ],
+  "cat": "chars",
+  "where": "бой с боссом",
+  "src": "нет в репозитории (Game asset)"
+ },
+ {
+  "id": "SpamMailbox",
+  "pack": "iqa_bosses.js",
+  "tris": [
+   732,
+   732,
+   732
+  ],
+  "tex": [],
+  "refs": [
+   "index.html:9050"
+  ],
+  "size": [
+   7.61,
+   6.66,
+   8.29
+  ],
+  "cat": "islands",
+  "where": "Сакура",
+  "src": "нет в репозитории (Game asset)"
+ },
+ {
+  "id": "Trojan",
+  "pack": "iqa_bosses.js",
+  "tris": [
+   872,
+   872,
+   872
+  ],
+  "tex": [],
+  "refs": [
+   "index.html:5791"
+  ],
+  "size": [
+   4.68,
+   9.75,
+   10.18
+  ],
+  "cat": "chars",
+  "where": "бой с боссом",
+  "src": "нет в репозитории (Game asset)"
+ },
+ {
+  "id": "Trojan_Arm",
+  "pack": "iqa_bosses.js",
+  "tris": [
+   260,
+   260,
+   260
+  ],
+  "tex": [],
+  "refs": [
+   "index.html:7293"
+  ],
+  "built": true,
+  "size": [
+   1.7,
+   6.78,
+   1.7
+  ],
+  "cat": "chars",
+  "where": "бой с боссом",
+  "src": "нет в репозитории (Game asset)"
+ },
+ {
+  "id": "TrojanHorse",
+  "pack": "iqa_bosses.js",
+  "tris": [
+   752,
+   752,
+   752
+  ],
+  "tex": [],
+  "refs": [
+   "index.html:9051"
+  ],
+  "size": [
+   8.94,
+   8.6,
+   4.74
+  ],
+  "cat": "islands",
+  "where": "Пустыня",
+  "src": "нет в репозитории (Game asset)"
+ },
+ {
+  "id": "VirusX",
+  "pack": "iqa_bosses.js",
+  "tris": [
+   1348,
+   1348,
+   1268
+  ],
+  "tex": [],
+  "refs": [
+   "index.html:5791"
+  ],
+  "size": [
+   11.57,
+   9.34,
+   9.83
+  ],
+  "cat": "chars",
+  "where": "бой с боссом",
+  "src": "нет в репозитории (Game asset)"
+ },
+ {
+  "id": "VirusX_Arm",
+  "pack": "iqa_bosses.js",
+  "tris": [
+   168,
+   168,
+   168
+  ],
+  "tex": [],
+  "refs": [
+   "index.html:7293"
+  ],
+  "built": true,
+  "size": [
+   1.5,
+   6.5,
+   1.3
+  ],
+  "cat": "chars",
+  "where": "бой с боссом",
+  "src": "нет в репозитории (Game asset)"
+ },
+ {
+  "id": "Assembler",
+  "pack": "iqa_club.js",
+  "tris": [
+   228,
+   228,
+   228
+  ],
+  "tex": [],
+  "refs": [
+   "index.html:5747"
+  ],
+  "size": [
+   1.9,
+   2.78,
+   1.7
+  ],
+  "cat": "school_in",
+  "where": "тайкун «Комп'ютерний клуб»",
+  "src": "нет в репозитории (Game asset)"
+ },
+ {
+  "id": "Carpet",
+  "pack": "iqa_club.js",
+  "tris": [
+   144,
+   144,
+   144
+  ],
+  "tex": [],
+  "refs": [
+   "index.html:5729"
+  ],
+  "size": [
+   12,
+   0.04,
+   8
+  ],
+  "cat": "school_in",
+  "where": "тайкун «Комп'ютерний клуб»",
+  "src": "нет в репозитории (Game asset)"
+ },
+ {
+  "id": "CashDesk",
+  "pack": "iqa_club.js",
+  "tris": [
+   132,
+   132,
+   132
+  ],
+  "tex": [],
+  "refs": [
+   "index.html:5745"
+  ],
+  "size": [
+   2.5,
+   1.67,
+   0.9
+  ],
+  "cat": "school_in",
+  "where": "тайкун «Комп'ютерний клуб»",
+  "src": "нет в репозитории (Game asset)"
+ },
+ {
+  "id": "Chair",
+  "pack": "iqa_club.js",
+  "tris": [
+   516,
+   516,
+   516
+  ],
+  "tex": [],
+  "refs": [
+   "index.html:5718"
+  ],
+  "size": [
+   0.71,
+   1.54,
+   0.75
+  ],
+  "cat": "school_in",
+  "where": "тайкун «Комп'ютерний клуб»",
+  "src": "нет в репозитории (Game asset)"
+ },
+ {
+  "id": "Conveyor",
+  "pack": "iqa_club.js",
+  "tris": [
+   168,
+   168,
+   168
+  ],
+  "tex": [],
+  "refs": [
+   "index.html:5746"
+  ],
+  "size": [
+   2,
+   0.95,
+   1.02
+  ],
+  "cat": "school_in",
+  "where": "тайкун «Комп'ютерний клуб»",
+  "src": "нет в репозитории (Game asset)"
+ },
+ {
+  "id": "Desk",
+  "pack": "iqa_club.js",
+  "tris": [
+   60,
+   60,
+   60
+  ],
+  "tex": [],
+  "refs": [
+   "index.html:5718"
+  ],
+  "size": [
+   1.7,
+   0.76,
+   0.86
+  ],
+  "cat": "school_in",
+  "where": "тайкун «Комп'ютерний клуб»",
+  "src": "нет в репозитории (Game asset)"
+ },
+ {
+  "id": "NeonSign",
+  "pack": "iqa_club.js",
+  "tris": [
+   204,
+   204,
+   204
+  ],
+  "tex": [],
+  "refs": [
+   "index.html:5725",
+   "index.html:5787"
+  ],
+  "size": [
+   6.4,
+   1.8,
+   0.16
+  ],
+  "cat": "school_in",
+  "where": "тайкун «Комп'ютерний клуб»",
+  "src": "нет в репозитории (Game asset)"
+ },
+ {
+  "id": "PC_Gamer",
+  "pack": "iqa_club.js",
+  "tris": [
+   300,
+   300,
+   300
+  ],
+  "tex": [],
+  "refs": [
+   "index.html:5683"
+  ],
+  "size": [
+   1.91,
+   0.67,
+   0.69
+  ],
+  "cat": "school_in",
+  "where": "тайкун «Комп'ютерний клуб»",
+  "src": "нет в репозитории (Game asset)"
+ },
+ {
+  "id": "PC_Normal",
+  "pack": "iqa_club.js",
+  "tris": [
+   144,
+   144,
+   144
+  ],
+  "tex": [],
+  "refs": [
+   "index.html:5683"
+  ],
+  "size": [
+   1.17,
+   0.63,
+   0.65
+  ],
+  "cat": "school_in",
+  "where": "тайкун «Комп'ютерний клуб»",
+  "src": "нет в репозитории (Game asset)"
+ },
+ {
+  "id": "PC_Old",
+  "pack": "iqa_club.js",
+  "tris": [
+   120,
+   120,
+   120
+  ],
+  "tex": [],
+  "refs": [
+   "index.html:5683"
+  ],
+  "size": [
+   0.98,
+   0.56,
+   0.73
+  ],
+  "cat": "school_in",
+  "where": "тайкун «Комп'ютерний клуб»",
+  "src": "нет в репозитории (Game asset)"
+ },
+ {
+  "id": "PCBox",
+  "pack": "iqa_club.js",
+  "tris": [
+   48,
+   48,
+   48
+  ],
+  "tex": [],
+  "refs": [
+   "index.html:5749"
+  ],
+  "size": [
+   0.52,
+   0.41,
+   0.54
+  ],
+  "cat": "school_in",
+  "where": "тайкун «Комп'ютерний клуб»",
+  "src": "нет в репозитории (Game asset)"
+ },
+ {
+  "id": "ServerRack",
+  "pack": "iqa_club.js",
+  "tris": [
+   696,
+   696,
+   696
+  ],
+  "tex": [],
+  "refs": [
+   "index.html:5731"
+  ],
+  "size": [
+   0.94,
+   2.25,
+   1.06
+  ],
+  "cat": "school_in",
+  "where": "тайкун «Комп'ютерний клуб»",
+  "src": "нет в репозитории (Game asset)"
+ },
+ {
+  "id": "Speaker",
+  "pack": "iqa_club.js",
+  "tris": [
+   264,
+   264,
+   264
+  ],
+  "tex": [],
+  "refs": [
+   "index.html:5730",
+   "index.html:5787"
+  ],
+  "size": [
+   0.62,
+   1.6,
+   0.55
+  ],
+  "cat": "school_in",
+  "where": "тайкун «Комп'ютерний клуб»",
+  "src": "нет в репозитории (Game asset)"
+ },
+ {
+  "id": "Vending",
+  "pack": "iqa_club.js",
+  "tris": [
+   516,
+   516,
+   516
+  ],
+  "tex": [],
+  "refs": [
+   "index.html:5728"
+  ],
+  "size": [
+   1.24,
+   2.1,
+   0.95
+  ],
+  "cat": "school_in",
+  "where": "тайкун «Комп'ютерний клуб»",
+  "src": "нет в репозитории (Game asset)"
+ },
+ {
+  "id": "Warehouse",
+  "pack": "iqa_club.js",
+  "tris": [
+   276,
+   276,
+   276
+  ],
+  "tex": [],
+  "refs": [
+   "index.html:5747"
+  ],
+  "size": [
+   2,
+   2.2,
+   1
+  ],
+  "cat": "school_in",
+  "where": "тайкун «Комп'ютерний клуб»",
+  "src": "нет в репозитории (Game asset)"
+ },
+ {
+  "id": "FR_Bush_1_A_Color1",
+  "pack": "iqa_forest.js",
+  "tris": [
+   72,
+   0,
+   0
+  ],
+  "tex": [
+   "kaykit_forest_school"
+  ],
+  "refs": [],
+  "size": [
+   0.27,
+   0.23,
+   0.23
+  ],
+  "cat": "trees",
+  "where": "картинг и мапы, 5 тем палитры",
+  "src": "tools/build_obby_pack.py (GLB KayKit Forest вне репозитория)"
+ },
+ {
+  "id": "FR_Bush_2_A_Color1",
+  "pack": "iqa_forest.js",
+  "tris": [
+   44,
+   0,
+   0
+  ],
+  "tex": [
+   "kaykit_forest_school"
+  ],
+  "refs": [
+   "mg_kart.js:107"
+  ],
+  "size": [
+   0.53,
+   0.53,
+   0.53
+  ],
+  "cat": "trees",
+  "where": "картинг и мапы, 5 тем палитры",
+  "src": "tools/build_obby_pack.py (GLB KayKit Forest вне репозитория)"
+ },
+ {
+  "id": "FR_Bush_3_A_Color1",
+  "pack": "iqa_forest.js",
+  "tris": [
+   208,
+   0,
+   0
+  ],
+  "tex": [
+   "kaykit_forest_school"
+  ],
+  "refs": [
+   "index.html:11758",
+   "mg_kart.js:107"
+  ],
+  "size": [
+   1.03,
+   0.49,
+   1.03
+  ],
+  "cat": "trees",
+  "where": "картинг и мапы, 5 тем палитры",
+  "src": "tools/build_obby_pack.py (GLB KayKit Forest вне репозитория)"
+ },
+ {
+  "id": "FR_Bush_4_A_Color1",
+  "pack": "iqa_forest.js",
+  "tris": [
+   44,
+   0,
+   0
+  ],
+  "tex": [
+   "kaykit_forest_school"
+  ],
+  "refs": [],
+  "size": [
+   0.58,
+   0.43,
+   0.58
+  ],
+  "cat": "trees",
+  "where": "картинг и мапы, 5 тем палитры",
+  "src": "tools/build_obby_pack.py (GLB KayKit Forest вне репозитория)"
+ },
+ {
+  "id": "FR_Grass_1_A_Color1",
+  "pack": "iqa_forest.js",
+  "tris": [
+   44,
+   0,
+   0
+  ],
+  "tex": [
+   "kaykit_forest_school"
+  ],
+  "refs": [],
+  "size": [
+   0.34,
+   0.56,
+   0.15
+  ],
+  "cat": "trees",
+  "where": "картинг и мапы, 5 тем палитры",
+  "src": "tools/build_obby_pack.py (GLB KayKit Forest вне репозитория)"
+ },
+ {
+  "id": "FR_Grass_2_A_Color1",
+  "pack": "iqa_forest.js",
+  "tris": [
+   44,
+   0,
+   0
+  ],
+  "tex": [
+   "kaykit_forest_school"
+  ],
+  "refs": [],
+  "size": [
+   0.15,
+   0.92,
+   0.25
+  ],
+  "cat": "trees",
+  "where": "картинг и мапы, 5 тем палитры",
+  "src": "tools/build_obby_pack.py (GLB KayKit Forest вне репозитория)"
+ },
+ {
+  "id": "FR_Rock_1_A_Color1",
+  "pack": "iqa_forest.js",
+  "tris": [
+   48,
+   0,
+   0
+  ],
+  "tex": [
+   "kaykit_forest_school"
+  ],
+  "refs": [],
+  "size": [
+   0.58,
+   0.54,
+   0.61
+  ],
+  "cat": "islands",
+  "where": "картинг и мапы, 5 тем палитры",
+  "src": "tools/build_obby_pack.py (GLB KayKit Forest вне репозитория)"
+ },
+ {
+  "id": "FR_Rock_1_C_Color1",
+  "pack": "iqa_forest.js",
+  "tris": [
+   48,
+   0,
+   0
+  ],
+  "tex": [
+   "kaykit_forest_school"
+  ],
+  "refs": [],
+  "size": [
+   0.52,
+   0.54,
+   0.6
+  ],
+  "cat": "islands",
+  "where": "картинг и мапы, 5 тем палитры",
+  "src": "tools/build_obby_pack.py (GLB KayKit Forest вне репозитория)"
+ },
+ {
+  "id": "FR_Rock_2_A_Color1",
+  "pack": "iqa_forest.js",
+  "tris": [
+   12,
+   0,
+   0
+  ],
+  "tex": [
+   "kaykit_forest_school"
+  ],
+  "refs": [],
+  "size": [
+   0.22,
+   0.22,
+   0.22
+  ],
+  "cat": "islands",
+  "where": "картинг и мапы, 5 тем палитры",
+  "src": "tools/build_obby_pack.py (GLB KayKit Forest вне репозитория)"
+ },
+ {
+  "id": "FR_Rock_2_D_Color1",
+  "pack": "iqa_forest.js",
+  "tris": [
+   108,
+   0,
+   0
+  ],
+  "tex": [
+   "kaykit_forest_school"
+  ],
+  "refs": [
+   "index.html:11759",
+   "mg_kart.js:107"
+  ],
+  "size": [
+   1.71,
+   1.74,
+   1.71
+  ],
+  "cat": "islands",
+  "where": "картинг и мапы, 5 тем палитры",
+  "src": "tools/build_obby_pack.py (GLB KayKit Forest вне репозитория)"
+ },
+ {
+  "id": "FR_Rock_3_A_Color1",
+  "pack": "iqa_forest.js",
+  "tris": [
+   84,
+   0,
+   0
+  ],
+  "tex": [
+   "kaykit_forest_school"
+  ],
+  "refs": [
+   "index.html:11760"
+  ],
+  "size": [
+   0.96,
+   0.86,
+   0.81
+  ],
+  "cat": "islands",
+  "where": "картинг и мапы, 5 тем палитры",
+  "src": "tools/build_obby_pack.py (GLB KayKit Forest вне репозитория)"
+ },
+ {
+  "id": "FR_Rock_3_F_Color1",
+  "pack": "iqa_forest.js",
+  "tris": [
+   84,
+   0,
+   0
+  ],
+  "tex": [
+   "kaykit_forest_school"
+  ],
+  "refs": [
+   "index.html:11757",
+   "mg_kart.js:107"
+  ],
+  "size": [
+   1.09,
+   1.18,
+   1.19
+  ],
+  "cat": "islands",
+  "where": "картинг и мапы, 5 тем палитры",
+  "src": "tools/build_obby_pack.py (GLB KayKit Forest вне репозитория)"
+ },
+ {
+  "id": "FR_Tree_1_A_Color1",
+  "pack": "iqa_forest.js",
+  "tris": [
+   530,
+   0,
+   0
+  ],
+  "tex": [
+   "kaykit_forest_school"
+  ],
+  "refs": [
+   "mg_kart.js:105"
+  ],
+  "size": [
+   3.18,
+   4.16,
+   3.25
+  ],
+  "cat": "trees",
+  "where": "картинг и мапы, 5 тем палитры",
+  "src": "tools/build_obby_pack.py (GLB KayKit Forest вне репозитория)"
+ },
+ {
+  "id": "FR_Tree_2_A_Color1",
+  "pack": "iqa_forest.js",
+  "tris": [
+   336,
+   0,
+   0
+  ],
+  "tex": [
+   "kaykit_forest_school"
+  ],
+  "refs": [
+   "mg_kart.js:105"
+  ],
+  "size": [
+   2.6,
+   4.67,
+   2
+  ],
+  "cat": "trees",
+  "where": "картинг и мапы, 5 тем палитры",
+  "src": "tools/build_obby_pack.py (GLB KayKit Forest вне репозитория)"
+ },
+ {
+  "id": "FR_Tree_3_A_Color1",
+  "pack": "iqa_forest.js",
+  "tris": [
+   978,
+   0,
+   0
+  ],
+  "tex": [
+   "kaykit_forest_school"
+  ],
+  "refs": [
+   "mg_kart.js:105"
+  ],
+  "size": [
+   3.09,
+   3.51,
+   3.09
+  ],
+  "cat": "trees",
+  "where": "картинг и мапы, 5 тем палитры",
+  "src": "tools/build_obby_pack.py (GLB KayKit Forest вне репозитория)"
+ },
+ {
+  "id": "FR_Tree_4_A_Color1",
+  "pack": "iqa_forest.js",
+  "tris": [
+   404,
+   0,
+   0
+  ],
+  "tex": [
+   "kaykit_forest_school"
+  ],
+  "refs": [
+   "mg_kart.js:105"
+  ],
+  "size": [
+   2.01,
+   5.27,
+   2
+  ],
+  "cat": "trees",
+  "where": "картинг и мапы, 5 тем палитры",
+  "src": "tools/build_obby_pack.py (GLB KayKit Forest вне репозитория)"
+ },
+ {
+  "id": "FR_Tree_Bare_1_A_Color1",
+  "pack": "iqa_forest.js",
+  "tris": [
+   324,
+   0,
+   0
+  ],
+  "tex": [
+   "kaykit_forest_school"
+  ],
+  "refs": [
+   "mg_kart.js:105"
+  ],
+  "size": [
+   1.13,
+   2.86,
+   1.03
+  ],
+  "cat": "trees",
+  "where": "картинг и мапы, 5 тем палитры",
+  "src": "tools/build_obby_pack.py (GLB KayKit Forest вне репозитория)"
+ },
+ {
+  "id": "FR_Tree_Bare_2_A_Color1",
+  "pack": "iqa_forest.js",
+  "tris": [
+   404,
+   0,
+   0
+  ],
+  "tex": [
+   "kaykit_forest_school"
+  ],
+  "refs": [
+   "index.html:11757",
+   "mg_kart.js:105"
+  ],
+  "size": [
+   1.2,
+   3.84,
+   0.6
+  ],
+  "cat": "trees",
+  "where": "картинг и мапы, 5 тем палитры",
+  "src": "tools/build_obby_pack.py (GLB KayKit Forest вне репозитория)"
+ },
+ {
+  "id": "Kart_AnswerArch",
+  "pack": "iqa_kart.js",
+  "tris": [
+   708,
+   324,
+   132
+  ],
+  "tex": [
+   "T_Kart_BC"
+  ],
+  "refs": [],
+  "size": [
+   3.33,
+   4.64,
+   0.67
+  ],
+  "cat": "kart",
+  "where": "мини-игра «Картинг»",
+  "src": "assets/incoming/Kart/kart_models.py"
+ },
+ {
+  "id": "Kart_AnswerGate",
+  "pack": "iqa_kart.js",
+  "tris": [
+   1224,
+   496,
+   144
+  ],
+  "tex": [
+   "T_Kart_BC"
+  ],
+  "refs": [
+   "mg_kart.js:139"
+  ],
+  "size": [
+   13.22,
+   5.5,
+   1.26
+  ],
+  "cat": "kart",
+  "where": "мини-игра «Картинг»",
+  "src": "assets/incoming/Kart/kart_models.py"
+ },
+ {
+  "id": "Kart_BoostPad",
+  "pack": "iqa_kart.js",
+  "tris": [
+   432,
+   168,
+   48
+  ],
+  "tex": [
+   "T_Kart_BC"
+  ],
+  "refs": [
+   "mg_kart.js:125"
+  ],
+  "size": [
+   2.23,
+   0.12,
+   3.37
+  ],
+  "cat": "kart",
+  "where": "мини-игра «Картинг»",
+  "src": "assets/incoming/Kart/kart_models.py"
+ },
+ {
+  "id": "Kart_BotHelmet",
+  "pack": "iqa_kart.js",
+  "tris": [
+   712,
+   384,
+   240
+  ],
+  "tex": [
+   "T_Kart_BC"
+  ],
+  "refs": [
+   "mg_kart.js:76"
+  ],
+  "size": [
+   0.76,
+   0.77,
+   0.88
+  ],
+  "cat": "kart",
+  "where": "мини-игра «Картинг»",
+  "src": "assets/incoming/Kart/kart_models.py"
+ },
+ {
+  "id": "Kart_Chassis",
+  "pack": "iqa_kart.js",
+  "tris": [
+   2468,
+   1244,
+   448
+  ],
+  "tex": [
+   "T_Kart_BC"
+  ],
+  "refs": [
+   "mg_kart.js:54"
+  ],
+  "size": [
+   1.72,
+   1.05,
+   2.88
+  ],
+  "cat": "kart",
+  "where": "мини-игра «Картинг»",
+  "src": "assets/incoming/Kart/kart_models.py"
+ },
+ {
+  "id": "Kart_Cone",
+  "pack": "iqa_kart.js",
+  "tris": [
+   280,
+   128,
+   32
+  ],
+  "tex": [
+   "T_Kart_BC"
+  ],
+  "refs": [
+   "mg_kart.js:125"
+  ],
+  "size": [
+   0.54,
+   0.78,
+   0.54
+  ],
+  "cat": "kart",
+  "where": "мини-игра «Картинг»",
+  "src": "assets/incoming/Kart/kart_models.py"
+ },
+ {
+  "id": "Kart_HazardPad",
+  "pack": "iqa_kart.js",
+  "tris": [
+   652,
+   270,
+   60
+  ],
+  "tex": [
+   "T_Kart_BC"
+  ],
+  "refs": [
+   "mg_kart.js:125"
+  ],
+  "size": [
+   2.48,
+   0.14,
+   2.36
+  ],
+  "cat": "kart",
+  "where": "мини-игра «Картинг»",
+  "src": "assets/incoming/Kart/kart_models.py"
+ },
+ {
+  "id": "Kart_StartGate",
+  "pack": "iqa_kart.js",
+  "tris": [
+   2040,
+   968,
+   360
+  ],
+  "tex": [
+   "T_Kart_BC"
+  ],
+  "refs": [
+   "mg_kart.js:116"
+  ],
+  "size": [
+   14.95,
+   6.66,
+   1.34
+  ],
+  "cat": "kart",
+  "where": "мини-игра «Картинг»",
+  "src": "assets/incoming/Kart/kart_models.py"
+ },
+ {
+  "id": "Kart_SteeringWheel",
+  "pack": "iqa_kart.js",
+  "tris": [
+   568,
+   248,
+   168
+  ],
+  "tex": [
+   "T_Kart_BC"
+  ],
+  "refs": [
+   "mg_kart.js:54"
+  ],
+  "size": [
+   0.53,
+   0.46,
+   0.34
+  ],
+  "cat": "kart",
+  "where": "мини-игра «Картинг»",
+  "src": "assets/incoming/Kart/kart_models.py"
+ },
+ {
+  "id": "Kart_TireBarrier",
+  "pack": "iqa_kart.js",
+  "tris": [
+   960,
+   384,
+   128
+  ],
+  "tex": [
+   "T_Kart_BC"
+  ],
+  "refs": [
+   "mg_kart.js:94"
+  ],
+  "size": [
+   1.16,
+   0.68,
+   1.16
+  ],
+  "cat": "kart",
+  "where": "мини-игра «Картинг»",
+  "src": "assets/incoming/Kart/kart_models.py"
+ },
+ {
+  "id": "Kart_Wheel",
+  "pack": "iqa_kart.js",
+  "tris": [
+   1312,
+   468,
+   76
+  ],
+  "tex": [
+   "T_Kart_BC"
+  ],
+  "refs": [
+   "mg_kart.js:54"
+  ],
+  "size": [
+   0.34,
+   0.68,
+   0.68
+  ],
+  "cat": "kart",
+  "where": "мини-игра «Картинг»",
+  "src": "assets/incoming/Kart/kart_models.py"
+ },
+ {
+  "id": "Arch",
+  "pack": "iqa_newyear.js",
+  "tris": [
+   2764,
+   2540,
+   1804
+  ],
+  "tex": [],
+  "refs": [
+   "index.html:5663",
+   "mg_train.js:79"
+  ],
+  "size": [
+   6.99,
+   8.02,
+   0.96
+  ],
+  "cat": "holiday",
+  "where": "Центр, новогодний двор",
+  "src": "нет в репозитории (Game asset)"
+ },
+ {
+  "id": "Garland",
+  "pack": "iqa_newyear.js",
+  "tris": [
+   788,
+   788,
+   544
+  ],
+  "tex": [],
+  "refs": [
+   "index.html:5660"
+  ],
+  "size": [
+   4.33,
+   3.32,
+   0.64
+  ],
+  "cat": "holiday",
+  "where": "Центр, новогодний двор",
+  "src": "нет в репозитории (Game asset)"
+ },
+ {
+  "id": "Gift1",
+  "pack": "iqa_newyear.js",
+  "tris": [
+   200,
+   200,
+   200
+  ],
+  "tex": [],
+  "refs": [
+   "index.html:5657"
+  ],
+  "size": [
+   0.82,
+   1,
+   0.82
+  ],
+  "cat": "holiday",
+  "where": "Центр, новогодний двор",
+  "src": "нет в репозитории (Game asset)"
+ },
+ {
+  "id": "Gift2",
+  "pack": "iqa_newyear.js",
+  "tris": [
+   200,
+   200,
+   200
+  ],
+  "tex": [],
+  "refs": [
+   "index.html:5657",
+   "index.html:5658"
+  ],
+  "size": [
+   1.36,
+   0.63,
+   0.82
+  ],
+  "cat": "holiday",
+  "where": "Центр, новогодний двор",
+  "src": "нет в репозитории (Game asset)"
+ },
+ {
+  "id": "Gift3",
+  "pack": "iqa_newyear.js",
+  "tris": [
+   284,
+   252,
+   236
+  ],
+  "tex": [],
+  "refs": [
+   "index.html:5657",
+   "index.html:5658"
+  ],
+  "size": [
+   0.86,
+   1.11,
+   0.86
+  ],
+  "cat": "holiday",
+  "where": "Центр, новогодний двор",
+  "src": "нет в репозитории (Game asset)"
+ },
+ {
+  "id": "IceBit",
+  "pack": "iqa_newyear.js",
+  "tris": [
+   216,
+   216,
+   216
+  ],
+  "tex": [],
+  "refs": [
+   "index.html:5650"
+  ],
+  "size": [
+   1.61,
+   3.16,
+   1.06
+  ],
+  "cat": "holiday",
+  "where": "Центр, новогодний двор",
+  "src": "нет в репозитории (Game asset)"
+ },
+ {
+  "id": "IceCrystals",
+  "pack": "iqa_newyear.js",
+  "tris": [
+   512,
+   388,
+   324
+  ],
+  "tex": [],
+  "refs": [
+   "index.html:5650"
+  ],
+  "size": [
+   2.4,
+   2.52,
+   1.97
+  ],
+  "cat": "holiday",
+  "where": "Центр, новогодний двор",
+  "src": "нет в репозитории (Game asset)"
+ },
+ {
+  "id": "IceStar",
+  "pack": "iqa_newyear.js",
+  "tris": [
+   372,
+   372,
+   372
+  ],
+  "tex": [],
+  "refs": [
+   "index.html:5650"
+  ],
+  "size": [
+   2.48,
+   3.02,
+   0.86
+  ],
+  "cat": "holiday",
+  "where": "Центр, новогодний двор",
+  "src": "нет в репозитории (Game asset)"
+ },
+ {
+  "id": "Mykolai",
+  "pack": "iqa_newyear.js",
+  "tris": [
+   1928,
+   1256,
+   912
+  ],
+  "tex": [],
+  "refs": [
+   "index.html:5662",
+   "mg_snow.js:10",
+   "mg_train.js:81"
+  ],
+  "size": [
+   2.35,
+   3.62,
+   2
+  ],
+  "cat": "holiday",
+  "where": "Центр, новогодний двор",
+  "src": "нет в репозитории (Game asset)"
+ },
+ {
+  "id": "SledHill",
+  "pack": "iqa_newyear.js",
+  "tris": [
+   1652,
+   1156,
+   900
+  ],
+  "tex": [],
+  "refs": [
+   "index.html:6056"
+  ],
+  "size": [
+   15.42,
+   5.6,
+   5.37
+  ],
+  "cat": "holiday",
+  "where": "Центр, новогодний двор",
+  "src": "нет в репозитории (Game asset)"
+ },
+ {
+  "id": "Tree",
+  "pack": "iqa_newyear.js",
+  "tris": [
+   2696,
+   2396,
+   1344
+  ],
+  "tex": [],
+  "refs": [
+   "index.html:5654",
+   "mg_snow.js:10",
+   "mg_train.js:80"
+  ],
+  "size": [
+   6.91,
+   10.12,
+   7.09
+  ],
+  "cat": "holiday",
+  "where": "Центр, новогодний двор",
+  "src": "нет в репозитории (Game asset)"
+ },
+ {
+  "id": "OB_arch_blue",
+  "pack": "iqa_obby.js",
+  "tris": [
+   936,
+   0,
+   0
+  ],
+  "tex": [
+   "kaykit_platformer"
+  ],
+  "refs": [],
+  "size": [
+   3.75,
+   3.7,
+   0.75
+  ],
+  "cat": "obby",
+  "where": "паркур / обби, 5 тем палитры",
+  "src": "tools/build_obby_pack.py (GLB KayKit/Kenney вне репозитория)"
+ },
+ {
+  "id": "OB_arch_green",
+  "pack": "iqa_obby.js",
+  "tris": [
+   936,
+   0,
+   0
+  ],
+  "tex": [
+   "kaykit_platformer"
+  ],
+  "refs": [],
+  "size": [
+   3.75,
+   3.7,
+   0.75
+  ],
+  "cat": "obby",
+  "where": "паркур / обби, 5 тем палитры",
+  "src": "tools/build_obby_pack.py (GLB KayKit/Kenney вне репозитория)"
+ },
+ {
+  "id": "OB_arch_red",
+  "pack": "iqa_obby.js",
+  "tris": [
+   936,
+   0,
+   0
+  ],
+  "tex": [
+   "kaykit_platformer"
+  ],
+  "refs": [],
+  "size": [
+   3.75,
+   3.7,
+   0.75
+  ],
+  "cat": "obby",
+  "where": "паркур / обби, 5 тем палитры",
+  "src": "tools/build_obby_pack.py (GLB KayKit/Kenney вне репозитория)"
+ },
+ {
+  "id": "OB_arch_yellow",
+  "pack": "iqa_obby.js",
+  "tris": [
+   936,
+   0,
+   0
+  ],
+  "tex": [
+   "kaykit_platformer"
+  ],
+  "refs": [],
+  "size": [
+   3.75,
+   3.7,
+   0.75
+  ],
+  "cat": "obby",
+  "where": "паркур / обби, 5 тем палитры",
+  "src": "tools/build_obby_pack.py (GLB KayKit/Kenney вне репозитория)"
+ },
+ {
+  "id": "OB_barrier_2x1x2_blue",
+  "pack": "iqa_obby.js",
+  "tris": [
+   212,
+   0,
+   0
+  ],
+  "tex": [
+   "kaykit_platformer"
+  ],
+  "refs": [],
+  "size": [
+   2,
+   2,
+   1
+  ],
+  "cat": "obby",
+  "where": "паркур / обби, 5 тем палитры",
+  "src": "tools/build_obby_pack.py (GLB KayKit/Kenney вне репозитория)"
+ },
+ {
+  "id": "OB_button_base_blue",
+  "pack": "iqa_obby.js",
+  "tris": [
+   192,
+   0,
+   0
+  ],
+  "tex": [
+   "kaykit_platformer"
+  ],
+  "refs": [],
+  "size": [
+   1.75,
+   0.32,
+   1.75
+  ],
+  "cat": "obby",
+  "where": "паркур / обби, 5 тем палитры",
+  "src": "tools/build_obby_pack.py (GLB KayKit/Kenney вне репозитория)"
+ },
+ {
+  "id": "OB_button_base_green",
+  "pack": "iqa_obby.js",
+  "tris": [
+   192,
+   0,
+   0
+  ],
+  "tex": [
+   "kaykit_platformer"
+  ],
+  "refs": [],
+  "size": [
+   1.75,
+   0.32,
+   1.75
+  ],
+  "cat": "obby",
+  "where": "паркур / обби, 5 тем палитры",
+  "src": "tools/build_obby_pack.py (GLB KayKit/Kenney вне репозитория)"
+ },
+ {
+  "id": "OB_button_base_red",
+  "pack": "iqa_obby.js",
+  "tris": [
+   192,
+   0,
+   0
+  ],
+  "tex": [
+   "kaykit_platformer"
+  ],
+  "refs": [],
+  "size": [
+   1.75,
+   0.32,
+   1.75
+  ],
+  "cat": "obby",
+  "where": "паркур / обби, 5 тем палитры",
+  "src": "tools/build_obby_pack.py (GLB KayKit/Kenney вне репозитория)"
+ },
+ {
+  "id": "OB_button_base_yellow",
+  "pack": "iqa_obby.js",
+  "tris": [
+   192,
+   0,
+   0
+  ],
+  "tex": [
+   "kaykit_platformer"
+  ],
+  "refs": [],
+  "size": [
+   1.75,
+   0.32,
+   1.75
+  ],
+  "cat": "obby",
+  "where": "паркур / обби, 5 тем палитры",
+  "src": "tools/build_obby_pack.py (GLB KayKit/Kenney вне репозитория)"
+ },
+ {
+  "id": "OB_cannon_base_red",
+  "pack": "iqa_obby.js",
+  "tris": [
+   2372,
+   1500,
+   600
+  ],
+  "tex": [
+   "kaykit_platformer",
+   "platformer_texture.png.001"
+  ],
+  "refs": [],
+  "size": [
+   3,
+   3.5,
+   2.61
+  ],
+  "cat": "obby",
+  "where": "паркур / обби, 5 тем палитры",
+  "src": "tools/build_obby_pack.py (GLB KayKit/Kenney вне репозитория)"
+ },
+ {
+  "id": "OB_cannon_bullet",
+  "pack": "iqa_obby.js",
+  "tris": [
+   640,
+   0,
+   0
+  ],
+  "tex": [
+   "kaykit_platformer"
+  ],
+  "refs": [],
+  "size": [
+   0.98,
+   0.98,
+   1.53
+  ],
+  "cat": "obby",
+  "where": "паркур / обби, 5 тем палитры",
+  "src": "tools/build_obby_pack.py (GLB KayKit/Kenney вне репозитория)"
+ },
+ {
+  "id": "OB_chest_large_yellow",
+  "pack": "iqa_obby.js",
+  "tris": [
+   1972,
+   0,
+   0
+  ],
+  "tex": [
+   "kaykit_platformer"
+  ],
+  "refs": [],
+  "size": [
+   1.85,
+   1.1,
+   1.49
+  ],
+  "cat": "obby",
+  "where": "паркур / обби, 5 тем палитры",
+  "src": "tools/build_obby_pack.py (GLB KayKit/Kenney вне репозитория)"
+ },
+ {
+  "id": "OB_chest_yellow",
+  "pack": "iqa_obby.js",
+  "tris": [
+   1108,
+   0,
+   0
+  ],
+  "tex": [
+   "kaykit_platformer"
+  ],
+  "refs": [],
+  "size": [
+   1.2,
+   1.1,
+   1.19
+  ],
+  "cat": "obby",
+  "where": "паркур / обби, 5 тем палитры",
+  "src": "tools/build_obby_pack.py (GLB KayKit/Kenney вне репозитория)"
+ },
+ {
+  "id": "OB_conveyor_2x4x1_blue",
+  "pack": "iqa_obby.js",
+  "tris": [
+   1076,
+   0,
+   0
+  ],
+  "tex": [
+   "kaykit_platformer",
+   "threads.png.001"
+  ],
+  "refs": [],
+  "size": [
+   2.2,
+   1,
+   4
+  ],
+  "cat": "obby",
+  "where": "паркур / обби, 5 тем палитры",
+  "src": "tools/build_obby_pack.py (GLB KayKit/Kenney вне репозитория)"
+ },
+ {
+  "id": "OB_conveyor_4x4x1_blue",
+  "pack": "iqa_obby.js",
+  "tris": [
+   1076,
+   0,
+   0
+  ],
+  "tex": [
+   "kaykit_platformer",
+   "threads.png.001"
+  ],
+  "refs": [],
+  "size": [
+   4.2,
+   1,
+   4
+  ],
+  "cat": "obby",
+  "where": "паркур / обби, 5 тем палитры",
+  "src": "tools/build_obby_pack.py (GLB KayKit/Kenney вне репозитория)"
+ },
+ {
+  "id": "OB_diamond_blue",
+  "pack": "iqa_obby.js",
+  "tris": [
+   96,
+   0,
+   0
+  ],
+  "tex": [
+   "kaykit_platformer"
+  ],
+  "refs": [],
+  "size": [
+   1.08,
+   0.85,
+   1.03
+  ],
+  "cat": "obby",
+  "where": "паркур / обби, 5 тем палитры",
+  "src": "tools/build_obby_pack.py (GLB KayKit/Kenney вне репозитория)"
+ },
+ {
+  "id": "OB_flag_A_blue",
+  "pack": "iqa_obby.js",
+  "tris": [
+   502,
+   0,
+   0
+  ],
+  "tex": [
+   "kaykit_platformer"
+  ],
+  "refs": [],
+  "size": [
+   0.6,
+   2.06,
+   1.62
+  ],
+  "cat": "obby",
+  "where": "паркур / обби, 5 тем палитры",
+  "src": "tools/build_obby_pack.py (GLB KayKit/Kenney вне репозитория)"
+ },
+ {
+  "id": "OB_flag_A_green",
+  "pack": "iqa_obby.js",
+  "tris": [
+   502,
+   0,
+   0
+  ],
+  "tex": [
+   "kaykit_platformer"
+  ],
+  "refs": [],
+  "size": [
+   0.6,
+   2.06,
+   1.62
+  ],
+  "cat": "obby",
+  "where": "паркур / обби, 5 тем палитры",
+  "src": "tools/build_obby_pack.py (GLB KayKit/Kenney вне репозитория)"
+ },
+ {
+  "id": "OB_flag_A_red",
+  "pack": "iqa_obby.js",
+  "tris": [
+   502,
+   0,
+   0
+  ],
+  "tex": [
+   "kaykit_platformer"
+  ],
+  "refs": [],
+  "size": [
+   0.6,
+   2.06,
+   1.62
+  ],
+  "cat": "obby",
+  "where": "паркур / обби, 5 тем палитры",
+  "src": "tools/build_obby_pack.py (GLB KayKit/Kenney вне репозитория)"
+ },
+ {
+  "id": "OB_flag_A_yellow",
+  "pack": "iqa_obby.js",
+  "tris": [
+   502,
+   0,
+   0
+  ],
+  "tex": [
+   "kaykit_platformer"
+  ],
+  "refs": [],
+  "size": [
+   0.6,
+   2.06,
+   1.62
+  ],
+  "cat": "obby",
+  "where": "паркур / обби, 5 тем палитры",
+  "src": "tools/build_obby_pack.py (GLB KayKit/Kenney вне репозитория)"
+ },
+ {
+  "id": "OB_floor_spikes_2x2x1",
+  "pack": "iqa_obby.js",
+  "tris": [
+   80,
+   0,
+   0
+  ],
+  "tex": [
+   "kaykit_platformer"
+  ],
+  "refs": [],
+  "size": [
+   2,
+   1,
+   2
+  ],
+  "cat": "obby",
+  "where": "паркур / обби, 5 тем палитры",
+  "src": "tools/build_obby_pack.py (GLB KayKit/Kenney вне репозитория)"
+ },
+ {
+  "id": "OB_floor_spikes_4x4x1",
+  "pack": "iqa_obby.js",
+  "tris": [
+   240,
+   0,
+   0
+  ],
+  "tex": [
+   "kaykit_platformer"
+  ],
+  "refs": [],
+  "size": [
+   4,
+   1,
+   4
+  ],
+  "cat": "obby",
+  "where": "паркур / обби, 5 тем палитры",
+  "src": "tools/build_obby_pack.py (GLB KayKit/Kenney вне репозитория)"
+ },
+ {
+  "id": "OB_floor_spikes_trap_2x2x1_red",
+  "pack": "iqa_obby.js",
+  "tris": [
+   406,
+   0,
+   0
+  ],
+  "tex": [
+   "kaykit_platformer"
+  ],
+  "refs": [],
+  "size": [
+   2,
+   1.5,
+   2
+  ],
+  "cat": "obby",
+  "where": "паркур / обби, 5 тем палитры",
+  "src": "tools/build_obby_pack.py (GLB KayKit/Kenney вне репозитория)"
+ },
+ {
+  "id": "OB_floor_wood_2x2",
+  "pack": "iqa_obby.js",
+  "tris": [
+   344,
+   0,
+   0
+  ],
+  "tex": [
+   "kaykit_platformer"
+  ],
+  "refs": [],
+  "size": [
+   2,
+   0.5,
+   2
+  ],
+  "cat": "obby",
+  "where": "паркур / обби, 5 тем палитры",
+  "src": "tools/build_obby_pack.py (GLB KayKit/Kenney вне репозитория)"
+ },
+ {
+  "id": "OB_floor_wood_4x4",
+  "pack": "iqa_obby.js",
+  "tris": [
+   344,
+   0,
+   0
+  ],
+  "tex": [
+   "kaykit_platformer"
+  ],
+  "refs": [],
+  "size": [
+   4,
+   0.5,
+   4
+  ],
+  "cat": "obby",
+  "where": "паркур / обби, 5 тем палитры",
+  "src": "tools/build_obby_pack.py (GLB KayKit/Kenney вне репозитория)"
+ },
+ {
+  "id": "OB_hammer_red",
+  "pack": "iqa_obby.js",
+  "tris": [
+   620,
+   0,
+   0
+  ],
+  "tex": [
+   "kaykit_platformer"
+  ],
+  "refs": [],
+  "size": [
+   4,
+   7.5,
+   3
+  ],
+  "cat": "obby",
+  "where": "паркур / обби, 5 тем палитры",
+  "src": "tools/build_obby_pack.py (GLB KayKit/Kenney вне репозитория)"
+ },
+ {
+  "id": "OB_hammerblock",
+  "pack": "iqa_obby.js",
+  "tris": [
+   720,
+   0,
+   0
+  ],
+  "tex": [
+   "kaykit_platformer"
+  ],
+  "refs": [],
+  "size": [
+   4,
+   3,
+   4
+  ],
+  "cat": "obby",
+  "where": "паркур / обби, 5 тем палитры",
+  "src": "tools/build_obby_pack.py (GLB KayKit/Kenney вне репозитория)"
+ },
+ {
+  "id": "OB_heart_red",
+  "pack": "iqa_obby.js",
+  "tris": [
+   242,
+   0,
+   0
+  ],
+  "tex": [
+   "kaykit_platformer"
+  ],
+  "refs": [],
+  "size": [
+   1.08,
+   0.85,
+   0.53
+  ],
+  "cat": "obby",
+  "where": "паркур / обби, 5 тем палитры",
+  "src": "tools/build_obby_pack.py (GLB KayKit/Kenney вне репозитория)"
+ },
+ {
+  "id": "OB_hoop_blue",
+  "pack": "iqa_obby.js",
+  "tris": [
+   768,
+   0,
+   0
+  ],
+  "tex": [
+   "kaykit_platformer"
+  ],
+  "refs": [],
+  "size": [
+   3.4,
+   4.7,
+   0.75
+  ],
+  "cat": "obby",
+  "where": "паркур / обби, 5 тем палитры",
+  "src": "tools/build_obby_pack.py (GLB KayKit/Kenney вне репозитория)"
+ },
+ {
+  "id": "OB_hoop_green",
+  "pack": "iqa_obby.js",
+  "tris": [
+   768,
+   0,
+   0
+  ],
+  "tex": [
+   "kaykit_platformer"
+  ],
+  "refs": [],
+  "size": [
+   3.4,
+   4.7,
+   0.75
+  ],
+  "cat": "obby",
+  "where": "паркур / обби, 5 тем палитры",
+  "src": "tools/build_obby_pack.py (GLB KayKit/Kenney вне репозитория)"
+ },
+ {
+  "id": "OB_hoop_red",
+  "pack": "iqa_obby.js",
+  "tris": [
+   768,
+   0,
+   0
+  ],
+  "tex": [
+   "kaykit_platformer"
+  ],
+  "refs": [],
+  "size": [
+   3.4,
+   4.7,
+   0.75
+  ],
+  "cat": "obby",
+  "where": "паркур / обби, 5 тем палитры",
+  "src": "tools/build_obby_pack.py (GLB KayKit/Kenney вне репозитория)"
+ },
+ {
+  "id": "OB_hoop_yellow",
+  "pack": "iqa_obby.js",
+  "tris": [
+   768,
+   0,
+   0
+  ],
+  "tex": [
+   "kaykit_platformer"
+  ],
+  "refs": [],
+  "size": [
+   3.4,
+   4.7,
+   0.75
+  ],
+  "cat": "obby",
+  "where": "паркур / обби, 5 тем палитры",
+  "src": "tools/build_obby_pack.py (GLB KayKit/Kenney вне репозитория)"
+ },
+ {
+  "id": "OB_pillar_1x1x4",
+  "pack": "iqa_obby.js",
+  "tris": [
+   248,
+   0,
+   0
+  ],
+  "tex": [
+   "kaykit_platformer"
+  ],
+  "refs": [],
+  "size": [
+   0.8,
+   4,
+   0.8
+  ],
+  "cat": "obby",
+  "where": "паркур / обби, 5 тем палитры",
+  "src": "tools/build_obby_pack.py (GLB KayKit/Kenney вне репозитория)"
+ },
+ {
+  "id": "OB_pillar_2x2x4",
+  "pack": "iqa_obby.js",
+  "tris": [
+   296,
+   0,
+   0
+  ],
+  "tex": [
+   "kaykit_platformer"
+  ],
+  "refs": [],
+  "size": [
+   1.6,
+   4,
+   1.6
+  ],
+  "cat": "obby",
+  "where": "паркур / обби, 5 тем палитры",
+  "src": "tools/build_obby_pack.py (GLB KayKit/Kenney вне репозитория)"
+ },
+ {
+  "id": "OB_platform_2x2x1_blue",
+  "pack": "iqa_obby.js",
+  "tris": [
+   84,
+   0,
+   0
+  ],
+  "tex": [
+   "kaykit_platformer"
+  ],
+  "refs": [],
+  "size": [
+   2,
+   1,
+   2
+  ],
+  "cat": "obby",
+  "where": "паркур / обби, 5 тем палитры",
+  "src": "tools/build_obby_pack.py (GLB KayKit/Kenney вне репозитория)"
+ },
+ {
+  "id": "OB_platform_2x2x1_green",
+  "pack": "iqa_obby.js",
+  "tris": [
+   84,
+   0,
+   0
+  ],
+  "tex": [
+   "kaykit_platformer"
+  ],
+  "refs": [],
+  "size": [
+   2,
+   1,
+   2
+  ],
+  "cat": "obby",
+  "where": "паркур / обби, 5 тем палитры",
+  "src": "tools/build_obby_pack.py (GLB KayKit/Kenney вне репозитория)"
+ },
+ {
+  "id": "OB_platform_2x2x1_red",
+  "pack": "iqa_obby.js",
+  "tris": [
+   84,
+   0,
+   0
+  ],
+  "tex": [
+   "kaykit_platformer"
+  ],
+  "refs": [],
+  "size": [
+   2,
+   1,
+   2
+  ],
+  "cat": "obby",
+  "where": "паркур / обби, 5 тем палитры",
+  "src": "tools/build_obby_pack.py (GLB KayKit/Kenney вне репозитория)"
+ },
+ {
+  "id": "OB_platform_2x2x1_yellow",
+  "pack": "iqa_obby.js",
+  "tris": [
+   84,
+   0,
+   0
+  ],
+  "tex": [
+   "kaykit_platformer"
+  ],
+  "refs": [],
+  "size": [
+   2,
+   1,
+   2
+  ],
+  "cat": "obby",
+  "where": "паркур / обби, 5 тем палитры",
+  "src": "tools/build_obby_pack.py (GLB KayKit/Kenney вне репозитория)"
+ },
+ {
+  "id": "OB_platform_4x2x1_blue",
+  "pack": "iqa_obby.js",
+  "tris": [
+   84,
+   0,
+   0
+  ],
+  "tex": [
+   "kaykit_platformer"
+  ],
+  "refs": [],
+  "size": [
+   4,
+   1,
+   2
+  ],
+  "cat": "obby",
+  "where": "паркур / обби, 5 тем палитры",
+  "src": "tools/build_obby_pack.py (GLB KayKit/Kenney вне репозитория)"
+ },
+ {
+  "id": "OB_platform_4x2x1_green",
+  "pack": "iqa_obby.js",
+  "tris": [
+   84,
+   0,
+   0
+  ],
+  "tex": [
+   "kaykit_platformer"
+  ],
+  "refs": [],
+  "size": [
+   4,
+   1,
+   2
+  ],
+  "cat": "obby",
+  "where": "паркур / обби, 5 тем палитры",
+  "src": "tools/build_obby_pack.py (GLB KayKit/Kenney вне репозитория)"
+ },
+ {
+  "id": "OB_platform_4x2x1_red",
+  "pack": "iqa_obby.js",
+  "tris": [
+   84,
+   0,
+   0
+  ],
+  "tex": [
+   "kaykit_platformer"
+  ],
+  "refs": [],
+  "size": [
+   4,
+   1,
+   2
+  ],
+  "cat": "obby",
+  "where": "паркур / обби, 5 тем палитры",
+  "src": "tools/build_obby_pack.py (GLB KayKit/Kenney вне репозитория)"
+ },
+ {
+  "id": "OB_platform_4x2x1_yellow",
+  "pack": "iqa_obby.js",
+  "tris": [
+   84,
+   0,
+   0
+  ],
+  "tex": [
+   "kaykit_platformer"
+  ],
+  "refs": [],
+  "size": [
+   4,
+   1,
+   2
+  ],
+  "cat": "obby",
+  "where": "паркур / обби, 5 тем палитры",
+  "src": "tools/build_obby_pack.py (GLB KayKit/Kenney вне репозитория)"
+ },
+ {
+  "id": "OB_platform_4x4x1_blue",
+  "pack": "iqa_obby.js",
+  "tris": [
+   84,
+   0,
+   0
+  ],
+  "tex": [
+   "kaykit_platformer"
+  ],
+  "refs": [],
+  "size": [
+   4,
+   1,
+   4
+  ],
+  "cat": "obby",
+  "where": "паркур / обби, 5 тем палитры",
+  "src": "tools/build_obby_pack.py (GLB KayKit/Kenney вне репозитория)"
+ },
+ {
+  "id": "OB_platform_4x4x1_green",
+  "pack": "iqa_obby.js",
+  "tris": [
+   84,
+   0,
+   0
+  ],
+  "tex": [
+   "kaykit_platformer"
+  ],
+  "refs": [],
+  "size": [
+   4,
+   1,
+   4
+  ],
+  "cat": "obby",
+  "where": "паркур / обби, 5 тем палитры",
+  "src": "tools/build_obby_pack.py (GLB KayKit/Kenney вне репозитория)"
+ },
+ {
+  "id": "OB_platform_4x4x1_red",
+  "pack": "iqa_obby.js",
+  "tris": [
+   84,
+   0,
+   0
+  ],
+  "tex": [
+   "kaykit_platformer"
+  ],
+  "refs": [],
+  "size": [
+   4,
+   1,
+   4
+  ],
+  "cat": "obby",
+  "where": "паркур / обби, 5 тем палитры",
+  "src": "tools/build_obby_pack.py (GLB KayKit/Kenney вне репозитория)"
+ },
+ {
+  "id": "OB_platform_4x4x1_yellow",
+  "pack": "iqa_obby.js",
+  "tris": [
+   84,
+   0,
+   0
+  ],
+  "tex": [
+   "kaykit_platformer"
+  ],
+  "refs": [],
+  "size": [
+   4,
+   1,
+   4
+  ],
+  "cat": "obby",
+  "where": "паркур / обби, 5 тем палитры",
+  "src": "tools/build_obby_pack.py (GLB KayKit/Kenney вне репозитория)"
+ },
+ {
+  "id": "OB_platform_6x6x1_blue",
+  "pack": "iqa_obby.js",
+  "tris": [
+   84,
+   0,
+   0
+  ],
+  "tex": [
+   "kaykit_platformer"
+  ],
+  "refs": [],
+  "size": [
+   6,
+   1,
+   6
+  ],
+  "cat": "obby",
+  "where": "паркур / обби, 5 тем палитры",
+  "src": "tools/build_obby_pack.py (GLB KayKit/Kenney вне репозитория)"
+ },
+ {
+  "id": "OB_platform_6x6x1_green",
+  "pack": "iqa_obby.js",
+  "tris": [
+   84,
+   0,
+   0
+  ],
+  "tex": [
+   "kaykit_platformer"
+  ],
+  "refs": [],
+  "size": [
+   6,
+   1,
+   6
+  ],
+  "cat": "obby",
+  "where": "паркур / обби, 5 тем палитры",
+  "src": "tools/build_obby_pack.py (GLB KayKit/Kenney вне репозитория)"
+ },
+ {
+  "id": "OB_platform_6x6x1_red",
+  "pack": "iqa_obby.js",
+  "tris": [
+   84,
+   0,
+   0
+  ],
+  "tex": [
+   "kaykit_platformer"
+  ],
+  "refs": [],
+  "size": [
+   6,
+   1,
+   6
+  ],
+  "cat": "obby",
+  "where": "паркур / обби, 5 тем палитры",
+  "src": "tools/build_obby_pack.py (GLB KayKit/Kenney вне репозитория)"
+ },
+ {
+  "id": "OB_platform_6x6x1_yellow",
+  "pack": "iqa_obby.js",
+  "tris": [
+   84,
+   0,
+   0
+  ],
+  "tex": [
+   "kaykit_platformer"
+  ],
+  "refs": [],
+  "size": [
+   6,
+   1,
+   6
+  ],
+  "cat": "obby",
+  "where": "паркур / обби, 5 тем палитры",
+  "src": "tools/build_obby_pack.py (GLB KayKit/Kenney вне репозитория)"
+ },
+ {
+  "id": "OB_platform_slope_4x2x2_blue",
+  "pack": "iqa_obby.js",
+  "tris": [
+   84,
+   0,
+   0
+  ],
+  "tex": [
+   "kaykit_platformer"
+  ],
+  "refs": [],
+  "size": [
+   4,
+   2,
+   2
+  ],
+  "cat": "obby",
+  "where": "паркур / обби, 5 тем палитры",
+  "src": "tools/build_obby_pack.py (GLB KayKit/Kenney вне репозитория)"
+ },
+ {
+  "id": "OB_platform_slope_4x2x2_green",
+  "pack": "iqa_obby.js",
+  "tris": [
+   84,
+   0,
+   0
+  ],
+  "tex": [
+   "kaykit_platformer"
+  ],
+  "refs": [],
+  "size": [
+   4,
+   2,
+   2
+  ],
+  "cat": "obby",
+  "where": "паркур / обби, 5 тем палитры",
+  "src": "tools/build_obby_pack.py (GLB KayKit/Kenney вне репозитория)"
+ },
+ {
+  "id": "OB_platform_slope_4x2x2_red",
+  "pack": "iqa_obby.js",
+  "tris": [
+   84,
+   0,
+   0
+  ],
+  "tex": [
+   "kaykit_platformer"
+  ],
+  "refs": [],
+  "size": [
+   4,
+   2,
+   2
+  ],
+  "cat": "obby",
+  "where": "паркур / обби, 5 тем палитры",
+  "src": "tools/build_obby_pack.py (GLB KayKit/Kenney вне репозитория)"
+ },
+ {
+  "id": "OB_platform_slope_4x2x2_yellow",
+  "pack": "iqa_obby.js",
+  "tris": [
+   84,
+   0,
+   0
+  ],
+  "tex": [
+   "kaykit_platformer"
+  ],
+  "refs": [],
+  "size": [
+   4,
+   2,
+   2
+  ],
+  "cat": "obby",
+  "where": "паркур / обби, 5 тем палитры",
+  "src": "tools/build_obby_pack.py (GLB KayKit/Kenney вне репозитория)"
+ },
+ {
+  "id": "OB_railing_straight_single_blue",
+  "pack": "iqa_obby.js",
+  "tris": [
+   72,
+   0,
+   0
+  ],
+  "tex": [
+   "kaykit_platformer"
+  ],
+  "refs": [],
+  "size": [
+   2,
+   1.2,
+   0.4
+  ],
+  "cat": "obby",
+  "where": "паркур / обби, 5 тем палитры",
+  "src": "tools/build_obby_pack.py (GLB KayKit/Kenney вне репозитория)"
+ },
+ {
+  "id": "OB_safetynet_4x2x1_green",
+  "pack": "iqa_obby.js",
+  "tris": [
+   648,
+   0,
+   0
+  ],
+  "tex": [
+   "kaykit_platformer"
+  ],
+  "refs": [],
+  "size": [
+   4,
+   1,
+   2
+  ],
+  "cat": "obby",
+  "where": "паркур / обби, 5 тем палитры",
+  "src": "tools/build_obby_pack.py (GLB KayKit/Kenney вне репозитория)"
+ },
+ {
+  "id": "OB_saw_trap_red",
+  "pack": "iqa_obby.js",
+  "tris": [
+   1412,
+   0,
+   0
+  ],
+  "tex": [
+   "kaykit_platformer"
+  ],
+  "refs": [],
+  "size": [
+   6.8,
+   2,
+   6.8
+  ],
+  "cat": "obby",
+  "where": "паркур / обби, 5 тем палитры",
+  "src": "tools/build_obby_pack.py (GLB KayKit/Kenney вне репозитория)"
+ },
+ {
+  "id": "OB_sawblade",
+  "pack": "iqa_obby.js",
+  "tris": [
+   1416,
+   0,
+   0
+  ],
+  "tex": [
+   "kaykit_platformer"
+  ],
+  "refs": [],
+  "size": [
+   6.8,
+   0.9,
+   6.8
+  ],
+  "cat": "obby",
+  "where": "паркур / обби, 5 тем палитры",
+  "src": "tools/build_obby_pack.py (GLB KayKit/Kenney вне репозитория)"
+ },
+ {
+  "id": "OB_signage_arrows_left",
+  "pack": "iqa_obby.js",
+  "tris": [
+   1156,
+   0,
+   0
+  ],
+  "tex": [
+   "kaykit_platformer"
+  ],
+  "refs": [],
+  "size": [
+   5.4,
+   1.5,
+   0.68
+  ],
+  "cat": "obby",
+  "where": "паркур / обби, 5 тем палитры",
+  "src": "tools/build_obby_pack.py (GLB KayKit/Kenney вне репозитория)"
+ },
+ {
+  "id": "OB_signage_arrows_right",
+  "pack": "iqa_obby.js",
+  "tris": [
+   1156,
+   0,
+   0
+  ],
+  "tex": [
+   "kaykit_platformer"
+  ],
+  "refs": [],
+  "size": [
+   5.4,
+   1.5,
+   0.68
+  ],
+  "cat": "obby",
+  "where": "паркур / обби, 5 тем палитры",
+  "src": "tools/build_obby_pack.py (GLB KayKit/Kenney вне репозитория)"
+ },
+ {
+  "id": "OB_signage_finish",
+  "pack": "iqa_obby.js",
+  "tris": [
+   652,
+   0,
+   0
+  ],
+  "tex": [
+   "kaykit_platformer"
+  ],
+  "refs": [],
+  "size": [
+   5.4,
+   4.5,
+   0.5
+  ],
+  "cat": "obby",
+  "where": "паркур / обби, 5 тем палитры",
+  "src": "tools/build_obby_pack.py (GLB KayKit/Kenney вне репозитория)"
+ },
+ {
+  "id": "OB_signage_finish_wide",
+  "pack": "iqa_obby.js",
+  "tris": [
+   812,
+   0,
+   0
+  ],
+  "tex": [
+   "kaykit_platformer"
+  ],
+  "refs": [],
+  "size": [
+   9.4,
+   4.5,
+   0.5
+  ],
+  "cat": "obby",
+  "where": "паркур / обби, 5 тем палитры",
+  "src": "tools/build_obby_pack.py (GLB KayKit/Kenney вне репозитория)"
+ },
+ {
+  "id": "OB_spikeball",
+  "pack": "iqa_obby.js",
+  "tris": [
+   320,
+   0,
+   0
+  ],
+  "tex": [
+   "kaykit_platformer"
+  ],
+  "refs": [],
+  "size": [
+   2.59,
+   2.75,
+   2.72
+  ],
+  "cat": "obby",
+  "where": "паркур / обби, 5 тем палитры",
+  "src": "tools/build_obby_pack.py (GLB KayKit/Kenney вне репозитория)"
+ },
+ {
+  "id": "OB_spikeblock_omni_red",
+  "pack": "iqa_obby.js",
+  "tris": [
+   516,
+   0,
+   0
+  ],
+  "tex": [
+   "kaykit_platformer"
+  ],
+  "refs": [],
+  "size": [
+   4,
+   4,
+   4
+  ],
+  "cat": "obby",
+  "where": "паркур / обби, 5 тем палитры",
+  "src": "tools/build_obby_pack.py (GLB KayKit/Kenney вне репозитория)"
+ },
+ {
+  "id": "OB_spikeroller_horizontal",
+  "pack": "iqa_obby.js",
+  "tris": [
+   680,
+   0,
+   0
+  ],
+  "tex": [
+   "kaykit_platformer"
+  ],
+  "refs": [],
+  "size": [
+   4,
+   4,
+   4
+  ],
+  "cat": "obby",
+  "where": "паркур / обби, 5 тем палитры",
+  "src": "tools/build_obby_pack.py (GLB KayKit/Kenney вне репозитория)"
+ },
+ {
+  "id": "OB_spring",
+  "pack": "iqa_obby.js",
+  "tris": [
+   1000,
+   0,
+   0
+  ],
+  "tex": [
+   "kaykit_platformer"
+  ],
+  "refs": [],
+  "size": [
+   1,
+   2.2,
+   1
+  ],
+  "cat": "obby",
+  "where": "паркур / обби, 5 тем палитры",
+  "src": "tools/build_obby_pack.py (GLB KayKit/Kenney вне репозитория)"
+ },
+ {
+  "id": "OB_spring_pad_blue",
+  "pack": "iqa_obby.js",
+  "tris": [
+   712,
+   0,
+   0
+  ],
+  "tex": [
+   "kaykit_platformer"
+  ],
+  "refs": [],
+  "size": [
+   1.5,
+   1,
+   1.5
+  ],
+  "cat": "obby",
+  "where": "паркур / обби, 5 тем палитры",
+  "src": "tools/build_obby_pack.py (GLB KayKit/Kenney вне репозитория)"
+ },
+ {
+  "id": "OB_spring_pad_green",
+  "pack": "iqa_obby.js",
+  "tris": [
+   712,
+   0,
+   0
+  ],
+  "tex": [
+   "kaykit_platformer"
+  ],
+  "refs": [],
+  "size": [
+   1.5,
+   1,
+   1.5
+  ],
+  "cat": "obby",
+  "where": "паркур / обби, 5 тем палитры",
+  "src": "tools/build_obby_pack.py (GLB KayKit/Kenney вне репозитория)"
+ },
+ {
+  "id": "OB_spring_pad_red",
+  "pack": "iqa_obby.js",
+  "tris": [
+   712,
+   0,
+   0
+  ],
+  "tex": [
+   "kaykit_platformer"
+  ],
+  "refs": [],
+  "size": [
+   1.5,
+   1,
+   1.5
+  ],
+  "cat": "obby",
+  "where": "паркур / обби, 5 тем палитры",
+  "src": "tools/build_obby_pack.py (GLB KayKit/Kenney вне репозитория)"
+ },
+ {
+  "id": "OB_spring_pad_yellow",
+  "pack": "iqa_obby.js",
+  "tris": [
+   712,
+   0,
+   0
+  ],
+  "tex": [
+   "kaykit_platformer"
+  ],
+  "refs": [],
+  "size": [
+   1.5,
+   1,
+   1.5
+  ],
+  "cat": "obby",
+  "where": "паркур / обби, 5 тем палитры",
+  "src": "tools/build_obby_pack.py (GLB KayKit/Kenney вне репозитория)"
+ },
+ {
+  "id": "OB_star_yellow",
+  "pack": "iqa_obby.js",
+  "tris": [
+   60,
+   0,
+   0
+  ],
+  "tex": [
+   "kaykit_platformer"
+  ],
+  "refs": [],
+  "size": [
+   1.17,
+   1.11,
+   0.45
+  ],
+  "cat": "obby",
+  "where": "паркур / обби, 5 тем палитры",
+  "src": "tools/build_obby_pack.py (GLB KayKit/Kenney вне репозитория)"
+ },
+ {
+  "id": "OB_swiper_double_red",
+  "pack": "iqa_obby.js",
+  "tris": [
+   1582,
+   0,
+   0
+  ],
+  "tex": [
+   "kaykit_platformer"
+  ],
+  "refs": [],
+  "size": [
+   5.5,
+   1.5,
+   1
+  ],
+  "cat": "obby",
+  "where": "паркур / обби, 5 тем палитры",
+  "src": "tools/build_obby_pack.py (GLB KayKit/Kenney вне репозитория)"
+ },
+ {
+  "id": "OB_swiper_long_red",
+  "pack": "iqa_obby.js",
+  "tris": [
+   1302,
+   0,
+   0
+  ],
+  "tex": [
+   "kaykit_platformer"
+  ],
+  "refs": [],
+  "size": [
+   1,
+   1.5,
+   4.88
+  ],
+  "cat": "obby",
+  "where": "паркур / обби, 5 тем палитры",
+  "src": "tools/build_obby_pack.py (GLB KayKit/Kenney вне репозитория)"
+ },
+ {
+  "id": "OBK_barrel",
+  "pack": "iqa_obby.js",
+  "tris": [
+   148,
+   0,
+   0
+  ],
+  "tex": [
+   "kenney_obby_school"
+  ],
+  "refs": [
+   "index.html:8019"
+  ],
+  "size": [
+   0.78,
+   0.71,
+   0.78
+  ],
+  "cat": "obby",
+  "where": "паркур / обби, 5 тем палитры",
+  "src": "tools/build_obby_pack.py (GLB KayKit/Kenney вне репозитория)"
+ },
+ {
+  "id": "OBK_coin_gold",
+  "pack": "iqa_obby.js",
+  "tris": [
+   124,
+   0,
+   0
+  ],
+  "tex": [
+   "kenney_obby_school"
+  ],
+  "refs": [],
+  "size": [
+   0.6,
+   0.6,
+   0.26
+  ],
+  "cat": "obby",
+  "where": "паркур / обби, 5 тем палитры",
+  "src": "tools/build_obby_pack.py (GLB KayKit/Kenney вне репозитория)"
+ },
+ {
+  "id": "OBK_crate",
+  "pack": "iqa_obby.js",
+  "tris": [
+   156,
+   0,
+   0
+  ],
+  "tex": [
+   "kenney_obby_school"
+  ],
+  "refs": [
+   "index.html:8019"
+  ],
+  "size": [
+   0.75,
+   0.75,
+   0.75
+  ],
+  "cat": "obby",
+  "where": "паркур / обби, 5 тем палитры",
+  "src": "tools/build_obby_pack.py (GLB KayKit/Kenney вне репозитория)"
+ },
+ {
+  "id": "OBK_door_large_open",
+  "pack": "iqa_obby.js",
+  "tris": [
+   176,
+   0,
+   0
+  ],
+  "tex": [
+   "kenney_obby_school"
+  ],
+  "refs": [],
+  "size": [
+   1.5,
+   1.5,
+   0.45
+  ],
+  "cat": "obby",
+  "where": "паркур / обби, 5 тем палитры",
+  "src": "tools/build_obby_pack.py (GLB KayKit/Kenney вне репозитория)"
+ },
+ {
+  "id": "OBK_door_rotate",
+  "pack": "iqa_obby.js",
+  "tris": [
+   401,
+   0,
+   0
+  ],
+  "tex": [
+   "kenney_obby_school"
+  ],
+  "refs": [],
+  "size": [
+   0.9,
+   1.5,
+   0.42
+  ],
+  "cat": "obby",
+  "where": "паркур / обби, 5 тем палитры",
+  "src": "tools/build_obby_pack.py (GLB KayKit/Kenney вне репозитория)"
+ },
+ {
+  "id": "OBK_fence_straight",
+  "pack": "iqa_obby.js",
+  "tris": [
+   48,
+   0,
+   0
+  ],
+  "tex": [
+   "kenney_obby_school"
+  ],
+  "refs": [],
+  "size": [
+   1.5,
+   0.6,
+   0.21
+  ],
+  "cat": "obby",
+  "where": "паркур / обби, 5 тем палитры",
+  "src": "tools/build_obby_pack.py (GLB KayKit/Kenney вне репозитория)"
+ },
+ {
+  "id": "OBK_jewel",
+  "pack": "iqa_obby.js",
+  "tris": [
+   12,
+   0,
+   0
+  ],
+  "tex": [
+   "kenney_obby_school"
+  ],
+  "refs": [],
+  "size": [
+   0.5,
+   0.56,
+   0.43
+  ],
+  "cat": "obby",
+  "where": "паркур / обби, 5 тем палитры",
+  "src": "tools/build_obby_pack.py (GLB KayKit/Kenney вне репозитория)"
+ },
+ {
+  "id": "OBK_key",
+  "pack": "iqa_obby.js",
+  "tris": [
+   148,
+   0,
+   0
+  ],
+  "tex": [
+   "kenney_obby_school"
+  ],
+  "refs": [],
+  "size": [
+   0.57,
+   0.33,
+   0.1
+  ],
+  "cat": "obby",
+  "where": "паркур / обби, 5 тем палитры",
+  "src": "tools/build_obby_pack.py (GLB KayKit/Kenney вне репозитория)"
+ },
+ {
+  "id": "OBK_ladder",
+  "pack": "iqa_obby.js",
+  "tris": [
+   56,
+   0,
+   0
+  ],
+  "tex": [
+   "kenney_obby_school"
+  ],
+  "refs": [],
+  "size": [
+   0.75,
+   1.5,
+   0.15
+  ],
+  "cat": "obby",
+  "where": "паркур / обби, 5 тем палитры",
+  "src": "tools/build_obby_pack.py (GLB KayKit/Kenney вне репозитория)"
+ },
+ {
+  "id": "OBK_lock",
+  "pack": "iqa_obby.js",
+  "tris": [
+   100,
+   0,
+   0
+  ],
+  "tex": [
+   "kenney_obby_school"
+  ],
+  "refs": [],
+  "size": [
+   0.51,
+   0.6,
+   0.28
+  ],
+  "cat": "obby",
+  "where": "паркур / обби, 5 тем палитры",
+  "src": "tools/build_obby_pack.py (GLB KayKit/Kenney вне репозитория)"
+ },
+ {
+  "id": "OBK_rocks",
+  "pack": "iqa_obby.js",
+  "tris": [
+   100,
+   0,
+   0
+  ],
+  "tex": [
+   "kenney_obby_school"
+  ],
+  "refs": [],
+  "size": [
+   0.98,
+   0.6,
+   0.99
+  ],
+  "cat": "obby",
+  "where": "паркур / обби, 5 тем палитры",
+  "src": "tools/build_obby_pack.py (GLB KayKit/Kenney вне репозитория)"
+ },
+ {
+  "id": "OBK_sign",
+  "pack": "iqa_obby.js",
+  "tris": [
+   76,
+   0,
+   0
+  ],
+  "tex": [
+   "kenney_obby_school"
+  ],
+  "refs": [],
+  "size": [
+   0.73,
+   0.9,
+   0.2
+  ],
+  "cat": "obby",
+  "where": "паркур / обби, 5 тем палитры",
+  "src": "tools/build_obby_pack.py (GLB KayKit/Kenney вне репозитория)"
+ },
+ {
+  "id": "OBK_tree",
+  "pack": "iqa_obby.js",
+  "tris": [
+   408,
+   0,
+   0
+  ],
+  "tex": [
+   "kenney_obby_school"
+  ],
+  "refs": [],
+  "size": [
+   1.63,
+   2.9,
+   1.66
+  ],
+  "cat": "obby",
+  "where": "паркур / обби, 5 тем палитры",
+  "src": "tools/build_obby_pack.py (GLB KayKit/Kenney вне репозитория)"
+ },
+ {
+  "id": "hats/BearHat",
+  "pack": "iqa_outfits.js",
+  "tris": [
+   556,
+   309,
+   164
+  ],
+  "tex": [],
+  "refs": [
+   "index.html:6475"
+  ],
+  "size": [
+   1.44,
+   0.75,
+   1.1
+  ],
+  "cat": "chars",
+  "where": "костюмы Біта (магазин)",
+  "src": "tools/build_outfits_pack.py (KayKit Adventurers вне репозитория)"
+ },
+ {
+  "id": "hats/EngineerGoggles",
+  "pack": "iqa_outfits.js",
+  "tris": [
+   189,
+   105,
+   55
+  ],
+  "tex": [],
+  "refs": [
+   "index.html:6475"
+  ],
+  "size": [
+   1.46,
+   0.34,
+   1.05
+  ],
+  "cat": "chars",
+  "where": "костюмы Біта (магазин)",
+  "src": "tools/build_outfits_pack.py (KayKit Adventurers вне репозитория)"
+ },
+ {
+  "id": "hats/KnightHelmet",
+  "pack": "iqa_outfits.js",
+  "tris": [
+   373,
+   207,
+   110
+  ],
+  "tex": [],
+  "refs": [
+   "index.html:6475"
+  ],
+  "size": [
+   1.44,
+   0.78,
+   1.12
+  ],
+  "cat": "chars",
+  "where": "костюмы Біта (магазин)",
+  "src": "tools/build_outfits_pack.py (KayKit Adventurers вне репозитория)"
+ },
+ {
+  "id": "hats/MageHat",
+  "pack": "iqa_outfits.js",
+  "tris": [
+   212,
+   118,
+   63
+  ],
+  "tex": [],
+  "refs": [
+   "index.html:6475"
+  ],
+  "size": [
+   2,
+   1.08,
+   1.59
+  ],
+  "cat": "chars",
+  "where": "костюмы Біта (магазин)",
+  "src": "tools/build_outfits_pack.py (KayKit Adventurers вне репозитория)"
+ },
+ {
+  "id": "hats/RogueMask",
+  "pack": "iqa_outfits.js",
+  "tris": [
+   164,
+   91,
+   48
+  ],
+  "tex": [],
+  "refs": [
+   "index.html:6475"
+  ],
+  "size": [
+   1.46,
+   0.36,
+   1.08
+  ],
+  "cat": "chars",
+  "where": "костюмы Біта (магазин)",
+  "src": "tools/build_outfits_pack.py (KayKit Adventurers вне репозитория)"
+ },
+ {
+  "id": "outfits/barbarian",
+  "pack": "iqa_outfits.js",
+  "tris": [
+   2734,
+   1520,
+   810
+  ],
+  "tex": [],
+  "refs": [
+   "index.html:6465",
+   "index.html:6466"
+  ],
+  "built": true,
+  "size": [
+   0.75,
+   1.35,
+   0.63
+  ],
+  "cat": "chars",
+  "where": "костюмы Біта (магазин)",
+  "src": "tools/build_outfits_pack.py (KayKit Adventurers вне репозитория)"
+ },
+ {
+  "id": "outfits/druid",
+  "pack": "iqa_outfits.js",
+  "tris": [
+   3240,
+   1800,
+   958
+  ],
+  "tex": [],
+  "refs": [
+   "index.html:6465",
+   "index.html:6466"
+  ],
+  "built": true,
+  "size": [
+   0.75,
+   1.29,
+   0.85
+  ],
+  "cat": "chars",
+  "where": "костюмы Біта (магазин)",
+  "src": "tools/build_outfits_pack.py (KayKit Adventurers вне репозитория)"
+ },
+ {
+  "id": "outfits/engineer",
+  "pack": "iqa_outfits.js",
+  "tris": [
+   3138,
+   1742,
+   924
+  ],
+  "tex": [],
+  "refs": [
+   "index.html:6465",
+   "index.html:6466"
+  ],
+  "built": true,
+  "size": [
+   0.77,
+   1.23,
+   0.88
+  ],
+  "cat": "chars",
+  "where": "костюмы Біта (магазин)",
+  "src": "tools/build_outfits_pack.py (KayKit Adventurers вне репозитория)"
+ },
+ {
+  "id": "outfits/knight",
+  "pack": "iqa_outfits.js",
+  "tris": [
+   2086,
+   1159,
+   616
+  ],
+  "tex": [],
+  "refs": [
+   "index.html:6465",
+   "index.html:6466"
+  ],
+  "built": true,
+  "size": [
+   0.82,
+   1.29,
+   0.67
+  ],
+  "cat": "chars",
+  "where": "костюмы Біта (магазин)",
+  "src": "tools/build_outfits_pack.py (KayKit Adventurers вне репозитория)"
+ },
+ {
+  "id": "outfits/mage",
+  "pack": "iqa_outfits.js",
+  "tris": [
+   2213,
+   1232,
+   652
+  ],
+  "tex": [],
+  "refs": [
+   "index.html:6465",
+   "index.html:6466"
+  ],
+  "built": true,
+  "size": [
+   0.82,
+   1.28,
+   0.67
+  ],
+  "cat": "chars",
+  "where": "костюмы Біта (магазин)",
+  "src": "tools/build_outfits_pack.py (KayKit Adventurers вне репозитория)"
+ },
+ {
+  "id": "outfits/ranger",
+  "pack": "iqa_outfits.js",
+  "tris": [
+   3937,
+   2190,
+   1164
+  ],
+  "tex": [],
+  "refs": [
+   "index.html:6465",
+   "index.html:6466"
+  ],
+  "built": true,
+  "size": [
+   0.85,
+   1.32,
+   0.75
+  ],
+  "cat": "chars",
+  "where": "костюмы Біта (магазин)",
+  "src": "tools/build_outfits_pack.py (KayKit Adventurers вне репозитория)"
+ },
+ {
+  "id": "outfits/rogue",
+  "pack": "iqa_outfits.js",
+  "tris": [
+   2860,
+   1590,
+   845
+  ],
+  "tex": [],
+  "refs": [
+   "index.html:6465",
+   "index.html:6466"
+  ],
+  "built": true,
+  "size": [
+   0.82,
+   1.3,
+   0.67
+  ],
+  "cat": "chars",
+  "where": "костюмы Біта (магазин)",
+  "src": "tools/build_outfits_pack.py (KayKit Adventurers вне репозитория)"
+ },
+ {
+  "id": "snow-tile",
+  "pack": "iqa_td_field.js",
+  "tris": [
+   48,
+   0,
+   0
+  ],
+  "tex": [
+   "atlas"
+  ],
+  "refs": [],
+  "size": null,
+  "cat": "other",
+  "where": "«Захисти сервер 3D»",
+  "src": "Kenney Tower Defense Kit (E:\\3D\\3D)"
+ },
+ {
+  "id": "snow-tile-dirt",
+  "pack": "iqa_td_field.js",
+  "tris": [
+   48,
+   0,
+   0
+  ],
+  "tex": [
+   "atlas"
+  ],
+  "refs": [],
+  "size": null,
+  "cat": "other",
+  "where": "«Захисти сервер 3D»",
+  "src": "Kenney Tower Defense Kit (E:\\3D\\3D)"
+ },
+ {
+  "id": "tile",
+  "pack": "iqa_td_field.js",
+  "tris": [
+   48,
+   0,
+   0
+  ],
+  "tex": [
+   "atlas"
+  ],
+  "refs": [
+   "index.html:1850",
+   "index.html:1851",
+   "index.html:1852",
+   "index.html:3055",
+   "index.html:11331",
+   "index.html:11347",
+   "index.html:11354",
+   "mg_td.js:123"
+  ],
+  "size": null,
+  "cat": "other",
+  "where": "«Захисти сервер 3D»",
+  "src": "Kenney Tower Defense Kit (E:\\3D\\3D)"
+ },
+ {
+  "id": "tile-dirt",
+  "pack": "iqa_td_field.js",
+  "tris": [
+   48,
+   0,
+   0
+  ],
+  "tex": [
+   "atlas"
+  ],
+  "refs": [
+   "mg_td.js:123"
+  ],
+  "size": null,
+  "cat": "other",
+  "where": "«Захисти сервер 3D»",
+  "src": "Kenney Tower Defense Kit (E:\\3D\\3D)"
+ },
+ {
+  "id": "Beach",
+  "pack": "iqa_world.js",
+  "tris": [
+   1124,
+   876,
+   748
+  ],
+  "tex": [],
+  "refs": [
+   "index.html:8616"
+  ],
+  "size": [
+   5.53,
+   2.92,
+   5
+  ],
+  "cat": "islands",
+  "where": "все острова",
+  "src": "нет в репозитории (Game asset)"
+ },
+ {
+  "id": "Boat",
+  "pack": "iqa_world.js",
+  "tris": [
+   244,
+   244,
+   244
+  ],
+  "tex": [],
+  "refs": [
+   "index.html:8580"
+  ],
+  "size": [
+   2.92,
+   0.82,
+   3.8
+  ],
+  "cat": "islands",
+  "where": "все острова",
+  "src": "нет в репозитории (Game asset)"
+ },
+ {
+  "id": "CheckpointBase",
+  "pack": "iqa_world.js",
+  "tris": [
+   480,
+   480,
+   480
+  ],
+  "tex": [],
+  "refs": [
+   "index.html:8014"
+  ],
+  "size": [
+   2.44,
+   0.57,
+   2.5
+  ],
+  "cat": "obby",
+  "where": "все острова",
+  "src": "нет в репозитории (Game asset)"
+ },
+ {
+  "id": "Chest",
+  "pack": "iqa_world.js",
+  "tris": [
+   148,
+   148,
+   148
+  ],
+  "tex": [],
+  "refs": [
+   "index.html:9262"
+  ],
+  "size": [
+   1.48,
+   0.82,
+   0.97
+  ],
+  "cat": "obby",
+  "where": "все острова",
+  "src": "нет в репозитории (Game asset)"
+ },
+ {
+  "id": "ChestLid",
+  "pack": "iqa_world.js",
+  "tris": [
+   348,
+   348,
+   240
+  ],
+  "tex": [],
+  "refs": [
+   "index.html:9264"
+  ],
+  "size": [
+   1.32,
+   0.54,
+   1.01
+  ],
+  "cat": "obby",
+  "where": "все острова",
+  "src": "нет в репозитории (Game asset)"
+ },
+ {
+  "id": "Kiosk",
+  "pack": "iqa_world.js",
+  "tris": [
+   710,
+   710,
+   710
+  ],
+  "tex": [],
+  "refs": [
+   "index.html:9290"
+  ],
+  "size": [
+   2.8,
+   3.48,
+   1.78
+  ],
+  "cat": "islands",
+  "where": "все острова",
+  "src": "нет в репозитории (Game asset)"
+ },
+ {
+  "id": "Lookout_Ancient",
+  "pack": "iqa_world.js",
+  "tris": [
+   1560,
+   1560,
+   1560
+  ],
+  "tex": [],
+  "refs": [
+   "index.html:9015"
+  ],
+  "built": true,
+  "size": [
+   6.66,
+   12.78,
+   6.68
+  ],
+  "cat": "islands",
+  "where": "Античный",
+  "src": "нет в репозитории (Game asset)"
+ },
+ {
+  "id": "Lookout_Desert",
+  "pack": "iqa_world.js",
+  "tris": [
+   1132,
+   1132,
+   1132
+  ],
+  "tex": [],
+  "refs": [
+   "index.html:9015"
+  ],
+  "built": true,
+  "size": [
+   6.64,
+   10.97,
+   6.66
+  ],
+  "cat": "islands",
+  "where": "Пустыня",
+  "src": "нет в репозитории (Game asset)"
+ },
+ {
+  "id": "Lookout_Japanese",
+  "pack": "iqa_world.js",
+  "tris": [
+   1504,
+   1504,
+   1504
+  ],
+  "tex": [],
+  "refs": [
+   "index.html:9015"
+  ],
+  "built": true,
+  "size": [
+   6.73,
+   13.12,
+   6.72
+  ],
+  "cat": "islands",
+  "where": "Сакура",
+  "src": "нет в репозитории (Game asset)"
+ },
+ {
+  "id": "Lookout_Nordic",
+  "pack": "iqa_world.js",
+  "tris": [
+   1240,
+   1240,
+   1240
+  ],
+  "tex": [],
+  "refs": [
+   "index.html:9015"
+  ],
+  "built": true,
+  "size": [
+   6.64,
+   12.44,
+   6.66
+  ],
+  "cat": "islands",
+  "where": "Зима",
+  "src": "нет в репозитории (Game asset)"
+ },
+ {
+  "id": "Rock_Ancient_1",
+  "pack": "iqa_world.js",
+  "tris": [
+   428,
+   428,
+   428
+  ],
+  "tex": [],
+  "refs": [
+   "index.html:6692",
+   "index.html:6694"
+  ],
+  "built": true,
+  "size": [
+   2.07,
+   1,
+   2.04
+  ],
+  "cat": "islands",
+  "where": "Античный",
+  "src": "нет в репозитории (Game asset)"
+ },
+ {
+  "id": "Rock_Ancient_2",
+  "pack": "iqa_world.js",
+  "tris": [
+   428,
+   428,
+   428
+  ],
+  "tex": [],
+  "refs": [
+   "index.html:6692",
+   "index.html:6694"
+  ],
+  "built": true,
+  "size": [
+   2.08,
+   1,
+   2.13
+  ],
+  "cat": "islands",
+  "where": "Античный",
+  "src": "нет в репозитории (Game asset)"
+ },
+ {
+  "id": "Rock_Ancient_3",
+  "pack": "iqa_world.js",
+  "tris": [
+   428,
+   428,
+   428
+  ],
+  "tex": [],
+  "refs": [
+   "index.html:6692",
+   "index.html:6694"
+  ],
+  "built": true,
+  "size": [
+   2.1,
+   1,
+   2.04
+  ],
+  "cat": "islands",
+  "where": "Античный",
+  "src": "нет в репозитории (Game asset)"
+ },
+ {
+  "id": "Rock_Desert_1",
+  "pack": "iqa_world.js",
+  "tris": [
+   268,
+   268,
+   268
+  ],
+  "tex": [],
+  "refs": [
+   "index.html:6692",
+   "index.html:6694"
+  ],
+  "built": true,
+  "size": [
+   2.07,
+   1,
+   2.04
+  ],
+  "cat": "islands",
+  "where": "Пустыня",
+  "src": "нет в репозитории (Game asset)"
+ },
+ {
+  "id": "Rock_Desert_2",
+  "pack": "iqa_world.js",
+  "tris": [
+   268,
+   268,
+   268
+  ],
+  "tex": [],
+  "refs": [
+   "index.html:6692",
+   "index.html:6694"
+  ],
+  "built": true,
+  "size": [
+   2.07,
+   1,
+   2.04
+  ],
+  "cat": "islands",
+  "where": "Пустыня",
+  "src": "нет в репозитории (Game asset)"
+ },
+ {
+  "id": "Rock_Desert_3",
+  "pack": "iqa_world.js",
+  "tris": [
+   268,
+   268,
+   268
+  ],
+  "tex": [],
+  "refs": [
+   "index.html:6692",
+   "index.html:6694"
+  ],
+  "built": true,
+  "size": [
+   2.07,
+   1,
+   2.04
+  ],
+  "cat": "islands",
+  "where": "Пустыня",
+  "src": "нет в репозитории (Game asset)"
+ },
+ {
+  "id": "Rock_Japanese_1",
+  "pack": "iqa_world.js",
+  "tris": [
+   348,
+   348,
+   348
+  ],
+  "tex": [],
+  "refs": [
+   "index.html:6692",
+   "index.html:6694"
+  ],
+  "built": true,
+  "size": [
+   2.07,
+   1,
+   2.04
+  ],
+  "cat": "islands",
+  "where": "Сакура",
+  "src": "нет в репозитории (Game asset)"
+ },
+ {
+  "id": "Rock_Japanese_2",
+  "pack": "iqa_world.js",
+  "tris": [
+   348,
+   348,
+   348
+  ],
+  "tex": [],
+  "refs": [
+   "index.html:6692",
+   "index.html:6694"
+  ],
+  "built": true,
+  "size": [
+   2.07,
+   1,
+   2.04
+  ],
+  "cat": "islands",
+  "where": "Сакура",
+  "src": "нет в репозитории (Game asset)"
+ },
+ {
+  "id": "Rock_Japanese_3",
+  "pack": "iqa_world.js",
+  "tris": [
+   348,
+   348,
+   348
+  ],
+  "tex": [],
+  "refs": [
+   "index.html:6692",
+   "index.html:6694"
+  ],
+  "built": true,
+  "size": [
+   2.07,
+   1,
+   2.04
+  ],
+  "cat": "islands",
+  "where": "Сакура",
+  "src": "нет в репозитории (Game asset)"
+ },
+ {
+  "id": "Rock_Nordic_1",
+  "pack": "iqa_world.js",
+  "tris": [
+   428,
+   428,
+   428
+  ],
+  "tex": [],
+  "refs": [
+   "index.html:6692",
+   "index.html:6694"
+  ],
+  "built": true,
+  "size": [
+   2.07,
+   1,
+   2.04
+  ],
+  "cat": "islands",
+  "where": "Зима",
+  "src": "нет в репозитории (Game asset)"
+ },
+ {
+  "id": "Rock_Nordic_2",
+  "pack": "iqa_world.js",
+  "tris": [
+   428,
+   428,
+   428
+  ],
+  "tex": [],
+  "refs": [
+   "index.html:6692",
+   "index.html:6694"
+  ],
+  "built": true,
+  "size": [
+   2.07,
+   1,
+   2.05
+  ],
+  "cat": "islands",
+  "where": "Зима",
+  "src": "нет в репозитории (Game asset)"
+ },
+ {
+  "id": "Rock_Nordic_3",
+  "pack": "iqa_world.js",
+  "tris": [
+   428,
+   428,
+   428
+  ],
+  "tex": [],
+  "refs": [
+   "index.html:6692",
+   "index.html:6694"
+  ],
+  "built": true,
+  "size": [
+   2.09,
+   1,
+   2.08
+  ],
+  "cat": "islands",
+  "where": "Зима",
+  "src": "нет в репозитории (Game asset)"
+ },
+ {
+  "id": "Rock_School_1",
+  "pack": "iqa_world.js",
+  "tris": [
+   348,
+   348,
+   348
+  ],
+  "tex": [],
+  "refs": [
+   "index.html:6692",
+   "index.html:6694"
+  ],
+  "built": true,
+  "size": [
+   2.07,
+   1,
+   2.04
+  ],
+  "cat": "islands",
+  "where": "Центр",
+  "src": "нет в репозитории (Game asset)"
+ },
+ {
+  "id": "Rock_School_2",
+  "pack": "iqa_world.js",
+  "tris": [
+   348,
+   348,
+   348
+  ],
+  "tex": [],
+  "refs": [
+   "index.html:6692",
+   "index.html:6694"
+  ],
+  "built": true,
+  "size": [
+   2.07,
+   1,
+   2.04
+  ],
+  "cat": "islands",
+  "where": "Центр",
+  "src": "нет в репозитории (Game asset)"
+ },
+ {
+  "id": "Rock_School_3",
+  "pack": "iqa_world.js",
+  "tris": [
+   348,
+   348,
+   348
+  ],
+  "tex": [],
+  "refs": [
+   "index.html:6692",
+   "index.html:6694"
+  ],
+  "built": true,
+  "size": [
+   2.07,
+   1,
+   2.04
+  ],
+  "cat": "islands",
+  "where": "Центр",
+  "src": "нет в репозитории (Game asset)"
+ },
+ {
+  "id": "Signpost",
+  "pack": "iqa_world.js",
+  "tris": [
+   256,
+   256,
+   256
+  ],
+  "tex": [],
+  "refs": [
+   "index.html:8948"
+  ],
+  "size": [
+   1,
+   4.8,
+   1
+  ],
+  "cat": "islands",
+  "where": "все острова",
+  "src": "нет в репозитории (Game asset)"
+ },
+ {
+  "id": "XM_candycane_small",
+  "pack": "iqa_xmas.js",
+  "tris": [
+   240,
+   0,
+   0
+  ],
+  "tex": [
+   "holiday_bits_texture"
+  ],
+  "refs": [],
+  "size": [
+   0.32,
+   0.58,
+   0.12
+  ],
+  "cat": "holiday",
+  "where": "мини-игры «Поїзд» и «Сніжки»",
+  "src": "assets/src/kaykit_xmas.py + tools/xmas_pack.py (GLB KayKit вне репозитория)"
+ },
+ {
+  "id": "XM_christmas_tree",
+  "pack": "iqa_xmas.js",
+  "tris": [
+   4157,
+   0,
+   0
+  ],
+  "tex": [
+   "holiday_bits_texture"
+  ],
+  "refs": [
+   "mg_train.js:91",
+   "mg_xmas_common.js:19"
+  ],
+  "size": [
+   2.42,
+   4.03,
+   2.33
+  ],
+  "cat": "holiday",
+  "where": "мини-игры «Поїзд» и «Сніжки»",
+  "src": "assets/src/kaykit_xmas.py + tools/xmas_pack.py (GLB KayKit вне репозитория)"
+ },
+ {
+  "id": "XM_hot_chocolate_decorated",
+  "pack": "iqa_xmas.js",
+  "tris": [
+   714,
+   0,
+   0
+  ],
+  "tex": [
+   "holiday_bits_texture"
+  ],
+  "refs": [],
+  "size": [
+   0.68,
+   0.58,
+   0.5
+  ],
+  "cat": "holiday",
+  "where": "мини-игры «Поїзд» и «Сніжки»",
+  "src": "assets/src/kaykit_xmas.py + tools/xmas_pack.py (GLB KayKit вне репозитория)"
+ },
+ {
+  "id": "XM_lantern_decorated",
+  "pack": "iqa_xmas.js",
+  "tris": [
+   1451,
+   0,
+   0
+  ],
+  "tex": [
+   "holiday_bits_texture"
+  ],
+  "refs": [
+   "mg_train.js:70",
+   "mg_train.js:71"
+  ],
+  "size": [
+   0.99,
+   3.99,
+   0.91
+  ],
+  "cat": "holiday",
+  "where": "мини-игры «Поїзд» и «Сніжки»",
+  "src": "assets/src/kaykit_xmas.py + tools/xmas_pack.py (GLB KayKit вне репозитория)"
+ },
+ {
+  "id": "XM_present_A_blue",
+  "pack": "iqa_xmas.js",
+  "tris": [
+   678,
+   0,
+   0
+  ],
+  "tex": [
+   "holiday_bits_texture"
+  ],
+  "refs": [
+   "mg_train.js:55",
+   "mg_train.js:83"
+  ],
+  "built": true,
+  "size": [
+   0.56,
+   0.66,
+   0.56
+  ],
+  "cat": "holiday",
+  "where": "мини-игры «Поїзд» и «Сніжки»",
+  "src": "assets/src/kaykit_xmas.py + tools/xmas_pack.py (GLB KayKit вне репозитория)"
+ },
+ {
+  "id": "XM_present_A_green",
+  "pack": "iqa_xmas.js",
+  "tris": [
+   678,
+   0,
+   0
+  ],
+  "tex": [
+   "holiday_bits_texture"
+  ],
+  "refs": [
+   "mg_train.js:55",
+   "mg_train.js:83"
+  ],
+  "built": true,
+  "size": [
+   0.56,
+   0.66,
+   0.56
+  ],
+  "cat": "holiday",
+  "where": "мини-игры «Поїзд» и «Сніжки»",
+  "src": "assets/src/kaykit_xmas.py + tools/xmas_pack.py (GLB KayKit вне репозитория)"
+ },
+ {
+  "id": "XM_present_A_red",
+  "pack": "iqa_xmas.js",
+  "tris": [
+   678,
+   0,
+   0
+  ],
+  "tex": [
+   "holiday_bits_texture"
+  ],
+  "refs": [
+   "mg_train.js:55",
+   "mg_train.js:83"
+  ],
+  "built": true,
+  "size": [
+   0.56,
+   0.66,
+   0.56
+  ],
+  "cat": "holiday",
+  "where": "мини-игры «Поїзд» и «Сніжки»",
+  "src": "assets/src/kaykit_xmas.py + tools/xmas_pack.py (GLB KayKit вне репозитория)"
+ },
+ {
+  "id": "XM_present_A_yellow",
+  "pack": "iqa_xmas.js",
+  "tris": [
+   678,
+   0,
+   0
+  ],
+  "tex": [
+   "holiday_bits_texture"
+  ],
+  "refs": [
+   "mg_train.js:55",
+   "mg_train.js:83"
+  ],
+  "built": true,
+  "size": [
+   0.56,
+   0.66,
+   0.56
+  ],
+  "cat": "holiday",
+  "where": "мини-игры «Поїзд» и «Сніжки»",
+  "src": "assets/src/kaykit_xmas.py + tools/xmas_pack.py (GLB KayKit вне репозитория)"
+ },
+ {
+  "id": "XM_present_B_blue",
+  "pack": "iqa_xmas.js",
+  "tris": [
+   678,
+   0,
+   0
+  ],
+  "tex": [
+   "holiday_bits_texture"
+  ],
+  "refs": [
+   "mg_train.js:56"
+  ],
+  "built": true,
+  "size": [
+   0.52,
+   1.06,
+   0.5
+  ],
+  "cat": "holiday",
+  "where": "мини-игры «Поїзд» и «Сніжки»",
+  "src": "assets/src/kaykit_xmas.py + tools/xmas_pack.py (GLB KayKit вне репозитория)"
+ },
+ {
+  "id": "XM_present_B_green",
+  "pack": "iqa_xmas.js",
+  "tris": [
+   678,
+   0,
+   0
+  ],
+  "tex": [
+   "holiday_bits_texture"
+  ],
+  "refs": [
+   "mg_train.js:56"
+  ],
+  "built": true,
+  "size": [
+   0.52,
+   1.06,
+   0.5
+  ],
+  "cat": "holiday",
+  "where": "мини-игры «Поїзд» и «Сніжки»",
+  "src": "assets/src/kaykit_xmas.py + tools/xmas_pack.py (GLB KayKit вне репозитория)"
+ },
+ {
+  "id": "XM_present_B_red",
+  "pack": "iqa_xmas.js",
+  "tris": [
+   678,
+   0,
+   0
+  ],
+  "tex": [
+   "holiday_bits_texture"
+  ],
+  "refs": [
+   "mg_train.js:56"
+  ],
+  "built": true,
+  "size": [
+   0.52,
+   1.06,
+   0.5
+  ],
+  "cat": "holiday",
+  "where": "мини-игры «Поїзд» и «Сніжки»",
+  "src": "assets/src/kaykit_xmas.py + tools/xmas_pack.py (GLB KayKit вне репозитория)"
+ },
+ {
+  "id": "XM_present_B_yellow",
+  "pack": "iqa_xmas.js",
+  "tris": [
+   678,
+   0,
+   0
+  ],
+  "tex": [
+   "holiday_bits_texture"
+  ],
+  "refs": [
+   "mg_train.js:56"
+  ],
+  "built": true,
+  "size": [
+   0.52,
+   1.06,
+   0.5
+  ],
+  "cat": "holiday",
+  "where": "мини-игры «Поїзд» и «Сніжки»",
+  "src": "assets/src/kaykit_xmas.py + tools/xmas_pack.py (GLB KayKit вне репозитория)"
+ },
+ {
+  "id": "XM_snowball",
+  "pack": "iqa_xmas.js",
+  "tris": [
+   80,
+   0,
+   0
+  ],
+  "tex": [
+   "holiday_bits_texture"
+  ],
+  "refs": [
+   "mg_snow.js:19"
+  ],
+  "built": true,
+  "size": [
+   0.29,
+   0.3,
+   0.3
+  ],
+  "cat": "holiday",
+  "where": "мини-игры «Поїзд» и «Сніжки»",
+  "src": "assets/src/kaykit_xmas.py + tools/xmas_pack.py (GLB KayKit вне репозитория)"
+ },
+ {
+  "id": "XM_snowball_cannon",
+  "pack": "iqa_xmas.js",
+  "tris": [
+   1354,
+   0,
+   0
+  ],
+  "tex": [
+   "holiday_bits_texture"
+  ],
+  "refs": [
+   "mg_snow.js:13"
+  ],
+  "built": true,
+  "size": [
+   0.6,
+   0.71,
+   0.95
+  ],
+  "cat": "holiday",
+  "where": "мини-игры «Поїзд» и «Сніжки»",
+  "src": "assets/src/kaykit_xmas.py + tools/xmas_pack.py (GLB KayKit вне репозитория)"
+ },
+ {
+  "id": "XM_snowball_pile",
+  "pack": "iqa_xmas.js",
+  "tris": [
+   1600,
+   0,
+   0
+  ],
+  "tex": [
+   "holiday_bits_texture"
+  ],
+  "refs": [
+   "mg_snow.js:12"
+  ],
+  "built": true,
+  "size": [
+   1.19,
+   0.9,
+   1.05
+  ],
+  "cat": "holiday",
+  "where": "мини-игры «Поїзд» и «Сніжки»",
+  "src": "assets/src/kaykit_xmas.py + tools/xmas_pack.py (GLB KayKit вне репозитория)"
+ },
+ {
+  "id": "XM_snowman_A",
+  "pack": "iqa_xmas.js",
+  "tris": [
+   1654,
+   0,
+   0
+  ],
+  "tex": [
+   "holiday_bits_texture"
+  ],
+  "refs": [
+   "mg_train.js:82"
+  ],
+  "size": [
+   2.17,
+   2.05,
+   1.37
+  ],
+  "cat": "holiday",
+  "where": "мини-игры «Поїзд» и «Сніжки»",
+  "src": "assets/src/kaykit_xmas.py + tools/xmas_pack.py (GLB KayKit вне репозитория)"
+ },
+ {
+  "id": "XM_snowman_B",
+  "pack": "iqa_xmas.js",
+  "tris": [
+   1500,
+   0,
+   0
+  ],
+  "tex": [
+   "holiday_bits_texture"
+  ],
+  "refs": [],
+  "size": [
+   2.17,
+   2.7,
+   1.37
+  ],
+  "cat": "holiday",
+  "where": "мини-игры «Поїзд» и «Сніжки»",
+  "src": "assets/src/kaykit_xmas.py + tools/xmas_pack.py (GLB KayKit вне репозитория)"
+ },
+ {
+  "id": "XM_tracks_straight",
+  "pack": "iqa_xmas.js",
+  "tris": [
+   84,
+   0,
+   0
+  ],
+  "tex": [
+   "holiday_bits_texture"
+  ],
+  "refs": [
+   "mg_train.js:12"
+  ],
+  "size": [
+   0.5,
+   0.05,
+   1
+  ],
+  "cat": "holiday",
+  "where": "мини-игры «Поїзд» и «Сніжки»",
+  "src": "assets/src/kaykit_xmas.py + tools/xmas_pack.py (GLB KayKit вне репозитория)"
+ },
+ {
+  "id": "XM_train_locomotive",
+  "pack": "iqa_xmas.js",
+  "tris": [
+   1912,
+   0,
+   0
+  ],
+  "tex": [
+   "holiday_bits_texture"
+  ],
+  "refs": [
+   "mg_train.js:97"
+  ],
+  "built": true,
+  "size": [
+   0.43,
+   0.65,
+   0.86
+  ],
+  "cat": "holiday",
+  "where": "мини-игры «Поїзд» и «Сніжки»",
+  "src": "assets/src/kaykit_xmas.py + tools/xmas_pack.py (GLB KayKit вне репозитория)"
+ },
+ {
+  "id": "XM_train_tender_presents_A",
+  "pack": "iqa_xmas.js",
+  "tris": [
+   1412,
+   0,
+   0
+  ],
+  "tex": [
+   "holiday_bits_texture"
+  ],
+  "refs": [
+   "mg_train.js:98"
+  ],
+  "built": true,
+  "size": [
+   0.45,
+   0.71,
+   0.64
+  ],
+  "cat": "holiday",
+  "where": "мини-игры «Поїзд» и «Сніжки»",
+  "src": "assets/src/kaykit_xmas.py + tools/xmas_pack.py (GLB KayKit вне репозитория)"
+ },
+ {
+  "id": "XM_train_wagon",
+  "pack": "iqa_xmas.js",
+  "tris": [
+   1596,
+   0,
+   0
+  ],
+  "tex": [
+   "holiday_bits_texture"
+  ],
+  "refs": [
+   "mg_train.js:99"
+  ],
+  "built": true,
+  "size": [
+   0.43,
+   0.55,
+   0.98
+  ],
+  "cat": "holiday",
+  "where": "мини-игры «Поїзд» и «Сніжки»",
+  "src": "assets/src/kaykit_xmas.py + tools/xmas_pack.py (GLB KayKit вне репозитория)"
+ },
+ {
+  "id": "XM_wreath",
+  "pack": "iqa_xmas.js",
+  "tris": [
+   2454,
+   0,
+   0
+  ],
+  "tex": [
+   "holiday_bits_texture"
+  ],
+  "refs": [],
+  "size": [
+   1.31,
+   1.34,
+   0.5
+  ],
+  "cat": "holiday",
+  "where": "мини-игры «Поїзд» и «Сніжки»",
+  "src": "assets/src/kaykit_xmas.py + tools/xmas_pack.py (GLB KayKit вне репозитория)"
+ }
+]
