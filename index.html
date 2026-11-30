@@ -5674,7 +5674,7 @@ async function open3D(mode) {
   app.innerHTML = `<div class="w3d" id="w3d"><div class="w3load">${bot("think")}<b>Біт будує світ…</b></div></div>`;
   if (!webglOk()) return w3dFail(mode, "Цей пристрій не показує 3D: у браузері вимкнено WebGL або відеокарта застаріла.");
   try { await loadThree(); } catch (e) { return w3dFail(mode, "Не вдалося завантажити 3D-рушій. Перевір інтернет або відкрий ІнфоКвест на комп’ютері."); }
-  await Promise.all([iqaHiLoad(), bitLoad(), outfitsLoad(), decorLoad(), aniLoad(), nyLoad(), clubLoad(), bossLoad(), wldLoad(), kayLoad(), mode === "obby" ? kitLoad() : null, view === "map" && S.mmode === "kart" ? kartLoad() : null, ...(view === "map" && MG_FILES[S.mmode] ? MG_FILES[S.mmode].map(([f, g]) => iqaScript(f, () => !!window[g] || (g === "XMAS_SRC" && !!window.XMAS_OK))) : [])]);  /* міні-ігри окремими файлами mg_*.js — вантажаться лише для свого режиму */
+  await Promise.all([iqaHiLoad(), bitLoad(), outfitsLoad(), decorLoad(), mode === "room" ? intLoad() : null, mode === "hub" ? coastLoad() : null, aniLoad(), nyLoad(), clubLoad(), bossLoad(), wldLoad(), kayLoad(), mode === "obby" ? kitLoad() : null, view === "map" && S.mmode === "kart" ? kartLoad() : null, ...(view === "map" && MG_FILES[S.mmode] ? MG_FILES[S.mmode].map(([f, g]) => iqaScript(f, () => !!window[g] || (g === "XMAS_SRC" && !!window.XMAS_OK))) : [])]);  /* міні-ігри окремими файлами mg_*.js — вантажаться лише для свого режиму */
   if (S.view !== view || S.k !== k || S.u !== u) return;
   try { start3D(mode); if (S._restore3d && W && W.p) { const r = S._restore3d; S._restore3d = null; W.p.pos.copy(r.p); W.p.face = r.f; W.yaw = r.yaw; W.pitch = r.pitch; W.dist = r.dist; if (r.msg) msg3D(r.msg); } } catch (e) { console.error(e); stop3D(); w3dFail(mode, "3D не запустилося на цьому пристрої."); }
 }
@@ -7060,19 +7060,34 @@ function gymBuild(k) {
   const L = (x, z, w, d) => dbox(x, .02, z, w, .012, d, WH, { fx: "", cast: false, lod: 1 });
   L(cx, G.z0 + 1.2, 13, .1); L(cx, G.z1 - 1.2, 13, .1); L(G.x0 + 1, cz, .1, 13.6); L(G.x1 - 1, cz, .1, 13.6); L(cx, cz, 13, .1); shp("cyl", cx, .02, cz, 3.6, .012, 3.6, WH, { lod: 1, cast: false }); shp("cyl", cx, .024, cz, 3.4, .012, 3.4, "#D9A566", { lod: 1, cast: false });
   /* щит із кільцем на східній стіні */
-  const hz = 4, rx = G.x1 - .8, ry = 3.05; dbox(G.x1 - .1, 3.55, hz, .1, 1.2, 1.9, WH, FL); dbox(G.x1 - .16, 3.4, hz, .04, .5, .66, "#E03131", FL); dbox(G.x1 - .18, 3.4, hz, .04, .4, .56, WH, FL); dbox(G.x1 - .3, ry, hz, .42, .06, .1, "#E8590C", FL);
-  const rim = new THREE.Mesh(new THREE.TorusGeometry(.42, .04, 8, 20), M3("#E8590C")); rim.rotation.x = Math.PI / 2; rim.position.set(rx, ry, hz); W.scene.add(rim);
-  const net = new THREE.Mesh(new THREE.CylinderGeometry(.41, .26, .55, 12, 1, true), new THREE.MeshBasicMaterial({ color: lin("#F8F9FA"), wireframe: true })); net.position.set(rx, ry - .3, hz); W.scene.add(net);
+  const hz = 4, rx = G.x1 - .8, ry = 3.05;
+  if (!intInst("Interior_Gym_Hoop", G.x1 - .62, 2.95, hz, Math.PI / 2, 1.0)) {
+    dbox(G.x1 - .1, 3.55, hz, .1, 1.2, 1.9, WH, FL); dbox(G.x1 - .16, 3.4, hz, .04, .5, .66, "#E03131", FL); dbox(G.x1 - .18, 3.4, hz, .04, .4, .56, WH, FL); dbox(G.x1 - .3, ry, hz, .42, .06, .1, "#E8590C", FL);
+    const rim = new THREE.Mesh(new THREE.TorusGeometry(.42, .04, 8, 20), M3("#E8590C")); rim.rotation.x = Math.PI / 2; rim.position.set(rx, ry, hz); W.scene.add(rim);
+    const net = new THREE.Mesh(new THREE.CylinderGeometry(.41, .26, .55, 12, 1, true), new THREE.MeshBasicMaterial({ color: lin("#F8F9FA"), wireframe: true })); net.position.set(rx, ry - .3, hz); W.scene.add(net);
+  }
   shp("cyl", G.x1 - 5.2, .02, hz, 2.4, .012, 2.4, "#FFD43B", { lod: 1, cast: false }); shp("cyl", G.x1 - 5.2, .024, hz, 2.2, .012, 2.2, "#D9A566", { lod: 1, cast: false });
   W.ipH = { rim: [rx, ry, hz] }; W.gymHoop = { id: "hoop", x: G.x1 - 5.2, z: hz, r: 2.6, dn: ipDone("hoop"), cd: 0 }; W.anim.push(dt => bbTick(dt));
   wallPlane(signTex("КИДКИ В КІЛЬЦЕ", "п’ять м’ячів", "#E8590C"), G.x1 - .05, 5.1, hz, 3, 1.5, -Math.PI / 2);
   /* шведська стінка й мати біля північної стіни */
-  [13.2, 15.4].forEach(x => { [-.95, .95].forEach(d => dbox(x + d, 1.9, G.z1 - .22, .12, 3.8, .14, "#C08552", FL)); for (let y = .35; y < 3.8; y += .32) dbox(x, y, G.z1 - .24, 1.9, .06, .08, "#E3C98F", FL1); });
-  box3(14.3, .1, G.z1 - 1.5, 4.4, .2, 2, "#1C7ED6", "solid", { step: true }); box3(14.3, .1, G.z1 - 3.6, 4.4, .2, 2, "#E03131", "solid", { step: true }); box3(14.3, 1.9, G.z1 - .1, 4.4, 3.8, .3, null);
+  if (intInst("Interior_Gym_WallBars", 13.2, 0, G.z1 - .25, 0, 1.25)) {
+    intInst("Interior_Gym_WallBars", 15.4, 0, G.z1 - .25, 0, 1.25);
+    intInst("Interior_Gym_Mat", 13.2, 0, G.z1 - 1.5, 0, 1.05); intInst("Interior_Gym_Mat", 15.4, 0, G.z1 - 1.5, 0, 1.05);
+    intInst("Interior_Gym_Mat", 13.2, 0, G.z1 - 3.6, 0, 1.05); intInst("Interior_Gym_Mat", 15.4, 0, G.z1 - 3.6, 0, 1.05);
+    box3(14.3, .1, G.z1 - 1.5, 4.4, .2, 2, null, "solid", { step: true }); box3(14.3, .1, G.z1 - 3.6, 4.4, .2, 2, null, "solid", { step: true }); box3(14.3, 1.9, G.z1 - .1, 4.4, 3.8, .3, null);
+  } else {
+    [13.2, 15.4].forEach(x => { [-.95, .95].forEach(d => dbox(x + d, 1.9, G.z1 - .22, .12, 3.8, .14, "#C08552", FL)); for (let y = .35; y < 3.8; y += .32) dbox(x, y, G.z1 - .24, 1.9, .06, .08, "#E3C98F", FL1); });
+    box3(14.3, .1, G.z1 - 1.5, 4.4, .2, 2, "#1C7ED6", "solid", { step: true }); box3(14.3, .1, G.z1 - 3.6, 4.4, .2, 2, "#E03131", "solid", { step: true }); box3(14.3, 1.9, G.z1 - .1, 4.4, 3.8, .3, null);
+  }
   /* лава, кошик із м'ячами, козел */
-  box3(G.x0 + .6, .45, 3, .7, .12, 5, "#C08552", "solid"); [-2.2, 0, 2.2].forEach(d => dbox(G.x0 + .6, .2, 3 + d, .5, .4, .12, "#5C3B1E", FL)); box3(G.x0 + .6, .25, 3, .7, .5, 5, null);
-  const bx = G.x0 + 1.2, bz = -2.4; [[-.5, -.5], [.5, -.5], [-.5, .5], [.5, .5]].forEach(([a, b]) => dbox(bx + a, .55, bz + b, .06, 1.1, .06, "#495057", FL)); dbox(bx, .2, bz, 1.1, .06, 1.1, "#868E96", FL); box3(bx, .55, bz, 1.1, 1.1, 1.1, null);
-  [["#E8590C", -.25, .45, -.2], ["#E8590C", .22, .45, .2], ["#2F9E44", -.18, .45, .25], ["#1C7ED6", .2, .82, -.15], ["#E8590C", -.15, .85, .05], ["#FFD43B", .05, .5, -.3]].forEach(([c, a, y, b]) => shp("sph", bx + a, y, bz + b, .42, .42, .42, c, L1));
+  if (intInst("Interior_Hall_Bench", G.x0 + .6, 0, 1.8, Math.PI / 2, 1.1)) { intInst("Interior_Hall_Bench", G.x0 + .6, 0, 4.2, Math.PI / 2, 1.1); box3(G.x0 + .6, .25, 3, .7, .5, 5, null, "solid"); }
+  else { box3(G.x0 + .6, .45, 3, .7, .12, 5, "#C08552", "solid"); [-2.2, 0, 2.2].forEach(d => dbox(G.x0 + .6, .2, 3 + d, .5, .4, .12, "#5C3B1E", FL)); box3(G.x0 + .6, .25, 3, .7, .5, 5, null); }
+  const bx = G.x0 + 1.2, bz = -2.4;
+  if (intInst("Interior_Gym_BallCart", bx, 0, bz, 0, 1.05)) { box3(bx, .55, bz, 1.1, 1.1, 1.1, null); }
+  else {
+    [[-.5, -.5], [.5, -.5], [-.5, .5], [.5, .5]].forEach(([a, b]) => dbox(bx + a, .55, bz + b, .06, 1.1, .06, "#495057", FL)); dbox(bx, .2, bz, 1.1, .06, 1.1, "#868E96", FL); box3(bx, .55, bz, 1.1, 1.1, 1.1, null);
+    [["#E8590C", -.25, .45, -.2], ["#E8590C", .22, .45, .2], ["#2F9E44", -.18, .45, .25], ["#1C7ED6", .2, .82, -.15], ["#E8590C", -.15, .85, .05], ["#FFD43B", .05, .5, -.3]].forEach(([c, a, y, b]) => shp("sph", bx + a, y, bz + b, .42, .42, .42, c, L1));
+  }
   box3(20, .55, 9, 1.6, .5, .6, "#8D5A2B", "solid"); [[-.6, -.2], [.6, -.2], [-.6, .2], [.6, .2]].forEach(([a, b]) => dbox(20 + a, .15, 9 + b, .1, .3, .1, "#495057", FL)); box3(20, .15, 9, 1.4, .3, .5, null);
   /* високі вікна, табло рекорду */
   [1, 6.5].forEach(z => { wallPlane("#BFE3FF", G.x0 + .03, 4.7, z, 3.4, 1.3, Math.PI / 2); dbox(G.x0 + .06, 4.7, z, .08, .1, 3.6, WH, FL); dbox(G.x0 + .06, 4.7, z, .08, 1.5, .1, WH, FL); });
@@ -7308,6 +7323,82 @@ function decorFlush() {
     W.scene.add(mesh); W.iqaChunks.push(mesh);
   });
 }
+/* ---- HD Школа всередині (iqa_interior.js) та Побережжя (iqa_coast.js) — 1–2 draw calls через чанкове злиття ---- */
+function intLoad() { return iqaScript("iqa_interior.js", () => !!window.IQA_INTERIOR); }
+function coastLoad() { return iqaScript("iqa_coast.js", () => !!window.IQA_COAST); }
+function packMat(D, prefix, bcKey, emKey) {
+  const key = prefix + "|" + (W.tier <= 0 ? "s" : "h"); if (W.mats[key]) return W.mats[key];
+  const ld = k => { if (!k) return null; D._t = D._t || {}; const sm = W.tier <= 0 && D.texS && D.texS[k], u = sm ? D.texS[k] : (D.tex && D.tex[k]); if (!u) return null; const tk = k + (sm ? "_s" : ""); if (!D._t[tk]) { const t = new THREE.TextureLoader().load(u); t.encoding = THREE.sRGBEncoding; t.anisotropy = 4; D._t[tk] = t; } return D._t[tk]; };
+  const m = M3("#FFFFFF", { name: key }); m.map = ld(bcKey);
+  const em = ld(emKey); if (em && m.emissive) { m.emissiveMap = em; m.emissive.setRGB(1, 1, 1); }
+  return W.mats[key] = m;
+}
+function packGeo(D, id) {
+  const M = D && D.m && D.m[id]; if (!M) return null;
+  const lv = W.tier >= 2 ? 0 : W.tier === 1 ? 1 : 2;
+  return iqaDec((lv > 0 && M.lod && M.lod[String(lv)]) ? M.lod[String(lv)] : M);
+}
+function intInst(id, x, y, z, ry = 0, s = 1) {
+  if (W.tier <= 0 || !window.IQA_INTERIOR || !window.IQA_INTERIOR.m[id]) return false;
+  const L = W.intL = W.intL || {}; (L[id] = L[id] || []).push([x, y, z, ry, s]); return true;
+}
+function coastInst(id, x, y, z, ry = 0, s = 1) {
+  if (W.tier <= 0 || !window.IQA_COAST || !window.IQA_COAST.m[id]) return false;
+  const L = W.coastL = W.coastL || {}; (L[id] = L[id] || []).push([x, y, z, ry, s]); return true;
+}
+function coastMesh(id, s = 1) {
+  if (W.tier <= 0 || !window.IQA_COAST) return null;
+  const g = packGeo(window.IQA_COAST, id); if (!g) return null;
+  const m = new THREE.Mesh(g, packMat(window.IQA_COAST, "coast", "T_Coast_BC", "T_Coast_E"));
+  m.scale.setScalar(s); m.castShadow = true; m.receiveShadow = true; return m;
+}
+function packFlush(L, D, prefix, bcKey, emKey, CH) {
+  if (!L || !D) return;
+  const G = {};
+  Object.keys(L).forEach(id => {
+    const arr = L[id]; if (!D.m[id] || !arr.length) return;
+    arr.forEach(a => {
+      const ck = CH ? Math.floor(a[0] / CH) + "," + Math.floor(a[2] / CH) : "all";
+      const gr = G[ck] = G[ck] || {}; (gr[id] = gr[id] || []).push(a);
+    });
+  });
+  const m4 = new THREE.Matrix4(), nm = new THREE.Matrix3(), q = new THREE.Quaternion(), sc = new THREE.Vector3(), v = new THREE.Vector3(), Y = new THREE.Vector3(0, 1, 0);
+  const mat = packMat(D, prefix, bcKey, emKey);
+  W.iqaChunks = W.iqaChunks || [];
+  Object.values(G).forEach(gr => {
+    const ids = Object.keys(gr), src = ids.map(id => packGeo(D, id));
+    let nV = 0, nI = 0;
+    ids.forEach((id, i) => { const g = src[i], k = gr[id].length; if (!g) return; nV += g.attributes.position.count * k; nI += (g.index ? g.index.count : g.attributes.position.count) * k; });
+    if (!nV) return;
+    const P = new Float32Array(nV * 3), N = new Float32Array(nV * 3), U = new Float32Array(nV * 2), I = new (nV > 65535 ? Uint32Array : Uint16Array)(nI);
+    let ov = 0, oi = 0;
+    ids.forEach((id, pi) => {
+      const g = src[pi]; if (!g) return;
+      const gp = g.attributes.position.array, gn = g.attributes.normal.array, gu = g.attributes.uv.array, n = gp.length / 3, gi = g.index ? g.index.array : null;
+      gr[id].forEach(a => {
+        sc.setScalar(a[4]); m4.compose(v.set(a[0], a[1], a[2]), q.setFromAxisAngle(Y, a[3]), sc); nm.getNormalMatrix(m4);
+        for (let i = 0; i < n; i++) {
+          const o = ov + i;
+          v.fromArray(gp, i * 3).applyMatrix4(m4).toArray(P, o * 3);
+          v.fromArray(gn, i * 3).applyMatrix3(nm).normalize().toArray(N, o * 3);
+          U[o * 2] = gu[i * 2]; U[o * 2 + 1] = gu[i * 2 + 1];
+        }
+        if (gi) for (let i = 0; i < gi.length; i++) I[oi++] = gi[i] + ov; else for (let i = 0; i < n; i++) I[oi++] = i + ov;
+        ov += n;
+      });
+    });
+    const mg = new THREE.BufferGeometry();
+    mg.setAttribute("position", new THREE.BufferAttribute(P, 3));
+    mg.setAttribute("normal", new THREE.BufferAttribute(N, 3));
+    mg.setAttribute("uv", new THREE.BufferAttribute(U, 2));
+    mg.setIndex(new THREE.BufferAttribute(I, 1));
+    mg.computeBoundingSphere();
+    const mesh = new THREE.Mesh(mg, mat); mesh.castShadow = true; mesh.receiveShadow = true;
+    W.scene.add(mesh); W.iqaChunks.push(mesh);
+  });
+}
+function intFlush() { const L = W.intL; W.intL = null; packFlush(L, window.IQA_INTERIOR, "int", "T_Interior_BC", "T_Interior_E", 0); }
+function coastFlush() { const L = W.coastL; W.coastL = null; packFlush(L, window.IQA_COAST, "coast", "T_Coast_BC", "T_Coast_E", 80); }
 function kartLoad() { return iqaScript("iqa_kart.js", () => !!window.KART_SRC || KARTD !== null); }
 function kartData() { if (KARTD === null) { try { KARTD = window.KART_SRC ? JSON.parse(window.KART_SRC) : false; } catch (e) { KARTD = false; } window.KART_SRC = null; } return KARTD || null; }
 /* прибираємо вбудовані пласкі круглі «підставки» під деревами й обʼєктами біомів, щоб вони росли прямо з поверхні острова */
@@ -7509,7 +7600,7 @@ function jLanterns3(cx, cz) { [-1.8, 1.8].forEach(d => { if (decorInst("Stylized
 function jSake3(cx, cz) { iqaProp("SakeBarrels", cx - 1.6, cz, 1.05, .2); iqaProp("SakeBarrels", cx + 1.5, cz + .5, .95, -.3); iqaProp("TaikoDrum", cx, cz - 1.9, 1, 0); }
 function hanami3(cx, cz, rng) { picnic3(cx, cz, rng); if (!decorInst("StylizedTree_Sakura", cx + 4.4, 0, cz - .4, rng() * 6, 1.25)) iqaProp("CherryTree", cx + 4.4, cz - .4, 1.55, rng() * 6); else box3(cx + 4.4, 1.2, cz - .4, 1.0, 2.4, 1.0, null); if (!decorInst("StylizedTree_SakuraB", cx - 4.4, 0, cz + .5, rng() * 6, 1.15)) iqaProp("CherryTree", cx - 4.4, cz + .5, 1.35, rng() * 6); else box3(cx - 4.4, 1.2, cz + .5, 1.0, 2.4, 1.0, null); }
 /* античний острів */
-function aFountain3(cx, cz) { iqaProp("A_Fountain", cx, cz, 1.2, 0, false, 1.2); ipAdd("wish", cx, cz, 3.9, "ФОНТАН БАЖАНЬ", "кинь монетку", "#1971C2", 4.7); xcoin("pond" + Math.round(cz), cx, 1.1, cz - 3.1); }
+function aFountain3(cx, cz) { if (coastInst("Coast_WishFountain", cx, 0, cz, 0, 1.05)) { box3(cx, .6, cz, 2.8, 1.2, 2.8, null); W.noTree.push([cx, cz, 3.6]); } else iqaProp("A_Fountain", cx, cz, 1.2, 0, false, 1.2); ipAdd("wish", cx, cz, 3.9, "ФОНТАН БАЖАНЬ", "кинь монетку", "#1971C2", 4.7); xcoin("pond" + Math.round(cz), cx, 1.1, cz - 3.1); }
 function aRuins3(cx, cz) { iqaProp("A_Ruins", cx - 1.2, cz - .8, 1.15, .3); if (!decorInst("StylizedTree_Cypress", cx + 3.2, 0, cz - .8, 0, 1.0)) iqaProp("A_Cypress", cx + 3.2, cz - .8, .9, 0); else box3(cx + 3.2, 1.2, cz - .8, .9, 2.4, .9, null); if (decorInst("TrojanHorse", cx + .7, 0, cz + 1.8, -.55, .92)) box3(cx + .7, 1.6, cz + 1.8, 2.0, 3.2, 2.5, null); else if (decorInst("TFD_Altar", cx - 2.6, 0, cz + 1.4, .5, .9)) box3(cx - 2.6, .85, cz + 1.4, .9, 1.7, .6, null); xcoin("st" + Math.round(cz), cx, 1.8, cz - 2.6); secret3("stones", cx - 2.6, 1.0, cz + 1.4); }
 function aBraziers3(cx, cz) { [-1.8, 1.8].forEach(d => { if (decorInst("StylizedBrazier", cx + d, 0, cz, 0, 1.0)) box3(cx + d, .8, cz, .9, 1.6, .9, null); else iqaProp("A_Brazier", cx + d, cz, .85, 0, true); fire3(cx + d, 1.52, cz, .95); (W.lamps = W.lamps || []).push([cx + d, 2.1, cz]); }); iqaProp("A_Bench", cx, cz + 1.2, 1, Math.PI); }
 function aAmph3(cx, cz) { iqaProp("A_Amphorae", cx - 1.4, cz, 1.1, .4); iqaProp("A_Amphorae", cx + 1.5, cz + .4, .95, -.7); if (decorInst("TFD_Urn", cx + .1, 0, cz + 1.6, .3, 1)) box3(cx + .1, .6, cz + 1.6, .65, 1.2, .65, null); xcoin("hay" + Math.round(cz), cx, 1.1, cz - 2.0); }
@@ -9323,9 +9414,10 @@ function secMax() { return Math.max(0, ...Object.values(store.get("secrets", {})
 /* зареєструвати кристал у сцені двору (кожен секрет — раз на клас) */
 function secret3(id, x, y, z) {
   W.secrets = W.secrets || []; if (secData(W.k)[id] || W.secrets.some(s => s.id === id)) return;
-  const m = new THREE.Mesh(new THREE.OctahedronGeometry(.46, 0), M3("#B197FC", { basic: true })); m.position.set(x, y, z); m.scale.y = 1.35; W.scene.add(m);
+  const cm = coastMesh("Coast_Crystal", .95), m = cm || new THREE.Mesh(new THREE.OctahedronGeometry(.46, 0), M3("#B197FC", { basic: true }));
+  m.position.set(x, cm ? y - .45 : y, z); if (!cm) m.scale.y = 1.35; W.scene.add(m);
   const gl = fxSprite(W.dotTex, "#B197FC", true, .75); gl.position.set(x, y, z); gl.scale.setScalar(2.6); W.scene.add(gl);
-  W.secrets.push({ id, x, y, z, m, gl, ph: Math.random() * 6, hint: 0 });
+  W.secrets.push({ id, x, y: cm ? y - .45 : y, z, m, gl, ph: Math.random() * 6, hint: 0 });
 }
 function secChip() {
   const el = document.getElementById("w3sec"), n = secCount(W.k);
@@ -9565,9 +9657,19 @@ function treehouse3(x, z, pal) {
 }
 function boat3(x, z, ry, sail, yb) {
   const y0 = yb != null ? yb : W.waterY + .1, g = new THREE.Group(); g.position.set(x, y0, z); g.rotation.y = ry; W.scene.add(g); W.deco.push(g);
-  const BM = wldAdd("Boat", g); if (!BM) { dmesh(g, null, "#8B4513", 0, .22, 0, 1.3, .5, 3); dmesh(g, null, "#A0522D", 0, .26, 1.8, .9, .42, .8); dmesh(g, null, "#5C3B1E", 0, .49, 0, 1.04, .04, 2.74, null, ""); [-.62, .62].forEach(d => dmesh(g, null, "#F1F3F5", d, .5, 0, .14, .1, 3.06)); }
-  if (sail) { dmesh(g, null, "#5C3B1E", 0, 2, .3, .1, 3.2, .1); dmesh(g, null, sail, 0, 2.2, -.45, .05, 2.3, 1.4, null, ""); }
-  else if (!BM) dmesh(g, null, "#C08552", 0, .5, -.3, 1.2, .06, .3);
+  const cm = coastMesh(sail ? "Coast_Sailboat" : "Coast_Rowboat", 1.0);
+  if (cm) {
+    g.add(cm);
+    if (!sail) {
+      const ol = coastMesh("Coast_Rowboat_Oar_L", 1.0), or2 = coastMesh("Coast_Rowboat_Oar_R", 1.0);
+      if (ol) { ol.position.set(.56, .42, .05); g.add(ol); }
+      if (or2) { or2.position.set(-.56, .42, .05); g.add(or2); }
+    }
+  } else {
+    const BM = wldAdd("Boat", g); if (!BM) { dmesh(g, null, "#8B4513", 0, .22, 0, 1.3, .5, 3); dmesh(g, null, "#A0522D", 0, .26, 1.8, .9, .42, .8); dmesh(g, null, "#5C3B1E", 0, .49, 0, 1.04, .04, 2.74, null, ""); [-.62, .62].forEach(d => dmesh(g, null, "#F1F3F5", d, .5, 0, .14, .1, 3.06)); }
+    if (sail) { dmesh(g, null, "#5C3B1E", 0, 2, .3, .1, 3.2, .1); dmesh(g, null, sail, 0, 2.2, -.45, .05, 2.3, 1.4, null, ""); }
+    else if (!BM) dmesh(g, null, "#C08552", 0, .5, -.3, 1.2, .06, .3);
+  }
   W.anim.push((dt, now) => { g.position.y = y0 + Math.sin(now * 1.4 + x) * .07; g.rotation.z = Math.sin(now * 1.1 + z) * .05; });
   return g;
 }
@@ -9602,6 +9704,11 @@ function lighthouse3(x0, z, rng) {
   trees3([[ix - .4, 0, z + 2.7, .8, 1]], true, rng, false); boat3(ix + 7.4, z - 4.2, .6, null, -.9); (W.gaps = W.gaps || []).push([x0 - 2, z, 4.6]);
 }
 function beach3(x, z) {
+  if (coastInst("Coast_BeachUmbrella", x, -.45, z, .2, 1.0)) {
+    coastInst("Coast_Lounger", x + 1.15, -.45, z + .3, .12, 1.0);
+    coastInst("Coast_Lounger", x - 1.15, -.45, z - .2, -.15, 1.0);
+    return;
+  }
   if (wldPut("Beach", x, -.45, z, 0, 1)) return;
   const y = -.45, L1 = { lod: 1 };
   shp("cyl", x, y + 1.1, z, .08, 2.2, .08, "#F8F9FA", L1); shp("cone", x, y + 2.3, z, 2.6, .7, 2.6, "#E03131", L1); shp("cone", x, y + 2.32, z, 1.5, .72, 1.5, "#FFFFFF", L1);
@@ -10369,7 +10476,7 @@ function buildHub() {
   for (let t = 0; t < 900 && trees.length < nFix + 44; t++) { const [x, z] = rndPt(2.5);
     if (!inIsl(x, z, 2.5) || nearRoad(x, z, 2.6) || W.noTree.some(q => Math.hypot(q[0] - x, q[1] - z) < q[2]) || W.portals.some(p => Math.hypot(p.x - x, p.hz - z) < 3.6) || Math.hypot(x - spawn.x, z - spawn.z) < 4 || trees.some(q => Math.hypot(q[0] - x, q[1] - z) < 3.4)) continue; trees.push([x, z, .8 + rng() * .6, null]); }
   trees.forEach(([x, z, s]) => box3(x, .9 * s, z, .5 * s, 1.8 * s, .5 * s, null)); { const BI = ["P", "W", "S", "E", "N"], bio = (x, z) => { const ii = W.isl.findIndex(I => x > I.x0 && x < I.x1 && z > I.z0 && z < I.z1); return ii > 0 ? BIOME[BI[ii]] : null; }; trees3(trees.map(([x, z, s, t]) => { const B = bio(x, z); return [x, 0, z, s, t != null ? t : rng() < (B && B.pp != null ? B.pp : .35) ? 1 : 0, B]; }), true, rng); }
-  const chX = 12, chZ = 27, shX = -12, shZ = 27; kiosk3(shX, shZ); clubDoor3(9.5, 34); iqaFlush(); decorFlush();
+  const chX = 12, chZ = 27, shX = -12, shZ = 27; kiosk3(shX, shZ); clubDoor3(9.5, 34); iqaFlush(); decorFlush(); coastFlush();
   const free = (x, z, rad) => inIsl(x, z, 1.2) && !nearRoad(x, z, 1) && !W.noTree.some(q => Math.hypot(q[0] - x, q[1] - z) < q[2] + rad) && !W.portals.some(p => Math.hypot(p.x - x, p.hz - z) < 3.2 + rad) && Math.hypot(x - chX, z - chZ) > 2 && Math.hypot(x - shX, z - shZ) > 2.4 && !trees.some(q => Math.hypot(q[0] - x, q[1] - z) < 1.2 + rad);
   const fl = [], FC = ["#FF6B6B", "#FFD43B", "#F783AC", "#FFFFFF", "#B197FC", "#FFA94D"];
   for (let t = 0; t < (W.seas.flowers ? 1100 : 0) && fl.length < 240; t++) { const [x, z] = rndPt(1); if (!free(x, z, .5)) continue; const col = FC[Math.floor(rng() * FC.length)]; for (let j = 0; j < 3; j++) fl.push([x + (rng() - .5) * .9, .17, z + (rng() - .5) * .9, .18, .16, .18, rng() * 6, col]); }
@@ -10396,10 +10503,18 @@ function chest3(x, z, open, ry = 0) {
   const ch = new THREE.Group(); ch.position.set(x, 0, z); ch.rotation.y = ry;
   const gold = { emissive: 0x4A3000, shininess: 80 };
   const add = (w, h, d, px, py, pz, col, parent, opts) => { const m = new THREE.Mesh(W.gbox, M3(col, opts, "b")); m.scale.set(w, h, d); m.position.set(px, py, pz); m.castShadow = m.receiveShadow = true; parent.add(m); return m; };
-  const CM = wldAdd("Chest", ch); if (!CM) { add(1.3, .8, .9, 0, .4, 0, "#A0522D", ch); add(.14, .82, .94, -.42, .4, 0, "#FFC21A", ch, gold); add(.14, .82, .94, .42, .4, 0, "#FFC21A", ch, gold); }
-  const lid = new THREE.Group(); lid.position.set(0, .8, -.45); ch.add(lid);
-  if (!CM || !wldAdd("ChestLid", lid)) { add(1.36, .34, .96, 0, .17, .45, "#8B4513", lid); add(.14, .36, 1, -.42, .17, .45, "#FFC21A", lid, gold); add(.14, .36, 1, .42, .17, .45, "#FFC21A", lid, gold);
-  add(.24, .28, .08, 0, .02, .95, "#FFE066", lid, { emissive: 0x6A4A00 }); }
+  const cBody = coastMesh("Coast_Chest", 1.25), cLid = coastMesh("Coast_Chest_Lid", 1.25);
+  let lid;
+  if (cBody && cLid) {
+    cBody.rotation.y = Math.PI; ch.add(cBody);
+    lid = new THREE.Group(); lid.position.set(0, .62, -.48); ch.add(lid);
+    cLid.rotation.y = Math.PI; lid.add(cLid);
+  } else {
+    const CM = wldAdd("Chest", ch); if (!CM) { add(1.3, .8, .9, 0, .4, 0, "#A0522D", ch); add(.14, .82, .94, -.42, .4, 0, "#FFC21A", ch, gold); add(.14, .82, .94, .42, .4, 0, "#FFC21A", ch, gold); }
+    lid = new THREE.Group(); lid.position.set(0, .8, -.45); ch.add(lid);
+    if (!CM || !wldAdd("ChestLid", lid)) { add(1.36, .34, .96, 0, .17, .45, "#8B4513", lid); add(.14, .36, 1, -.42, .17, .45, "#FFC21A", lid, gold); add(.14, .36, 1, .42, .17, .45, "#FFC21A", lid, gold);
+    add(.24, .28, .08, 0, .02, .95, "#FFE066", lid, { emissive: 0x6A4A00 }); }
+  }
   if (open) lid.rotation.x = -1.9;
   W.scene.add(ch);
   const glow = fxSprite(W.dotTex, "#FFD54F", true, .45); glow.position.set(x, .9, z); glow.scale.setScalar(3.2); glow.visible = !open; W.scene.add(glow);
@@ -10424,6 +10539,7 @@ function kXmas3(tx, tz) {
   mapProp(["K_SnowmanHat", 2], tx + 8.6, 0, tz + 3, -Math.PI / 2, true);
 }
 function kiosk3(x, z) {
+  if (coastInst("Coast_Kiosk", x, 0, z, Math.PI * -.18, 1.0)) { box3(x, .55, z, 2.4, 1.1, 1.1, null); W.shop = { x, z, sg: sprite3(signTex("МАГАЗИН", "Біта", "#7048E8"), x, 4.4, z, 2, 1) }; return; }
   if (wldPut("Kiosk", x, 0, z, Math.PI * .82, 1)) { box3(x, .55, z, 2.4, 1.1, 1.1, null); W.shop = { x, z, sg: sprite3(signTex("МАГАЗИН", "Біта", "#7048E8"), x, 4.4, z, 2, 1) }; return; }
   const S2 = W.seas;
   box3(x, .55, z, 2.4, 1.1, 1.1, "#B5651D", "solid", { fx: "b" }); box3(x, 1.14, z, 2.6, .1, 1.3, "#8B4513", "deco");
@@ -12319,10 +12435,26 @@ function buildRoom() {
   box3(-1, 2.55, R.z1 - .03, 9.5, 3.7, .06, "#6D4C41", "deco", { fx: "" }); box3(-1, .88, R.z1 - .2, 9.4, .12, .35, "#8D6E63", "deco");
   // парти з комп’ютерами
   [-5.5, 0, 5.5].forEach(x => [1.5, 4.5, 7.5].forEach(z => {
-    box3(x, .4, z, 3.2, .8, 1.1, "#E9D8B8", "solid"); [-.8, .8].forEach(dx => { box3(x + dx, .25, z - 1, .62, .5, .6, "#4DABF7", "solid"); box3(x + dx, 1.12, z + .2, .8, .55, .06, "#2B2F36", "deco"); box3(x + dx, 1.12, z + .16, .7, .45, .02, rng() < .5 ? "#3B5BDB" : "#0CA678", "deco", { basic: true, fx: "" }); });
+    if (intInst("Interior_Class_PCDesk", x - .8, 0, z, 0, 1.0)) {
+      intInst("Interior_Class_PCDesk", x + .8, 0, z, 0, 1.0);
+      intInst("Interior_Class_Chair", x - .8, 0, z - .82, 0, 1.05);
+      intInst("Interior_Class_Chair", x + .8, 0, z - .82, 0, 1.05);
+      box3(x, .4, z, 3.2, .8, 1.1, null, "solid");
+      [-.8, .8].forEach(dx => box3(x + dx, .25, z - 1, .62, .5, .6, null, "solid"));
+    } else {
+      box3(x, .4, z, 3.2, .8, 1.1, "#E9D8B8", "solid"); [-.8, .8].forEach(dx => { box3(x + dx, .25, z - 1, .62, .5, .6, "#4DABF7", "solid"); box3(x + dx, 1.12, z + .2, .8, .55, .06, "#2B2F36", "deco"); box3(x + dx, 1.12, z + .16, .7, .45, .02, rng() < .5 ? "#3B5BDB" : "#0CA678", "deco", { basic: true, fx: "" }); });
+    }
   }));
   // стіл учителя й учитель
-  box3(7.2, .45, 10.3, 2.4, .9, 1.1, "#8D5A2B", "solid"); box3(7.2, 1.0, 10.3, .9, .08, .6, "#495057", "deco");
+  if (intInst("Interior_Class_TeacherDesk", 7.2, 0, 10.3, Math.PI, 1.15)) {
+    box3(7.2, .45, 10.3, 2.4, .9, 1.1, null, "solid");
+    intInst("Interior_Class_Decor", 8.2, .84, 10.4, -.4, .95);
+    intInst("Interior_Class_Bookshelf", -8.65, 0, 10.6, Math.PI / 2, 1.0);
+    intInst("Interior_Class_MiniRack", -8.45, 0, 12.6, Math.PI / 2, 1.0);
+    intInst("Interior_Class_Printer", 8.4, .82, 10.0, Math.PI, .9);
+  } else {
+    box3(7.2, .45, 10.3, 2.4, .9, 1.1, "#8D5A2B", "solid"); box3(7.2, 1.0, 10.3, .9, .08, .6, "#495057", "deco");
+  }
   W.teach = { av: makeAvatar(k, "#7950F2", "glasses"), x: 7.2, z: 12.4, mark: null, shake: 0 };
   W.teach.av.g.position.set(7.2, 0, 12.4); W.teach.av.g.rotation.y = Math.PI; W.scene.add(W.teach.av.g); box3(7.2, 1, 12.4, .9, 2, .7, null);
   wallPlane(signTex("Учитель", "інформатики", "#5F3DC4"), 7.5, 3.55, ROOM.z1 - .06, 1.8, .9, Math.PI);
@@ -12343,7 +12475,7 @@ function buildRoom() {
   wallPlane(signTex("ШАФА", "магазин Біта", "#B07419"), R.x1 - .05, 3.55, -2, 1.8, .9, -Math.PI / 2); W.wardrobe = { x: R.x1 - 1.6, z: -2 };
   // плакати
   [["АЛГОРИТМ", "крок за кроком", "#E64980", -6.5], ["БІТ · БАЙТ", "8 біт = 1 байт", "#1C7ED6", 6]].forEach(([t, s2, c, x]) => { const sp = new THREE.Mesh(new THREE.PlaneGeometry(2.4, 1.2), new THREE.MeshBasicMaterial({ map: signTex(t, s2, c) })); sp.position.set(x, 2.7, R.z0 + .17); W.scene.add(sp); });
-  roomDetail(k);
+  roomDetail(k); intFlush();
   if (S.spawn === "hall" && S.arcRet && W.arcade) { W.cp = new THREE.Vector3(W.arcade.x, 0, W.arcade.z - 1.5); W.yaw = 0; }
   else if (S.spawn === "hall") { W.cp = new THREE.Vector3(HALL.x0 + 6, 0, (HALL.z0 + HALL.z1) / 2); W.yaw = Math.PI / 2; } else { W.cp = new THREE.Vector3(-2.75, 0, 2.6); W.yaw = 0; }
   W.p.pos.copy(W.cp); W.killY = -12; W.zone = schZone(W.cp.x, W.cp.z);
@@ -12600,10 +12732,19 @@ function hallBuild(k, rng) {
   // вікна вгорі на південній стіні
   for (let x = -22; x <= 22; x += 5.5) { if (Math.abs(x - 6) < 3) continue; wallPlane("#BFE3FF", x, 3.75, H.z0 + .02, 2.6, .95, 0); box3(x, 3.75, H.z0 + .05, 2.8, .1, .1, "#FFFFFF", "deco", { fx: "" }); }
   // шафки
-  const lk = []; const lockers = (a, b) => { for (let x = a + .4; x < b; x += .8) lk.push(x); };
-  lockers(-25, -7.4); lockers(9.2, 25);
-  const LC = ["#3B82C4", "#2F9E8F", "#E8A33D", "#D9534F"];
-  lk.forEach((x, i) => { box3(x, 1.1, H.z0 + .33, .76, 2.2, .62, LC[Math.floor(i / 5) % 4], "deco"); box3(x + .22, 1.15, H.z0 + .65, .05, .26, .04, "#DEE2E6", "deco", { fx: "" }); [1.75, 1.88, 2.01].forEach(y => box3(x, y, H.z0 + .65, .44, .04, .02, "#1E2433", "deco", { fx: "" })); });
+  if (intInst("Interior_Hall_Lockers", -23.6, 0, H.z0 + .34, Math.PI, 1.0)) {
+    for (let x = -21.2; x <= -8.6; x += 2.4) intInst("Interior_Hall_Lockers", x, 0, H.z0 + .34, Math.PI, 1.0);
+    for (let x = 10.4; x <= 23.8; x += 2.4) intInst("Interior_Hall_Lockers", x, 0, H.z0 + .34, Math.PI, 1.0);
+    for (let x = -20; x <= 20; x += 4.0) intInst("Interior_Hall_Runner", x, .01, cz, 0, 1.0);
+    intInst("Interior_Hall_Extinguisher", -6.5, 0, H.z0 + .2, Math.PI, 1.0);
+    intInst("Interior_Hall_TrashBin", 8.6, 0, H.z0 + .3, 0, 1.0);
+    intInst("Interior_WallClock", 0, 3.6, H.z0 + .1, Math.PI, 1.15);
+  } else {
+    const lk = []; const lockers = (a, b) => { for (let x = a + .4; x < b; x += .8) lk.push(x); };
+    lockers(-25, -7.4); lockers(9.2, 25);
+    const LC = ["#3B82C4", "#2F9E8F", "#E8A33D", "#D9534F"];
+    lk.forEach((x, i) => { box3(x, 1.1, H.z0 + .33, .76, 2.2, .62, LC[Math.floor(i / 5) % 4], "deco"); box3(x + .22, 1.15, H.z0 + .65, .05, .26, .04, "#DEE2E6", "deco", { fx: "" }); [1.75, 1.88, 2.01].forEach(y => box3(x, y, H.z0 + .65, .44, .04, .02, "#1E2433", "deco", { fx: "" })); });
+  }
   box3(-16.2, 1.1, H.z0 + .33, 17.6, 2.2, .62, null); box3(17.1, 1.1, H.z0 + .33, 15.8, 2.2, .62, null);
   // дошка оголошень
   W.notice = { x: -4, z: H.z0 + 1.6, m: wallPlane(noticeTex(k), -4, 2.15, H.z0 + .05, 3.8, 1.9, 0) };
@@ -12619,11 +12760,13 @@ function hallBuild(k, rng) {
   wallPlane(signTex("ВІТРИНА", ach ? `досягнень: ${ach}` : "здобувай нагороди!", "#B07419"), tx, 3.35, H.z0 + .03, 2.2, 1.1, 0);
   box3(tx, 1.3, tz, 3.6, 2.6, .8, null); W.trophy3 = { x: tx, z: H.z0 + 1.6 };
   // лавки й вазони
-  box3(1.5, .45, H.z0 + .6, 2.6, .12, .7, "#C08552", "solid"); [-1, 1].forEach(s2 => box3(1.5 + s2 * 1.1, .2, H.z0 + .6, .12, .4, .12, "#5C3B1E", "deco", { fx: "" }));
-  const pot = (x, z) => { box3(x, .3, z, .55, .6, .55, "#C2410C", "solid"); const f = new THREE.Mesh(new THREE.IcosahedronGeometry(.6, 0), flatMat("#2F9E44")); f.position.set(x, 1.05, z); f.scale.set(1, 1.15, 1); f.castShadow = true; W.scene.add(f); };
+  if (intInst("Interior_Hall_Bench", 1.5, 0, H.z0 + .6, Math.PI, 1.15)) { box3(1.5, .45, H.z0 + .6, 2.6, .12, .7, null, "solid"); }
+  else { box3(1.5, .45, H.z0 + .6, 2.6, .12, .7, "#C08552", "solid"); [-1, 1].forEach(s2 => box3(1.5 + s2 * 1.1, .2, H.z0 + .6, .12, .4, .12, "#5C3B1E", "deco", { fx: "" })); }
+  const pot = (x, z) => { if (intInst("Interior_Hall_Planter", x, 0, z, 0, 1.0)) { box3(x, .3, z, .55, .6, .55, null, "solid"); return; } box3(x, .3, z, .55, .6, .55, "#C2410C", "solid"); const f = new THREE.Mesh(new THREE.IcosahedronGeometry(.6, 0), flatMat("#2F9E44")); f.position.set(x, 1.05, z); f.scale.set(1, 1.15, 1); f.castShadow = true; W.scene.add(f); };
   pot(-1.9, -4.6); pot(1.9, -4.6); pot(25.4, H.z0 + 1.3); pot(-8.6, -4.6);
   // кулер з водою
-  box3(23, .7, -4.55, .7, 1.4, .6, "#F1F3F5", "solid"); const bt = new THREE.Mesh(new THREE.CylinderGeometry(.24, .24, .62, 14), new THREE.MeshPhongMaterial({ color: lin("#74C0FC"), transparent: true, opacity: .75, shininess: 90 })); bt.position.set(23, 1.72, -4.55); W.scene.add(bt);
+  if (intInst("Interior_Hall_Cooler", 23, 0, -4.55, 0, 1.05)) { box3(23, .7, -4.55, .7, 1.4, .6, null, "solid"); }
+  else { box3(23, .7, -4.55, .7, 1.4, .6, "#F1F3F5", "solid"); const bt = new THREE.Mesh(new THREE.CylinderGeometry(.24, .24, .62, 14), new THREE.MeshPhongMaterial({ color: lin("#74C0FC"), transparent: true, opacity: .75, shininess: 90 })); bt.position.set(23, 1.72, -4.55); W.scene.add(bt); }
   // автомат-крамниця
   box3(-12, 1.25, -4.62, 1.7, 2.5, .9, "#C92A2A", "solid");
   wallPlane(texText(256, 384, (g, w, h) => { g.fillStyle = "#1E2433"; g.fillRect(0, 0, w, h); g.fillStyle = "#FFD43B"; g.font = '900 34px Nunito, Arial'; g.textAlign = "center"; g.fillText("КРАМНИЦЯ", w / 2, 44);
