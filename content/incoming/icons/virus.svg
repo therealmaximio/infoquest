@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" width="48" height="48"><!-- spiky legs / probes -->
+  <path d="M24 5v5M24 38v5M5 24h5M38 24h5M10 10l4 4M38 10l-4 4M10 38l4-4M38 38l-4-4" stroke="#1E293B" stroke-width="4.4" stroke-linecap="round"/>
+  <path d="M24 5v5M24 38v5M5 24h5M38 24h5M10 10l4 4M38 10l-4 4M10 38l4-4M38 38l-4-4" stroke="#C084FC" stroke-width="2" stroke-linecap="round"/>
+  <circle cx="24" cy="5" r="2.2" fill="#D0BFFF" stroke="#1E293B" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="24" cy="43" r="2.2" fill="#D0BFFF" stroke="#1E293B" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="5" cy="24" r="2.2" fill="#D0BFFF" stroke="#1E293B" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="43" cy="24" r="2.2" fill="#D0BFFF" stroke="#1E293B" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- cartoon purple virus body -->
+  <circle cx="24" cy="24" r="13.5" fill="#9775FA" stroke="#1E293B" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M14 19a11 11 0 0 1 20 0" fill="#D0BFFF" opacity="0.45"/>
+  <!-- mischievous eyes & zig-zag grin -->
+  <circle cx="19" cy="22" r="3" fill="#FFF3BF" stroke="#1E293B" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="29" cy="22" r="3" fill="#FFF3BF" stroke="#1E293B" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="19.6" cy="22.4" r="1.2" fill="#1E293B"/>
+  <circle cx="28.4" cy="22.4" r="1.2" fill="#1E293B"/>
+  <path d="M17.5 30l3-2 3.5 2 3.5-2 3 2" fill="none" stroke="#1E293B" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>

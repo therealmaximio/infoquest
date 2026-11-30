@@ -101,7 +101,11 @@
       tires.forEach(([x, z, a], i) => { dm.position.set(x, .25, z); dm.updateMatrix(); tm.setMatrixAt(i, dm.matrix); tm.setColorAt(i, a ? c2 : c1); }); tm.receiveShadow = true; W.scene.add(tm);
     }
     const tr = []; for (let t = 0; t < 400 && tr.length < (W.tier < 0 ? 40 : W.tier === 0 ? 70 : 110); t++) { const a = rng() * tau, r = 30 + rng() * 140, x = Math.cos(a) * r, z = Math.sin(a) * r; let near = 1e9; for (let i = 0; i < N; i += 8) near = Math.min(near, Math.hypot(K.P[i][0] - x, K.P[i][1] - z)); if (near > TW / 2 + 6) tr.push([x, z, .8 + rng() * .8]); }
-    if (kitUse("forest", id)) {  /* K-OBBY-M: дерева, кущі й камені KayKit Forest у кольорах біому мапи; на зимі й вулкані — голі дерева */
+    const styTrees = id === "winter" ? ["StylizedTree_PineSnow", "StylizedTree_PineSnowB"] : id === "volcano" ? ["StylizedTree_Palm", "StylizedTree_Cypress"] : ["StylizedTree_Lush", "StylizedTree_LushB", "StylizedTree_Sakura"];
+    if (typeof decorInst === "function" && typeof decorData === "function" && decorData() && decorData().m[styTrees[0]]) {
+      tr.forEach(([x, z, s], i) => decorInst(styTrees[i % styTrees.length], x, 0, z, rng() * tau, s * 1.15));
+      if (typeof decorFlush === "function") decorFlush();
+    } else if (kitUse("forest", id)) {  /* K-OBBY-M: дерева, кущі й камені KayKit Forest у кольорах біому мапи; на зимі й вулкані — голі дерева */
       const bare = id === "winter" || id === "volcano", TR = bare ? ["FR_Tree_Bare_1_A_Color1", "FR_Tree_Bare_2_A_Color1", "FR_Tree_2_A_Color1"] : ["FR_Tree_2_A_Color1", "FR_Tree_4_A_Color1", "FR_Tree_1_A_Color1", ...(W.tier >= 1 ? ["FR_Tree_3_A_Color1"] : [])];
       tr.forEach(([x, z, s], i) => iqaPut(TR[i % TR.length], x, 0, z, rng() * tau, s * 1.1));
       const SM = ["FR_Bush_3_A_Color1", "FR_Rock_3_F_Color1", "FR_Bush_2_A_Color1", "FR_Rock_2_D_Color1"];

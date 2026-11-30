@@ -1,0 +1,882 @@
+<!doctype html>
+<html lang="uk" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>ІнфоКвест HD · K-UI — Макети та UI-компоненти</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito:wght@600;700;800;900&family=JetBrains+Mono:wght@600;800&family=Unbounded:wght@600;800&display=swap">
+  <link rel="stylesheet" href="ui_kit.css">
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: var(--body);
+      font-weight: 700;
+    }
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 30;
+      background: var(--surface);
+      border-bottom: 2px solid var(--line);
+      padding: 10px 20px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .topbar h1 {
+      margin: 0;
+      font-family: var(--display);
+      font-size: 16px;
+      letter-spacing: -0.02em;
+    }
+    .topbar nav {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+      margin-left: auto;
+      align-items: center;
+    }
+    .nav-pill {
+      padding: 6px 12px;
+      border-radius: 999px;
+      border: 2px solid var(--line);
+      background: var(--sunk);
+      color: var(--ink);
+      text-decoration: none;
+      font-size: 12.5px;
+      font-weight: 800;
+    }
+    .nav-pill:hover { border-color: var(--k); color: var(--k-text); }
+
+    .page {
+      max-width: 1240px;
+      margin: 0 auto;
+      padding: 20px 20px 60px;
+      display: grid;
+      gap: 34px;
+    }
+
+    .board {
+      background: var(--surface);
+      border: 2px solid var(--line);
+      border-radius: 26px;
+      box-shadow: 0 6px 0 var(--edge);
+      padding: 20px 22px 24px;
+      scroll-margin-top: 72px;
+    }
+    .board-head {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-bottom: 14px;
+      padding-bottom: 10px;
+      border-bottom: 2px solid var(--line);
+    }
+    .board-head h2 {
+      margin: 0;
+      font-family: var(--display);
+      font-size: 18px;
+      letter-spacing: -0.01em;
+    }
+    .spec-badge {
+      font-family: var(--mono);
+      font-size: 12px;
+      font-weight: 800;
+      padding: 4px 10px;
+      border-radius: 8px;
+      background: var(--k-soft);
+      color: var(--k-text);
+    }
+
+    /* Stylized 3D Viewport Backdrop (for HUD & Mobile frames) */
+    .scene-3d {
+      position: relative;
+      border-radius: 22px;
+      overflow: hidden;
+      border: 3px solid #1E293B;
+      background:
+        radial-gradient(circle at 75% 18%, rgba(255, 232, 138, 0.85) 0%, rgba(255, 232, 138, 0) 22%),
+        linear-gradient(180deg, #5BC0F8 0%, #89D4FF 44%, #C2EEFF 52%, #7CC957 52%, #4BA43B 74%, #357A2C 100%);
+      box-shadow: inset 0 -40px 80px rgba(10, 20, 40, 0.25);
+    }
+    .scene-3d.desktop {
+      height: 540px;
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+    /* Stylized perspective track + gates inside 3D backdrop */
+    .track-art {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      z-index: 0;
+    }
+    .scene-layer {
+      position: relative;
+      z-index: 2;
+    }
+
+    /* Desktop 3D HUD body layout */
+    .desktop-mid {
+      display: grid;
+      grid-template-columns: minmax(0, 430px) 1fr minmax(0, 310px);
+      align-items: end;
+      gap: 14px;
+      margin-top: auto;
+    }
+    .howto-box {
+      background: rgba(16, 22, 42, 0.84);
+      backdrop-filter: blur(8px);
+      border: 2px solid rgba(255, 255, 255, 0.2);
+      border-radius: 18px;
+      padding: 12px;
+      color: #F8FAFC;
+    }
+    .howto-box h4 {
+      margin: 0 0 8px;
+      font-family: var(--display);
+      font-size: 13px;
+      color: #FFD43B;
+    }
+    .howto-mini {
+      display: grid;
+      gap: 7px;
+    }
+    .howto-mini-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 12.5px;
+      font-weight: 800;
+    }
+    .howto-mini-row svg { width: 42px; height: 28px; flex: none; }
+
+    /* Mobile Mockups Grid (Portrait + Landscape side-by-side) */
+    .mobile-stage {
+      display: grid;
+      grid-template-columns: 356px minmax(0, 1fr);
+      gap: 24px;
+      align-items: start;
+    }
+    @media (max-width: 960px) { .mobile-stage { grid-template-columns: 1fr; } }
+
+    .phone-frame {
+      background: #141A2C;
+      border-radius: 34px;
+      padding: 12px;
+      box-shadow: 0 14px 36px rgba(10, 15, 30, 0.34);
+      border: 3px solid #334155;
+    }
+    .phone-screen {
+      position: relative;
+      border-radius: 24px;
+      overflow: hidden;
+    }
+    .phone-frame.portrait .phone-screen {
+      height: 620px;
+      padding: 10px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+    .phone-frame.landscape .phone-screen {
+      height: 332px;
+      padding: 10px 14px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+    .phone-caption {
+      margin-top: 8px;
+      text-align: center;
+      font-size: 12.5px;
+      color: var(--muted);
+      font-weight: 800;
+    }
+    .touch-row {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 4px 2px 2px;
+    }
+    .safe-field-tag {
+      align-self: center;
+      padding: 5px 12px;
+      border-radius: 99px;
+      background: rgba(16, 22, 42, 0.56);
+      border: 1.5px dashed rgba(255, 255, 255, 0.65);
+      color: #FFFFFF;
+      font-family: var(--mono);
+      font-size: 11.5px;
+      font-weight: 800;
+    }
+
+    /* Controls & Audio Kit Board */
+    .kit-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr);
+      gap: 18px;
+      align-items: start;
+    }
+    @media (max-width: 860px) { .kit-grid { grid-template-columns: 1fr; } }
+    .subcard {
+      background: var(--bg);
+      border: 2px solid var(--line);
+      border-radius: 20px;
+      padding: 16px;
+      display: grid;
+      gap: 12px;
+    }
+    .subcard h3 {
+      margin: 0;
+      font-family: var(--display);
+      font-size: 14.5px;
+    }
+    .btn-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+    }
+    .hud-icons-strip {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .hud-icon-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 10px;
+      border-radius: 12px;
+      background: #1B2340;
+      color: #F8FAFC;
+      font-family: var(--mono);
+      font-size: 11.5px;
+      font-weight: 700;
+    }
+    .hud-icon-chip svg { width: 22px; height: 22px; }
+
+    /* Mini-game hub header */
+    .hub-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-bottom: 14px;
+    }
+    .hub-tabs {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .hub-tab {
+      min-height: 40px;
+      padding: 0 14px;
+      border-radius: 12px;
+      border: 2px solid var(--line);
+      background: var(--sunk);
+      color: var(--ink);
+      font-weight: 900;
+      font-size: 13px;
+      cursor: pointer;
+    }
+    .hub-tab.on {
+      background: var(--k);
+      border-color: var(--k);
+      color: #FFFFFF;
+      box-shadow: 0 3px 0 var(--k-edge);
+    }
+
+    .dim-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 12.5px;
+      margin-top: 12px;
+    }
+    .dim-table th, .dim-table td {
+      padding: 7px 10px;
+      border-bottom: 1.5px solid var(--line);
+      text-align: left;
+    }
+    .dim-table th {
+      background: var(--sunk);
+      color: var(--muted);
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+    }
+    .dim-table code {
+      font-family: var(--mono);
+      background: var(--sunk);
+      padding: 2px 6px;
+      border-radius: 6px;
+      font-size: 11.5px;
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <h1>ІнфоКвест HD · K-UI Макети</h1>
+    <nav>
+      <a class="nav-pill" href="#board-menu">1. Меню міні-ігор</a>
+      <a class="nav-pill" href="#board-hud">2. 3D HUD + Як грати</a>
+      <a class="nav-pill" href="#board-mobile">3. Мобільний + Джойстик</a>
+      <a class="nav-pill" href="#board-controls">4. Кнопки та Звук</a>
+      <a class="nav-pill" href="#board-medals">5. Медалі та Звання</a>
+      <button id="themeBtn" class="iq-btn ghost" style="min-height:38px;padding:0 12px;font-size:12px;margin:0">🌙 Темна тема</button>
+    </nav>
+  </header>
+
+  <main class="page">
+
+    <!-- =================================================================== -->
+    <!-- BOARD 1: ЕКРАН МЕНЮ МІНІ-ІГОР                                       -->
+    <!-- =================================================================== -->
+    <section id="board-menu" class="board">
+      <div class="board-head">
+        <h2>1. Екран меню міні-ігор · Ігрова кімната 3D</h2>
+        <span class="spec-badge">Desktop 4 col · Tablet/Mobile 2 col · Buttons ≥ 48px</span>
+      </div>
+
+      <div class="hub-bar">
+        <div class="hub-tabs">
+          <button class="hub-tab on">Усі 3D-ігри (8)</button>
+          <button class="hub-tab">Гонки й Оббі</button>
+          <button class="hub-tab">Алгоритми</button>
+          <button class="hub-tab">❄️ Новорічні</button>
+        </div>
+        <div style="display:flex;align-items:center;gap:10px">
+          <span class="spec-badge" style="background:var(--gold-soft);color:#7C5500">🏆 Зібрано 19 / 24 зірок</span>
+          <button class="iq-btn ok" style="min-height:42px;padding:0 14px;font-size:12.5px;margin:0">🎲 Випадкова гра</button>
+        </div>
+      </div>
+
+      <div id="mgGrid" class="iq-mg-grid"></div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- BOARD 2: HUD 3D + КАРТКА ПИТАННЯ + «ЯК ГРАТИ» (DESKTOP)             -->
+    <!-- =================================================================== -->
+    <section id="board-hud" class="board">
+      <div class="board-head">
+        <h2>2. HUD 3D-сцени, таймер ≤3 с, пояснення «чому так» і підказки керування</h2>
+        <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap">
+          <button id="toggleLowTimer" class="iq-btn bad" style="min-height:36px;padding:0 12px;font-size:11.5px;margin:0">⏱ Показати таймер ≤ 3 с</button>
+          <span class="spec-badge">HUD height 58px · LANE_C (А–Г) · whyOf 1-line</span>
+        </div>
+      </div>
+
+      <div class="scene-3d desktop">
+        <!-- Decorative SVG road + answer gates to simulate 3D Karting/Obby viewport -->
+        <svg class="track-art" viewBox="0 0 1200 540" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg">
+          <!-- Distant hills -->
+          <path d="M0 285 Q180 225 360 280 T740 270 T1200 285 L1200 320 L0 320 Z" fill="#5CB85C" opacity="0.7"/>
+          <!-- Asphalt track perspective -->
+          <polygon points="485,280 715,280 960,540 240,540" fill="#475569"/>
+          <polygon points="485,280 500,280 280,540 240,540" fill="#E2E8F0"/>
+          <polygon points="700,280 715,280 960,540 920,540" fill="#E2E8F0"/>
+          <line x1="600" y1="286" x2="600" y2="540" stroke="#FFD43B" stroke-width="6" stroke-dasharray="22 18"/>
+          <!-- Answer Gates A / B / C / D in 3D space (clearly visible above bottom overlays) -->
+          <g transform="translate(360,130)">
+            <rect x="0" y="20" width="90" height="75" rx="8" fill="none" stroke="#4DABF7" stroke-width="10"/>
+            <rect x="18" y="2" width="54" height="24" rx="6" fill="#4DABF7" stroke="#1E293B" stroke-width="3"/>
+            <text x="45" y="19" text-anchor="middle" font-family="Unbounded,sans-serif" font-weight="800" font-size="14" fill="#fff">А</text>
+          </g>
+          <g transform="translate(495,130)">
+            <rect x="0" y="20" width="90" height="75" rx="8" fill="none" stroke="#FF922B" stroke-width="10"/>
+            <rect x="18" y="2" width="54" height="24" rx="6" fill="#FF922B" stroke="#1E293B" stroke-width="3"/>
+            <text x="45" y="19" text-anchor="middle" font-family="Unbounded,sans-serif" font-weight="800" font-size="14" fill="#fff">Б</text>
+          </g>
+          <g transform="translate(630,130)">
+            <rect x="0" y="20" width="90" height="75" rx="8" fill="none" stroke="#9775FA" stroke-width="10"/>
+            <rect x="18" y="2" width="54" height="24" rx="6" fill="#9775FA" stroke="#1E293B" stroke-width="3"/>
+            <text x="45" y="19" text-anchor="middle" font-family="Unbounded,sans-serif" font-weight="800" font-size="14" fill="#fff">В</text>
+          </g>
+          <g transform="translate(765,130)">
+            <rect x="0" y="20" width="90" height="75" rx="8" fill="none" stroke="#20C997" stroke-width="10"/>
+            <rect x="18" y="2" width="54" height="24" rx="6" fill="#20C997" stroke="#1E293B" stroke-width="3"/>
+            <text x="45" y="19" text-anchor="middle" font-family="Unbounded,sans-serif" font-weight="800" font-size="14" fill="#fff">Г</text>
+          </g>
+          <!-- Stylized Bit Kart silhouette -->
+          <g transform="translate(555,390)">
+            <ellipse cx="45" cy="74" rx="46" ry="12" fill="#0F172A" opacity="0.35"/>
+            <rect x="14" y="34" width="62" height="34" rx="12" fill="#4DABF7" stroke="#1E293B" stroke-width="3.5"/>
+            <rect x="4" y="42" width="14" height="24" rx="5" fill="#1E293B"/>
+            <rect x="72" y="42" width="14" height="24" rx="5" fill="#1E293B"/>
+            <!-- Bit head -->
+            <rect x="27" y="10" width="36" height="28" rx="9" fill="#F8FAFC" stroke="#1E293B" stroke-width="3"/>
+            <rect x="33" y="17" width="24" height="14" rx="4" fill="#141A2C"/>
+            <circle cx="40" cy="24" r="2.8" fill="#62F2C6"/>
+            <circle cx="50" cy="24" r="2.8" fill="#62F2C6"/>
+            <line x1="45" y1="10" x2="45" y2="2" stroke="#1E293B" stroke-width="3"/>
+            <circle cx="45" cy="2" r="4" fill="#FFBF1F" stroke="#1E293B" stroke-width="2"/>
+          </g>
+        </svg>
+
+        <!-- TOP 3D HUD BAR -->
+        <div class="iq-hud-bar scene-layer">
+          <button class="iq-hud-btn" title="Назад у двір" style="width:auto;padding:0 12px;font-weight:900;font-size:13px">← Двір</button>
+          <div class="iq-pill gold" data-hud-ico="coin"><span>145</span></div>
+          <div class="iq-pill hearts" id="desktopHearts"></div>
+          <div class="iq-pill" data-hud-ico="key"><span>2/3</span></div>
+          <div class="iq-pill" data-hud-ico="star"><span>Коло 2/3</span></div>
+          <div class="iq-timer-wrap" id="desktopTimer">
+            <span data-hud-ico="timer" style="display:grid;place-items:center"></span>
+            <div class="iq-timer-bar"><i id="desktopTimerFill" style="width:68%"></i></div>
+            <span class="iq-timer-num" id="desktopTimerText">8.2 с</span>
+          </div>
+          <div style="flex:1"></div>
+          <button class="iq-hud-btn" data-hud-ico="music" title="Музика"></button>
+          <button class="iq-hud-btn" data-hud-ico="sound_on" title="Звуки"></button>
+          <button class="iq-hud-btn" data-hud-ico="fullscreen" title="Повний екран"></button>
+        </div>
+
+        <!-- BOTTOM: QUESTION + WHYOF + HOW-TO INPUT PROMPTS -->
+        <div class="desktop-mid scene-layer">
+          <div class="iq-qpanel">
+            <div class="iq-q-top">
+              <div class="iq-q-ico" data-topic-ico="printer"></div>
+              <span class="iq-q-kicker">Ворота 4 / 8 · 6 клас · Пристрої виведення</span>
+            </div>
+            <p class="iq-q-text">Який пристрій виводить текст і малюнки на папір?</p>
+            <div class="iq-q-opts" id="desktopOpts">
+              <button class="iq-q-opt is-ok" data-lane="0" data-ok="1"><span class="iq-q-badge">А</span><span>Принтер</span></button>
+              <button class="iq-q-opt" data-lane="1"><span class="iq-q-badge">Б</span><span>Сканер</span></button>
+              <button class="iq-q-opt" data-lane="2"><span class="iq-q-badge">В</span><span>Мікрофон</span></button>
+              <button class="iq-q-opt" data-lane="3"><span class="iq-q-badge">Г</span><span>Монітор</span></button>
+            </div>
+            <div class="iq-why-bar" id="desktopWhy">
+              <span class="iq-why-dot">✓</span>
+              <span><b>Чому так:</b> Принтер друкує документи на папері, а сканер навпаки вводить їх у ПК.</span>
+            </div>
+          </div>
+
+          <div></div>
+
+          <div class="howto-box">
+            <h4>Як грати · Керування (ПК)</h4>
+            <div class="howto-mini" id="desktopPrompts"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- BOARD 3: МОБІЛЬНИЙ ЕКРАН (2 КОЛОНКИ + ANDROID ДЖОЙСТИК)             -->
+    <!-- =================================================================== -->
+    <section id="board-mobile" class="board">
+      <div class="board-head">
+        <h2>3. Мобільний режим (Android APK): компактна панель у 2 колонки + джойстик</h2>
+        <span class="spec-badge">Portrait 390×844 · Landscape 844×390 · Touch ≥ 48px · Joystick 132px</span>
+      </div>
+
+      <div class="mobile-stage">
+        <!-- PORTRAIT PHONE -->
+        <div>
+          <div class="phone-frame portrait">
+            <div class="phone-screen scene-3d">
+              <svg class="track-art" viewBox="0 0 340 620" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg">
+                <polygon points="120,300 220,300 315,620 25,620" fill="#475569"/>
+                <line x1="170" y1="305" x2="170" y2="620" stroke="#FFD43B" stroke-width="5" stroke-dasharray="16 14"/>
+                <!-- Colorful Obby platforms -->
+                <rect x="34" y="340" width="70" height="24" rx="7" fill="#4DABF7" stroke="#1E293B" stroke-width="2.5"/>
+                <rect x="135" y="315" width="70" height="24" rx="7" fill="#FF922B" stroke="#1E293B" stroke-width="2.5"/>
+                <rect x="236" y="340" width="70" height="24" rx="7" fill="#20C997" stroke="#1E293B" stroke-width="2.5"/>
+              </svg>
+
+              <!-- Compact Mobile Top HUD + 2-col Question (top ≤ 34%) -->
+              <div class="scene-layer" style="display:grid;gap:7px">
+                <div class="iq-hud-bar" style="padding:5px 7px;gap:5px;border-radius:14px">
+                  <div class="iq-pill gold" data-hud-ico="coin" style="height:32px;padding:0 8px;font-size:12.5px"><span>80</span></div>
+                  <div class="iq-pill hearts" id="mobHearts" style="height:32px;padding:0 6px"></div>
+                  <div class="iq-timer-wrap low" style="height:32px;min-width:86px;padding:0 7px">
+                    <div class="iq-timer-bar"><i style="width:24%"></i></div>
+                    <span class="iq-timer-num" style="font-size:12px">2.4с</span>
+                  </div>
+                  <button class="iq-hud-btn" data-hud-ico="sound_on" style="width:34px;height:34px"></button>
+                </div>
+
+                <div class="iq-qpanel mobile">
+                  <div class="iq-q-top" style="margin-bottom:4px">
+                    <div class="iq-q-ico" style="width:22px;height:22px" data-topic-ico="password"></div>
+                    <span class="iq-q-kicker" style="font-size:10px">Кібербезпека · 5 клас</span>
+                  </div>
+                  <p class="iq-q-text">Який пароль найнадійніший?</p>
+                  <div class="iq-q-opts">
+                    <button class="iq-q-opt" data-lane="0"><span class="iq-q-badge">А</span><span>123456</span></button>
+                    <button class="iq-q-opt is-ok" data-lane="1"><span class="iq-q-badge">Б</span><span>K9#mP!2q</span></button>
+                    <button class="iq-q-opt" data-lane="2"><span class="iq-q-badge">В</span><span>qwerty</span></button>
+                    <button class="iq-q-opt" data-lane="3"><span class="iq-q-badge">Г</span><span>2015</span></button>
+                  </div>
+                  <div class="iq-why-bar" style="padding:5px 8px;font-size:11px;margin-top:6px">
+                    <span class="iq-why-dot" style="width:18px;height:18px;font-size:11px">✓</span>
+                    <span>Літери, цифри й символи складно підібрати!</span>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Open 3D playfield zone indicator -->
+              <div class="safe-field-tag scene-layer">Вільне 3D-поле (~46% висоти)</div>
+
+              <!-- Bottom Touch Controls: Draggable Joystick + Jump/Action -->
+              <div class="touch-row scene-layer">
+                <div class="iq-joy-pad" id="joyDemo" title="Перетягни стик мишею або пальцем">
+                  <div class="iq-joy-base" id="joyBase"></div>
+                  <div class="iq-joy-knob" id="joyKnob"></div>
+                </div>
+                <div class="iq-touch-actions">
+                  <button class="iq-touch-btn act" id="btnAct" title="Дія (E)"></button>
+                  <button class="iq-touch-btn jump" id="btnJump" title="Стрибок"></button>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="phone-caption">Портрет (390×844) · Стик інтерактивний: <span id="joyReadout" style="font-family:var(--mono)">x: 0.00, y: 0.00</span></div>
+        </div>
+
+        <!-- LANDSCAPE PHONE + SIZE SPEC TABLE -->
+        <div style="display:grid;gap:16px">
+          <div>
+            <div class="phone-frame landscape">
+              <div class="phone-screen scene-3d">
+                <svg class="track-art" viewBox="0 0 700 330" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg">
+                  <polygon points="270,175 430,175 560,330 140,330" fill="#475569"/>
+                  <line x1="350" y1="180" x2="350" y2="330" stroke="#FFD43B" stroke-width="5" stroke-dasharray="16 14"/>
+                </svg>
+
+                <div class="scene-layer" style="display:grid;grid-template-columns:1fr minmax(0,335px);gap:10px;align-items:start">
+                  <div class="iq-hud-bar" style="padding:5px 8px;gap:6px;border-radius:14px">
+                    <div class="iq-pill gold" data-hud-ico="coin" style="height:32px;padding:0 8px;font-size:12px"><span>145</span></div>
+                    <div class="iq-timer-wrap" style="height:32px;min-width:105px;padding:0 7px">
+                      <div class="iq-timer-bar"><i style="width:72%"></i></div>
+                      <span class="iq-timer-num" style="font-size:12px">9.1с</span>
+                    </div>
+                    <button class="iq-hud-btn" data-hud-ico="sound_on" style="width:34px;height:34px"></button>
+                  </div>
+
+                  <div class="iq-qpanel mobile">
+                    <p class="iq-q-text" style="font-size:12.5px;margin-bottom:5px">Команда повторення дій в алгоритмі:</p>
+                    <div class="iq-q-opts" style="gap:5px">
+                      <button class="iq-q-opt is-ok" data-lane="0" style="min-height:40px;font-size:12px"><span class="iq-q-badge">А</span><span>Цикл</span></button>
+                      <button class="iq-q-opt" data-lane="1" style="min-height:40px;font-size:12px"><span class="iq-q-badge">Б</span><span>Файл</span></button>
+                      <button class="iq-q-opt" data-lane="2" style="min-height:40px;font-size:12px"><span class="iq-q-badge">В</span><span>Папка</span></button>
+                      <button class="iq-q-opt" data-lane="3" style="min-height:40px;font-size:12px"><span class="iq-q-badge">Г</span><span>Піксель</span></button>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="touch-row scene-layer" style="padding-bottom:0">
+                  <div class="iq-joy-pad" style="width:112px;height:112px">
+                    <div class="iq-joy-base" data-touch="joy_base"></div>
+                    <div class="iq-joy-knob" style="width:50px;height:50px;margin:-25px 0 0 -25px" data-touch="joy_knob"></div>
+                  </div>
+                  <div class="safe-field-tag" style="margin-bottom:16px">3D-огляд відкритий по центру</div>
+                  <div class="iq-touch-actions">
+                    <button class="iq-touch-btn act" style="width:52px;height:52px" data-touch="action_icon"></button>
+                    <button class="iq-touch-btn jump" style="width:68px;height:68px" data-touch="jump_icon"></button>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="phone-caption">Ландшафт (844×390) · Панель питання компактно справа зверху, руки не перекривають текст</div>
+          </div>
+
+          <div class="subcard">
+            <h3>Розміри елементів (Android APK & Mobile Web)</h3>
+            <table class="dim-table" style="margin-top:0">
+              <thead>
+                <tr><th>Елемент</th><th>Розмір</th><th>Правило UX</th></tr>
+              </thead>
+              <tbody>
+                <tr><td>Кнопка відповіді А–Г</td><td><code>2 col × ≥48px</code></td><td>Кольори <code>LANE_C</code>, не перекриває центр 3D</td></tr>
+                <tr><td>Віртуальний джойстик</td><td><code>132×132px</code> (портрет)<br><code>112×112px</code> (ландшафт)</td><td>Стик <code>58px</code>, deadzone <code>12%</code>, <code>touch-action:none</code></td></tr>
+                <tr><td>Кнопка «Стрибок»</td><td><code>76×76px</code></td><td>Правий нижній кут, обʼємний натиск <code>4px</code></td></tr>
+                <tr><td>Кнопка «Дія E»</td><td><code>58×58px</code></td><td>Ліворуч від «Стрибка», інтервал <code>12px</code></td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- BOARD 4: КНОПКИ, СЛАЙДЕРИ ЗВУКУ ТА ПІДКАЗКИ КЕРУВАННЯ (UI KIT)      -->
+    <!-- =================================================================== -->
+    <section id="board-controls" class="board">
+      <div class="board-head">
+        <h2>4. UI Kit: 3D-кнопки, мікшер звуку/музики, іконки HUD і Input Prompts</h2>
+        <span class="spec-badge">localStorage: iq_vol_sfx / iq_vol_bgm / iq_muted · Height ≥ 48px</span>
+      </div>
+
+      <div class="kit-grid">
+        <!-- Audio Mixer -->
+        <div class="iq-mixer">
+          <div class="iq-mixer-head">
+            <h3>🔊 Звук і музика</h3>
+            <button id="muteAllBtn" class="iq-btn ghost" style="min-height:40px;padding:0 12px;font-size:12px;margin:0">Вимкнути все</button>
+          </div>
+
+          <div class="iq-vol-row">
+            <button id="sfxToggle" class="iq-btn ok icon-only" style="margin:0" data-hud-ico="sound_on" title="Увімкнути/вимкнути ефекти"></button>
+            <div class="iq-vol-meta">
+              <div class="iq-vol-label"><span>Звуки інтерфейсу (SFX)</span><small>клік, вірно, монета, стрибок</small></div>
+              <input id="sfxRange" class="iq-range sfx" type="range" min="0" max="100" value="80" style="--val:80%">
+            </div>
+            <span id="sfxPct" class="iq-vol-pct">80%</span>
+          </div>
+
+          <div class="iq-vol-row">
+            <button id="bgmToggle" class="iq-btn purp icon-only" style="margin:0" data-hud-ico="music" title="Увімкнути/вимкнути музику"></button>
+            <div class="iq-vol-meta">
+              <div class="iq-vol-label"><span>Фонова музика</span><small>за замовчуванням тихо (25%)</small></div>
+              <input id="bgmRange" class="iq-range music" type="range" min="0" max="100" value="25" style="--val:25%">
+            </div>
+            <span id="bgmPct" class="iq-vol-pct">25%</span>
+          </div>
+
+          <div style="font-size:12px;color:var(--muted);display:flex;justify-content:space-between;flex-wrap:wrap;gap:6px">
+            <span>Синхронізується з <code>K-SND</code> (<code>snd_ui.js</code> + <code>music_*.ogg</code>)</span>
+            <span id="audioStateLog" style="font-family:var(--mono);color:var(--k-text)">SFX 80% · BGM 25%</span>
+          </div>
+        </div>
+
+        <!-- Buttons & HUD Icons -->
+        <div class="subcard">
+          <h3>Обʼємні 3D-кнопки (висота 48–54 px)</h3>
+          <div class="btn-row">
+            <button class="iq-btn ok">▶ Грати</button>
+            <button class="iq-btn sky">⚡ Турбо</button>
+            <button class="iq-btn gold">★ Магазин</button>
+            <button class="iq-btn bad">✕ Вийти</button>
+            <button class="iq-btn ghost">⚙ Налаштування</button>
+          </div>
+          <h3 style="margin-top:4px">Офлайн SVG-іконки HUD (<code>IQ_UI_ASSETS.hud</code>)</h3>
+          <div class="hud-icons-strip" id="hudStrip"></div>
+        </div>
+      </div>
+
+      <!-- Full Input Prompts Library -->
+      <div class="subcard" style="margin-top:16px">
+        <h3>Підказки керування «Як грати» (ПК + Сенсор · <code>IQ_UI_ASSETS.prompts</code>)</h3>
+        <div class="iq-prompts" id="allPrompts"></div>
+      </div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- BOARD 5: МЕДАЛІ, КУБКИ ТА ЗВАННЯ КЛАСУ                              -->
+    <!-- =================================================================== -->
+    <section id="board-medals" class="board">
+      <div class="board-head">
+        <h2>5. Медалі, кубки міні-ігор та звання класу</h2>
+        <span class="spec-badge">6 SVG 64×64 · IQ_UI_ASSETS.medals · Light & Dark ready</span>
+      </div>
+
+      <div class="iq-medal-grid" id="medalGrid"></div>
+    </section>
+
+  </main>
+
+  <script src="../icons/icons_bundle.js"></script>
+  <script src="ui_assets.js"></script>
+  <script>
+    const A = window.IQ_UI_ASSETS;
+    const T = window.IQ_TOPIC_ICONS || {};
+
+    // 1. Populate Mini-Games Hub (Board 1)
+    const MINI_GAMES = [
+      { title: "Картинг знань", desc: "3 кола, ворота-відповіді А–Г і турбо-прискорення", tag: "НОВЕ · 3D", tagNew: true, ico: "network", c: "#4DABF7", ce: "#2279C4", stars: 3, best: "1:18" },
+      { title: "Захисти сервер", desc: "Будуй антивірусні башти та відбивай хвилі вірусів", tag: "НОВЕ · TD", tagNew: true, ico: "server", c: "#9775FA", ce: "#6741D9", stars: 2, best: "Хв. 8" },
+      { title: "Мінігольф Біта", desc: "Запрограмуй удар командами вперед, поворот, цикл", tag: "АЛГОРИТМИ", tagNew: false, ico: "algorithm", c: "#2FB457", ce: "#1E823C", stars: 3, best: "9/9" },
+      { title: "Мармурова траса", desc: "Склади кроки алгоритму по порядку й запусти кульку", tag: "АЛГОРИТМИ", tagNew: false, ico: "condition", c: "#FF922B", ce: "#C9640C", stars: 2, best: "14/20" },
+      { title: "Оббі-квест 3D", desc: "Стрибай по платформах 5 островів, оминай пастки", tag: "3D ХІТ", tagNew: false, ico: "loop", c: "#20C997", ce: "#128F6A", stars: 3, best: "0:54" },
+      { title: "Новорічний потяг", desc: "Збирай вагони-відповіді святковим маршрутом", tag: "❄️ ЗИМА", tagNew: true, ico: "presentation", c: "#E64980", ce: "#A61E4D", stars: 2, best: "240 XP" },
+      { title: "Сніжки знань", desc: "Влучай сніжками у правильні таблички на швидкість", tag: "❄️ ЗИМА", tagNew: true, ico: "wifi", c: "#339AF0", ce: "#1864AB", stars: 1, best: "110 XP" },
+      { title: "Підлога — Лава!", desc: "Встигни добігти на правильну кольорову зону за таймером", tag: "ЕКШН 3D", tagNew: false, ico: "virus", c: "#EE4949", ce: "#B82525", stars: 3, best: "12/12" }
+    ];
+
+    const mgGrid = document.getElementById("mgGrid");
+    mgGrid.innerHTML = MINI_GAMES.map(g => {
+      const starsHtml = [1,2,3].map(i => i <= g.stars ? A.hud.star : A.hud.star_off).join("");
+      return `
+        <article class="iq-mg-card" style="--mg-c:${g.c};--mg-ce:${g.ce}">
+          <div class="iq-mg-banner">
+            <div class="iq-mg-icon">${T[g.ico] || A.hud.star}</div>
+            <span class="iq-mg-tag ${g.tagNew ? "new" : ""}">${g.tag}</span>
+          </div>
+          <h4>${g.title}</h4>
+          <p>${g.desc}</p>
+          <div class="iq-mg-foot">
+            <div class="iq-mg-stars">${starsHtml}</div>
+            <button class="iq-btn" style="--btn-c:${g.c};--btn-ce:${g.ce};min-height:48px;padding:0 16px;font-size:13px;margin:0">Грати</button>
+          </div>
+        </article>`;
+    }).join("");
+
+    // 2. Inject HUD icons & Topic icons
+    document.querySelectorAll("[data-hud-ico]").forEach(el => {
+      const key = el.getAttribute("data-hud-ico");
+      if (A.hud[key]) el.insertAdjacentHTML("afterbegin", A.hud[key]);
+    });
+    document.querySelectorAll("[data-topic-ico]").forEach(el => {
+      const key = el.getAttribute("data-topic-ico");
+      if (T[key]) el.innerHTML = T[key];
+    });
+    document.querySelectorAll("[data-touch]").forEach(el => {
+      const key = el.getAttribute("data-touch");
+      if (A.touch[key]) el.innerHTML = A.touch[key];
+    });
+
+    // Hearts in desktop & mobile HUD
+    const hearts3 = A.hud.heart + A.hud.heart + A.hud.heart_off;
+    document.getElementById("desktopHearts").innerHTML = hearts3;
+    document.getElementById("mobHearts").innerHTML = hearts3;
+
+    // 3. Desktop How-To Prompts
+    const DESKTOP_PROMPTS = [
+      { k: "wasd", t: "Рух / Кермо", s: "Клавіші W A S D або стрілки" },
+      { k: "space", t: "Стрибок / Турбо", s: "Клавіша Пробіл" },
+      { k: "key_e", t: "Дія / Увійти", s: "Клавіша E біля дверей і скринь" }
+    ];
+    document.getElementById("desktopPrompts").innerHTML = DESKTOP_PROMPTS.map(p =>
+      `<div class="howto-mini-row">${A.prompts[p.k]}<div><div>${p.t}</div><small style="color:#94A3B8;font-weight:700">${p.s}</small></div></div>`
+    ).join("");
+
+    // All Input Prompts in Board 4
+    const ALL_PROMPTS = [
+      { k: "wasd", t: "W A S D", s: "Ходьба / кермо в 3D" },
+      { k: "space", t: "Пробіл", s: "Стрибок / нітро" },
+      { k: "key_e", t: "Клавіша E", s: "Взаємодія / скриня" },
+      { k: "mouse_drag", t: "Миша", s: "Огляд камери 360°" },
+      { k: "touch_joy", t: "Сенсор-стик", s: "Рух на телефоні" },
+      { k: "touch_tap", t: "Дотик / Тап", s: "Вибір відповіді А–Г" }
+    ];
+    document.getElementById("allPrompts").innerHTML = ALL_PROMPTS.map(p =>
+      `<div class="iq-prompt-item">${A.prompts[p.k]}<div><b>${p.t}</b><small>${p.s}</small></div></div>`
+    ).join("");
+
+    // HUD Icons strip in Board 4
+    document.getElementById("hudStrip").innerHTML = Object.entries(A.hud)
+      .map(([k, svg]) => `<span class="hud-icon-chip">${svg}<span>${k}</span></span>`).join("");
+
+    // 4. Board 5 Medals & Ranks
+    const MEDALS = [
+      { k: "bronze", name: "Бронзова медаль", desc: "Перший квест без підказок" },
+      { k: "silver", name: "Срібна медаль", desc: "5 уроків поспіль ≥ 80%" },
+      { k: "gold", name: "Золота медаль", desc: "Усі 3 зірки в темі" },
+      { k: "trophy", name: "Кубок міні-ігор", desc: "Перемога у 3D-турнірі" },
+      { k: "perfect", name: "100% Без помилок", desc: "Жодного промаху за урок" },
+      { k: "rank_shield", name: "Звання класу", desc: "Кібер-майстер 6-го класу" }
+    ];
+    document.getElementById("medalGrid").innerHTML = MEDALS.map(m =>
+      `<div class="iq-medal-card">${A.medals[m.k]}<b>${m.name}</b><small>${m.desc}</small></div>`
+    ).join("");
+
+    // 5. Touch Joystick & Buttons in Portrait Phone (Interactive!)
+    document.getElementById("joyBase").innerHTML = A.touch.joy_base;
+    document.getElementById("joyKnob").innerHTML = A.touch.joy_knob;
+    document.getElementById("btnJump").innerHTML = A.touch.jump_icon;
+    document.getElementById("btnAct").innerHTML = A.touch.action_icon;
+
+    const joyPad = document.getElementById("joyDemo");
+    const joyKnob = document.getElementById("joyKnob");
+    const joyReadout = document.getElementById("joyReadout");
+    let dragging = false;
+    const maxR = 38;
+    function updateJoy(clientX, clientY) {
+      const r = joyPad.getBoundingClientRect();
+      let dx = clientX - (r.left + r.width / 2);
+      let dy = clientY - (r.top + r.height / 2);
+      const dist = Math.hypot(dx, dy);
+      if (dist > maxR) { dx = dx / dist * maxR; dy = dy / dist * maxR; }
+      joyKnob.style.transform = `translate(${dx.toFixed(1)}px, ${dy.toFixed(1)}px)`;
+      joyReadout.textContent = `x: ${(dx / maxR).toFixed(2)}, y: ${(-dy / maxR).toFixed(2)}`;
+    }
+    joyPad.addEventListener("pointerdown", e => { dragging = true; joyPad.setPointerCapture(e.pointerId); updateJoy(e.clientX, e.clientY); });
+    joyPad.addEventListener("pointermove", e => { if (dragging) updateJoy(e.clientX, e.clientY); });
+    const resetJoy = () => { dragging = false; joyKnob.style.transform = "translate(0px, 0px)"; joyReadout.textContent = "x: 0.00, y: 0.00"; };
+    joyPad.addEventListener("pointerup", resetJoy);
+    joyPad.addEventListener("pointercancel", resetJoy);
+
+    // 6. Interactive Timer Low Warning Toggle (Board 2)
+    let isLow = false;
+    const tWrap = document.getElementById("desktopTimer");
+    const tFill = document.getElementById("desktopTimerFill");
+    const tText = document.getElementById("desktopTimerText");
+    document.getElementById("toggleLowTimer").addEventListener("click", (e) => {
+      isLow = !isLow;
+      tWrap.classList.toggle("low", isLow);
+      tFill.style.width = isLow ? "22%" : "68%";
+      tText.textContent = isLow ? "2.1 с" : "8.2 с";
+      e.target.textContent = isLow ? "⏱ Звичайний таймер" : "⏱ Показати таймер ≤ 3 с";
+    });
+
+    // Interactive Desktop Question Options (whyOf demo)
+    const desktopWhy = document.getElementById("desktopWhy");
+    document.getElementById("desktopOpts").addEventListener("click", e => {
+      const btn = e.target.closest(".iq-q-opt");
+      if (!btn) return;
+      document.querySelectorAll("#desktopOpts .iq-q-opt").forEach(b => b.classList.remove("is-ok", "is-bad"));
+      const ok = btn.hasAttribute("data-ok");
+      btn.classList.add(ok ? "is-ok" : "is-bad");
+      desktopWhy.classList.toggle("bad", !ok);
+      desktopWhy.innerHTML = ok
+        ? `<span class="iq-why-dot">✓</span><span><b>Чому так:</b> Принтер друкує документи на папері, а сканер навпаки вводить їх у ПК.</span>`
+        : `<span class="iq-why-dot">!</span><span><b>Підказка:</b> Спробуй «А — Принтер»: саме він переносить текст і малюнки на папір.</span>`;
+    });
+
+    // 7. Interactive Audio Sliders (Board 4)
+    const sfxRange = document.getElementById("sfxRange");
+    const bgmRange = document.getElementById("bgmRange");
+    const sfxPct = document.getElementById("sfxPct");
+    const bgmPct = document.getElementById("bgmPct");
+    const sfxToggle = document.getElementById("sfxToggle");
+    const bgmToggle = document.getElementById("bgmToggle");
+    const audioLog = document.getElementById("audioStateLog");
+    let mutedAll = false, sfxOff = false, bgmOff = false;
+    function syncAudio() {
+      const sOff = mutedAll || sfxOff || Number(sfxRange.value) === 0;
+      const bOff = mutedAll || bgmOff || Number(bgmRange.value) === 0;
+      sfxRange.style.setProperty("--val", sfxRange.value + "%");
+      bgmRange.style.setProperty("--val", bgmRange.value + "%");
+      sfxPct.textContent = sOff ? "0%" : sfxRange.value + "%";
+      bgmPct.textContent = bOff ? "0%" : bgmRange.value + "%";
+      sfxRange.disabled = mutedAll || sfxOff;
+      bgmRange.disabled = mutedAll || bgmOff;
+      sfxToggle.innerHTML = sOff ? A.hud.sound_off : A.hud.sound_on;
+      bgmToggle.innerHTML = bOff ? A.hud.music_off : A.hud.music;
+      audioLog.textContent = mutedAll ? "ВИМКНЕНО (muted)" : `SFX ${sOff ? 0 : sfxRange.value}% · BGM ${bOff ? 0 : bgmRange.value}%`;
+    }
+    sfxRange.addEventListener("input", () => { sfxOff = false; syncAudio(); });
+    bgmRange.addEventListener("input", () => { bgmOff = false; syncAudio(); });
+    sfxToggle.addEventListener("click", () => { sfxOff = !sfxOff; syncAudio(); });
+    bgmToggle.addEventListener("click", () => { bgmOff = !bgmOff; syncAudio(); });
+    document.getElementById("muteAllBtn").addEventListener("click", (e) => {
+      mutedAll = !mutedAll;
+      e.target.textContent = mutedAll ? "🔊 Увімкнути звук" : "Вимкнути все";
+      syncAudio();
+    });
+
+    // 8. Theme Toggle (Light / Dark)
+    const themeBtn = document.getElementById("themeBtn");
+    themeBtn.addEventListener("click", () => {
+      const root = document.documentElement;
+      const dark = root.getAttribute("data-theme") === "dark";
+      root.setAttribute("data-theme", dark ? "light" : "dark");
+      themeBtn.textContent = dark ? "🌙 Темна тема" : "☀️ Світла тема";
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,657 @@
+/* ==========================================================================
+   ІнфоКвест HD · K-UI Component Stylesheet (ui_kit.css)
+   Сумісний із CSS-змінними index.html (світла й темна теми [data-theme="dark"]).
+   Всі сенсорні елементи ≥ 48px, кольори відповідей А–Г = LANE_C.
+   ========================================================================== */
+
+:root {
+  /* Базова палітра ІнфоКвест HD (ідентична index.html) */
+  --bg: #F2F5FA;
+  --surface: #FFFFFF;
+  --sunk: #E9EDF5;
+  --ink: #18203A;
+  --muted: #626C86;
+  --line: #DFE4EE;
+  --edge: #C8CFDD;
+
+  --ok: #2FB457;      --ok-edge: #228A41;   --ok-soft: #DCF5E3;
+  --bad: #EE4949;     --bad-edge: #BE3131;  --bad-soft: #FDE2E2;
+  --gold: #FFBF1F;    --gold-edge: #D49500; --gold-soft: #FFF2CC;
+  --glow: #62F2C6;    --screen: #141A2C;
+  --k: #3F5EA8;       --k-edge: #2F4680;    --k-text: #3F5EA8; --k-soft: #E5EAF6;
+
+  /* Єдині кольори відповідей А–Г (LANE_C із index.html) */
+  --lane-a: #4DABF7;  --lane-a-edge: #2279C4;
+  --lane-b: #FF922B;  --lane-b-edge: #C9640C;
+  --lane-c: #9775FA;  --lane-c-edge: #6741D9;
+  --lane-d: #20C997;  --lane-d-edge: #128F6A;
+
+  /* Типографіка */
+  --display: "Unbounded", "Arial Black", system-ui, sans-serif;
+  --body: "Nunito", "Segoe UI", Roboto, system-ui, sans-serif;
+  --mono: "JetBrains Mono", ui-monospace, Menlo, Consolas, monospace;
+
+  /* HUD 3D поверх полотна */
+  --hud-bg: rgba(16, 22, 42, 0.78);
+  --hud-border: rgba(255, 255, 255, 0.22);
+  --hud-ink: #F8FAFC;
+  --hud-muted: #B6C2DF;
+}
+
+:root[data-theme="dark"] {
+  --bg: #10141E;
+  --surface: #192031;
+  --sunk: #131927;
+  --ink: #EDF1F8;
+  --muted: #9AA4BC;
+  --line: #29324A;
+  --edge: #0A0D15;
+  --ok: #3CCB67;      --ok-edge: #25863F;   --ok-soft: #173523;
+  --bad: #F45D5D;     --bad-edge: #A62D2D;  --bad-soft: #3D1A1A;
+  --gold: #FFC93D;    --gold-edge: #B78300; --gold-soft: #3A3014;
+  --k: #5C82DF;       --k-edge: #3A5BB0;    --k-text: #8CB0FF; --k-soft: #1D2947;
+  --screen: #0B0F1A;
+}
+
+/* ---------- 1. Обʼємні 3D-кнопки (Kenney UI Pack форма + HD палітра) ---------- */
+.iq-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 48px;
+  min-width: 48px;
+  padding: 0 20px;
+  border: 0;
+  border-radius: 16px;
+  font-family: var(--body);
+  font-weight: 900;
+  font-size: 15px;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+  cursor: pointer;
+  user-select: none;
+  color: #FFFFFF;
+  background: linear-gradient(180deg, rgba(255,255,255,0.16) 0%, rgba(255,255,255,0) 48%), var(--btn-c, var(--k));
+  box-shadow: 0 5px 0 var(--btn-ce, var(--k-edge)), inset 0 2px 0 rgba(255,255,255,0.28);
+  transition: transform 0.07s ease, box-shadow 0.07s ease, filter 0.14s ease;
+  margin-bottom: 5px;
+}
+.iq-btn:hover { filter: brightness(1.06); }
+.iq-btn:active, .iq-btn.is-pressed {
+  transform: translateY(4px);
+  box-shadow: 0 1px 0 var(--btn-ce, var(--k-edge)), inset 0 2px 0 rgba(255,255,255,0.2);
+}
+.iq-btn svg { width: 22px; height: 22px; flex: none; }
+.iq-btn.ok    { --btn-c: var(--ok);    --btn-ce: var(--ok-edge); }
+.iq-btn.bad   { --btn-c: var(--bad);   --btn-ce: var(--bad-edge); }
+.iq-btn.gold  { --btn-c: var(--gold);  --btn-ce: var(--gold-edge); color: #3A2A00; }
+.iq-btn.sky   { --btn-c: var(--lane-a);--btn-ce: var(--lane-a-edge); }
+.iq-btn.purp  { --btn-c: var(--lane-c);--btn-ce: var(--lane-c-edge); }
+.iq-btn.ghost {
+  color: var(--ink);
+  background: var(--surface);
+  border: 2px solid var(--line);
+  box-shadow: 0 4px 0 var(--edge);
+}
+.iq-btn.ghost:active {
+  transform: translateY(3px);
+  box-shadow: 0 1px 0 var(--edge);
+}
+.iq-btn.icon-only { padding: 0; width: 48px; }
+.iq-btn.icon-only svg { width: 26px; height: 26px; }
+.iq-btn.lg { min-height: 54px; padding: 0 26px; font-size: 16px; border-radius: 18px; }
+
+/* ---------- 2. Слайдери гучності звуку та музики ---------- */
+.iq-mixer {
+  background: var(--surface);
+  border: 2px solid var(--line);
+  border-radius: 22px;
+  box-shadow: 0 5px 0 var(--edge);
+  padding: 18px 20px;
+  display: grid;
+  gap: 14px;
+}
+.iq-mixer-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+.iq-mixer-head h3 {
+  margin: 0;
+  font-family: var(--display);
+  font-size: 16px;
+}
+.iq-vol-row {
+  display: grid;
+  grid-template-columns: 48px minmax(0, 1fr) 52px;
+  align-items: center;
+  gap: 12px;
+}
+.iq-vol-meta {
+  display: grid;
+  gap: 6px;
+}
+.iq-vol-label {
+  display: flex;
+  justify-content: space-between;
+  font-size: 13px;
+  font-weight: 800;
+  color: var(--ink);
+}
+.iq-vol-label small {
+  color: var(--muted);
+  font-weight: 700;
+}
+.iq-vol-pct {
+  font-family: var(--mono);
+  font-weight: 800;
+  font-size: 14px;
+  text-align: right;
+  color: var(--k-text);
+}
+
+.iq-range {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 100%;
+  height: 16px;
+  border-radius: 999px;
+  background: linear-gradient(90deg, var(--sl-c, var(--lane-a)) 0%, var(--sl-c, var(--lane-a)) var(--val, 70%), var(--sunk) var(--val, 70%), var(--sunk) 100%);
+  border: 2px solid var(--line);
+  box-shadow: inset 0 2px 3px rgba(0, 0, 0, 0.14);
+  outline: none;
+  cursor: pointer;
+}
+.iq-range::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  background: #FFFFFF;
+  border: 3px solid var(--sl-c, var(--lane-a));
+  box-shadow: 0 3px 0 var(--sl-ce, var(--lane-a-edge)), 0 2px 6px rgba(0,0,0,0.2);
+  cursor: pointer;
+  transition: transform 0.08s ease;
+}
+.iq-range::-webkit-slider-thumb:active { transform: scale(1.1); }
+.iq-range::-moz-range-thumb {
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  background: #FFFFFF;
+  border: 3px solid var(--sl-c, var(--lane-a));
+  box-shadow: 0 3px 0 var(--sl-ce, var(--lane-a-edge));
+  cursor: pointer;
+}
+.iq-range.music { --sl-c: var(--lane-c); --sl-ce: var(--lane-c-edge); }
+.iq-range.sfx   { --sl-c: var(--ok);     --sl-ce: var(--ok-edge); }
+.iq-range:disabled { opacity: 0.45; cursor: not-allowed; }
+
+/* ---------- 3. HUD 3D-режиму ---------- */
+.iq-hud-bar {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 10px;
+  background: var(--hud-bg);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  border: 2px solid var(--hud-border);
+  border-radius: 18px;
+  color: var(--hud-ink);
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.28);
+}
+.iq-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 38px;
+  padding: 0 11px;
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.1);
+  border: 1.5px solid rgba(255, 255, 255, 0.16);
+  font-family: var(--mono);
+  font-weight: 800;
+  font-size: 14px;
+  white-space: nowrap;
+}
+.iq-pill svg { width: 20px; height: 20px; flex: none; }
+.iq-pill.gold { color: #FFE066; }
+.iq-pill.hearts { gap: 3px; padding: 0 9px; }
+
+.iq-timer-wrap {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex: 1;
+  min-width: 120px;
+  max-width: 260px;
+  padding: 0 10px;
+  height: 38px;
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.08);
+  border: 1.5px solid rgba(255, 255, 255, 0.16);
+}
+.iq-timer-wrap svg { width: 20px; height: 20px; flex: none; }
+.iq-timer-bar {
+  flex: 1;
+  height: 10px;
+  border-radius: 99px;
+  background: rgba(255, 255, 255, 0.18);
+  overflow: hidden;
+}
+.iq-timer-bar i {
+  display: block;
+  height: 100%;
+  border-radius: 99px;
+  background: linear-gradient(90deg, #38D9A9, #FFD43B);
+  transition: width 0.2s linear, background 0.2s ease;
+}
+.iq-timer-num {
+  font-family: var(--mono);
+  font-weight: 800;
+  font-size: 14px;
+  min-width: 34px;
+  text-align: right;
+}
+.iq-timer-wrap.low {
+  border-color: #FF6B6B;
+  background: rgba(238, 73, 73, 0.28);
+  animation: iqPulseRed 0.6s ease-in-out infinite alternate;
+}
+.iq-timer-wrap.low .iq-timer-bar i { background: #FF5252; }
+.iq-timer-wrap.low .iq-timer-num { color: #FFD8D8; }
+@keyframes iqPulseRed {
+  from { box-shadow: 0 0 0 0 rgba(238, 73, 73, 0.55); }
+  to   { box-shadow: 0 0 0 6px rgba(238, 73, 73, 0); }
+}
+
+.iq-hud-btn {
+  display: inline-grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 12px;
+  border: 1.5px solid rgba(255, 255, 255, 0.22);
+  background: rgba(255, 255, 255, 0.12);
+  color: #FFFFFF;
+  cursor: pointer;
+  flex: none;
+  transition: background 0.12s, transform 0.08s;
+}
+.iq-hud-btn:hover { background: rgba(255, 255, 255, 0.22); }
+.iq-hud-btn:active { transform: scale(0.94); }
+.iq-hud-btn svg { width: 22px; height: 22px; }
+
+/* ---------- 4. Панель питання (Desktop + Мобільна 2-колоночна компактна) ---------- */
+.iq-qpanel {
+  background: rgba(16, 22, 42, 0.86);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border: 2px solid rgba(255, 255, 255, 0.2);
+  border-radius: 18px;
+  padding: 12px 14px;
+  color: #F8FAFC;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.34);
+}
+.iq-q-top {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 6px;
+}
+.iq-q-ico {
+  width: 28px;
+  height: 28px;
+  flex: none;
+  display: grid;
+  place-items: center;
+  background: rgba(255, 255, 255, 0.12);
+  border-radius: 8px;
+  padding: 3px;
+}
+.iq-q-ico svg { width: 100%; height: 100%; }
+.iq-q-kicker {
+  font-size: 11px;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: #93C5FD;
+  flex: 1;
+}
+.iq-q-text {
+  font-family: var(--display);
+  font-weight: 800;
+  font-size: 15px;
+  line-height: 1.25;
+  margin: 0 0 10px;
+}
+.iq-q-opts {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+}
+.iq-q-opt {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 48px;
+  padding: 6px 10px;
+  border-radius: 13px;
+  border: 2px solid var(--lc, var(--lane-a));
+  background: rgba(255, 255, 255, 0.08);
+  color: #FFFFFF;
+  font-family: var(--body);
+  font-weight: 800;
+  font-size: 13.5px;
+  line-height: 1.2;
+  text-align: left;
+  cursor: pointer;
+  box-shadow: 0 3px 0 var(--lce, var(--lane-a-edge));
+  transition: transform 0.07s, box-shadow 0.07s, background 0.14s;
+}
+.iq-q-opt:active {
+  transform: translateY(2px);
+  box-shadow: 0 1px 0 var(--lce, var(--lane-a-edge));
+}
+.iq-q-opt[data-lane="0"] { --lc: var(--lane-a); --lce: var(--lane-a-edge); }
+.iq-q-opt[data-lane="1"] { --lc: var(--lane-b); --lce: var(--lane-b-edge); }
+.iq-q-opt[data-lane="2"] { --lc: var(--lane-c); --lce: var(--lane-c-edge); }
+.iq-q-opt[data-lane="3"] { --lc: var(--lane-d); --lce: var(--lane-d-edge); }
+
+.iq-q-badge {
+  flex: none;
+  width: 28px;
+  height: 28px;
+  border-radius: 8px;
+  background: var(--lc, var(--lane-a));
+  color: #FFFFFF;
+  display: grid;
+  place-items: center;
+  font-family: var(--display);
+  font-weight: 800;
+  font-size: 13px;
+  box-shadow: inset 0 -2px 0 rgba(0, 0, 0, 0.22);
+}
+.iq-q-opt.is-ok {
+  background: rgba(47, 180, 87, 0.34);
+  border-color: #3CCB67;
+  box-shadow: 0 3px 0 #228A41;
+}
+.iq-q-opt.is-bad {
+  background: rgba(238, 73, 73, 0.34);
+  border-color: #FF6B6B;
+  box-shadow: 0 3px 0 #BE3131;
+}
+
+/* Компактний рядок пояснення «чому так» (whyOf) */
+.iq-why-bar {
+  margin-top: 8px;
+  padding: 7px 11px;
+  border-radius: 11px;
+  background: rgba(47, 180, 87, 0.2);
+  border: 1.5px solid #3CCB67;
+  color: #DCF5E3;
+  font-size: 12.5px;
+  font-weight: 800;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  line-height: 1.3;
+}
+.iq-why-bar.bad {
+  background: rgba(238, 73, 73, 0.22);
+  border-color: #FF6B6B;
+  color: #FDE2E2;
+}
+.iq-why-dot {
+  flex: none;
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  background: #3CCB67;
+  color: #0F2918;
+  display: grid;
+  place-items: center;
+  font-weight: 900;
+  font-size: 13px;
+}
+.iq-why-bar.bad .iq-why-dot { background: #FF6B6B; color: #3D0C0C; }
+
+/* Мобільний компактний варіант (не закриває 3D-поле: висота ≤ 34% екрана) */
+.iq-qpanel.mobile {
+  padding: 9px 10px;
+  border-radius: 16px;
+}
+.iq-qpanel.mobile .iq-q-text {
+  font-size: 13.5px;
+  margin-bottom: 7px;
+}
+.iq-qpanel.mobile .iq-q-opts {
+  gap: 6px;
+}
+.iq-qpanel.mobile .iq-q-opt {
+  min-height: 48px;
+  padding: 5px 8px;
+  font-size: 12.5px;
+  gap: 6px;
+}
+.iq-qpanel.mobile .iq-q-badge {
+  width: 24px;
+  height: 24px;
+  font-size: 11.5px;
+}
+
+/* ---------- 5. Сенсорний джойстик і кнопки Android APK ---------- */
+.iq-joy-pad {
+  position: relative;
+  width: 132px;
+  height: 132px;
+  border-radius: 50%;
+  touch-action: none;
+  user-select: none;
+  cursor: grab;
+}
+.iq-joy-pad:active { cursor: grabbing; }
+.iq-joy-base {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+.iq-joy-knob {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 58px;
+  height: 58px;
+  margin: -29px 0 0 -29px;
+  pointer-events: none;
+  transition: transform 0.05s linear;
+  filter: drop-shadow(0 5px 8px rgba(0, 0, 0, 0.35));
+}
+
+.iq-touch-actions {
+  display: flex;
+  align-items: flex-end;
+  gap: 12px;
+}
+.iq-touch-btn {
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  border: 3px solid rgba(255, 255, 255, 0.72);
+  color: #FFFFFF;
+  font-family: var(--display);
+  font-weight: 800;
+  cursor: pointer;
+  user-select: none;
+  box-shadow: 0 6px 0 var(--tb-edge, #1B7A39), 0 10px 20px rgba(0, 0, 0, 0.32);
+  background: radial-gradient(circle at 35% 30%, rgba(255,255,255,0.34), transparent 55%), var(--tb-c, #2FB457);
+  transition: transform 0.07s, box-shadow 0.07s;
+}
+.iq-touch-btn:active {
+  transform: translateY(4px);
+  box-shadow: 0 2px 0 var(--tb-edge, #1B7A39), 0 4px 10px rgba(0, 0, 0, 0.32);
+}
+.iq-touch-btn.jump {
+  width: 76px;
+  height: 76px;
+  --tb-c: #2FB457;
+  --tb-edge: #1E7E3D;
+}
+.iq-touch-btn.act {
+  width: 58px;
+  height: 58px;
+  --tb-c: #FF922B;
+  --tb-edge: #C25E07;
+}
+.iq-touch-btn svg { width: 52%; height: 52%; }
+
+/* ---------- 6. Підказки керування (Input Prompts «Як грати») ---------- */
+.iq-prompts {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  gap: 10px;
+}
+.iq-prompt-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 12px;
+  border-radius: 14px;
+  background: var(--surface);
+  border: 2px solid var(--line);
+  box-shadow: 0 3px 0 var(--edge);
+}
+.iq-prompt-item svg { width: 48px; height: 36px; flex: none; }
+.iq-prompt-item b {
+  display: block;
+  font-family: var(--display);
+  font-size: 12.5px;
+  color: var(--ink);
+}
+.iq-prompt-item small {
+  display: block;
+  font-size: 12px;
+  color: var(--muted);
+  font-weight: 700;
+}
+
+/* ---------- 7. Картка міні-гри (Меню міні-ігор) ---------- */
+.iq-mg-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 14px;
+}
+@media (max-width: 960px) { .iq-mg-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+.iq-mg-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 14px;
+  border-radius: 20px;
+  background: var(--surface);
+  border: 2px solid var(--line);
+  box-shadow: 0 5px 0 var(--edge);
+  transition: transform 0.08s, border-color 0.14s;
+}
+.iq-mg-card:hover { border-color: var(--mg-c, var(--k)); transform: translateY(-2px); }
+.iq-mg-banner {
+  position: relative;
+  height: 74px;
+  border-radius: 14px;
+  background: linear-gradient(135deg, var(--mg-c, #4DABF7), var(--mg-ce, #2279C4));
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 10px 12px;
+  overflow: hidden;
+  color: #FFFFFF;
+}
+.iq-mg-banner::after {
+  content: "";
+  position: absolute;
+  right: -14px;
+  bottom: -22px;
+  width: 78px;
+  height: 78px;
+  border-radius: 20px;
+  background: rgba(255, 255, 255, 0.14);
+  transform: rotate(22deg);
+}
+.iq-mg-icon {
+  width: 48px;
+  height: 48px;
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.22);
+  display: grid;
+  place-items: center;
+  padding: 6px;
+  z-index: 1;
+}
+.iq-mg-icon svg { width: 100%; height: 100%; }
+.iq-mg-tag {
+  position: relative;
+  z-index: 1;
+  align-self: flex-start;
+  padding: 3px 8px;
+  border-radius: 99px;
+  background: rgba(16, 22, 42, 0.42);
+  font-size: 10.5px;
+  font-weight: 900;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+}
+.iq-mg-tag.new { background: var(--gold); color: #3A2A00; }
+.iq-mg-card h4 {
+  margin: 2px 0 0;
+  font-family: var(--display);
+  font-size: 14.5px;
+  line-height: 1.2;
+}
+.iq-mg-card p {
+  margin: 0;
+  font-size: 12.5px;
+  color: var(--muted);
+  line-height: 1.3;
+  flex: 1;
+}
+.iq-mg-foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-top: 4px;
+}
+.iq-mg-stars {
+  display: inline-flex;
+  gap: 2px;
+}
+.iq-mg-stars svg { width: 17px; height: 17px; }
+
+/* ---------- 8. Медалі та звання ---------- */
+.iq-medal-grid {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: 12px;
+}
+@media (max-width: 900px) { .iq-medal-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+.iq-medal-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 6px;
+  padding: 14px 10px;
+  border-radius: 18px;
+  background: var(--surface);
+  border: 2px solid var(--line);
+  box-shadow: 0 4px 0 var(--edge);
+}
+.iq-medal-card svg { width: 64px; height: 64px; }
+.iq-medal-card b { font-family: var(--display); font-size: 12.5px; line-height: 1.2; }
+.iq-medal-card small { font-size: 11.5px; color: var(--muted); font-weight: 700; }

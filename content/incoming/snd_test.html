@@ -1,0 +1,201 @@
+<!doctype html>
+<html lang="uk">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>ІнфоКвест HD · K-SND — Тест звуків і музики</title>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito:wght@700;800;900&family=JetBrains+Mono:wght@600;800&family=Unbounded:wght@700;800&display=swap">
+  <link rel="stylesheet" href="ui/ui_kit.css">
+  <style>
+    body { margin: 0; background: var(--bg); color: var(--ink); font-family: var(--body); padding: 24px 20px 60px; }
+    .wrap { max-width: 1080px; margin: 0 auto; display: grid; gap: 20px; }
+    .card { background: var(--surface); border: 2px solid var(--line); border-radius: 22px; box-shadow: 0 5px 0 var(--edge); padding: 18px 20px; }
+    h1 { margin: 0 0 6px; font-family: var(--display); font-size: 22px; }
+    h2 { margin: 0 0 12px; font-family: var(--display); font-size: 16px; }
+    .sfx-grid { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 10px; }
+    @media (max-width: 820px) { .sfx-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+    .sfx-btn { flex-direction: column; padding: 10px 8px; gap: 2px; min-height: 62px; text-transform: none; }
+    .sfx-btn small { font-size: 11px; opacity: 0.9; font-weight: 700; }
+    .tracks { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; }
+    @media (max-width: 820px) { .tracks { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+    .test-log { font-family: var(--mono); font-size: 12.5px; background: #141A2C; color: #E2E8F0; border-radius: 14px; padding: 14px; line-height: 1.5; white-space: pre-wrap; }
+    .badge-ok { display: inline-block; padding: 4px 10px; border-radius: 99px; background: var(--ok-soft); color: var(--ok-edge); font-weight: 900; font-size: 13px; }
+    .badge-bad { display: inline-block; padding: 4px 10px; border-radius: 99px; background: var(--bad-soft); color: var(--bad-edge); font-weight: 900; font-size: 13px; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="card" style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px">
+      <div>
+        <h1>ІнфоКвест HD · K-SND Аудіотест</h1>
+        <div style="color:var(--muted);font-size:14px">15 звуків інтерфейсу (<code>snd_ui.js</code>, 217.7 КБ) + 4 музичні треки (<code>music_*.ogg</code>)</div>
+      </div>
+      <span id="summaryBadge" class="badge-ok">Запуск автотестів...</span>
+    </div>
+
+    <!-- Mixer -->
+    <div class="iq-mixer">
+      <div class="iq-mixer-head">
+        <h3>🔊 Гучність (синхронізовано з <code>window.IQ_SND</code> і <code>localStorage</code>)</h3>
+        <button id="muteBtn" class="iq-btn ghost" style="min-height:40px;padding:0 14px;font-size:12px;margin:0">Вимкнути все</button>
+      </div>
+      <div class="iq-vol-row">
+        <button id="sfxBtn" class="iq-btn ok icon-only" style="margin:0"></button>
+        <div class="iq-vol-meta">
+          <div class="iq-vol-label"><span>Звуки інтерфейсу (SFX)</span><small>iq_vol_sfx</small></div>
+          <input id="sfxR" class="iq-range sfx" type="range" min="0" max="100" value="80" style="--val:80%">
+        </div>
+        <span id="sfxP" class="iq-vol-pct">80%</span>
+      </div>
+      <div class="iq-vol-row">
+        <button id="bgmBtn" class="iq-btn purp icon-only" style="margin:0"></button>
+        <div class="iq-vol-meta">
+          <div class="iq-vol-label"><span>Фонова музика (BGM)</span><small>iq_vol_bgm · за замовчуванням 25%</small></div>
+          <input id="bgmR" class="iq-range music" type="range" min="0" max="100" value="25" style="--val:25%">
+        </div>
+        <span id="bgmP" class="iq-vol-pct">25%</span>
+      </div>
+    </div>
+
+    <!-- 15 SFX Soundboard -->
+    <div class="card">
+      <h2>15 звуків інтерфейсу та 3D-ігор (натисни для прослуховування)</h2>
+      <div id="sfxGrid" class="sfx-grid"></div>
+    </div>
+
+    <!-- 4 Music Tracks -->
+    <div class="card">
+      <h2>4 фонові музичні треки (вантажаться за вимогою)</h2>
+      <div class="tracks" id="trackGrid"></div>
+    </div>
+
+    <!-- Automated Self-Test Output -->
+    <div class="card">
+      <h2>Автотест декодування OGG та API <code>IQ_SND</code></h2>
+      <div id="testLog" class="test-log">Виконується перевірка...</div>
+    </div>
+  </div>
+
+  <script src="../../snd_ui.js"></script>
+  <script src="ui/ui_assets.js"></script>
+  <script>
+    const S = window.IQ_SND;
+    const A = window.IQ_UI_ASSETS;
+    const SFX_LABELS = {
+      click: ["Клік", "sky"], ok: ["Вірно", "ok"], bad: ["Помилка", "bad"], combo: ["Комбо", "gold"],
+      coin: ["Монета", "gold"], jump: ["Стрибок", "ok"], pop: ["Поп", "sky"], tick: ["Тік ≤3с", "bad"],
+      win: ["Перемога", "gold"], lose: ["Поразка", "bad"], chest: ["Скриня", "gold"], boost: ["Турбо", "sky"],
+      hit: ["Удар", "purp"], open: ["Відкрити", "ghost"], close: ["Закрити", "ghost"]
+    };
+    const TRACK_LABELS = [
+      ["yard", "🏫 Двір / Острови", "music_yard.ogg · 156 КБ", "ok"],
+      ["mini", "🏎 Міні-ігри", "music_mini.ogg · 118 КБ", "sky"],
+      ["boss", "🛡 Бос / Сервер TD", "music_boss.ogg · 151 КБ", "purp"],
+      ["xmas", "❄️ Новорічні ігри", "music_xmas.ogg · 246 КБ", "bad"]
+    ];
+
+    document.getElementById("sfxGrid").innerHTML = S.KINDS.map(k => {
+      const [label, cls] = SFX_LABELS[k] || [k, "sky"];
+      return `<button class="iq-btn ${cls} sfx-btn" data-kind="${k}"><span>${label}</span><small>${k}</small></button>`;
+    }).join("");
+    document.getElementById("sfxGrid").addEventListener("click", e => {
+      const b = e.target.closest("[data-kind]");
+      if (b) S.play(b.getAttribute("data-kind"));
+    });
+
+    document.getElementById("trackGrid").innerHTML = TRACK_LABELS.map(([m, t, sub, cls]) =>
+      `<button class="iq-btn ${cls} sfx-btn" data-bgm="${m}"><span>▶ ${t}</span><small>${sub}</small></button>`
+    ).join("") + `<button class="iq-btn ghost sfx-btn" id="stopBgmBtn" style="grid-column:1/-1;min-height:44px">⏹ Зупинити музику</button>`;
+
+    document.getElementById("trackGrid").addEventListener("click", e => {
+      const b = e.target.closest("[data-bgm]");
+      if (b) S.bgm(b.getAttribute("data-bgm"), "../../");
+    });
+    document.getElementById("stopBgmBtn").addEventListener("click", () => S.stopBgm());
+
+    // Wire mixer UI
+    const sfxR = document.getElementById("sfxR"), bgmR = document.getElementById("bgmR");
+    const sfxP = document.getElementById("sfxP"), bgmP = document.getElementById("bgmP");
+    const sfxBtn = document.getElementById("sfxBtn"), bgmBtn = document.getElementById("bgmBtn");
+    const muteBtn = document.getElementById("muteBtn");
+    function renderMixer() {
+      const st = S.state();
+      const sv = Math.round(st.sfxVol * 100), bv = Math.round(st.bgmVol * 100);
+      sfxR.value = sv; bgmR.value = bv;
+      sfxR.style.setProperty("--val", sv + "%");
+      bgmR.style.setProperty("--val", bv + "%");
+      sfxP.textContent = st.muted ? "0%" : sv + "%";
+      bgmP.textContent = st.muted ? "0%" : bv + "%";
+      sfxR.disabled = st.muted; bgmR.disabled = st.muted;
+      sfxBtn.innerHTML = (st.muted || sv === 0) ? A.hud.sound_off : A.hud.sound_on;
+      bgmBtn.innerHTML = (st.muted || bv === 0) ? A.hud.music_off : A.hud.music;
+      muteBtn.textContent = st.muted ? "🔊 Увімкнути звук" : "Вимкнути все";
+    }
+    sfxR.addEventListener("input", () => { S.setSfxVol(sfxR.value / 100); renderMixer(); });
+    bgmR.addEventListener("input", () => { S.setBgmVol(bgmR.value / 100); renderMixer(); });
+    muteBtn.addEventListener("click", () => { S.setMuted(!S.state().muted); renderMixer(); });
+    renderMixer();
+
+    // Automated self-test: decode all 15 base64 OGGs + all 4 music_*.ogg + API checks
+    (async () => {
+      const log = [];
+      let pass = 0, fail = 0;
+      const ok = (msg) => { pass++; log.push("PASS  " + msg); };
+      const err = (msg) => { fail++; log.push("FAIL  " + msg); };
+
+      const AC = window.AudioContext || window.webkitAudioContext;
+      const ctx = new AC();
+
+      // 1. Decode all 15 embedded SFX
+      for (const k of S.KINDS) {
+        try {
+          const raw = atob(S.DATA[k].split(",")[1]);
+          const u8 = new Uint8Array(raw.length);
+          for (let i = 0; i < raw.length; i++) u8[i] = raw.charCodeAt(i);
+          const buf = await ctx.decodeAudioData(u8.buffer.slice(0));
+          if (buf.duration > 0.02) ok(`SFX[${k}]: decoded ${(buf.duration * 1000).toFixed(0)} ms, ${buf.sampleRate} Hz`);
+          else err(`SFX[${k}]: zero duration`);
+        } catch (e) {
+          err(`SFX[${k}]: decode error ${e}`);
+        }
+      }
+
+      // 2. Fetch & decode all 4 music_*.ogg loops
+      for (const [m, fname] of Object.entries(S.TRACKS)) {
+        try {
+          const resp = await fetch("../../" + fname);
+          if (!resp.ok) throw new Error("HTTP " + resp.status);
+          const ab = await resp.arrayBuffer();
+          const kb = (ab.byteLength / 1024).toFixed(1);
+          const buf = await ctx.decodeAudioData(ab);
+          if (buf.duration > 3.0) ok(`BGM[${m}] (${fname}): decoded ${buf.duration.toFixed(1)} s, ${kb} KB`);
+          else err(`BGM[${m}]: too short (${buf.duration}s)`);
+        } catch (e) {
+          err(`BGM[${m}] (${fname}): ${e}`);
+        }
+      }
+
+      // 3. API & mute / fallback tests
+      if (S.play("__unknown__") === false) ok("API: unknown kind returns false (allows oscillator fallback)");
+      else err("API: unknown kind did not return false");
+
+      const prev = S.state();
+      S.setMuted(true);
+      const mutedOk = S.state().muted === true && localStorage.getItem("iq_muted") === "1";
+      S.setMuted(prev.muted);
+      S.setSfxVol(prev.sfxVol);
+      S.setBgmVol(prev.bgmVol);
+      if (mutedOk) ok("API: setMuted + localStorage persistence works");
+      else err("API: mute persistence failed");
+
+      try { await ctx.close(); } catch (e) {}
+
+      document.getElementById("testLog").textContent = log.join("\n") + `\n\nSUMMARY: ${pass} passed, ${fail} failed`;
+      const badge = document.getElementById("summaryBadge");
+      badge.textContent = fail === 0 ? `✅ Усі тести пройдено (${pass}/${pass})` : `❌ Помилки (${fail})`;
+      badge.className = fail === 0 ? "badge-ok" : "badge-bad";
+      window.__KSND_TEST_RESULT = { pass, fail };
+    })();
+  </script>
+</body>
+</html>
