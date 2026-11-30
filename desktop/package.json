@@ -1,7 +1,7 @@
 {
   "name": "infoquest",
   "productName": "InfoQuest",
-  "version": "1.9.0",
+  "version": "1.10.0",
   "description": "ІнфоКвест — навчальна гра з інформатики",
   "main": "main.js",
   "author": "ІнфоКвест",
@@ -14,9 +14,32 @@
     "appId": "ua.infoquest.app",
     "productName": "InfoQuest",
     "artifactName": "InfoQuest-Setup-${version}.exe",
-    "directories": { "output": "dist", "buildResources": "build" },
-    "files": ["main.js", "preload.js", "index.html", "three.min.js", "iqa_*.js", "mg_*.js", "assets/hq/**/*"],
-    "win": { "target": [{ "target": "nsis", "arch": ["x64"] }], "icon": "build/icon.png" },
+    "directories": {
+      "output": "dist",
+      "buildResources": "build"
+    },
+    "files": [
+      "main.js",
+      "preload.js",
+      "index.html",
+      "three.min.js",
+      "iqa_*.js",
+      "mg_*.js",
+      "snd_*.js",
+      "music_*.ogg",
+      "assets/hq/**/*"
+    ],
+    "win": {
+      "target": [
+        {
+          "target": "nsis",
+          "arch": [
+            "x64"
+          ]
+        }
+      ],
+      "icon": "build/icon.png"
+    },
     "nsis": {
       "oneClick": false,
       "perMachine": false,

@@ -1,0 +1,2 @@
+// ІнфоКвест для Android: WebView-обгортка довкола index.html (файли гри кладе в assets збірка, див. .github/workflows/release.yml)
+plugins { id 'com.android.application' version '8.5.2' apply false }

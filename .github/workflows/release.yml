@@ -1,0 +1,95 @@
+name: Build Windows and Android
+
+# Збирає інсталятор InfoQuest-Setup-<версія>.exe і InfoQuest-<версія>.apk з index.html.
+# Запуск: push тегу v* (тоді обидва файли потрапляють у Releases) або вкладка Actions → Run workflow (файли — в Artifacts).
+on:
+  workflow_dispatch:
+  push:
+    tags: ["v*"]
+
+permissions:
+  contents: write
+
+jobs:
+  windows:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: Logic tests (mini-games)
+        run: node --test tests/
+      - name: Prepare app files
+        shell: bash
+        run: |
+          cp index.html three.min.js desktop/
+          cp iqa_*.js mg_*.js snd_*.js music_*.ogg desktop/
+          # усі пакети, які вантажить гра: бракує хоч одного — збірка зупиняється
+          for f in iqa_bit iqa_outfits iqa_anim iqa_kart iqa_obby iqa_forest iqa_xmas iqa_td_field iqa_animals iqa_bosses iqa_club iqa_newyear iqa_world iqa_lod0 iqa_lod1 \
+                   iqa_decor iqa_coast iqa_interior iqa_art iqa_bots iqa_school iqa_isles iqa_kartpark \
+                   mg_kart mg_kart_data mg_snow mg_train mg_xmas_common mg_td mg_td_data mg_golf mg_golf_data mg_marble mg_marble_data mg_finale; do
+            test -s "desktop/$f.js" || { echo "немає $f.js"; exit 1; }
+          done
+          if [ -d assets/hq ]; then mkdir -p desktop/assets && cp -r assets/hq desktop/assets/; fi
+          test "$(wc -c < desktop/three.min.js)" -gt 500000
+      - name: Install dependencies
+        working-directory: desktop
+        run: npm install --no-audit --no-fund
+      - name: Build installer
+        working-directory: desktop
+        run: npx electron-builder --win nsis --x64 --publish never
+      - uses: actions/upload-artifact@v4
+        with:
+          name: InfoQuest-Setup
+          path: desktop/dist/*.exe
+          if-no-files-found: error
+
+  android:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 17
+      - uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: "8.9"
+      - name: Prepare app files
+        run: |
+          A=android/app/src/main
+          mkdir -p $A/assets $A/res/drawable
+          cp index.html three.min.js iqa_*.js mg_*.js snd_*.js music_*.ogg $A/assets/
+          if [ -d assets/hq ]; then mkdir -p $A/assets/assets && cp -r assets/hq $A/assets/assets/; fi
+          cp desktop/build/icon.png $A/res/drawable/icon.png
+          # сталий ключ підпису (секрет ANDROID_DEBUG_KEYSTORE_B64 — debug.keystore у base64): тоді нову версію можна ставити поверх старої без втрати прогресу
+          if [ -n "$KS" ]; then mkdir -p ~/.android && echo "$KS" | base64 -d > ~/.android/debug.keystore; fi
+        env:
+          KS: ${{ secrets.ANDROID_DEBUG_KEYSTORE_B64 }}
+      - name: Build APK
+        run: gradle -p android assembleDebug --no-daemon
+      - name: Name APK
+        run: |
+          V=$(grep -o "versionName '[^']*'" android/app/build.gradle | cut -d"'" -f2)
+          cp android/app/build/outputs/apk/debug/app-debug.apk "InfoQuest-$V.apk"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: InfoQuest-APK
+          path: InfoQuest-*.apk
+          if-no-files-found: error
+
+  release:
+    if: startsWith(github.ref, 'refs/tags/v')
+    needs: [windows, android]
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          path: out
+          merge-multiple: true
+      - name: Publish release
+        run: gh release create "$TAG" out/* --repo "$GITHUB_REPOSITORY" --title "ІнфоКвест $TAG" --notes "Інсталятор для Windows (.exe) і програма для Android (.apk)." || gh release upload "$TAG" out/* --repo "$GITHUB_REPOSITORY" --clobber
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: ${{ github.ref_name }}

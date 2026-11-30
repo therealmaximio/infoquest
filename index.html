@@ -3881,9 +3881,15 @@ async function saveFile(name, data) {
     a.href = url; a.download = name; document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(url), 30000);
     toast(/\.(py|zip)$/i.test(name) ? `Файл «${name}» збережено в Документи → ІнфоКвест` : `Відкриваю «${name}»…`); return;
   }
-  if (!DL_OK.includes(extOf(name))) { data = zipFiles([{ name, data }]); name = name.replace(/\.[^.]+$/, "") + ".zip"; }
+  if (window.claude && window.claude.use && !DL_OK.includes(extOf(name))) { data = zipFiles([{ name, data }]); name = name.replace(/\.[^.]+$/, "") + ".zip"; }   /* архів потрібен лише в артефакті: там дозволені не всі типи файлів */
   try { if (DLNS === undefined) DLNS = window.claude && window.claude.use ? await window.claude.use("downloads") : null; } catch (e) { DLNS = null; }
-  if (!DLNS) { toast("Тут завантаження недоступне — відкрий практичну в програмі ІнфоКвест на комп’ютері"); return; }
+  if (!DLNS) {   /* поза артефактом: у програмі для Android файл зберігає сама програма (місток IQAndroid), у звичайному браузері — стандартне завантаження */
+    const bytes = typeof data === "string" ? ENC.encode(data) : data instanceof Uint8Array ? data : new Uint8Array(data);
+    if (window.IQAndroid && window.IQAndroid.saveFile) { let b = ""; for (let i = 0; i < bytes.length; i += 0x8000) b += String.fromCharCode.apply(null, bytes.subarray(i, i + 0x8000));
+      toast(window.IQAndroid.saveFile(name, btoa(b)) ? `Файл «${name}» збережено в «Завантаження → InfoQuest»` : "Не вдалося зберегти файл"); return; }
+    try { const url = URL.createObjectURL(new Blob([bytes], { type: MIME_OF[extOf(name)] || "application/octet-stream" })), l = document.createElement("a"); l.href = url; l.download = name; document.body.appendChild(l); l.click(); l.remove(); setTimeout(() => URL.revokeObjectURL(url), 30000); toast(`Файл «${name}» завантажено`); }
+    catch (e) { toast("Не вдалося зберегти файл"); }
+    return; }
   try { await DLNS.save({ filename: name, data }); } catch (e) {
     if (e && e.code === "declined") return;
     toast(e && e.code === "rate_limited" ? "Зачекай кілька секунд і натисни ще раз" : "Не вдалося зберегти файл");

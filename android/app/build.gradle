@@ -1,0 +1,14 @@
+plugins { id 'com.android.application' }
+android {
+    namespace 'ua.infoquest.app'
+    compileSdk 34
+    defaultConfig {
+        applicationId 'ua.infoquest.app'
+        minSdk 23
+        targetSdk 34
+        versionCode 11000
+        versionName '1.10.0'
+    }
+    compileOptions { sourceCompatibility JavaVersion.VERSION_17; targetCompatibility JavaVersion.VERSION_17 }
+    lint { abortOnError false; checkReleaseBuilds false }
+}

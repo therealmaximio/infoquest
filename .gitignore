@@ -5,3 +5,10 @@ desktop/index.html
 desktop/three.min.js
 /dist-local/
 /assets/build/
+
+# Android: файли гри в assets кладе збірка
+android/app/src/main/assets/
+android/app/src/main/res/drawable/icon.png
+android/.gradle/
+android/build/
+android/app/build/
