@@ -100,8 +100,8 @@
   try {
     const [kind, name] = want.split(":");
     if (kind === "loc") {
-      const HEROES = ["ObbyKids_Hero", "ObbyKids_Mia", "ObbyKids_Max", "ObbyKids_Zoe", "ObbyKids_Rob", "ObbyKids_Leo", "Kids_Boy_A", "Kids_Girl_A", "Kids_Boy_B", "Kids_Girl_B", "Kids_Teacher_W", "Kids_Teacher_M"];
-      const L = name === "heroes" ? { title: "Персонажі: «обі» (ближній ряд) і учні з учителями", items: HEROES.map((id, i) => ({ id, x: (i % 6) * 1.6 - 4, z: i < 6 ? -1.5 : 1.5, ry: 0, character: true })) }   /* персонажі, зібрані з частин */
+      const HEROES = ["Bots_Pixel", "Bots_Bayta", "Bots_Chip", "Bots_Kuka", "Bots_Prof", "Bots_Mentor", "ObbyKids_Hero", "ObbyKids_Mia", "ObbyKids_Max", "ObbyKids_Zoe", "ObbyKids_Rob", "ObbyKids_Leo", "Kids_Boy_A", "Kids_Girl_A", "Kids_Boy_B", "Kids_Girl_B", "Kids_Teacher_W", "Kids_Teacher_M"];
+      const L = name === "heroes" ? { title: "Персонажі: роботи Bots (ближній ряд), ObbyKids, Kids", items: HEROES.map((id, i) => ({ id, x: (i % 6) * 1.6 - 4, z: Math.floor(i / 6) * 2.4 - 2.4, ry: 0, character: true })) }   /* персонажі, зібрані з частин */
         : await fetch("../locations/" + name + ".json").then(r => { if (!r.ok) throw new Error("немає локації " + name); return r.json(); });
       title = L.title; indoor = L.items.some(i => i.id.startsWith("Rooms_"));
       for (const it of L.items) if (!/_Ceiling$/.test(it.id)) root.add(await item(it));       /* стелю не показуємо, щоб зазирнути в кімнату */

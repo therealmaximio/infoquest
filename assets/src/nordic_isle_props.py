@@ -356,7 +356,28 @@ def build_gate():                                               # деревʼя
         box((0.36, 0.36, 0.4), (0, -0.2, 2.62), "GLOW", 0.05)
 
 
-MODELS += [("Bench", build_bench, 3), ("Mailbox", build_mailbox, 3), ("SkiRack", build_skirack, 3), ("Barrels", build_barrels, 3), ("Stump", build_stump, 3), ("SnowFort", build_snowfort, 3), ("Well", build_well, 3), ("Gate", build_gate, 3)]
+def build_lighthouse():                                         # маяк Ø 3,2 × 9,2: смугаста вежа, ліхтарна кімната на 7,5 м (гра ставить туди промінь)
+    cyl(1.6, 1.5, 0.6, (0, 0, 0.3), "STONE", sides=(16, 10, 8))
+    for i in range(4):
+        r0, r1 = 1.3 - i * 0.09, 1.3 - (i + 1) * 0.09
+        cyl(r0, r1, 1.5, (0, 0, 1.35 + i * 1.5), ("RED", "WHITE")[i % 2], sides=(16, 10, 8))
+    cyl(1.35, 1.35, 0.2, (0, 0, 6.7), "DARK", sides=(16, 10, 8))
+    cyl(0.72, 0.72, 1.3, (0, 0, 7.45), "GLOW", sides=(12, 8, 6))
+    cyl(1.0, 0.06, 0.9, (0, 0, 8.55), "RED", sides=(12, 8, 6)); sphere(0.16, (0, 0, 9.04), "YELLOW", seg=S_SM)
+    box((0.8, 0.16, 1.4), (0, -1.3, 1.3), "DARK", 0.06)
+    if K.LOD < 2:
+        cyl(1.12, 0.9, 0.22, (0, 0, 8.14), "SNOW", sides=(12, 8, 6))
+        for i in range(6):                                      # стійки ліхтарної кімнати й перила
+            a = math.radians(i * 60)
+            box((0.1, 0.1, 1.3), (0.72 * math.cos(a), 0.72 * math.sin(a), 7.45), "DARK", 0)
+            box((0.08, 0.08, 0.5), (1.28 * math.cos(a), 1.28 * math.sin(a), 7.05), "WHITE", 0)
+        for z, r_ in ((2.3, 1.24), (3.9, 1.14)):                # віконця
+            box((0.36, 0.1, 0.5), (0, -r_ + 0.02, z), "GLOW", 0.04)
+    for a in (40, 170, 290):                                    # кучугури біля підніжжя
+        dome(0.7, (1.5 * math.cos(math.radians(a)), 1.5 * math.sin(math.radians(a)), 0), "SNOW", (1.2, 1.0, 0.5), seg=((10, 4), (8, 3), (6, 3)))
+
+
+MODELS += [("Bench", build_bench, 3), ("Mailbox", build_mailbox, 3), ("SkiRack", build_skirack, 3), ("Barrels", build_barrels, 3), ("Stump", build_stump, 3), ("SnowFort", build_snowfort, 3), ("Well", build_well, 3), ("Gate", build_gate, 3), ("Lighthouse", build_lighthouse, 3)]
 
 def scene(put, slab, flat):                                     # сценка: зимове селище
     slab("PV_Snow", (40, 30, 0.1), (0, 0, -0.05), flat("PV_SnowMat", (0.86, 0.92, 0.98)))

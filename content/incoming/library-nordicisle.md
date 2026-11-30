@@ -4,8 +4,8 @@
 
 ## 1. Підсумок
 
-- **Пакет:** [`assets/library/nordicisle/nordicisle.json`](../../assets/library/nordicisle/nordicisle.json) — формат `IQA.m` від `tools/iqa_export.py`, **953 КБ** (ліміт ≤ 1 536 КБ ✓).
-- **Склад:** **28 моделей**, разом 19284 / 9428 / 3264 трикутників на LOD0 / LOD1 / LOD2 (по одному екземпляру кожної).
+- **Пакет:** [`assets/library/nordicisle/nordicisle.json`](../../assets/library/nordicisle/nordicisle.json) — формат `IQA.m` від `tools/iqa_export.py`, **1029 КБ** (ліміт ≤ 1 536 КБ ✓).
+- **Склад:** **29 моделей**, разом 20608 / 10184 / 3612 трикутників на LOD0 / LOD1 / LOD2 (по одному екземпляру кожної).
 - **Матеріал:** один `MAT_NordicIsle_Atlas`, атлас 1024 px намальований у скрипті, зовнішніх файлів немає.
 - **У гру ще не вбудовано:** `index.html` не змінювався. Пакет лежить у бібліотеці й чекає на того, хто розставляє.
 - **Превʼю:** [сценка](../../assets/library/nordicisle/preview_scene.jpg) · [ряди LOD0 / LOD1 / LOD2](../../assets/library/nordicisle/preview_lods.jpg) (сценка — Cycles, 32 семпли; аркуш LOD — EEVEE, у кожному блоці спереду LOD0, за ним LOD1 і LOD2).
@@ -31,6 +31,7 @@
 | `NordicIsle_Igloo` | 584 / 284 / 84 | 3.73 × 1.61 × 3.94 | — |
 | `NordicIsle_Lantern` | 616 / 300 / 92 | 0.58 × 2.64 × 0.58 | — |
 | `NordicIsle_Lantern_B` | 392 / 212 / 68 | 0.75 × 1.09 × 0.75 | — |
+| `NordicIsle_Lighthouse` | 1324 / 756 / 348 | 4.22 × 9.20 × 3.77 | — |
 | `NordicIsle_Mailbox` | 532 / 224 / 72 | 0.58 × 1.51 × 0.73 | — |
 | `NordicIsle_Signpost` | 568 / 252 / 80 | 1.71 × 2.63 × 0.48 | — |
 | `NordicIsle_SkiRack` | 780 / 332 / 60 | 1.60 × 1.91 × 0.35 | — |
@@ -42,7 +43,7 @@
 | `NordicIsle_Stump` | 296 / 160 / 96 | 1.26 × 0.94 × 1.32 | — |
 | `NordicIsle_Well` | 572 / 280 / 100 | 2.40 × 3.04 × 1.80 | — |
 | `NordicIsle_Woodpile` | 612 / 404 / 156 | 1.66 × 1.19 × 0.92 | — |
-| **Усього: 28** | **19284 / 9428 / 3264** | | |
+| **Усього: 29** | **20608 / 10184 / 3612** | | |
 
 ## 3. Що треба знати тому, хто вбудовує
 

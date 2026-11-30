@@ -32,7 +32,7 @@ def inside(bvh, p):
 
 
 bad = total = 0
-for script, figs in (("zoo_props.py", None), ("kids_props.py", None), ("obbykids_props.py", None)):
+for script, figs in (("zoo_props.py", None), ("kids_props.py", None), ("obbykids_props.py", None), ("bots_props.py", None)):
     G = runpy.run_path(os.path.join(SRC, script), run_name="__main__")
     obj = dict(K.OBJ)
     piv = G["PIVOTS"] if "PIVOTS" in G else {n: G["PIV"] for n in G["CH"]}

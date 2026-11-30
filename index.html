@@ -5832,7 +5832,7 @@ async function open3D(mode) {
   app.innerHTML = `<div class="w3d" id="w3d"><div class="w3load">${bot("think")}<b>Біт будує світ…</b></div></div>`;
   if (!webglOk()) return w3dFail(mode, "Цей пристрій не показує 3D: у браузері вимкнено WebGL або відеокарта застаріла.");
   try { await loadThree(); } catch (e) { return w3dFail(mode, "Не вдалося завантажити 3D-рушій. Перевір інтернет або відкрий ІнфоКвест на комп’ютері."); }
-  await Promise.all([iqaHiLoad(), bitLoad(), outfitsLoad(), decorLoad(), mode === "room" ? intLoad() : null, mode === "hub" ? coastLoad() : null, aniLoad(), nyLoad(), clubLoad(), bossLoad(), wldLoad(), kayLoad(), iqaScript("mg_finale.js", () => !!window.MG_FINALE), mode === "obby" ? kitLoad() : null, view === "map" && S.mmode === "kart" ? kartLoad() : null, ...(view === "map" && MG_FILES[S.mmode] ? MG_FILES[S.mmode].map(([f, g]) => iqaScript(f, () => !!window[g] || (g === "XMAS_SRC" && !!window.XMAS_OK))) : [])]);  /* міні-ігри окремими файлами mg_*.js — вантажаться лише для свого режиму */
+  await Promise.all([iqaHiLoad(), bitLoad(), outfitsLoad(), decorLoad(), mode === "room" ? intLoad() : null, mode === "room" ? botsLoad() : null, mode === "hub" ? coastLoad() : null, mode === "hub" ? islesLoad() : null, aniLoad(), nyLoad(), clubLoad(), bossLoad(), wldLoad(), kayLoad(), iqaScript("mg_finale.js", () => !!window.MG_FINALE), mode === "obby" ? kitLoad() : null, view === "map" && S.mmode === "kart" ? kartLoad() : null, view === "map" && S.mmode === "kart" ? kartParkLoad() : null, ...(view === "map" && MG_FILES[S.mmode] ? MG_FILES[S.mmode].map(([f, g]) => iqaScript(f, () => !!window[g] || (g === "XMAS_SRC" && !!window.XMAS_OK))) : [])]);  /* міні-ігри окремими файлами mg_*.js — вантажаться лише для свого режиму */
   if (S.view !== view || S.k !== k || S.u !== u) return;
   try { start3D(mode); if (S._restore3d && W && W.p) { const r = S._restore3d; S._restore3d = null; W.p.pos.copy(r.p); W.p.face = r.f; W.yaw = r.yaw; W.pitch = r.pitch; W.dist = r.dist; if (r.msg) msg3D(r.msg); } } catch (e) { console.error(e); stop3D(); w3dFail(mode, "3D не запустилося на цьому пристрої."); }
 }
@@ -6067,10 +6067,12 @@ function makeAvatar(k, colOverride, skinId, look) {
     armL = rel(pv.armL, bd, body); armR = rel(pv.armR, bd, body); head = rel(pv.head, bd, body); if (!sk || sk.ant !== 0) ant = rel(pv.ant, pv.head, head);
     const par = { legL, legR, body, armL, armR, head, ant };
     const lv = blv, OD = outfitsData(), OALT = look && look.o && OD && OD.alts && OD.alts[look.o], OF = OALT ? (OD.outfits[OALT.base] ? { tex: OALT.tex, parts: OD.outfits[OALT.base].parts } : null) : (look && look.o && OD && OD.outfits && OD.outfits[look.o] ? OD.outfits[look.o] : null);
-    BL.forEach(q => { const P = par[q.p]; if (!P) return; if (OF && OF.parts && OF.parts[q.p]) return; const col = q.s === 1 ? (q.p === "ant" ? "#FFD13B" : q.p === "head" ? light : c) : q.s === 2 ? dark : shoe, m = new THREE.Mesh(iqaDec(q.g), q.s ? M3(col, q.p === "ant" ? { emissive: 0x8A5500, flat: 1 } : null, "b") : bitMat()); if (q.s) m.userData.col = col; m.castShadow = true; P.add(m); });
+    const BOT = look && look.bot && botsData() && botsData().m["Bots_" + look.bot + "_Body"] ? "Bots_" + look.bot : "", KID = look && look.kid && botsData() && botsData().m["Kids_" + look.kid + "_Body"] ? "Kids_" + look.kid : "";  /* KID — людина з набору Kids: частин Біта немає зовсім */
+    BL.forEach(q => { const P = par[q.p]; if (!P) return; if (KID || (BOT && q.p !== "head" && q.p !== "ant")) return; if (OF && OF.parts && OF.parts[q.p]) return; const col = q.s === 1 ? (q.p === "ant" ? "#FFD13B" : q.p === "head" ? light : c) : q.s === 2 ? dark : shoe, m = new THREE.Mesh(iqaDec(q.g), q.s ? M3(col, q.p === "ant" ? { emissive: 0x8A5500, flat: 1 } : null, "b") : bitMat()); if (q.s) m.userData.col = col; m.castShadow = true; P.add(m); });
     if (OF && OF.parts) { const om = outfitsMat(OF.tex); Object.keys(OF.parts).forEach(pk => { const P = par[pk], arr = OF.parts[pk]; if (!P || !arr) return; const m = new THREE.Mesh(iqaDec(arr[lv] || arr[0]), om); m.castShadow = true; P.add(m); }); }
     if (!OF) { const bb = new THREE.Box3(); body.children.forEach(ch => { if (ch.isMesh) { ch.geometry.computeBoundingBox(); bb.union(ch.geometry.boundingBox); } }); if (!bb.isEmpty()) { const sh = new THREE.Mesh(bitShieldGeo(), M3("#FFBE24", { emissive: 0x7A4E00, flat: 1 })); sh.scale.setScalar(.86); sh.position.set(0, (bb.min.y + bb.max.y) * .56, bb.max.z + .006); body.add(sh); } }
-    lids = BT.lids.map(l => { const m = part(l[3], l[4], .012, l[0], l[1], l[2], "#11141C", head, true); m.visible = false; return m; });
+    if (BOT || KID) botsDress(par, KID || BOT, lv, !!KID);
+    lids = KID ? [] : BT.lids.map(l => { const m = part(l[3], l[4], .012, l[0], l[1], l[2], "#11141C", head, true); m.visible = false; return m; });
   } else {
     legL = pivot(-.2, .82, 0, rig), legR = pivot(.2, .82, 0, rig), body = pivot(0, .82, 0, rig);
     [legL, legR].forEach(L => { part(.32, .68, .34, 0, -.34, 0, dark, L); part(.38, .22, .48, 0, -.71, .04, c, L); part(.39, .08, .49, 0, -.79, .04, shoe, L); });
@@ -6959,12 +6961,41 @@ function sledHill3(hx, hz, s, sign) {
 }
 /* гірка зимового острова стоїть на місці ялинкового гайка: дві ялинки, монети й секрет лишаються поруч */
 function sledGrove3(x, z) {
-  const D = nyData(); if (!D || !D.m.SledHill || !D.hill) return firGrove3(x, z);
-  const s = .85, hx = x - .2, hz = z + .3, H = D.hill, T = sledHill3(hx, hz, s, [hx + (H.px0 + H.px1) / 2 * s, H.top * s + 3.3, hz]);
-  [[-2.6, -2.7, 1.2], [2.4, -2.9, 1.05]].forEach(([dx, dz, sc], i) => { iqaPut("FirTree", x + dx, 0, z + dz, i * 1.7, sc * 1.3); box3(x + dx, .9, z + dz, .6, 1.8, .6, null); });
-  W.noTree.push([x, z, 4.2], [x - 4.5, z, 3], [x + 4.5, z, 3]); xcoin("th1", hx + (H.px0 + H.px1) / 2 * s, T + 1.1, hz); xcoin("th2", hx + (H.cx1 - 1.25) * s, 1.1, hz); secret3("tree", x + 1.1, 1.0, z - 2.6);
+  /* звивиста гірка: сходи на вежу, жолоб-змійка з бортами й виїзд на лід. Форма трохи інша щодня (напрям вигинів і їхній розмах).
+     Жолоб для фізики — низка крижаних сходинок, кожна штовхає Біта вздовж дотичної до кривої. */
+  ipInit(); const d = dayNum(new Date()), sg = d % 2 ? 1 : -1, am = 1.5 + (d % 3) * .3, T = 3.0, L1 = { lod: 1 }, FX = { fx: "" };
+  const tx0 = x + 4.6, WD = "#1C7EF2", RD = "#E03131", WH = "#F8F9FA", SN = "#FFFFFF";
+  /* вежа: стовпи, поміст, перила, прапорець */
+  [[-1, -1], [1, -1], [-1, 1], [1, 1]].forEach(([a, b]) => dbox(tx0 + a * .95, T / 2, z + b * .95, .28, T, .28, WD, FX));
+  box3(tx0, T - .12, z, 2.3, .24, 2.3, "#FFD43B", "solid", { fx: "" }); dbox(tx0, T - .3, z, 2.5, .14, 2.5, RD, FX);
+  [[0, 1.1, 2.3, .12], [1.1, 0, .12, 2.3]].forEach(([dx, dz, w, dd]) => { dbox(tx0 + dx, T + .7, z + dz * sg, w, .12, dd, WH, FX); box3(tx0 + dx, T + .5, z + dz * sg, w, 1, dd, null); });
+  [[1.1, 1.1], [1.1, -1.1], [-1.1, 1.1]].forEach(([dx, dz]) => { dbox(tx0 + dx, T + .4, z + dz * sg, .14, .8, .14, RD, FX); shp("sph", tx0 + dx, T + .88, z + dz * sg, .24, .24, .24, "#FFD43B", L1); });
+  dbox(tx0 + 1.05, T + 1.9, z + 1.05 * sg, .08, 2.2, .08, WH, FX); dbox(tx0 + 1.5, T + 2.7, z + 1.05 * sg, .8, .5, .05, RD, FX);
+  /* сходи збоку вежі */
+  const n = 8, sd = .44; for (let i = 0; i < n; i++) { const top = T - .24 - (i + 1) * (T - .24) / (n + 1), sz2 = z - sg * (1.15 + (i + .5) * sd);
+    (W.steps = W.steps || []).push(box3(tx0, top / 2, sz2, 1.7, top, sd, i % 2 ? WH : WD, "solid", { fx: "" })); }
+  /* вісь жолоба: плавна крива через опорні точки */
+  const C = new THREE.CatmullRomCurve3([[3.4, 0, T - .1], [1.6, am * sg, 2.5], [-.4, 0, 1.9], [-2.4, -am * sg, 1.25], [-4.4, 0, .6], [-5.9, .9 * sg, .18], [-7.2, 1.1 * sg, .1]].map(([px, pz, py]) => new THREE.Vector3(x + px, py, z + pz)));
+  const N2 = 46, pts = C.getSpacedPoints(N2); W.sledPath = pts; const P = [], Cc = [], IX = [], col = new THREE.Color(), HW = .82, WALL = .42;
+  pts.forEach((p, i) => { const t = C.getTangentAt(i / N2), rx = -t.z, rz = t.x, rl = Math.hypot(rx, rz) || 1, ux = rx / rl, uz = rz / rl, y = p.y;
+    [[-HW, WALL], [-HW, 0], [HW, 0], [HW, WALL]].forEach(([o, h], j) => { P.push(p.x + ux * o, y + h + .02, p.z + uz * o); col.set(j === 1 || j === 2 ? "#A9E1FA" : Math.floor(i / 3) % 2 ? RD : WH).convertSRGBToLinear(); Cc.push(col.r, col.g, col.b); });
+    if (i < N2) { const a = i * 4; for (let j = 0; j < 3; j++) IX.push(a + j, a + j + 4, a + j + 1, a + j + 1, a + j + 4, a + j + 5); }
+    if (i < N2 - 3) { const top = Math.max(.1, y); box3(p.x, top / 2, p.z, 1.3, top, 1.3, null, "solid", { ice: true, slide: [t.x * 9.5 || .01, t.z * 9.5] }); }   /* крижана сходинка, що везе вздовж кривої */
+    if (i % 6 === 3 && y > .7) dbox(p.x, y / 2 - .05, p.z, .24, y - .1, .24, WD, FX); });
+  const g = new THREE.BufferGeometry(); g.setAttribute("position", new THREE.Float32BufferAttribute(P, 3)); g.setAttribute("color", new THREE.Float32BufferAttribute(Cc, 3)); g.setIndex(IX); g.computeVertexNormals();
+  const m = new THREE.Mesh(g, new THREE.MeshLambertMaterial({ vertexColors: true, side: THREE.DoubleSide })); m.castShadow = true; m.receiveShadow = true; W.scene.add(m); W.deco.push(m);
+  /* виїзд і кучугури */
+  const e = pts[N2], run = box3(e.x - 2.2, .03, e.z, 6.4, .06, 3.0, "#CFEFFF", "solid", { ice: true, fx: "" }); (W.sleds = W.sleds || []).push(run);
+  [[-8.6, 1.1 * sg, 1.1], [-6.4, 2.6 * sg, .8], [-1.2, -2.6 * sg, .9], [2.4, 2.9 * sg, .7]].forEach(([dx, dz, r]) => shp("sph", x + dx, r * .2, z + dz, r * 1.6, r * .9, r * 1.4, SN, L1));
+  [-1, 1].forEach(a => { dbox(x + 3.3, T + .75, z + a * .9, .14, 1.5, .14, RD, FX); }); dbox(x + 3.3, T + 1.5, z, .16, .16, 2.0, "#FFD43B", FX);   /* стартова арка */
+  sprite3(signTex("ГІРКА-ЗМІЙКА", "сходами вгору — і з вітерцем!", "#1971C2"), tx0, T + 4.3, z, 2.6, 1.3);
+  [[-5.6, -3.3, 1.2], [.4, -3.9 * sg, 1.05]].forEach(([dx, dz, sc], i) => { iqaPut("FirTree", x + dx, 0, z + dz, i * 1.7, sc * 1.3); box3(x + dx, .9, z + dz, .6, 1.8, .6, null); });
+  W.noTree.push([x, z, 5.6], [x - 5.5, z, 3.6], [x + 5.2, z, 3.6]); xcoin("th1", tx0, T + 1.1, z); xcoin("th2", e.x - .8, 1.1, e.z); secret3("tree", x + 1.1, 1.0, z - 2.9 * sg);
 }
-function sledTick() { const P = W.p; if (!W.sleds || !P.on) return; if (P.on.slide && W.sleds.length) { if (P.on.slide[0]) W.sledGo = 1; return; }
+/* на звивистій гірці напрям ковзання веде до точки кривої трохи попереду — інакше на вигині Біт вилітає з жолоба */
+function sledDir(pos) { const L = W.sledPath; if (!L) return null; let bi = -1, bd = 2.6; for (let i = 0; i < L.length; i++) { const d = (L[i].x - pos.x) ** 2 + (L[i].z - pos.z) ** 2; if (d < bd) { bd = d; bi = i; } }
+  if (bi < 0) return null; const t = L[Math.min(L.length - 1, bi + 4)], dx = t.x - pos.x, dz = t.z - pos.z, l = Math.hypot(dx, dz) || 1; return [dx / l * 9 || .01, dz / l * 9 || .01]; }
+function sledTick() { const P = W.p; if (!W.sleds || !P.on) return; if (P.on.slide && W.sleds.length) { if (P.on.slide[0] || P.on.slide[1]) W.sledGo = 1; return; }
   if (W.sledGo) { W.sledGo = 0; if (W.sleds.includes(P.on) && !ipDone("sled")) { ipMark("sled"); walletAdd(2); beep("coin"); msg3D("З вітерцем! +2 монети", "ok"); W.av.cheer = .8; } } }
 /* бажання з фонтана: у наступному обби уроку золоті іскри висять над правильними дверима перших воріт */
 function wishTick(dt, now) {
@@ -7238,7 +7269,7 @@ function gymBuild(k) {
   const G = GYM, cx = (G.x0 + G.x1) / 2, cz = (G.z0 + G.z1) / 2, L1 = { lod: 1 }, FL = { fx: "", cast: false }, FL1 = { fx: "", cast: false, lod: 1 }, WH = "#FFFFFF";
   schShell(G, ["#E4EEF3", "#E4EEF3", "#DCE8EE", null], "#D9A566", "t");
   box3(cx, (HALL.h + G.h) / 2, -4, G.x1 - G.x0, G.h - HALL.h, .3, "#E6DDC8", "solid", { fx: "" });           /* стіна над коридорною: зал вищий за коридор */
-  [[cx, G.z1 - .05, G.x1 - G.x0, .1], [cx, G.z0 + .2, G.x1 - G.x0, .1]].forEach(([x, z, w, d]) => dbox(x, .7, z, w, 1.4, d, "#4DABF7", FL)); [[G.x0 + .05, cz], [G.x1 - .05, cz]].forEach(([x, z]) => dbox(x, .7, z, .1, 1.4, G.z1 - G.z0, "#4DABF7", FL));
+  [[cx, G.z1 - .05, G.x1 - G.x0, .1], [(G.x0 + 15.6) / 2, G.z0 + .2, 15.6 - G.x0, .1], [(18.4 + G.x1) / 2, G.z0 + .2, G.x1 - 18.4, .1]].forEach(([x, z, w, d]) => { if (w > 0) dbox(x, .7, z, w, 1.4, d, "#4DABF7", FL); }); [[G.x0 + .05, cz], [G.x1 - .05, cz]].forEach(([x, z]) => dbox(x, .7, z, .1, 1.4, G.z1 - G.z0, "#4DABF7", FL));
   wallPlane(signTex("КОРИДОР", "", "#5C7C99"), 17, 3.95, -3.83, 2, 1, 0);
   /* розмітка майданчика */
   const L = (x, z, w, d) => dbox(x, .02, z, w, .012, d, WH, { fx: "", cast: false, lod: 1 });
@@ -7441,6 +7472,22 @@ function outfitsProp(id, a) {
   m.position.set(P.pos[0], P.pos[1], P.pos[2]); m.rotation.set(P.rot[0], P.rot[1], P.rot[2]); m.castShadow = true; par.add(m); return true;
 }
 /* ---- Декор двору (iqa_decor.js): ліхтарі Пустелі й Зими, портальні пʼєдестали, декор Toon Deserted Temples ---- */
+/* ---- NPC-роботи (iqa_bots.js, набір Bots): тулуб, руки, ноги й аксесуар на голову; голова лишається рідна — з анімованим екраном Біта ---- */
+let BOTS = null;
+function botsLoad() { return iqaScript("iqa_bots.js?v=1", () => !!window.BOTS_SRC || BOTS !== null); }  /* у файлі також доручення SQ_EXTRA (джерело — sq_extra.js, збирає tools/library/pack_bots.js) */
+function botsData() { if (BOTS === null) { try { BOTS = window.BOTS_SRC ? JSON.parse(window.BOTS_SRC) : false; } catch (e) { BOTS = false; } window.BOTS_SRC = null; } return BOTS || null; }
+function botsMat(A) {
+  const key = "bots|" + A.map; if (W.mats[key]) return W.mats[key];
+  const D = botsData(), ld = k => { if (!k || !D.tex[k]) return null; D._t = D._t || {}; if (!D._t[k]) { const t = new THREE.TextureLoader().load(D.tex[k]); t.encoding = THREE.sRGBEncoding; t.anisotropy = 4; D._t[k] = t; } return D._t[k]; };
+  const m = M3("#FFFFFF", { name: key }); m.map = ld(A.map); if (A.emis && m.emissive) { const em = ld(A.emis); if (em) { m.emissiveMap = em; m.emissive.setRGB(1, 1, 1); } } return W.mats[key] = m;
+}
+/* частини набору дивляться на −Z, Біт — на +Z: розвертаємо на 180° і міняємо ліві з правими; аксесуар зроблено одразу в осях голови Біта */
+function botsDress(par, pre, lv, human) {
+  const D = botsData(), put = (id, P, flip) => { const A = D.m[pre + "_" + id]; if (!A || !P) return; const m = new THREE.Mesh(iqaDec(lv && A.lod && A.lod[lv] ? A.lod[lv] : A), botsMat(A.mats[0])); if (flip) m.rotation.y = Math.PI; m.castShadow = true; P.add(m); };
+  put("Body", par.body, 1); put("ArmL", par.armR, 1); put("ArmR", par.armL, 1); put("LegL", par.legR, 1); put("LegR", par.legL, 1); if (human) put("Head", par.head, 1); else put("Hat", par.head, 0);
+}
+/* доручення з sq_extra.js, для яких уже є тип завдання, стають перед директором (він лишається останнім) */
+function sqExtra() { if (!window.SQ_EXTRA || SQ.x) return; SQ.x = 1; SQ.splice(SQ.length - 1, 0, ...window.SQ_EXTRA.filter(q => q.ready && !SQ.some(o => o.id === q.id))); }
 let DECOR = null;
 function decorLoad() { return iqaScript("iqa_decor.js?v=6", () => !!window.DECOR_SRC || DECOR !== null); }
 function decorData() { if (DECOR === null) { try { DECOR = window.DECOR_SRC ? JSON.parse(window.DECOR_SRC) : false; } catch (e) { DECOR = false; } window.DECOR_SRC = null; } return DECOR || null; }
@@ -7455,6 +7502,7 @@ function decorMat(texId, emisId) {
 function decorInst(id, x, y, z, ry = 0, s = 1) {
   if (W.tier <= 0) return false;
   const D = decorData(); if (!D || !D.m[id]) return false;
+  if (LIB_SWAP[id] && libSwap(id, (D.m[id].lod[0] || {}).box, x, y, z, ry, s)) return true;
   const L = W.decorL = W.decorL || {}; (L[id] = L[id] || []).push([x, y, z, ry, s]); return true;
 }
 function decorMesh(id, s = 1) {
@@ -7517,7 +7565,16 @@ function trophy3(x, y, z) {
   const glow = fxSprite(W.dotTex, "#FFD54F", true, .55); glow.position.set(x, y + 1.35, z); glow.scale.setScalar(4); W.scene.add(glow); W.trophyGlow = glow;
 }
 /* ---- HD Школа всередині (iqa_interior.js) та Побережжя (iqa_coast.js) — 1–2 draw calls через чанкове злиття ---- */
-function intLoad() { return iqaScript("iqa_interior.js", () => !!window.IQA_INTERIOR); }
+function intLoad() { return Promise.all([iqaScript("iqa_interior.js", () => !!window.IQA_INTERIOR), iqaScript("iqa_school.js?v=1", () => !!window.IQA_SCHOOL)]); }
+/* Меблі школи з бібліотеки (iqa_school.js, набори Hall / Gym / Classroom) підміняють моделі пакета Interior:
+   id Interior → [набір, модель, зсув уздовж осі Z моделі (щоб спинка стала до стіни), додаткові моделі [id, висота]]. Немає файлу — лишається Interior. */
+const INT_SWAP = {
+  Interior_Hall_Bench: ["Hall", "Hall_Bench"], Interior_Hall_Cooler: ["Hall", "Hall_Cooler"], Interior_Hall_Extinguisher: ["Hall", "Hall_Extinguisher", .11],
+  Interior_Hall_Planter: ["Hall", "Hall_PlantTub"], Interior_Hall_Runner: ["Hall", "Hall_Runner"], Interior_Hall_TrashBin: ["Classroom", "Classroom_Bin"],
+  Interior_WallClock: ["Classroom", "Classroom_Clock", .04], Interior_Gym_BallCart: ["Gym", "Gym_BallCart"], Interior_Gym_Mat: ["Gym", "Gym_Mat"],
+  Interior_Gym_WallBars: ["Gym", "Gym_WallBars", .16], Interior_Class_Bookshelf: ["Classroom", "Classroom_Bookshelf"], Interior_Class_Chair: ["Classroom", "Classroom_Chair"],
+  Interior_Class_PCDesk: ["Classroom", "Classroom_Desk", 0, [["Classroom_PC", .76]]], Interior_Class_TeacherDesk: ["Classroom", "Classroom_TeacherDesk"], Interior_Class_Decor: ["Classroom", "Classroom_Globe"]
+};
 function coastLoad() { return iqaScript("iqa_coast.js", () => !!window.IQA_COAST); }
 function packMat(D, prefix, bcKey, emKey) {
   const key = prefix + "|" + (W.tier <= 0 ? "s" : "h"); if (W.mats[key]) return W.mats[key];
@@ -7532,6 +7589,8 @@ function packGeo(D, id) {
   return iqaDec((lv > 0 && M.lod && M.lod[String(lv)]) ? M.lod[String(lv)] : M);
 }
 function intInst(id, x, y, z, ry = 0, s = 1) {
+  const S = INT_SWAP[id], dz = S ? (S[2] || 0) * s : 0;
+  if (S && libInst(S[0], S[1], x + dz * Math.sin(ry), y, z + dz * Math.cos(ry), ry, s)) { (S[3] || []).forEach(e => libInst(S[0], e[0], x, y + e[1] * s, z, ry, s)); return true; }
   if (W.tier <= 0 || !window.IQA_INTERIOR || !window.IQA_INTERIOR.m[id]) return false;
   const L = W.intL = W.intL || {}; (L[id] = L[id] || []).push([x, y, z, ry, s]); return true;
 }
@@ -7590,7 +7649,72 @@ function packFlush(L, D, prefix, bcKey, emKey, CH) {
     W.scene.add(mesh); W.iqaChunks.push(mesh);
   });
 }
-function intFlush() { const L = W.intL; W.intL = null; packFlush(L, window.IQA_INTERIOR, "int", "T_Interior_BC", "T_Interior_E", 0); }
+function intFlush() { const L = W.intL; W.intL = null; packFlush(L, window.IQA_INTERIOR, "int", "T_Interior_BC", "T_Interior_E", 0);
+  libFlush(0); }
+/* ---- моделі з бібліотеки (assets/library): iqa_school.js — меблі школи, iqa_isles.js — будиночки й брами островів. Немає файлу або слабка графіка — лишаються попередні моделі ---- */
+function islesLoad() { return iqaScript("iqa_isles.js?v=1", () => !!window.IQA_ISLES); }
+function libPack(set) { return (W.mode === "hub" && window.IQA_ISLES && window.IQA_ISLES[set]) || (window.IQA_SCHOOL && window.IQA_SCHOOL[set]) || (window.IQA_KARTPARK && window.IQA_KARTPARK[set]) || (window.IQA_ISLES && window.IQA_ISLES[set]) || null; }
+function kartParkLoad() { return iqaScript("iqa_kartpark.js?v=1", () => !!window.IQA_KARTPARK); }
+/* окрема (рухома) модель із бібліотеки: трамплін, бонус, дирижабль */
+function libMesh(set, id, s = 1) { const D = W.tier > 0 && libPack(set), g = D && packGeo(D, id); if (!g) return null; const m = new THREE.Mesh(g, packMat(D, "lib" + set, "T_" + set + "_BC", "T_" + set + "_E")); m.scale.setScalar(s); m.castShadow = true; m.receiveShadow = true; return m; }
+/* вхід до картингу у дворі: бокс із аркою; дія — заїзд «Гонка знань» на відкритій мапі, щоразу інша форма траси */
+function kartDoor3(x, z) {
+  if (libInst("Track", "Track_PitGarage", x, 0, z + 1.7, 0, 1.15)) {
+    libInst("Track", "Track_InflatableArch", x, 0, z - 1.6, 0, .78); [-1, 1].forEach(s => { libInst("Track", "Track_TireStack", x + s * 3.6, 0, z - 1.4, s, 1); libInst("Track", "Track_FlagPost", x + s * 4.3, 0, z + .4, s > 0 ? 0 : Math.PI, 1); });
+    box3(x, 2.1, z + 1.7, 6.2, 4.2, 5.0, null); [-1, 1].forEach(s => box3(x + s * 3.1, 1.5, z - 1.6, .6, 3, .6, null));
+  } else { box3(x, 1.7, z + 1.2, 4.6, 3.4, 2.4, "#E03131"); box3(x, 1.2, z - .02, 2.6, 2.4, .08, "#1E2433", "deco", { basic: true }); [-1.6, 1.6].forEach(dx => box3(x + dx, .5, z - .4, .7, 1, .7, "#2B2F3A")); }
+  dbox(x, .03, z - 1.6, 6.4, .06, 2.6, "#4A4F5A", { fx: "", cast: false });
+  W.kartDoor = { x, z: z - 1.8, sg: sprite3(signTex("КАРТИНГ", "гонка знань · нова траса щоразу", "#E03131"), x, 6.6, z + .6, 3.4, 1.7) };
+  const cap = libMesh("KartPark", "KartPark_BonusCapsule", 1.1) || libMesh("Track", "Track_Trophy", 1.2); if (cap) { cap.position.set(x, 4.9, z + 1.7); W.scene.add(cap); W.deco.push(cap); W.kartDoor.spin = cap; W.kartDoor.spinY = 4.9; }
+}
+function libInst(set, id, x, y, z, ry = 0, s = 1) {
+  const D = W.tier > 0 && libPack(set); if (!D || !D.m[id]) return false;
+  const B = (W.libL = W.libL || {})[set] = (W.libL[set] || {}); (B[id] = B[id] || []).push([x, y, z, ry, s]); return true;
+}
+function libFlush(CH) { const LL = W.libL; W.libL = null; if (LL) Object.keys(LL).forEach(k => packFlush(LL[k], libPack(k), "lib" + k, "T_" + k + "_BC", "T_" + k + "_E", CH)); }
+/* будиночок уроку з бібліотеки: два варіанти на острів, масштаб підігнано під слід 5 × 4 м; фасад моделі дивиться на −Z, як у старих моделей */
+/* [модель, масштаб, двері] + колір дверей острова. Двері домальовуються лише там, де в моделі їх немає: [відстань стіни від центру, висота підлоги] в одиницях моделі */
+const LIB_HOUSE = { ice: ["NordicIsle", ["NordicIsle_Cabin", .72], ["NordicIsle_Cabin_B", .86], "#1C7EF2"], blossom: ["SakuraIsle", ["SakuraIsle_TeaHouse", .76], ["SakuraIsle_TeaHouse_B", .9, [1.3, .4]], "#E03131"],
+  desert: ["DesertIsle", ["DesertIsle_AdobeHouse", .9], ["DesertIsle_AdobeHouse_B", 1.05], "#17A8A8"], dark: ["AncientIsle", ["AncientIsle_Temple", .74], ["AncientIsle_Temple_B", .9], "#3B5BDB"] };
+function libHouse(bs, px, cz, flip) {
+  W._lh = 0; const H = LIB_HOUSE[bs], m = H[1 + Math.abs(Math.round(px * .3 + cz * .2)) % 2]; if (!libInst(H[0], m[0], px, 0, cz, flip ? Math.PI : 0, m[1])) return false;
+  if (m[2]) { const sd = flip ? 1 : -1, k = m[1], fz = cz + sd * m[2][0] * k, y0 = m[2][1] * k, FX = { fx: "" };
+    dbox(px, y0 + .92, fz + sd * .03, 1.36, 1.84, .1, "#FFFFFF", FX); dbox(px, y0 + .88, fz + sd * .07, 1.08, 1.66, .1, H[3], FX); dbox(px + .34, y0 + .86, fz + sd * .14, .12, .12, .06, "#FFD43B", FX); }
+  return true;
+}
+/* брама боса в стилі острова: прохід уздовж X, стовпи на ±2,7 м */
+const LIB_GATE = { W: ["NordicIsle", "NordicIsle_Gate", 1.46], S: ["SakuraIsle", "SakuraIsle_Torii", 1.42], E: ["DesertIsle", "DesertIsle_RockArch", 1.8], N: ["AncientIsle", "AncientIsle_Arch", 1.42] };
+/* декор островів з бібліотеки замість старих моделей (IQA.m) і декору iqa_decor.js: id → [набір, модель, поворот].
+   Масштаб підбирається за висотою замінюваної моделі, тому розміри, колізії й місця лишаються ті самі. Діє лише у дворі (пакет iqa_isles.js). */
+const LIB_SWAP = {
+  FirTree: ["NordicIsle", "NordicIsle_FirTree_A"], Snowman: ["NordicIsle", "NordicIsle_Snowman"], StylizedSnowman: ["NordicIsle", "NordicIsle_Snowman_B", Math.PI], Well: ["NordicIsle", "NordicIsle_Well"],
+  StylizedWell_Winter: ["NordicIsle", "NordicIsle_Well", Math.PI], WinterLamp: ["NordicIsle", "NordicIsle_Lantern", Math.PI], Firewood: ["NordicIsle", "NordicIsle_Woodpile"], SledGifts: ["NordicIsle", "NordicIsle_Sled"], Rocks: ["NordicIsle", "NordicIsle_IceRock"],
+  CherryTree: ["SakuraIsle", "SakuraIsle_SakuraTree_A"], StylizedTree_Sakura: ["SakuraIsle", "SakuraIsle_SakuraTree_A", Math.PI], StylizedTree_SakuraB: ["SakuraIsle", "SakuraIsle_SakuraTree_B", Math.PI],
+  StoneLantern: ["SakuraIsle", "SakuraIsle_StoneLantern"], StylizedStoneLantern: ["SakuraIsle", "SakuraIsle_StoneLantern", Math.PI], SakuraLanternPost: ["SakuraIsle", "SakuraIsle_PaperLantern", Math.PI],
+  Pagoda: ["SakuraIsle", "SakuraIsle_BellTower"], StylizedPagoda: ["SakuraIsle", "SakuraIsle_BellTower", Math.PI],
+  D_Cactus: ["DesertIsle", "DesertIsle_Cactus_A"], D_DatePalm: ["DesertIsle", "DesertIsle_Palm_A"], StylizedTree_Palm: ["DesertIsle", "DesertIsle_Palm_B", Math.PI], D_Well: ["DesertIsle", "DesertIsle_Well"], StylizedWell_Desert: ["DesertIsle", "DesertIsle_Well", Math.PI],
+  D_BazaarStall: ["DesertIsle", "DesertIsle_MarketStall"], D_Barrels: ["DesertIsle", "DesertIsle_Pots"], D_Cargo: ["DesertIsle", "DesertIsle_Chest"], D_DomeHut: ["DesertIsle", "DesertIsle_Tent"], DesertLamp: ["DesertIsle", "DesertIsle_Lamp", Math.PI],
+  /* декор TFD_* стоїть і в пустелі, і на античному острові — модель обираємо за місцем (пустеля на сході, x > 70) */
+  TFD_Urn: x => x > 70 ? ["DesertIsle", "DesertIsle_Pots", Math.PI] : ["AncientIsle", "AncientIsle_Amphora_B", Math.PI], TFD_Rug: x => x > 70 ? ["DesertIsle", "DesertIsle_Carpet", Math.PI / 2, .65] : null,
+  TFD_Brazier: x => x > 70 ? ["DesertIsle", "DesertIsle_Lamp_B", Math.PI] : ["AncientIsle", "AncientIsle_Brazier_B", Math.PI],
+  A_Amphorae: ["AncientIsle", "AncientIsle_Amphora_A"], A_Bench: ["AncientIsle", "AncientIsle_Bench"], A_Brazier: ["AncientIsle", "AncientIsle_Brazier"], StylizedBrazier: ["AncientIsle", "AncientIsle_Brazier_B", Math.PI], A_Cypress: ["AncientIsle", "AncientIsle_Cypress"],
+  StylizedTree_Cypress: ["AncientIsle", "AncientIsle_Cypress", Math.PI], A_MarketStall: ["AncientIsle", "AncientIsle_MarketTable"], A_OliveTree: ["AncientIsle", "AncientIsle_OliveTree"], A_Ruins: ["AncientIsle", "AncientIsle_Column_Broken"], A_Tholos: ["AncientIsle", "AncientIsle_Temple_B"],
+  TFD_Altar: ["AncientIsle", "AncientIsle_Altar", Math.PI], TFD_Sundial: ["AncientIsle", "AncientIsle_Sundial", Math.PI],
+  /* двір школи (набори Yard і Hall): четвертий елемент — готовий масштаб, пʼятий — додаткові моделі [id, dx, dy, dz] */
+  PortalPad: ["Yard", "Yard_LessonPad", 0, 1], StylizedBench: ["Hall", "Hall_Bench", 0], StylizedSandbox: ["Yard", "Yard_Sandbox", 0, 1.2], FlowerPlanter: ["Yard", "Yard_Flowerbed", 0, .45], SchoolFenceSeg: ["Yard", "Yard_Fence", 0, 1],
+  SchoolGateArch: ["Yard", "Yard_Gate_B", 0, 1], SchoolBoard: ["Yard", "Yard_NoticeBoard", Math.PI], StylizedSwingFrame: ["Yard", "Yard_Swing", 0, 1, [["Yard_Swing_Seat", -.55, 2.4, 0], ["Yard_Swing_Seat", .55, 2.4, 0]]]
+};
+function libSwap(id, box, x, y, z, ry, s) {
+  let S = LIB_SWAP[id]; if (typeof S === "function") S = S(x, z);
+  const D = S && W.tier > 0 && window.IQA_ISLES && window.IQA_ISLES[S[0]], M = D && D.m[S[1]]; if (!M || !box) return false;
+  /* масштаб — за висотою замінюваної моделі, але не більший, ніж дозволяє її слід на землі (інакше низькі речі на кшталт саней виходили велетенськими); S[3] — готовий масштаб */
+  const fo = Math.max(box[3] - box[0], box[5] - box[2]) / Math.max(.3, M.box[3] - M.box[0], M.box[5] - M.box[2]);
+  const k = S[3] || clamp(Math.min((box[4] - box[1]) / Math.max(.3, M.box[4] - M.box[1]), fo * 1.15), .5, 2.2);
+  const r = (ry || 0) + (S[2] || 0), sc = (Array.isArray(s) ? s[1] : s || 1) * k, c = Math.cos(r), sn = Math.sin(r);
+  (S[4] || []).forEach(e => libInst(S[0], e[0], x + (e[1] * c + e[3] * sn) * sc, y + e[2] * sc, z + (e[3] * c - e[1] * sn) * sc, r, sc));
+  return libInst(S[0], S[1], x, y, z, r, sc);
+}
+function libGate(id, x, z, ry, k) { const G = LIB_GATE[id]; return !!G && libInst(G[0], G[1], x, 0, z, ry, G[2] * (k || 1)); }
 function coastFlush() { const L = W.coastL; W.coastL = null; packFlush(L, window.IQA_COAST, "coast", "T_Coast_BC", "T_Coast_E", 80); }
 function kartLoad() { return iqaScript("iqa_kart.js", () => !!window.KART_SRC || KARTD !== null); }
 function kartData() { if (KARTD === null) { try { KARTD = window.KART_SRC ? JSON.parse(window.KART_SRC) : false; } catch (e) { KARTD = false; } window.KART_SRC = null; } return KARTD || null; }
@@ -7707,7 +7831,7 @@ function iqaWater(id, x, y, z, ry, s) {
   const pg = new THREE.BufferGeometry(); pg.setAttribute("position", new THREE.BufferAttribute(P, 3)); pg.setAttribute("aS", new THREE.BufferAttribute(S3, 3)); pg.setAttribute("aK", new THREE.BufferAttribute(Kk, 1)); pg.computeBoundingSphere(); pg.boundingSphere.radius += 2 * sc[1];
   const pts = new THREE.Points(pg, iqaSplashMat()), v2 = new THREE.Vector2(); pts.renderOrder = 3; pts.onBeforeRender = r => { pts.material.uniforms.uH.value = r.getDrawingBufferSize(v2).y; }; W.scene.add(pts); W.deco.push(pts);
 }
-function iqaPut(id, x, y, z, ry, s, col) { if (!IQA.m[id]) return false; if (/Fountain$/.test(id)) (W.fnt = W.fnt || []).push([x, z]); if (IQA.m[id + "_W"]) iqaWater(id, x, y, z, ry || 0, s || 1); const L = W.iqaL = W.iqaL || {}; (L[id] = L[id] || []).push([x, y, z, ry || 0, s || 1, col]); return true; }
+function iqaPut(id, x, y, z, ry, s, col) { if (!IQA.m[id]) return false; if (LIB_SWAP[id] && libSwap(id, IQA.m[id].box, x, y, z, ry, s)) return true; if (/Fountain$/.test(id)) (W.fnt = W.fnt || []).push([x, z]); if (IQA.m[id + "_W"]) iqaWater(id, x, y, z, ry || 0, s || 1); const L = W.iqaL = W.iqaL || {}; (L[id] = L[id] || []).push([x, y, z, ry || 0, s || 1, col]); return true; }
 /* статична склейка по чанках: копії моделей з одним атласом у квадраті IQA_CH×IQA_CH м — одна геометрія = один виклик малювання.
    Чанк поза кадром відкидає сам Three.js (frustum culling), а далі за дистанцію прорисовки — iqaCull (перед кожним кадром).
    Дистанція = туман; на слабких ПК туман ближчий, тож дальні чанки зникають у ньому без «вистрибування», а моделі лишаються повними.
@@ -7748,15 +7872,15 @@ function iqaCull(cam) {
 /* альпійський будинок уроку (льодовий острів): мікс 3 стилізованих + класичний Snowy_AlpineHouse */
 function alpineHouse(px, cz, flip, tint, id) {
   const iz = cz - 1.98, v = Math.abs(Math.round(px * .3 + cz * .2)) % 4, nm = ["StylizedHouse_Winter", null, "StylizedHouse_WinterB", "StylizedHouse_WinterC"][v]; box3(px, 2.2, cz, 4.8, 4.4, 4.0, null, "solid");
-  if (!nm || !decorInst(nm, px, 0, cz, flip ? 0 : Math.PI, 1.0)) iqaPut("Snowy_AlpineHouse", px, 0, cz, flip ? Math.PI : 0, 1.06, tint);
-  (W.hIcons = W.hIcons || {})[id] = (W.hIcons[id] || []).concat([[px - 1.56, 1.88, flip ? 2 * cz - iz : iz, !!flip]]);
+  if (!libHouse("ice", px, cz, flip) && (!nm || !decorInst(nm, px, 0, cz, flip ? 0 : Math.PI, 1.0))) iqaPut("Snowy_AlpineHouse", px, 0, cz, flip ? Math.PI : 0, 1.06, tint);
+  if (!W._lh) (W.hIcons = W.hIcons || {})[id] = (W.hIcons[id] || []).concat([[px - 1.56, 1.88, flip ? 2 * cz - iz : iz, !!flip]]);
 }
 /* чайний будиночок уроку (острів сакури): мікс 3 стилізованих + класичний TeaHouse */
 const TEA_OZ = .37;  /* стіни моделі зсунуті назад відносно центру (попереду — веранда) */
 function teaHouse(px, cz, flip, tint, id) {
   const zc = cz + TEA_OZ, iz = cz - 1.98, v = Math.abs(Math.round(px * .3 + cz * .2)) % 4, nm = ["StylizedHouse_Sakura", null, "StylizedHouse_SakuraB", "StylizedHouse_SakuraC"][v]; box3(px, 2.2, zc, 5.0, 4.4, 3.8, null, "solid");
-  if (!nm || !decorInst(nm, px, 0, cz + (flip ? -.2 : .2), flip ? 0 : Math.PI, 1.0)) iqaPut("TeaHouse", px, 0, cz, flip ? Math.PI : 0, [1, 1.12, 1], tint);
-  (W.hIcons = W.hIcons || {})[id] = (W.hIcons[id] || []).concat([[px - 1.62, 1.88, flip ? 2 * cz - iz : iz, !!flip]]);
+  if (!libHouse("blossom", px, zc, flip) && (!nm || !decorInst(nm, px, 0, cz + (flip ? -.2 : .2), flip ? 0 : Math.PI, 1.0))) iqaPut("TeaHouse", px, 0, cz, flip ? Math.PI : 0, [1, 1.12, 1], tint);
+  if (!W._lh) (W.hIcons = W.hIcons || {})[id] = (W.hIcons[id] || []).concat([[px - 1.62, 1.88, flip ? 2 * cz - iz : iz, !!flip]]);
 }
 /* пагода на набережній острова сакури (фасад до стежки) */
 function pagoda3(x, z, zd) { if (!decorInst("StylizedPagoda", x, 0, z, zd > 0 ? Math.PI : 0, 1.0)) iqaPut("Pagoda", x, 0, z, zd > 0 ? 0 : Math.PI, 1); box3(x, 2.6, z, 4.8, 5.2, 4.8, null); W.noTree.push([x, z, 5]);
@@ -7765,7 +7889,7 @@ function pagoda3(x, z, zd) { if (!decorInst("StylizedPagoda", x, 0, z, zd > 0 ? 
 /* японський садок: бамбуковий фонтан, гай і кам'яний ліхтар */
 function japanGarden3(x, z) { W.koiAt = W.koiAt || [x, z]; if (W.koiAt[0] === x && W.koiAt[1] === z) ipAdd("koi", x + .4, z, 3.4, "КОРОПИ", "погодуй", "#E8590C", 3.5); if (!decorInst("StylizedSakuraFountain", x, 0, z, 0, 1.1)) iqaPut("Fountain", x, 0, z, 0, 1.1); scnKoi(x, z); box3(x, .5, z, 3.0, 1, 2.2, null); if (!decorInst("StylizedBamboo", x + 3.2, 0, z + 1.4, .4, 1.0)) iqaPut("BambooGrove", x + 3.2, 0, z + 1.4, .4, 1, null, true); box3(x + 3.2, 1.4, z + 1.4, 2.2, 2.8, 1.6, null); if (!decorInst("StylizedStoneLantern", x - 3, 0, z + .8, 0, .95)) iqaPut("StoneLantern", x - 3, 0, z + .8, 0, .95); box3(x - 3, 1, z + .8, .9, 2, .9, null); (W.lamps = W.lamps || []).push([x - 3, 1.5, z + .8]); W.noTree.push([x, z, 5.4]); }
 /* ворота торії на вході з мосту (прохід уздовж Z) */
-function torii3(x, z, col, label) { const s = 1.6; if (!decorInst("StylizedGate_Sakura", x, 0, z, 0, 1.0)) iqaPut("Torii", x, 0, z, 0, s); [-1, 1].forEach(g => box3(x + g * 1.35 * s, 1.9, z, .5 * s, 3.8, .5 * s, null)); if (label) sprite3(signTex(label, "", col), x, 7.6, z, 3.6, 1.8); W.noTree.push([x, z, 5]); }
+function torii3(x, z, col, label) { const s = 1.6; if (!libGate("S", x, z, 0, .8) && !decorInst("StylizedGate_Sakura", x, 0, z, 0, 1.0)) iqaPut("Torii", x, 0, z, 0, s); [-1, 1].forEach(g => box3(x + g * 1.35 * s, 1.9, z, .5 * s, 3.8, .5 * s, null)); if (label) sprite3(signTex(label, "", col), x, 7.6, z, 3.6, 1.8); W.noTree.push([x, z, 5]); }
 /* копія моделі + невидима колізія за її габаритами (повернутими) */
 function iqaProp(id, x, z, s, ry, deco, hMax = 2.4) {
   const A = IQA.m[id]; if (!A || !iqaPut(id, x, 0, z, ry || 0, s, null, deco)) return; const b = A.box, w = (b[3] - b[0]) * s * .8, d = (b[5] - b[2]) * s * .8, c = Math.abs(Math.cos(ry || 0)), sn = Math.abs(Math.sin(ry || 0)), h = Math.min(b[4] * s, hMax);
@@ -7829,8 +7953,8 @@ function dWell3(cx, cz) { if (decorInst("StylizedWell_Desert", cx, 0, cz, 0, 1.1
 const ADOBE_S = [.94, 1.36, .94], ADOBE_OZ = 0;
 function adobeHouse(px, cz, flip, tint, id) {
   const zm = cz + ADOBE_OZ, iz = cz - 2.02, v = Math.abs(Math.round(px * .3 + cz * .2)) % 4, nm = ["StylizedHouse_Desert", null, "StylizedHouse_DesertB", "StylizedHouse_DesertC"][v]; box3(px - .08, 2.3, zm + .35, 4.9, 4.6, 4.0, null, "solid");
-  if (!nm || !decorInst(nm, px, 0, cz + (flip ? -.2 : .2), flip ? 0 : Math.PI, 1.0)) iqaPut("D_AdobeHouse", px, 0, flip ? cz - ADOBE_OZ : zm, flip ? Math.PI : 0, ADOBE_S, tint);
-  (W.hIcons = W.hIcons || {})[id] = (W.hIcons[id] || []).concat([[flip ? px + 1.66 : px - 1.66, 2.05, flip ? 2 * cz - iz : iz, !!flip]]);
+  if (!libHouse("desert", px, cz + (flip ? -.3 : .3), flip) && (!nm || !decorInst(nm, px, 0, cz + (flip ? -.2 : .2), flip ? 0 : Math.PI, 1.0))) iqaPut("D_AdobeHouse", px, 0, flip ? cz - ADOBE_OZ : zm, flip ? Math.PI : 0, ADOBE_S, tint);
+  if (!W._lh) (W.hIcons = W.hIcons || {})[id] = (W.hIcons[id] || []).concat([[flip ? px + 1.66 : px - 1.66, 2.05, flip ? 2 * cz - iz : iz, !!flip]]);
 }
 /* ворота-стіна з аркою на вході з мосту (прохід уздовж X); забор біля стіни не ставимо */
 function desertGate3(x, z, col, label) { const s = 1.72; if (!decorInst("StylizedGate_Desert", x, 0, z, Math.PI / 2, 1.05)) iqaPut("D_Gate", x, 0, z, Math.PI / 2, s); [-1, 1].forEach(g => box3(x, 3, z + g * 4.4, 1.3, 6, 4.4, null)); if (label) sprite3(signTex(label, "", col), x, 8.1, z, 3.6, 1.8); W.noTree.push([x, z, 8.0]); (W.gaps = W.gaps || []).push([x, z, 8.0]); }
@@ -7838,16 +7962,16 @@ function desertGate3(x, z, col, label) { const s = 1.72; if (!decorInst("Stylize
 const TEMPLE_S = [.92, .98, .92], TEMPLE_OZ = 1.0;  /* модель зсунута назад, щоб сходи портика не налазили на доріжку */
 function templeHouse(px, cz, flip, tint, id) {
   const zm = cz + TEMPLE_OZ, iz = cz - 1.68, v = Math.abs(Math.round(px * .3 + cz * .2)) % 5, nm = ["StylizedHouse_Antique", null, "StylizedHouse_AntiqueB", "StylizedHouse_AntiqueC", "StylizedHouse_AntiqueD"][v]; box3(px, 2.4, cz + (flip ? -.35 : .35), 5.0, 4.8, 4.4, null, "solid");
-  if (!nm || !decorInst(nm, px, 0, cz + (flip ? -.35 : .35), flip ? 0 : Math.PI, 1.0)) iqaPut("A_Temple", px, 0, flip ? cz - TEMPLE_OZ : zm, flip ? Math.PI : 0, TEMPLE_S, tint);
-  (W.hIcons = W.hIcons || {})[id] = (W.hIcons[id] || []).concat([[px - 1.48, 1.82, flip ? 2 * cz - iz : iz, !!flip]]);
+  if (!libHouse("dark", px, cz + (flip ? -.35 : .35), flip) && (!nm || !decorInst(nm, px, 0, cz + (flip ? -.35 : .35), flip ? 0 : Math.PI, 1.0))) iqaPut("A_Temple", px, 0, flip ? cz - TEMPLE_OZ : zm, flip ? Math.PI : 0, TEMPLE_S, tint);
+  if (!W._lh) (W.hIcons = W.hIcons || {})[id] = (W.hIcons[id] || []).concat([[px - 1.48, 1.82, flip ? 2 * cz - iz : iz, !!flip]]);
 }
 /* арка з мозаїкою на вході з мосту (прохід уздовж Z) */
-function ancientArch3(x, z, col, label) { const s = 1.85; if (!decorInst("StylizedGate_Antique", x, 0, z, 0, 1.05)) iqaPut("A_Arch", x, 0, z, 0, s); [-1, 1].forEach(g => box3(x + g * 1.05 * s, 2.1, z, .62 * s, 4.2, .6 * s, null)); if (label) sprite3(signTex(label, "", col), x, 7.9, z, 3.6, 1.8); W.noTree.push([x, z, 5]); }
+function ancientArch3(x, z, col, label) { const s = 1.85; if (!libGate("N", x, z, 0, .72) && !decorInst("StylizedGate_Antique", x, 0, z, 0, 1.05)) iqaPut("A_Arch", x, 0, z, 0, s); [-1, 1].forEach(g => box3(x + g * 1.05 * s, 2.1, z, .62 * s, 4.2, .6 * s, null)); if (label) sprite3(signTex(label, "", col), x, 7.9, z, 3.6, 1.8); W.noTree.push([x, z, 5]); }
 /* криниця на набережній льодового острова */
 function nordicWell3(x, z) { if (!decorInst("StylizedWell_Winter", x, 0, z, 0, 1.15)) iqaPut("Well", x, 0, z, 0, 1.4); box3(x, 1, z, 2.6, 2, 2.6, null); W.noTree.push([x, z, 3.2]); }
 /* ворота з ліхтарями на вході з мосту (прохід уздовж X) */
 function nordicGate3(x, z, col, label) {
-  const s = 1.75; if (!decorInst("StylizedGate_Winter", x, 0, z, Math.PI / 2, 1.05)) iqaPut("Gate", x, 0, z, Math.PI / 2, s); [-1, 1].forEach(g => box3(x, 2.4, z + g * 2.0 * s, 1.0 * s, 4.8, 1.0 * s, null));
+  const s = 1.75; if (!libGate("W", x, z, Math.PI / 2, 1.3) && !decorInst("StylizedGate_Winter", x, 0, z, Math.PI / 2, 1.05)) iqaPut("Gate", x, 0, z, Math.PI / 2, s); [-1, 1].forEach(g => box3(x, 2.4, z + g * 2.0 * s, 1.0 * s, 4.8, 1.0 * s, null));
   if (label) sprite3(signTex(label, "", col), x, 7.8, z, 3.6, 1.8); W.noTree.push([x, z, 5.5]);
 }
 const BIOME = {
@@ -8070,7 +8194,7 @@ function step3D(dt) {
   const il = Math.hypot(ix, iz); if (il > 1) { ix /= il; iz /= il; }
   const sy = Math.sin(W.yaw), cy = Math.cos(W.yaw), wx = sy * iz - cy * ix, wz = cy * iz + sy * ix, a = P.sl > 0 ? .7 : P.ground ? (P.on && P.on.ice ? 2.2 : 14) : 6, spT = W.speed * (P.cr && !(P.sl > 0) ? .5 : 1);
   P.vx += (wx * spT - P.vx) * Math.min(1, a * dt); P.vz += (wz * spT - P.vz) * Math.min(1, a * dt);
-  if (P.ground && P.on && P.on.slide) { P.slv = P.on.slide; P.slT = .3; } else if (P.slT > 0) P.slT -= dt;      /* крижаний жолоб гірки сам везе Біта */
+  if (P.ground && P.on && P.on.slide) { P.slv = sledDir(pos) || P.on.slide; P.slT = .3; } else if (P.slT > 0) P.slT -= dt;      /* крижаний жолоб гірки сам везе Біта */
   if (P.slT > 0) { const k = Math.min(1, 6 * dt); if (P.slv[0]) P.vx += (P.slv[0] - P.vx) * k; if (P.slv[1]) P.vz += (P.slv[1] - P.vz) * k; }
   if (P.ground && W.steps && il > .12) { const qx = pos.x + wx * (R3 + .14), qz = pos.z + wz * (R3 + .14);                 /* низькі сходинки (до 0,36 м) Біт проходить без стрибка */
     for (const b of W.steps) if (qx > b.x0 && qx < b.x1 && qz > b.z0 && qz < b.z1 && b.y1 > pos.y + .02 && b.y1 - pos.y <= .36) { pos.y = b.y1 + .02; break; } }
@@ -9501,7 +9625,7 @@ const SCHOOL_S = 1.55;  /* задня стіна має лишитися пер�
 /* будівля школи: фасад до площі (+Z), годинник із справжнім часом поверх намальованого циферблата */
 function schoolModel(sx, sz) {
   const S = SCHOOL_S, zf = sz + 1.7, z0 = zf - 1.58 * S;
-  iqaPut("S_Building", sx, 0, z0, Math.PI, S);
+  if (!libInst("Yard", "Yard_School", sx, 0, z0, Math.PI, S)) iqaPut("S_Building", sx, 0, z0, Math.PI, S);   /* будівля з бібліотеки має ті самі габарити й фасад */
   box3(sx, 4.5, (z0 - 4.03 * S + zf) / 2, 7.3 * S, 9, zf - (z0 - 4.03 * S), null); box3(sx, 4.5, z0 - 1.48 * S, 11.1 * S, 9, 4.9 * S, null);
   [-1, 1].forEach(g => box3(sx + g * 1.2 * S, 2.6, z0 + 2.6 * S, .45, 5.2, .45, null));
   clock3(sx, 5.2 * S, zf + .04, 1.45 * S, 0);
@@ -9885,7 +10009,11 @@ function boat3(x, z, ry, sail, yb) {
     if (sail) { dmesh(g, null, "#5C3B1E", 0, 2, .3, .1, 3.2, .1); dmesh(g, null, sail, 0, 2.2, -.45, .05, 2.3, 1.4, null, ""); }
     else if (!BM) dmesh(g, null, "#C08552", 0, .5, -.3, 1.2, .06, .3);
   }
-  W.anim.push((dt, now) => { g.position.y = y0 + Math.sin(now * 1.4 + x) * .07; g.rotation.z = Math.sin(now * 1.1 + z) * .05; });
+  if (yb != null && yb > W.waterY + 2) {   /* острови високо над морем: човен біля причалу тримають повітряні кульки, інакше він просто висів у повітрі */
+    const sg = new THREE.SphereGeometry(.55, 12, 9), st = new THREE.CylinderGeometry(.015, .015, 1, 4);
+    [["#FF6B6B", -.45, 3.3, .9], ["#FFD43B", .5, 3.7, .1], ["#4DABF7", -.1, 3.5, -.9], ["#63E6BE", .45, 3.2, -.5]].forEach(([c, bx, by, bz]) => { dmesh(g, sg, c, bx, by, bz, 1, 1.18, 1); dmesh(g, st, "#F1F3F5", bx * .5, by / 2 + .1, bz * .5, 1, by - .9, 1); });
+  }
+  W.anim.push((dt, now) => { g.position.y = y0 + Math.sin(now * 1.4 + x) * (yb != null ? .22 : .07); g.rotation.z = Math.sin(now * 1.1 + z) * .05; });
   return g;
 }
 function pier3(x0, z, dir) {
@@ -9901,8 +10029,8 @@ function pier3(x0, z, dir) {
 function lighthouse3(x0, z, rng) {
   const ix = x0 - 14, L1 = { lod: 1 };
   [[-2.4, .5], [-5.4, -.6], [-8.3, .4]].forEach(([dx, dz]) => { box3(x0 + dx, -.6, z + dz, 1.7, 1.2, 1.7, null); shp("cyl", x0 + dx, -.55, z + dz, 2.3, 1.1, 2.3, "#9AA5B1"); });
-  box3(ix, -.9, z, 6.8, 1.8, 6.8, null); shp("cyl", ix, -.5, z, 9.6, 1, 9.6, W.seas.grass); shp("cyl", ix, -.76, z, 11.6, .6, 11.6, "#EBD5A2", { cast: false }); shp("cone", ix, -3.4, z, 9.4, 5, 9.4, "#8D7B6A", { r: [Math.PI, 0, 0], cast: false });
-  if (decorInst("StylizedLighthouse", ix, 0, z, Math.PI / 2, 1.0)) { box3(ix, 3.6, z, 2.6, 7.2, 2.6, null); }
+  box3(ix, -.9, z, 6.8, 1.8, 6.8, null); shp("cyl", ix, -.5, z, 9.6, 1, 9.6, "#EEF7FF");   /* острівець маяка біля зимового острова — засніжений */ shp("cyl", ix, -.76, z, 11.6, .6, 11.6, "#EBD5A2", { cast: false }); shp("cone", ix, -3.4, z, 9.4, 5, 9.4, "#8D7B6A", { r: [Math.PI, 0, 0], cast: false });
+  if (libInst("NordicIsle", "NordicIsle_Lighthouse", ix, 0, z, Math.PI / 2, 1.0) || decorInst("StylizedLighthouse", ix, 0, z, Math.PI / 2, 1.0)) { box3(ix, 3.6, z, 2.6, 7.2, 2.6, null); }
   else if (IQA.m.S_Lighthouse) { iqaPut("S_Lighthouse", ix, 0, z, Math.PI / 2, 1.0); box3(ix, 3.6, z, 2.6, 7.2, 2.6, null); }
   else { const g = new THREE.Group(); g.position.set(ix, 0, z); W.scene.add(g);
   for (let i = 0; i < 4; i++) { const r0 = 1.45 - i * .153, r1 = r0 - .153; dmesh(g, new THREE.CylinderGeometry(r1, r0, 1.8, 14), i % 2 ? "#E03131" : "#F8F9FA", 0, .9 + i * 1.8, 0, 1, 1, 1); }
@@ -10005,12 +10133,12 @@ function hallDetail(k) {
   for (let i = 0, x = -25.2; x <= 25.2; x += .84, i++) dbox(x, 4.2, H.z0 + .1, .32, .32, .03, BC[i % 6], { fx: "", cast: false, lod: 1, r: [0, 0, Math.PI / 4] });
   dbox(-13.75, 3.3, H.z0 + .09, 1.8, .46, .04, "#1C7ED6", FL); dbox(-13.75, 2.84, H.z0 + .09, 1.8, .46, .04, "#FFD43B", FL);
   // речі на шафках
-  const tz = H.z0 + .33;
+  const tz = H.z0 + .33, ty = W.tier > 0 && window.IQA_INTERIOR && window.IQA_INTERIOR.m.Interior_Hall_Lockers ? -.2 : 0;   /* шафки з пакета Interior нижчі (2,0 м) за запасні коробки (2,2 м) */
   [[-22.8, 0], [-20.4, 1], [-18.2, 2], [-9.6, 0], [10.6, 3], [14.8, 0], [18, 2], [20.6, 1], [23.6, 0], [-16, 3]].forEach(([x, t]) => {
-    if (t === 0) dbox(x, 2.4, tz, .62, .38, .46, "#C9A26B", L1);
-    else if (t === 1) { shp("cyl", x, 2.26, tz, .26, .1, .26, "#495057", L1); shp("sph", x, 2.56, tz, .46, .46, .46, "#339AF0", L1); }
-    else if (t === 2) ["#E03131", "#2FB457", "#7048E8"].forEach((c, i) => dbox(x, 2.25 + i * .09, tz, .54 - i * .05, .08, .38, c, L1));
-    else { shp("tap", x, 2.36, tz, .34, .3, .34, "#C2410C", { lod: 1, r: [Math.PI, 0, 0] }); shp("ico", x, 2.7, tz, .56, .56, .56, "#2F9E44", L1); } });
+    if (t === 0) dbox(x, 2.4 + ty, tz, .62, .38, .46, "#C9A26B", L1);
+    else if (t === 1) { shp("cyl", x, 2.26 + ty, tz, .26, .1, .26, "#495057", L1); shp("sph", x, 2.56 + ty, tz, .46, .46, .46, "#339AF0", L1); }
+    else if (t === 2) ["#E03131", "#2FB457", "#7048E8"].forEach((c, i) => dbox(x, 2.25 + ty + i * .09, tz, .54 - i * .05, .08, .38, c, L1));
+    else { shp("tap", x, 2.36 + ty, tz, .34, .3, .34, "#C2410C", { lod: 1, r: [Math.PI, 0, 0] }); shp("ico", x, 2.7 + ty, tz, .56, .56, .56, "#2F9E44", L1); } });
   // годинник, розклад, малюнки учнів
   clock3(3.3, 3.5, -4.17, .95, Math.PI);
   dbox(-3.7, 2.45, -4.18, 2.36, 1.8, .04, "#8D5A2B", FL); wallPlane(timetableTex(k), -3.7, 2.45, -4.21, 2.2, 1.65, Math.PI);
@@ -10228,6 +10356,7 @@ function houseIconsFlush() {
     const cx = idx % cols, cy = Math.floor(idx / cols), u0 = cx / cols, u1 = (cx + 1) / cols, v1 = 1 - cy / rows, v0 = 1 - (cy + 1) / rows;
     I[id].forEach(p => {
       const x = p[0], y = p[1], z = p[2], s = p[3] ? 1 : -1;
+      dbox(x, y, z - s * .05, 1.34, 1.34, .06, "#FFFFFF", { fx: "" }); dbox(x, y, z - s * .09, 1.5, 1.5, .06, "#1E2A4A", { fx: "" }); dbox(x, y + .86, z - s * .09, .12, .28, .06, "#1E2A4A", { fx: "" });   /* табличка: підкладка, рамка й «вушко» */
       P.push(x - s * hs, y - hs, z, x + s * hs, y - hs, z, x + s * hs, y + hs, z, x - s * hs, y + hs, z);
       U.push(u0, v0, u1, v0, u1, v1, u0, v1);
       IX.push(v, v + 1, v + 2, v, v + 2, v + 3); v += 4;
@@ -10432,6 +10561,11 @@ function lookout3(x, z, col, id, H = 7.15) { (W.lk = W.lk || {})[id] = { x, z, H
 /* арка-вхід на міст: різьблена камʼяно-деревʼяна арка з ліхтариками + колір розділу */
 function archway3(x, z, alongX, col, label) {
   const o = 2.6, L1 = { lod: 1 };
+  if (libGate(alongX ? (x < 0 ? "W" : "E") : (z > 0 ? "S" : "N"), x, z, alongX ? Math.PI / 2 : 0)) {   /* брама з бібліотеки в стилі острова, до якого веде міст */
+    [-1, 1].forEach(s => { const px = alongX ? x : x + s * 2.7, pz = alongX ? z + s * 2.7 : z; box3(px, 2.3, pz, .9, 4.6, .9, null); });
+    if (label) sprite3(signTex(label, "", col), x, 8.4, z, 3.6, 1.8);
+    return;
+  }
   if (decorInst("BridgeArch", x, 0, z, alongX ? Math.PI / 2 : 0, 1.0)) {
     [-1, 1].forEach(s => { const px = alongX ? x : x + s * o, pz = alongX ? z + s * o : z; box3(px, 2.3, pz, .9, 4.6, .9, null);
       const lx = alongX ? x : x + s * 1.88, lz = alongX ? z + s * 1.88 : z; (W.lamps = W.lamps || []).push([lx, 3.9, lz]); });
@@ -10519,7 +10653,7 @@ function blockProp(ch, x, z, n, D) {
 }
 function bossGate3(n, gx, gz, id) {
   const k = W.k, D = CH_DEF[n - 1], I = chInfo(k, n), col = I.state === "done" ? "#40C057" : I.state === "ready" ? D.col : "#868E96", L1 = { lod: 1 };
-  if (decorInst("StylizedBossGate", gx, 0, gz, Math.PI / 2, 1.0)) [-1, 1].forEach(s => { box3(gx, 3, gz + s * 2.7, 1.2, 6, 1.2, null); shp("sph", gx, 4.95, gz + s * 1.7, .52, .52, .52, col); });
+  if (libGate(id, gx, gz, Math.PI / 2) || decorInst("StylizedBossGate", gx, 0, gz, Math.PI / 2, 1.0)) [-1, 1].forEach(s => { box3(gx, 3, gz + s * 2.7, 1.2, 6, 1.2, null); shp("sph", gx, 4.95, gz + s * 1.7, .52, .52, .52, col); });
   else if (lmPut("Gate_" + { W: "Nordic", S: "Japanese", E: "Desert", N: "Ancient" }[id], gx, gz, Math.PI / 2, 1)) [-1, 1].forEach(s => { box3(gx, 3, gz + s * 2.7, 1.2, 6, 1.2, null); shp("sph", gx, 4.95, gz + s * 1.7, .62, .62, .62, col); });   /* ворота в стилі острова; ліхтарики показують стан боса */
   else { [-2.7, 2.7].forEach(s => { box3(gx, 3, gz + s, 1.0, 6, 1.0, "#2B1459", "solid", { fx: "b" }); shp("sph", gx, 6.5, gz + s, 1.1, 1.1, 1.1, col, L1); });
   dbox(gx, 6.2, gz, 1.14, .9, 6.8, "#3B1E8E", { fx: "b" }); dbox(gx, 6.8, gz, 1.3, .25, 7.2, col, L1); }
@@ -10733,7 +10867,7 @@ function hubMapInit(best, KMA) {
 }
 function buildHub() {
   const k = W.k, ls = lessons(k), L = ls.length, rng = seeded("hub-" + k), best = store.get("best", {}), nl = nextLesson(k), BK = archLayout(L), P = AR.P, { C, SX, half } = AR;
-  W.speed = 7; W.roads = []; W.houses = []; W.bgates = []; W.noTree = W.noTree || []; if (clubData()) W.noTree.push([9.5, 34, 3.6]); if (W.seas.snowy && xmasOn() && nyData()) nyZones();
+  W.speed = 7; W.roads = []; W.houses = []; W.bgates = []; W.noTree = W.noTree || []; if (clubData()) W.noTree.push([9.5, 34, 3.6]); W.noTree.push([-9.5, 35.2, 8.2]);   /* місце картингу */ if (W.seas.snowy && xmasOn() && nyData()) nyZones();
   W.isl = [P].concat(BK.map(b => ({ x0: b.x0, x1: b.x1, z0: b.z0i, z1: b.z1i, R: 7 })));
   const gx0 = Math.min(...W.isl.map(i => i.x0)), gx1 = Math.max(...W.isl.map(i => i.x1)), gz0 = Math.min(...W.isl.map(i => i.z0)), gz1 = Math.max(...W.isl.map(i => i.z1)), icx = (gx0 + gx1) / 2, icz = (gz0 + gz1) / 2;
   W.waterY = -17; W.water = water3(icx, W.waterY, icz, 1500); W.gaps = []; W.seaMsg = "Ой! Біт упав з острова — повертаємо!";
@@ -10765,6 +10899,8 @@ function buildHub() {
     if (isNext) { spawn = { x: px - bk.fsd * 4.5, z: Rz, yaw: bk.fsd * Math.PI / 2 }; W.beam = beam3(px, pz + 1.25, "#62F2C6"); }
   });
   houseIconsFlush();
+  W.anim.push((dt, now) => { const p = W.p.pos; W.portals.forEach((q, i) => { const near = Math.hypot(q.x - p.x, q.z - p.z) < 7; q.sg.position.y = 8.4 + Math.sin(now * 2.2 + i) * (near ? .32 : .12); const k = 1 + (near ? .12 + Math.sin(now * 6) * .05 : 0); q.sg.scale.set(2.4 * k, 1.2 * k, 1); });   /* вивіски уроків «дихають», а біля гравця підстрибують */
+    [W.kartDoor, W.clubDoor, W.shop].forEach((d, i) => { if (d && d.sg) { d.sg.position.y += Math.sin(now * 2.4 + i * 2) * dt * .28; } if (d && d.spin) { d.spin.rotation.y = now * 2.2; d.spin.position.y = d.spinY + Math.sin(now * 3) * .2; } }); });
   if (decorData()) {
     const rings = [], jewels = [];
     pads.forEach(p => { decorInst("PortalPad", p[0], 0, p[2], 0, 1); const col = p[7] === "#DDE3EA" ? "#93C5FD" : p[7]; rings.push([p[0], .145, p[2], 1, 1, 1, 0, col]); jewels.push([p[0], .15, p[2], 1, 1, 1, 0, col]); });
@@ -10788,7 +10924,7 @@ function buildHub() {
   for (let t = 0; t < 900 && trees.length < nFix + 44; t++) { const [x, z] = rndPt(2.5);
     if (!inIsl(x, z, 2.5) || nearRoad(x, z, 2.6) || W.noTree.some(q => Math.hypot(q[0] - x, q[1] - z) < q[2]) || W.portals.some(p => Math.hypot(p.x - x, p.hz - z) < 3.6) || Math.hypot(x - spawn.x, z - spawn.z) < 4 || trees.some(q => Math.hypot(q[0] - x, q[1] - z) < 3.4)) continue; trees.push([x, z, .8 + rng() * .6, null]); }
   trees.forEach(([x, z, s]) => box3(x, .9 * s, z, .5 * s, 1.8 * s, .5 * s, null)); { const BI = ["P", "W", "S", "E", "N"], bio = (x, z) => { const ii = W.isl.findIndex(I => x > I.x0 && x < I.x1 && z > I.z0 && z < I.z1); return ii > 0 ? BIOME[BI[ii]] : null; }; trees3(trees.map(([x, z, s, t]) => { const B = bio(x, z); return [x, 0, z, s, t != null ? t : rng() < (B && B.pp != null ? B.pp : .35) ? 1 : 0, B]; }), true, rng); }
-  const chX = 12, chZ = 27, shX = -12, shZ = 27; kiosk3(shX, shZ); clubDoor3(9.5, 34); iqaFlush(); decorFlush(); coastFlush();
+  const chX = 12, chZ = 27, shX = -12, shZ = 27; kiosk3(shX, shZ); clubDoor3(9.5, 34); kartDoor3(-9.5, 34); iqaFlush(); decorFlush(); coastFlush(); libFlush(80);
   const free = (x, z, rad) => inIsl(x, z, 1.2) && !nearRoad(x, z, 1) && !W.noTree.some(q => Math.hypot(q[0] - x, q[1] - z) < q[2] + rad) && !W.portals.some(p => Math.hypot(p.x - x, p.hz - z) < 3.2 + rad) && Math.hypot(x - chX, z - chZ) > 2 && Math.hypot(x - shX, z - shZ) > 2.4 && !trees.some(q => Math.hypot(q[0] - x, q[1] - z) < 1.2 + rad);
   const fl = [], FC = ["#FF6B6B", "#FFD43B", "#F783AC", "#FFFFFF", "#B197FC", "#FFA94D"];
   for (let t = 0; t < (W.seas.flowers ? 1100 : 0) && fl.length < 240; t++) { const [x, z] = rndPt(1); if (!free(x, z, .5)) continue; const col = FC[Math.floor(rng() * FC.length)]; for (let j = 0; j < 3; j++) fl.push([x + (rng() - .5) * .9, .17, z + (rng() - .5) * .9, .18, .16, .18, rng() * 6, col]); }
@@ -10872,6 +11008,7 @@ function hubTick() {
   (W.ipts || []).forEach(o => { const d = Math.hypot(o.x - p.x, o.z - p.z); if (d < o.r && (!near || d < best)) { best = d; near = { kind: "ip", ip: o }; } });
   if (W.school && Math.hypot(W.school.x - p.x, W.school.z - p.z) < 3) near = { kind: "school" };
   if (W.clubDoor && Math.hypot(W.clubDoor.x - p.x, W.clubDoor.z - p.z) < 2.8) near = { kind: "club" };
+  if (W.kartDoor && Math.hypot(W.kartDoor.x - p.x, W.kartDoor.z - p.z) < 2.8) near = { kind: "kart" };
   (W.bgates || []).forEach(g => { if (Math.hypot(g.x - p.x, g.z - p.z) < 3.6) near = { kind: "bossgate", g }; });
   const key = near ? near.kind + (near.l ? near.l.n : near.o ? W.npcs.indexOf(near.o) + (near.o.n || "") : near.g ? near.g.n : near.ip ? near.ip.id : "") : "";
   if (key === W.nearKey) return; W.nearKey = key; W.near = near;
@@ -10885,6 +11022,7 @@ function hubTick() {
   else if (near.kind === "walker") { const [s1, s2, btn] = npcPrompt(near.o); el.innerHTML = `<div class="w3pt"><small>${esc(s1)}</small><b>${esc(s2)}</b></div><div class="w3pa"><button class="btn small" data-w3="talk">${btn}${kb}</button></div>`; }
   else if (near.kind === "bossgate") { const g = near.g, D = CH_DEF[g.n - 1], I = chInfo(W.k, g.n), go = I.state === "ready" || I.state === "done"; el.innerHTML = `<div class="w3pt"><small>Розділ ${g.n} · ${esc(D.t)}</small><b>${I.state === "done" ? `Бос «${esc(D.n)}» переможений — можна повторити` : I.state === "ready" ? `Бос «${esc(D.n)}» чекає на тебе!` : I.state === "keys" ? `Бос «${esc(D.n)}»: ще ${I.need - I.have} ${plural(I.need - I.have, ["ключ", "ключі", "ключів"])} — пройди уроки розділу` : "Спершу переможи боса попереднього розділу"}</b></div>${go ? `<div class="w3pa"><button class="btn small g" data-w3="talk">${IC.bug} До битви ${kb}</button></div>` : ""}`; }
   else if (near.kind === "club") el.innerHTML = `<div class="w3pt"><small>Комп’ютерний клуб · тайкун</small><b>Відповідай на питання, заробляй чіпи й будуй власний клуб</b></div><div class="w3pa"><button class="btn small" data-w3="talk" style="--c:#7048E8;--ce:#5030B8">Увійти${kb}</button></div>`;
+  else if (near.kind === "kart") el.innerHTML = `<div class="w3pt"><small>Картинг · гонка знань</small><b>Три кола, трампліни й турбо за правильні відповіді. Щоразу інша траса!</b></div><div class="w3pa"><button class="btn small" data-w3="talk" style="--c:#E03131;--ce:#B02525">На старт${kb}</button></div>`;
   else if (near.kind === "school") el.innerHTML = `<div class="w3pt"><small>Школа · ${esc(misText(W.k).t)}</small><b>Коридор, клас інформатики й учні з дорученнями</b></div><div class="w3pa"><button class="btn small" data-w3="talk" style="--c:#5F3DC4;--ce:#3B1E8E">Увійти${kb}</button></div>`;
   else if (near.kind === "shop") el.innerHTML = `<div class="w3pt"><small>Магазин Біта · у гаманці ${wallet()} ${plural(wallet(), ["монета", "монети", "монет"])}</small><b>Кольори, сліди й аксесуари для Біта</b></div><div class="w3pa"><button class="btn small" data-w3="talk" style="--c:#7048E8;--ce:#5030B8">Відкрити ${kb}</button></div>`;
   else if (near.kind === "ip") el.innerHTML = ipPrompt(near.ip, kb);
@@ -10894,6 +11032,7 @@ function hubTick() {
 function act3D() {
   if (!W || W.dlg) return; if (W.club) return clubAct(); if (W.mode === "room") return roomAct(); if (W.mode !== "hub" || !W.near) return; const n = W.near;
   if (n.kind === "club") { location.hash = `#k${W.k}-klub`; return; }
+  if (n.kind === "kart") { const open = MAPS.filter(m => mapOpen(W.k, m.id)), v = (+store.get("kartVar", 0) || 0) + 1; store.set("kartVar", v); location.hash = `#k${W.k}-mapa-${open[v % open.length].id}-kart`; return; }
   if (n.kind === "ip") return ipAct(n.ip);
   if (n.kind === "portal") { if (n.games && canObby(pool(W.k, n.l))) location.hash = `#k${W.k}-u${n.l.n}-obby`; else location.hash = `#k${W.k}-u${n.l.n}`; }
   else if (n.kind === "npc" && !n.o.done && W.qpool.length) dlgOpen(rnd(W.qpool), { title: "Питання від робота-вартового", okText: "Правильно! +5 XP і 3 монети", onClose: ok => { if (ok) { n.o.done = true; addXP(5); walletAdd(3); misEvent("npc", 1); n.o.sg.material.map.dispose(); n.o.sg.material.map = signTex("✓", "", "#2FB457"); burst3D(n.o.x, 2.5, n.o.z, ["#FFD43B", "#2FB457"]); W.nearKey = ""; } } });
@@ -13133,9 +13272,11 @@ function sqSave(k, id, s) { const a = sqAll(); (a.k[k] = a.k[k] || {})[id] = s; 
 function sqDoneCount(k) { return SQ.filter(q => q.task !== "dir" && sqState(k, q.id).st === "claimed").length; }
 /* люди в школі */
 function schoolPeople(k, rng) {
-  SQ.forEach(Q => walker3({ q: Q, n: Q.n, role: Q.role, col: Q.col, skin: Q.skin, look: Q.look, path: Q.path, sp: Q.sp, pause: Q.pause, mop: Q.mop, talk: true }));
-  const kids = [["Марко", "#20C997", { h: "party" }, [[22, -5.8], [-4, -5.8], [-4, -11], [22, -11]], 1.9], ["Софія", "#FAB005", { h: "", a: "balloon" }, [[-2.75, .2], [-2.75, 9.6], [2.75, 9.6], [2.75, .2]], 1.3], ["Денис", "#15AABF", { h: "cowboy" }, [[-22, -12], [-9, -12], [-9, -7], [-22, -7]], 1.6]];
-  kids.slice(0, W.tier < 0 ? 1 : 3).forEach(([n, col, look, path, sp]) => walker3({ n, role: `учень ${k} класу`, col, look, path, sp, pause: 1, chat: SCH_CHAT, talk: true }));
+  sqExtra();
+  SQ.forEach(Q => walker3({ q: Q, n: Q.n, role: Q.role, col: Q.col, skin: Q.skin, look: Q.model ? Object.assign({ bot: Q.model.replace("Bots_", "") }, Q.look) : Q.look, path: Q.path, sp: Q.sp, pause: Q.pause, mop: Q.mop, talk: true }));
+  const kids = [["Марко", "#20C997", { h: "party" }, [[22, -5.8], [-4, -5.8], [-4, -11], [22, -11]], 1.9], ["Софія", "#FAB005", { h: "", a: "balloon" }, [[-2.75, .2], [-2.75, 9.6], [2.75, 9.6], [2.75, .2]], 1.3], ["Денис", "#15AABF", { h: "cowboy" }, [[-22, -12], [-9, -12], [-9, -7], [-22, -7]], 1.6],
+    ["Соломія", "#F06595", { kid: "Girl_A" }, [[-14, -6.2], [-2, -6.2]], 1.5], ["Назар", "#2FB457", { kid: "Boy_B" }, [[9, -12.2], [20, -12.2], [20, -9.6], [9, -9.6]], 1.7], ["Пані Олена", "#17B8B8", { kid: "Teacher_W" }, [[-24, -9.4], [-20, -9.4]], .8]];
+  kids.slice(0, W.tier < 0 ? 1 : kids.length).forEach(([n, col, look, path, sp]) => walker3({ n, role: look.kid && look.kid.startsWith("Teacher") ? "учителька" : `учень ${k} класу`, col, look, path, sp, pause: 1, chat: SCH_CHAT, talk: true }));
   SQ.forEach(Q => { const o = W.walkers.find(w => w.q === Q), st = sqState(k, Q.id); if (st.st === "act" && Q.task === "fetch") fetchSpawn(o); if (st.st === "act" && Q.task === "bugs") bugsSpawn(o); });
 }
 /* NPC, що ходить маршрутом: зупиняється й дивиться на гравця, коли той поруч */
